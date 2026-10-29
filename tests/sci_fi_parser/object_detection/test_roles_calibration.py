@@ -452,3 +452,77 @@ def test_labels_hanging_from_the_axis_group_by_their_top_edge():
     assigned = {assignment.token_id: assignment.role for assignment in roles.assignments}
 
     assert [assigned[f"ocr-{index}"] for index in range(3, 6)] == ["x_label"] * 3
+
+
+def _numeric_x_chart(y_zero_box, corner_box):
+    # y ticks 100..0 every 40 px, right-aligned at x=40, and a numeric x axis whose first
+    # label ("0") sits at the bottom-left corner. The text is tall enough that the corner
+    # label's 20 px offset stays under the column's outlier threshold.
+    labels = ["100", "80", "60", "40", "20", "0", "0", "50", "100", "150"]
+    boxes = [
+        *[[18, y - 10, 40, y + 10] for y in range(30, 191, 40)],
+        y_zero_box,
+        corner_box,
+        *[[x - 12, 240, x + 12, 260] for x in (120, 195, 270)],
+    ]
+    return normalize_ocr_output(labels, [0.99] * len(labels), boxes)
+
+
+def test_corner_label_off_the_y_scale_is_the_first_x_label():
+    ocr = _numeric_x_chart([32, 220, 40, 240], [46, 240, 54, 260])
+
+    roles = infer_axis_roles(ocr, (360, 280))
+    assigned = {assignment.token_id: assignment.role for assignment in roles.assignments}
+
+    assert [assigned[f"ocr-{index}"] for index in range(6)] == ["y_tick"] * 6
+    assert [assigned[f"ocr-{index}"] for index in range(6, 10)] == ["x_label"] * 4
+
+
+def test_right_aligned_bottom_tick_stays_on_the_y_axis_despite_jitter():
+    # The y "0" sits 12 px (0.3 spacings) below its grid position, level with the x row,
+    # but stays right-aligned with the column, so it is still a y tick.
+    labels = ["100", "80", "60", "40", "20", "0", "A", "B", "C"]
+    boxes = [
+        *[[18, y - 6, 40, y + 6] for y in range(30, 191, 40)],
+        [32, 236, 40, 248],
+        *[[x - 12, 238, x + 12, 250] for x in (120, 195, 270)],
+    ]
+    ocr = normalize_ocr_output(labels, [0.99] * len(labels), boxes)
+
+    roles = infer_axis_roles(ocr, (360, 280))
+    assigned = {assignment.token_id: assignment.role for assignment in roles.assignments}
+
+    assert [assigned[f"ocr-{index}"] for index in range(6)] == ["y_tick"] * 6
+    assert [assigned[f"ocr-{index}"] for index in range(6, 9)] == ["x_label"] * 3
+
+
+def test_selected_column_regains_an_on_scale_tick_left_out_of_its_group():
+    # The y "0" is narrower and sits left of the column's right edge; a candidate group
+    # seeded at the corner label leaves it out, and the column must take it back.
+    ocr = _numeric_x_chart([14, 220, 22, 240], [46, 240, 54, 260])
+
+    roles = infer_axis_roles(ocr, (360, 280))
+    assigned = {assignment.token_id: assignment.role for assignment in roles.assignments}
+
+    assert [assigned[f"ocr-{index}"] for index in range(6)] == ["y_tick"] * 6
+    assert assigned["ocr-6"] == "x_label"
+
+
+def test_band_keeps_labels_sharing_its_top_edge_where_bars_were_missed():
+    # Six labels hang from the axis; the bar detector found bars under the four short
+    # ones only. The two long labels share the top edge and still belong to the band.
+    labels = ["100", "50", "0", "A", "B", "C", "D", "Long label", "Longer label"]
+    boxes = [
+        [15, 34, 40, 46],
+        [20, 124, 40, 136],
+        [28, 214, 40, 226],
+        *[[x - 6, 240, x + 6, 252] for x in (60, 120, 180, 240)],
+        *[[x - 6, 240, x + 6, 330] for x in (300, 360)],
+    ]
+    ocr = normalize_ocr_output(labels, [0.99] * len(labels), boxes)
+    bars = [BarCandidate(BoundingBox(x - 15, 100, 30, 120)) for x in (60, 120, 180, 240)]
+
+    roles = infer_axis_roles(ocr, (400, 360), bars)
+    assigned = {assignment.token_id: assignment.role for assignment in roles.assignments}
+
+    assert [assigned[f"ocr-{index}"] for index in range(3, 9)] == ["x_label"] * 6

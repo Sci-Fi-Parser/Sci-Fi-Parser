@@ -118,7 +118,11 @@ def test_run_ocr_rereads_diagonal_labels_from_a_rotated_pass(mock_paddleocr_cls)
             [[30, 120], [40, 120], [40, 130], [30, 130]],  # near-square: its angle is meaningless
         ],
     }.get(k)
-    mock_paddleocr_cls.return_value.predict.side_effect = [[upright], [rotated]]
+    mock_paddleocr_cls.return_value.predict.side_effect = [
+        [upright],
+        [],
+        [rotated],
+    ]  # enlarged read finds nothing
 
     ocr = Ocr()
     ocr.read_image(np.full((200, 200, 3), 255, np.uint8))
@@ -129,3 +133,51 @@ def test_run_ocr_rereads_diagonal_labels_from_a_rotated_pass(mock_paddleocr_cls)
     assert guatemala.box.center_x == pytest.approx(100, abs=1)
     assert guatemala.box.center_y == pytest.approx(100, abs=1)
     assert guatemala.box.width == pytest.approx(guatemala.box.height, abs=1)  # diagonal: square bounds
+
+
+@patch("sci_fi_parser.object_detection.ocr.PaddleOCR")
+def test_run_ocr_keeps_the_more_confident_of_native_and_enlarged_reads(mock_paddleocr_cls):
+    native = MagicMock()
+    native.get.side_effect = lambda k: {
+        "rec_texts": ["10", "5O"],
+        "rec_scores": [0.95, 0.5],
+        "rec_boxes": [[10, 10, 30, 20], [10, 40, 30, 50]],
+    }.get(k)
+    # A 200x200 image is read at 3x. The enlarged read is less sure of "10", fixes "5O",
+    # and finds a "0" the native read missed.
+    enlarged = MagicMock()
+    enlarged.get.side_effect = lambda k: {
+        "rec_texts": ["1O", "50", "0"],
+        "rec_scores": [0.9, 0.97, 0.9],
+        "rec_boxes": [[30, 30, 90, 60], [30, 120, 90, 150], [60, 210, 75, 240]],
+    }.get(k)
+    mock_paddleocr_cls.return_value.predict.side_effect = [[native], [enlarged], []]
+
+    ocr = Ocr()
+    ocr.read_image(np.full((200, 200, 3), 255, np.uint8))
+    result = ocr.run_ocr()
+
+    assert [token.original_text for token in result.tokens] == ["10", "50", "0"]
+    assert result.tokens[2].box.model_dump() == {"left": 20.0, "top": 70.0, "right": 25.0, "bottom": 80.0}
+
+
+@patch("sci_fi_parser.object_detection.ocr.PaddleOCR")
+def test_run_ocr_keeps_separate_numbers_over_a_confident_run_together_read(mock_paddleocr_cls):
+    native = MagicMock()
+    native.get.side_effect = lambda k: {
+        "rec_texts": ["1990", "1992"],
+        "rec_scores": [0.9, 0.9],
+        "rec_boxes": [[10, 10, 30, 20], [40, 10, 60, 20]],
+    }.get(k)
+    enlarged = MagicMock()
+    enlarged.get.side_effect = lambda k: {
+        "rec_texts": ["19901992"],
+        "rec_scores": [0.99],
+        "rec_boxes": [[30, 30, 180, 60]],
+    }.get(k)
+    mock_paddleocr_cls.return_value.predict.side_effect = [[native], [enlarged], []]
+
+    ocr = Ocr()
+    ocr.read_image(np.full((200, 200, 3), 255, np.uint8))
+
+    assert [token.original_text for token in ocr.run_ocr().tokens] == ["1990", "1992"]

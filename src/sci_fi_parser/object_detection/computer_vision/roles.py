@@ -18,6 +18,9 @@ from ..models import (
 )
 from ..normalization import parse_numeric_token
 
+# A y token further than this many tick spacings from the column's scale is not one of its ticks.
+_OFF_GRID_SPACINGS = 0.25
+
 
 def _bounds(tokens) -> OcrBox:
     return OcrBox(
@@ -71,6 +74,78 @@ def _without_worst_outlier(group, parsed_by_id: dict[str, ParsedNumber]) -> list
     if residual_pixels[worst] <= 1.5 * float(np.median([_text_height(token) for token in group])):
         return None
     return [token for index, token in enumerate(group) if index != worst]
+
+
+def _off_y_grid(y_tokens, token_id: str, parsed_by_id: dict[str, ParsedNumber]) -> bool:
+    """Whether a token lies off the scale and tick spacing of the other y tokens.
+
+    The first x label at the bottom-left corner often aligns with the y column but sits
+    below its last tick, between grid positions; a real bottom y tick sits on the grid.
+    """
+
+    others = [token for token in y_tokens if token.token_id != token_id]
+    ys = np.asarray([token.box.center_y for token in others], dtype=float)
+    if len(others) < 2 or np.ptp(ys) < 1e-6:
+        return False
+    vals = np.asarray([parsed_by_id[token.token_id].value for token in others], dtype=float)
+    slope, intercept = np.polyfit(ys, vals, 1)
+    if abs(slope) < 1e-12:
+        return False
+    token = next(token for token in y_tokens if token.token_id == token_id)
+    residual = abs(parsed_by_id[token_id].value - (slope * token.box.center_y + intercept)) / abs(slope)
+    return bool(residual > _OFF_GRID_SPACINGS * float(np.median(np.diff(np.sort(ys)))))
+
+
+def _is_corner_x_label(y_tokens, token_id: str, parsed_by_id: dict[str, ParsedNumber]) -> bool:
+    """Whether a shared bottom-left token is the first x label rather than the last y tick.
+
+    The corner x label sits off the y scale and is centred under the axis line, so its
+    right edge sticks out of the column; a jittery real y tick stays right-aligned.
+    """
+
+    others = [token for token in y_tokens if token.token_id != token_id]
+    token = next(token for token in y_tokens if token.token_id == token_id)
+    misalignment = abs(token.box.right - float(np.median([other.box.right for other in others])))
+    text_height = float(np.median([_text_height(other) for other in others]))
+    return misalignment > 0.25 * text_height and _off_y_grid(y_tokens, token_id, parsed_by_id)
+
+
+def _grow_y_column(y_tokens, numeric, parsed_by_id: dict[str, ParsedNumber], excluded_ids, tolerance: float):
+    """Add aligned numeric tokens that sit on the column's scale, such as a bottom "0" a candidate missed."""
+
+    member_ids = {token.token_id for token in y_tokens}
+    right = float(np.median([token.box.right for token in y_tokens]))
+    center = float(np.median([token.box.center_x for token in y_tokens]))
+    grown = list(y_tokens)
+    for token in numeric:
+        if token.token_id in member_ids or token.token_id in excluded_ids:
+            continue
+        if min(abs(token.box.right - right), abs(token.box.center_x - center)) > tolerance:
+            continue
+        if not _off_y_grid([*y_tokens, token], token.token_id, parsed_by_id):
+            grown.append(token)
+    return grown
+
+
+def _grow_x_band(band, tokens, excluded_ids, row_tolerance: float):
+    """Add tokens sharing the band's top edge that its candidate left out.
+
+    Labels hang from the axis by their top edge, so long and short labels share it; a
+    smaller candidate scored marginally higher when the bar detector missed some bars.
+    """
+
+    member_ids = {token.token_id for token in band}
+    top = float(np.median([token.box.top for token in band]))
+    return [
+        *band,
+        *[
+            token
+            for token in tokens
+            if token.token_id not in member_ids
+            and token.token_id not in excluded_ids
+            and abs(token.box.top - top) <= row_tolerance / 2
+        ],
+    ]
 
 
 def _element_box(element):
@@ -322,6 +397,7 @@ def infer_axis_roles(
     for y_candidate in y_candidates:
         y_ids = set(y_candidate.token_ids)
         for x_candidate in x_candidates:
+            pair_y = y_candidate
             shared_ids = y_ids.intersection(x_candidate.token_ids)
             effective_x_ids = [token_id for token_id in x_candidate.token_ids if token_id not in y_ids]
             rejection_reason = None
@@ -329,12 +405,28 @@ def infer_axis_roles(
                 rejection_reason = "x/y candidates share more than one token"
             elif shared_ids:
                 shared_id = next(iter(shared_ids))
+                y_group = [token_by_id[token_id] for token_id in y_candidate.token_ids]
                 bottommost_y = max(
                     y_candidate.token_ids,
                     key=lambda token_id: token_by_id[token_id].box.center_y,
                 )
                 if shared_id != bottommost_y:
                     rejection_reason = "shared token is not the bottommost y tick"
+                elif _is_corner_x_label(y_group, shared_id, parsed_by_id):
+                    pair_y = _score_y_candidate(
+                        [token for token in y_group if token.token_id != shared_id],
+                        {
+                            token.token_id: parsed_by_id[token.token_id]
+                            for token in y_group
+                            if token.token_id != shared_id
+                        },
+                        width,
+                        height,
+                        element_anchors,
+                        tokens,
+                    )
+                    pair_y.candidate_id = y_candidate.candidate_id
+                    effective_x_ids = list(x_candidate.token_ids)
                 elif not effective_x_ids:
                     rejection_reason = "shared y endpoint leaves no x-only evidence"
                 elif not any(
@@ -362,13 +454,10 @@ def infer_axis_roles(
                 element_anchors,
             )
             effective_x.candidate_id = x_candidate.candidate_id
-            vertical_order = 1.0 if effective_x.bounds.top >= y_candidate.bounds.top else 0.5
-            side_order = 1.0 if y_candidate.bounds.right <= effective_x.bounds.right else 0.6
+            vertical_order = 1.0 if effective_x.bounds.top >= pair_y.bounds.top else 0.5
+            side_order = 1.0 if pair_y.bounds.right <= effective_x.bounds.right else 0.6
             pair_score = (
-                0.55 * y_candidate.score
-                + 0.35 * effective_x.score
-                + 0.05 * vertical_order
-                + 0.05 * side_order
+                0.55 * pair_y.score + 0.35 * effective_x.score + 0.05 * vertical_order + 0.05 * side_order
             )
             pair_diagnostics.append(
                 AxisPairDiagnostic(
@@ -380,7 +469,7 @@ def infer_axis_roles(
                     pair_score=pair_score,
                 )
             )
-            scored_pairs.append((pair_score, y_candidate, effective_x))
+            scored_pairs.append((pair_score, pair_y, effective_x))
 
     scored_pairs.sort(key=lambda pair: pair[0], reverse=True)
     best_pair = scored_pairs[0] if scored_pairs else None
@@ -392,7 +481,33 @@ def infer_axis_roles(
     selected_x = best_pair[2] if best_pair and selected_y is not None and best_pair[2].score >= 0.35 else None
     if selected_y is None and y_candidates and y_candidates[0].score >= 0.52:
         selected_y = y_candidates[0]
+    if selected_y is not None:
+        y_tokens = [token_by_id[token_id] for token_id in selected_y.token_ids]
+        excluded_ids = set(selected_x.token_ids if selected_x else [])
+        grown = _grow_y_column(y_tokens, numeric, parsed_by_id, excluded_ids, y_tolerance)
+        if len(grown) > len(y_tokens):
+            candidate_id = selected_y.candidate_id
+            selected_y = _score_y_candidate(
+                grown,
+                {token.token_id: parsed_by_id[token.token_id] for token in grown},
+                width,
+                height,
+                element_anchors,
+                tokens,
+            )
+            selected_y.candidate_id = candidate_id
+        y_candidates = [
+            selected_y if candidate.candidate_id == selected_y.candidate_id else candidate
+            for candidate in y_candidates
+        ]
     if selected_x is not None:
+        band = [token_by_id[token_id] for token_id in selected_x.token_ids]
+        excluded_ids = set(selected_y.token_ids if selected_y else [])
+        grown = _grow_x_band(band, tokens, excluded_ids, row_tolerance)
+        if len(grown) > len(band):
+            candidate_id = selected_x.candidate_id
+            selected_x = _score_x_candidate(grown, width, height, element_anchors)
+            selected_x.candidate_id = candidate_id
         x_candidates = [
             selected_x if candidate.candidate_id == selected_x.candidate_id else candidate
             for candidate in x_candidates
