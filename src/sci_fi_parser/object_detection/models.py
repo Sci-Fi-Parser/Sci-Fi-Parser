@@ -57,6 +57,9 @@ class OcrToken(StageModel):
     confidence: float = Field(ge=0.0, le=1.0)
     box: OcrBox
     parsed_number: ParsedNumber | None = None
+    # Text-line height when the box is not aligned with the text, e.g. a diagonal label
+    # whose axis-aligned box is roughly square.
+    text_height: float | None = None
 
 
 class OcrOutput(StageModel):
@@ -68,6 +71,9 @@ class OcrOutput(StageModel):
 
 AxisKind = Literal["y_column", "x_band"]
 TokenRole = Literal["y_tick", "x_label", "other"]
+# Image axis carrying the numeric scale. Roles keep their names either way:
+# "y_tick" is a value-axis tick and "x_label" a category-axis label.
+ValueAxis = Literal["y", "x"]
 ChartType = Literal["bar_chart", "line_chart"]
 
 
@@ -145,8 +151,14 @@ class ExtrapolationLimits(StageModel):
 
 
 class YCalibrationResult(StageModel):
-    """Linear value = slope * pixel_y + intercept calibration evidence."""
+    """Linear value = slope * pixel_y + intercept calibration evidence.
 
+    With ``value_axis="x"`` (horizontal bars) the value scale runs along the image x
+    axis: value = slope * pixel_x + intercept, and every ``pixel_y`` field holds the
+    pixel coordinate along that axis.
+    """
+
+    value_axis: ValueAxis = "y"
     succeeded: bool = False
     slope: float | None = None
     intercept: float | None = None
@@ -183,11 +195,11 @@ class OcrCvStageResult(StageModel):
     initial_elements: list[ElementEvidence] = Field(default_factory=list)
     roles: RoleInferenceResult
     calibration: YCalibrationResult
+    value_axis: ValueAxis = "y"
     stage_runtime_ms: dict[str, float] = Field(default_factory=dict)
     unsupported_scope: list[str] = Field(
         default_factory=lambda: [
             "line-series extraction",
-            "horizontal bars",
             "grouped bars",
             "stacked bars",
             "log scales",

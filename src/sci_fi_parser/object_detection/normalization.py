@@ -10,7 +10,7 @@ from typing import Any, Literal, cast
 from .models import OcrBox, OcrOutput, OcrToken, ParsedNumber
 
 _NUMBER_RE = re.compile(
-    r"^(?P<sign>[+-]?)(?P<number>(?:\d[\d.,]*|[.,]\d+)(?:[eE][+-]?\d+)?)"
+    r"^(?P<sign>[+-]?)[$€£¥]?(?P<number>(?:\d[\d.,]*|[.,]\d+)(?:[eE][+-]?\d+)?)"
     r"(?P<suffix>[kKmMbB]?)(?P<percent>%?)$"
 )
 _PAREN_RE = re.compile(r"^\((.+)\)$")

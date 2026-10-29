@@ -28,6 +28,14 @@ def _bounds(tokens) -> OcrBox:
     )
 
 
+def _text_height(token) -> float:
+    # Rotated labels have tall boxes; the shorter side is the text-line height either way.
+    # Diagonal labels have near-square boxes, so OCR records their line height directly.
+    if token.text_height is not None:
+        return float(max(token.text_height, 1.0))
+    return float(max(min(token.box.width, token.box.height), 1.0))
+
+
 def _candidate_groups(items, coordinate, tolerance: float, minimum: int) -> list[list]:
     groups: dict[tuple[str, ...], list] = {}
     for seed in items:
@@ -35,6 +43,34 @@ def _candidate_groups(items, coordinate, tolerance: float, minimum: int) -> list
         if len(selected) >= minimum:
             groups[tuple(sorted(item.token_id for item in selected))] = selected
     return list(groups.values())
+
+
+def _without_worst_outlier(group, parsed_by_id: dict[str, ParsedNumber]) -> list | None:
+    """Drop the token that fits the column's linear scale worst, as a competing candidate.
+
+    A single stray number, such as the first x label at the bottom-left corner,
+    otherwise breaks monotonicity and linearity for an otherwise clean column.
+    Returns None unless that token is off the scale fitted to the others by more
+    than 1.5 text heights, so clean columns keep all their ticks.
+    """
+
+    if len(group) < 4:
+        return None
+    ys = np.asarray([token.box.center_y for token in group], dtype=float)
+    vals = np.asarray([parsed_by_id[token.token_id].value for token in group], dtype=float)
+    residual_pixels = []
+    for index in range(len(group)):
+        keep = np.arange(len(group)) != index
+        if np.ptp(ys[keep]) < 1e-6:
+            residual_pixels.append(0.0)
+            continue
+        slope, intercept = np.polyfit(ys[keep], vals[keep], 1)
+        residual = abs(vals[index] - (slope * ys[index] + intercept))
+        residual_pixels.append(residual / abs(slope) if abs(slope) > 1e-12 else 0.0)
+    worst = int(np.argmax(residual_pixels))
+    if residual_pixels[worst] <= 1.5 * float(np.median([_text_height(token) for token in group])):
+        return None
+    return [token for index, token in enumerate(group) if index != worst]
 
 
 def _element_box(element):
@@ -111,7 +147,7 @@ def _score_y_candidate(
         residual_px = float(np.mean(np.abs(vals - predicted)) / max(abs(float(slope)), 1e-12))
     adjacent = np.diff(vals)
     monotonicity = float(np.mean(adjacent < 0)) if adjacent.size else 0.0
-    median_height = float(np.median([token.box.height for token in tokens]))
+    median_height = float(np.median([_text_height(token) for token in tokens]))
     align_tolerance = max(6.0, width * 0.018, median_height * 1.5)
     right_alignment = math.exp(-float(np.std([token.box.right for token in tokens])) / align_tolerance)
     center_alignment = math.exp(-float(np.std([token.box.center_x for token in tokens])) / align_tolerance)
@@ -238,7 +274,7 @@ def infer_axis_roles(
         )
 
     median_height = float(np.median([max(token.box.height, 1.0) for token in tokens]))
-    y_tolerance = max(6.0, width * 0.018, median_height * 1.5)
+    y_tolerance = max(6.0, width * 0.018, float(np.median([_text_height(token) for token in tokens])) * 1.5)
     numeric = []
     parsed_by_id = {}
     for token in tokens:
@@ -249,6 +285,9 @@ def infer_axis_roles(
 
     y_groups = _candidate_groups(numeric, lambda token: token.box.right, y_tolerance, 2)
     y_groups += _candidate_groups(numeric, lambda token: token.box.center_x, y_tolerance, 2)
+    y_groups += [
+        trimmed for group in y_groups if (trimmed := _without_worst_outlier(group, parsed_by_id)) is not None
+    ]
     unique_y_groups = {tuple(sorted(token.token_id for token in group)): group for group in y_groups}.values()
     y_candidates = [
         _score_y_candidate(
@@ -267,6 +306,11 @@ def infer_axis_roles(
 
     row_tolerance = max(5.0, height * 0.018, median_height * 0.75)
     x_groups = _candidate_groups(tokens, lambda token: token.box.center_y, row_tolerance, 1)
+    # Labels hang from the axis by their top edge; rotated or right-aligned labels of different
+    # lengths line up there but not at their centres. Top edges align tightly, so a tighter
+    # tolerance keeps out a neighbouring axis's end tick.
+    x_groups += _candidate_groups(tokens, lambda token: token.box.top, row_tolerance / 2, 1)
+    x_groups = list({tuple(sorted(token.token_id for token in group)): group for group in x_groups}.values())
     x_candidates = [_score_x_candidate(group, width, height, element_anchors) for group in x_groups]
     x_candidates.sort(key=lambda candidate: candidate.score, reverse=True)
     for index, candidate in enumerate(x_candidates):

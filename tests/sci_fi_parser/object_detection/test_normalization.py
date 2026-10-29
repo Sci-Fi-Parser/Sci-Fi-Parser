@@ -20,6 +20,9 @@ from sci_fi_parser.object_detection.normalization import (
         ("(42)", -42.0, False, None),
         ("3.2M", 3_200_000.0, False, "M"),
         ("10%", 10.0, True, None),
+        ("$1.50", 1.5, False, None),
+        ("-€20", -20.0, False, None),
+        ("£2.5K", 2500.0, False, "K"),
     ],
 )
 def test_parse_numeric_token_formats(text, value, percentage, suffix):
@@ -31,7 +34,7 @@ def test_parse_numeric_token_formats(text, value, percentage, suffix):
     assert parsed.magnitude_suffix == suffix
 
 
-@pytest.mark.parametrize("text", ["", "not a number", "1.2.3", "(12", "--5"])
+@pytest.mark.parametrize("text", ["", "not a number", "1.2.3", "(12", "--5", "$", "$$5"])
 def test_parse_numeric_token_rejects_invalid_input(text):
     assert parse_numeric_token(text) is None
 

@@ -188,11 +188,17 @@ def format_ocr_output(result: OcrExtractionResult) -> str:
             "selected_x_candidate": selected_x.model_dump(mode="json") if selected_x else None,
             "selected_y_candidate": selected_y.model_dump(mode="json") if selected_y else None,
         },
+        "value_axis": stage.value_axis,
         "y_calibration": stage.calibration.model_dump(mode="json"),
         "calibration_guidance": (
-            "When calibration succeeded, value = slope * pixel_y + intercept. Extracted values should "
-            "normally remain near the visible or extrapolated range, but clearly printed data labels "
-            "are stronger evidence."
+            f"When calibration succeeded, value = slope * pixel_{stage.value_axis} + intercept"
+            + (
+                " (horizontal value axis; pixel_y fields hold x coordinates, y_tick roles are value ticks)"
+                if stage.value_axis == "x"
+                else ""
+            )
+            + ". Extracted values should normally remain near the visible or extrapolated range, but "
+            "clearly printed data labels are stronger evidence."
         ),
         "unsupported_scope": stage.unsupported_scope,
     }

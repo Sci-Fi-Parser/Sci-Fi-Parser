@@ -370,3 +370,85 @@ def test_two_label_calibration_marks_leave_one_out_fits_unavailable():
 
     assert calibration.succeeded
     assert [item.fit_available for item in calibration.leave_one_out] == [False, False]
+
+
+def _line_chart_with_corner_x_label():
+    # A clean y column (100..0) plus the first x label ("1984") at the bottom-left,
+    # right-aligned closely enough to join the column's candidate group.
+    y_values = ["100", "80", "60", "40", "20", "0"]
+    x_labels = ["1984", "1986", "1988", "1990"]
+    labels = [*y_values, *x_labels]
+    boxes = [
+        *[[18, y - 6, 40, y + 6] for y in range(30, 231, 40)],
+        [25, 244, 55, 256],
+        *[[x - 15, 244, x + 15, 256] for x in (120, 195, 270)],
+    ]
+    return normalize_ocr_output(labels, [0.99] * len(labels), boxes)
+
+
+def test_stray_corner_label_does_not_reject_an_otherwise_clean_y_column():
+    ocr = _line_chart_with_corner_x_label()
+    roles = infer_axis_roles(ocr, (360, 280))
+    assigned = {assignment.token_id: assignment.role for assignment in roles.assignments}
+
+    assert roles.selected_y_candidate_id is not None
+    assert [assigned[f"ocr-{index}"] for index in range(6)] == ["y_tick"] * 6
+    assert assigned["ocr-6"] != "y_tick"
+    assert calibrate_y_axis(ocr, roles, 280).succeeded
+
+
+def test_rotated_labels_do_not_widen_y_column_alignment():
+    # Upright y ticks plus tall, rotated x labels; tall boxes must not inflate the tolerance.
+    y_values = ["1.0", "0.8", "0.6", "0.4", "0.2", "0.0"]
+    years = [str(year) for year in range(1990, 1998)]
+    labels = [*y_values, *years]
+    boxes = [
+        *[[18, y - 6, 40, y + 6] for y in range(30, 231, 40)],
+        *[[x - 6, 240, x + 6, 280] for x in range(60, 341, 40)],
+    ]
+    ocr = normalize_ocr_output(labels, [0.99] * len(labels), boxes)
+
+    roles = infer_axis_roles(ocr, (360, 290))
+    assigned = {assignment.token_id: assignment.role for assignment in roles.assignments}
+
+    assert roles.thresholds["y_group_alignment_pixels"] == pytest.approx(18.0)
+    assert [assigned[f"ocr-{index}"] for index in range(6)] == ["y_tick"] * 6
+    assert all(assigned[f"ocr-{index}"] != "y_tick" for index in range(6, 14))
+
+
+def test_ocr_jitter_on_one_tick_does_not_drop_it_from_a_clean_column():
+    # The top tick sits a few pixels off the scale. Without an outlier threshold the
+    # column minus that tick scores marginally better and the tick is lost.
+    y_values = ["100", "80", "60", "40", "20", "0"]
+    labels = [*y_values, "A", "B", "C"]
+    boxes = [
+        [21, 27, 43, 39],
+        *[[18, y - 6, 40, y + 6] for y in range(70, 231, 40)],
+        *[[x - 15, 244, x + 15, 256] for x in (90, 180, 270)],
+    ]
+    ocr = normalize_ocr_output(labels, [0.99] * len(labels), boxes)
+
+    roles = infer_axis_roles(ocr, (360, 280))
+    assigned = {assignment.token_id: assignment.role for assignment in roles.assignments}
+
+    assert [assigned[f"ocr-{index}"] for index in range(6)] == ["y_tick"] * 6
+
+
+def test_labels_hanging_from_the_axis_group_by_their_top_edge():
+    # Rotated labels of different lengths share a top edge, but their centres spread
+    # further apart than the row tolerance.
+    labels = ["100", "50", "0", "A", "Bravo", "Charlie"]
+    boxes = [
+        [15, 34, 48, 46],
+        [20, 124, 48, 136],
+        [35, 214, 48, 226],
+        [84, 230, 96, 242],
+        [174, 230, 186, 270],
+        [264, 230, 276, 300],
+    ]
+    ocr = normalize_ocr_output(labels, [0.99] * len(labels), boxes)
+
+    roles = infer_axis_roles(ocr, (360, 320), _bars())
+    assigned = {assignment.token_id: assignment.role for assignment in roles.assignments}
+
+    assert [assigned[f"ocr-{index}"] for index in range(3, 6)] == ["x_label"] * 3
