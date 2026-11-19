@@ -60,6 +60,9 @@ class OcrToken(StageModel):
     # Text-line height when the box is not aligned with the text, e.g. a diagonal label
     # whose axis-aligned box is roughly square.
     text_height: float | None = None
+    # The oriented quad of a token that came from a rotated pass (4 points in image
+    # pixels); None for tokens of an upright pass, whose box is already the quad.
+    polygon: list[list[float]] | None = None
 
 
 class OcrOutput(StageModel):

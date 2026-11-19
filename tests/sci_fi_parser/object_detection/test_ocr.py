@@ -426,3 +426,33 @@ def test_rotate_image_round_trips_points():
     back = np.hstack([mapped, np.ones((len(mapped), 1))]) @ inverse.T
     np.testing.assert_allclose(back[:, :2], points, atol=1e-6)
     assert rotated.shape[0] > image.shape[0]  # canvas grows to fit the rotated image
+
+
+@patch("sci_fi_parser.object_detection.ocr.PaddleOCR")
+def test_rotated_pass_tokens_carry_their_polygon(mock_paddleocr_cls):
+    upright = MagicMock()
+    upright.get.side_effect = lambda k: {
+        "rec_texts": ["1669", "1668", "1667"],
+        "rec_scores": [0.99, 0.99, 0.99],
+        "rec_boxes": [[100, 300, 112, 360], [130, 300, 142, 360], [160, 300, 172, 360]],
+    }.get(k)
+    # Text level in the pass rotated 90 degrees clockwise: x' = H - y, y' = x.
+    vertical = MagicMock()
+    polygon = np.array([[1300 - 360, 130], [1300 - 300, 130], [1300 - 300, 142], [1300 - 360, 142]], float)
+    vertical.get.side_effect = lambda k: {
+        "rec_texts": ["1999"],
+        "rec_scores": [1.0],
+        "rec_polys": [polygon],
+    }.get(k)
+    mock_paddleocr_cls.return_value.predict.side_effect = [[upright], [], [vertical]]
+
+    ocr = Ocr()
+    ocr.read_image(np.full((1300, 1300, 3), 255, np.uint8))
+    tokens = ocr.run_ocr().tokens
+
+    by_text = {token.original_text: token for token in tokens}
+    rotated = by_text["1999"]
+    assert rotated.polygon is not None
+    np.testing.assert_allclose(np.array(rotated.polygon), polygon, atol=1e-4)
+    assert rotated.text_height is not None
+    assert all(token.polygon is None for text, token in by_text.items() if text != "1999")

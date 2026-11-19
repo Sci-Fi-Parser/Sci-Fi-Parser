@@ -162,8 +162,9 @@ class Ocr:
         output = normalize_ocr_output(labels, confidences, boxes)
         if image is not None and rotated:
             first = len(output.tokens) - len(rotated)
-            for token, (*_, line_height) in zip(output.tokens[first:], rotated, strict=True):
+            for token, (_, _, _, polygon, line_height) in zip(output.tokens[first:], rotated, strict=True):
                 token.text_height = line_height
+                token.polygon = [[float(x), float(y)] for x, y in polygon]
         return output
 
 
