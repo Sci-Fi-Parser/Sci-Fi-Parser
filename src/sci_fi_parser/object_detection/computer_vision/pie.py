@@ -10,8 +10,10 @@ measured angle is not, so they are the data; the drawing is the check on them.
    legend set in columns ("47.1%  Long/Short Equity", "Electric Utilities  35.20%").
 2. Slices from the drawing. The largest round blob of non-background colour is the pie.
    Colours are sampled around it on rings inside its radius (which also crosses a
-   doughnut's band); a run of one colour is a slice, a thin run of background or outline
-   between two runs separates slices of the same colour. Run lengths are the shares.
+   doughnut's band); when the hole is wider than half the pie, the rings leave the hole
+   and follow the band between it and the rim. A run of one colour is a slice, a thin run
+   of background or outline between two runs separates slices of the same colour. Run
+   lengths are the shares.
 3. The check. The printed shares should add up to 100, and each should have a drawn slice
    of its size; a sliver under 1.5 % of the circle may go unmeasured. Shares that do not
    add up to 100 must also be as many as the drawn slices. A tilted (three-dimensional)
@@ -30,6 +32,7 @@ stated in it are taken when they fit the drawn slices.
 from __future__ import annotations
 
 import re
+import warnings
 from collections.abc import Sequence
 from dataclasses import dataclass
 
@@ -58,6 +61,9 @@ _PIE_MIN_SHARE = 0.01  # of the image area
 _TEXT_MAX_SHARE = 0.25  # of the image area: no text box is this large
 _SEPARATOR_MAX = 16  # angle samples (8 degrees): a narrower run of background parts two slices
 _RINGS = (0.55, 0.7, 0.85)
+_BAND_STEP = 2.0  # px between the samples of a band scan
+_WIDE_HOLE = 0.55  # of the radius: a wider hole swallows the inner sampling rings
+_HOLE_INKED = 0.5  # of a probe ring inked, for the ring of the hole's edge
 _ANGLES = 720
 _COLOUR_STEP = 30.0  # BGR distance that starts a new slice
 _MIN_RUN = 4  # samples; shorter runs are separators and blur
@@ -143,6 +149,7 @@ def read_entries(ocr: OcrOutput, image_width: int) -> list[tuple[str, float]]:
 
     def own_text(token: OcrToken) -> str:
         match = shares[token.token_id]
+        assert match is not None  # only called for tokens that carry a share
         return _clean(token.original_text[: match.start()] + " " + token.original_text[match.end() :])
 
     bare = [
@@ -215,6 +222,83 @@ def measure_slices(image: np.ndarray, ocr: OcrOutput) -> list[float] | None:
     return drawing.shares if drawing else None
 
 
+def _hole_radius(ink: np.ndarray, centre_x: float, centre_y: float, radius: float) -> float:
+    """The radius of the blank disk a doughnut leaves at the pie's centre (0 for a full pie).
+
+    Probe rings of ink are stepped from the centre out; the first one that is mostly inked
+    is the hole's edge (a ring that touches it counts as inked already). Text set in the
+    hole covers little of a ring, slices drawn apart leave narrow background wedges, and a
+    pie with a slice left white still shows ink on better than half of every ring.
+    """
+
+    angles = np.arange(0, 360, 2) * 2.0 * np.pi / 360.0
+    height, width = ink.shape
+    for ring in range(1, int(radius * 0.95)):
+        xs = np.clip(np.rint(centre_x + ring * np.cos(angles)).astype(int), 0, width - 1)
+        ys = np.clip(np.rint(centre_y + ring * np.sin(angles)).astype(int), 0, height - 1)
+        if ink[ys, xs].mean() >= _HOLE_INKED:
+            return float(ring)
+    return 0.0
+
+
+def _text_mask(image: np.ndarray, ocr: OcrOutput) -> np.ndarray:
+    """The pixels covered by OCR boxes: text is not the pie and not its slice colours."""
+
+    text = np.zeros(image.shape[:2], dtype=bool)
+    for token in ocr.tokens:
+        text[
+            max(int(token.box.top), 0) : int(np.ceil(token.box.bottom)),
+            max(int(token.box.left), 0) : int(np.ceil(token.box.right)),
+        ] = True
+    return text
+
+
+def _band_around(
+    colour: np.ndarray,
+    ocr: OcrOutput,
+    centre_x: float,
+    centre_y: float,
+    radius: float,
+    hole: float,
+) -> np.ndarray | None:
+    """Per-angle slice colour of a doughnut whose hole is wider than half the pie.
+
+    The band between the hole and the rim is scanned along every angle's ray, off the text
+    printed on the ring, and the median of the samples is the slice colour there. An angle
+    whose whole band is covered by text takes the colour of the nearest uncovered one.
+    """
+
+    text = _text_mask(colour, ocr)
+    height, width = colour.shape[:2]
+    angles = np.arange(_ANGLES) * 2.0 * np.pi / _ANGLES
+    steps = np.arange(hole * radius + 2.0, radius - 2.0, _BAND_STEP)
+    if not steps.size:  # the band is thinner than the step: sample its middle
+        steps = np.array([(hole * radius + radius) / 2.0])
+    radius_fractions = steps[None, :]
+    xs = np.clip(np.rint(centre_x + radius_fractions * np.cos(angles)[:, None]).astype(int), 0, width - 1)
+    ys = np.clip(np.rint(centre_y + radius_fractions * np.sin(angles)[:, None]).astype(int), 0, height - 1)
+    samples = colour[ys, xs]  # _ANGLES x steps x 3
+    free = ~text[ys, xs]
+    if not free.any():
+        return None
+    masked = np.where(free[:, :, None], samples, np.nan)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        around = np.nanmedian(masked, axis=1)
+    covered = ~free.any(axis=1)
+    if covered.any() and not covered.all():
+        covered_angles = np.flatnonzero(covered)
+        free_angles = np.flatnonzero(~covered)
+        steps_to = np.searchsorted(free_angles, covered_angles)
+        left = free_angles[(steps_to - 1) % len(free_angles)]
+        right = free_angles[steps_to % len(free_angles)]
+        nearer = np.where(
+            (covered_angles - left) % _ANGLES <= (right - covered_angles) % _ANGLES, left, right
+        )
+        around[covered] = around[nearer]
+    return None if covered.all() else around
+
+
 def _measure(image: np.ndarray, ocr: OcrOutput) -> _Drawing | None:
 
     colour = image if image.ndim == 3 else cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
@@ -251,12 +335,17 @@ def _measure(image: np.ndarray, ocr: OcrOutput) -> _Drawing | None:
     if area < _PIE_MIN_SHARE * height * width or area < _ROUND_MIN * np.pi * radius**2:
         return None
     angles = np.arange(_ANGLES) * 2.0 * np.pi / _ANGLES
-    rings = []
-    for ring in _RINGS:
-        xs = np.clip(np.rint(centre_x + ring * radius * np.cos(angles)).astype(int), 0, width - 1)
-        ys = np.clip(np.rint(centre_y + ring * radius * np.sin(angles)).astype(int), 0, height - 1)
-        rings.append(colour[ys, xs])
-    around = np.median(np.stack(rings), axis=0)  # text printed on a slice hits one ring, not all
+    # a hole wider than half the pie swallows the inner sampling rings; its band is then
+    # scanned instead, ray by ray, or the middle of it when it is too thin to scan
+    hole = _hole_radius(ink, centre_x, centre_y, radius) / radius
+    around = _band_around(colour, ocr, centre_x, centre_y, radius, hole) if hole > _WIDE_HOLE else None
+    if around is None:
+        rings = []
+        for ring in _RINGS:
+            xs = np.clip(np.rint(centre_x + ring * radius * np.cos(angles)).astype(int), 0, width - 1)
+            ys = np.clip(np.rint(centre_y + ring * radius * np.sin(angles)).astype(int), 0, height - 1)
+            rings.append(colour[ys, xs])
+        around = np.median(np.stack(rings), axis=0)  # text on a slice hits one ring, not all
     runs: list[list[int]] = [[0]]
     for index in range(1, _ANGLES):
         reference = np.median(around[runs[-1]], axis=0)
@@ -307,12 +396,7 @@ def _keyed_entries(
     complete and clear: a legend of near-identical greys is not read.
     """
 
-    text = np.zeros(image.shape[:2], dtype=bool)
-    for token in ocr.tokens:
-        text[
-            max(int(token.box.top), 0) : int(np.ceil(token.box.bottom)),
-            max(int(token.box.left), 0) : int(np.ceil(token.box.right)),
-        ] = True
+    text = _text_mask(image, ocr)
     printed: dict[int, float] = {}
     swatches = []
     for token in ocr.tokens:

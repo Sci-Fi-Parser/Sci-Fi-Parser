@@ -106,19 +106,19 @@ to the table reader (out of chart scope) or marks it `not-a-chart`, so chart met
 stop being polluted by misfiles and the table data stops being lost. Needs a small
 hand-checked routing set to score the gate (precision/recall).
 
-## 5. Donut / ring charts — TEST FIRST
+## 5. Donut / ring charts — RESOLVED (2026-11-19)
 
-Ring pies with a center label (seen 1 clear + 1 candidate of 10 sampled pies; class
-total 103). Example: `train_data/mf_filings/label_pool/images/0001104659-26-071260_9.jpg`
-("Cash 3%" in the center).
-
-Unknown whether `read_pie` survives the hole (its `drawn_slices` check measures the
-"round pie", the hole may or may not break it). Cheapest item on the list:
-
-* concrete test images: run the pie reader on the sightings + synthetic donuts
-  (outer radius, hole size sweep);
-* if it fails: mask the hole (largest inner circle of background color) before slice
-  tracing — likely a small patch, not a new kind.
+The original sighting record was wrong: `0001104659-26-071260_9.jpg` is a solid
+5-slice pie with no center text (no "Cash 3%" token anywhere in its OCR); the note's
+described candidate does not exist. A sweep of all 103 labelled pie_chart images
+found the real hollow rings: **7 donuts, all in label_pool filing 0001398344**
+(hole radius 0.40–0.60 R). `read_pie` handled holes up to ~0.65 R natively (ring
+sampling absorbs them); above 0.70 R it collapsed to a single 100% "white slice".
+Patched (`pie.py` `_measure`: ink-probe hole radius + band sampling around large
+holes, off OCR text pixels) — now correct across the whole 0.15–0.85 R sweep, and
+the unverified real donuts fail on text pairing (bare "63%" tokens, "25–35%"
+ranges), never on the hole. Tests in `test_pie_donut.py`; details in
+`reports/pie/donut.md`. No further engineering needed on this item.
 
 ## 6. Grouped (clustered) bar charts
 
