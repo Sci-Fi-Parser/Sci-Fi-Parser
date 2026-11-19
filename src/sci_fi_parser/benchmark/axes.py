@@ -37,6 +37,7 @@ import hashlib
 import json
 import os
 import pickle
+import time
 import unicodedata
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -55,7 +56,7 @@ from sci_fi_parser.object_detection.models import ChartType, OcrOutput
 from sci_fi_parser.object_detection.normalization import normalize_ocr_output, parse_numeric_token
 
 Split = Literal["dev", "test", "all"]
-OcrMode = Literal["detected", "oracle"]
+OcrMode = Literal["detected", "oracle", "oracle-det"]
 
 CHART_TYPES: dict[str, ChartType] = {
     "vertical_bar": "bar_chart",
@@ -225,26 +226,99 @@ class _CachedPaddle:
 
 _REAL_PADDLE = ocr_module.PaddleOCR
 _engine: ocr_module.Ocr | None = None
+# The recogniser of a real engine built with the production settings, and the crop
+# routine the installed paddleocr/paddlex pipeline uses for its own det quads; both are
+# only needed by the oracle-det mode and are created in the worker processes.
+_rec_model: Any = None
+_cropper: Any = None
+
+
+def pipeline_cropper() -> Any:
+    """The crop routine the installed paddlex OCR pipeline applies to detection quads."""
+
+    from paddlex.inference.pipelines.components.common.crop_image_regions import (  # type: ignore[import-untyped]
+        CropByPolys,
+    )
+
+    return CropByPolys(det_box_type="quad")
+
+
+def _production_rec_model(threads: int, settings: dict) -> Any:
+    """The recogniser of a real PaddleOCR engine built with the production settings."""
+
+    engine = _REAL_PADDLE(cpu_threads=threads, **settings)
+    return engine.paddlex_pipeline.text_rec_model
 
 
 def _init_worker(cache: Path, threads: int) -> None:
-    global _engine
+    global _engine, _rec_model, _cropper
     ocr_module.PaddleOCR = lambda **settings: _CachedPaddle(cache, threads, **settings)
     _engine = ocr_module.Ocr()
+    _rec_model = _production_rec_model(threads, dict(_engine.ocr.settings))
+    _cropper = pipeline_cropper()
+
+
+def _chart_polygons(chart: Chart) -> list[np.ndarray]:
+    """Every annotated text polygon of the chart (all roles), as 4x2 float arrays."""
+
+    return [
+        np.array([[text["polygon"][f"{axis}{i}"] for axis in "xy"] for i in range(4)], dtype=np.float32)
+        for text in chart.text
+    ]
+
+
+def _axis_aligned_boxes(polygons: list[np.ndarray]) -> list[list[float]]:
+    return [[*polygon.min(axis=0).tolist(), *polygon.max(axis=0).tolist()] for polygon in polygons]
 
 
 def _oracle_ocr(chart: Chart) -> OcrOutput:
     """Annotated text as if OCR had read it perfectly, with axis-aligned boxes."""
 
-    polygons = [
-        np.array([[text["polygon"][f"{axis}{i}"] for axis in "xy"] for i in range(4)], dtype=np.float32)
-        for text in chart.text
-    ]
-    boxes = [[*polygon.min(axis=0).tolist(), *polygon.max(axis=0).tolist()] for polygon in polygons]
+    polygons = _chart_polygons(chart)
+    boxes = _axis_aligned_boxes(polygons)
     output = normalize_ocr_output([text["text"] for text in chart.text], [1.0] * len(boxes), boxes)
     for token, polygon in zip(output.tokens, polygons, strict=True):
         token.text_height = min(float(side) for side in cv2.minAreaRect(polygon)[1])
     return output
+
+
+def _oracle_det_ocr(
+    chart: Chart, image: np.ndarray, *, rec_model: Any, cropper: Any
+) -> tuple[OcrOutput, list[dict]]:
+    """Annotated polygons as boxes, each re-read by the production recogniser on its crop.
+
+    Boxes and text heights are exactly ``_oracle_ocr``'s; the text and confidence come
+    from the production recogniser applied to the crop of each polygon, made with the
+    crop routine the installed paddleocr/paddlex pipeline uses for its own detections.
+    This measures what a perfect detector would yield. Returns the OCR output and, per
+    annotated text, what the recogniser read (for the tick-label sanity check).
+    """
+
+    polygons = _chart_polygons(chart)
+    boxes = _axis_aligned_boxes(polygons)
+    crops = cropper(image, polygons)
+    recognitions = list(rec_model(crops, return_word_box=True))
+    labels, confidences, per_text = [], [], []
+    for recognition, text in zip(recognitions, chart.text, strict=True):
+        recognised = recognition["rec_text"]
+        if isinstance(recognised, (list, tuple)):  # return_word_box=True: (text, words)
+            recognised = recognised[0]
+        label, score = str(recognised), float(recognition["rec_score"])
+        labels.append(label)
+        confidences.append(score)
+        per_text.append(
+            {
+                "id": text["id"],
+                "role": text.get("role"),
+                "annotated": text["text"],
+                "recognised": label,
+                "score": score,
+            }
+        )
+    output = normalize_ocr_output(labels, confidences, boxes)
+    for token, polygon in zip(output.tokens, polygons, strict=True):
+        token.text_height = min(float(side) for side in cv2.minAreaRect(polygon)[1])
+    return output, per_text
 
 
 def _edit_distance(first: str, second: str) -> int:
@@ -581,15 +655,42 @@ def _run_chart(chart: Chart, mode: OcrMode) -> dict[str, Any]:
     image = cv2.imread(str(chart.image_path))
     if image is None:
         raise ValueError(f"could not read image: {chart.image_path}")
+    started = time.perf_counter()
+    per_text = None
     if mode == "oracle":
         ocr = _oracle_ocr(chart)
+    elif mode == "oracle-det":
+        assert _rec_model is not None and _cropper is not None
+        ocr, per_text = _oracle_det_ocr(chart, image, rec_model=_rec_model, cropper=_cropper)
     else:
         assert _engine is not None
         _engine.read_image(image)
         ocr = _engine.run_ocr()
+    ocr_ms = None if mode == "oracle" else (time.perf_counter() - started) * 1000.0
     chart_type = CHART_TYPES[chart.chart_type]
     bars = detect_bars(image) if chart_type == "bar_chart" else []
-    return score_chart(chart, analyze_ocr_cv(image, ocr, chart_type, bars))
+    record = score_chart(chart, analyze_ocr_cv(image, ocr, chart_type, bars))
+    record["ocr_ms"] = ocr_ms
+    if per_text is not None:
+        record["oracle_det_texts"] = per_text
+    return record
+
+
+def rec_sanity(records: list[dict]) -> dict[str, Any]:
+    """Exact-match share of the recogniser on annotated tick-label crops (oracle-det runs)."""
+
+    tick_texts = [
+        text
+        for record in records
+        for text in record.get("oracle_det_texts", [])
+        if text.get("role") == "tick_label"
+    ]
+    exact = sum(label_matches(text["recognised"], text["annotated"], tolerant=False) for text in tick_texts)
+    return {
+        "tick_label_total": len(tick_texts),
+        "tick_label_exact": exact,
+        "tick_label_exact_share": (exact / len(tick_texts)) if tick_texts else None,
+    }
 
 
 def _ratio(numerator: float, denominator: float) -> float | None:
@@ -730,6 +831,11 @@ def summarize(records: list[dict]) -> dict[str, float | int | None]:
         "line_y_ok": _ratio(sum(error <= 5.0 for error in line_y_errors), len(line_y_errors)),
         "line_value_err": float(np.median(line_value_errors)) if line_value_errors else None,
         "line_value_ok": _ratio(sum(error <= 0.02 for error in line_value_errors), len(line_value_errors)),
+        "ocr_ms_median": (
+            float(np.median([record["ocr_ms"] for record in records if record.get("ocr_ms") is not None]))
+            if any(record.get("ocr_ms") is not None for record in records)
+            else None
+        ),
         **series,
     }
 
@@ -739,6 +845,7 @@ COUNTS = ("charts", "numeric_label_axes", "log_axes", "plot_charts", "line_chart
 
 # Medians in other units than a share.
 PIXELS = ("series_bias_px", "series_bias_px_raw")
+MILLISECONDS = ("ocr_ms_median",)
 
 
 def format_table(summaries: dict[str, dict]) -> str:
@@ -752,6 +859,8 @@ def format_table(summaries: dict[str, dict]) -> str:
                 cells.append("-")
             elif metric in COUNTS:
                 cells.append(str(value))
+            elif metric in MILLISECONDS:
+                cells.append(f"{value:.1f} ms")
             else:
                 cells.append(f"{value:+.2f} px" if metric in PIXELS else f"{value:.1%}")
         rows.append(f"{metric:22}" + "".join(f"{cell:>16}" for cell in cells))
@@ -780,11 +889,114 @@ def run_benchmark(
         groups[record["chart_type"]].append(record)
     summaries = {name: summarize(group) for name, group in sorted(groups.items())}
     summaries["all"] = summarize(records)
-    payload = {"split": split, "mode": mode, "summary": summaries, "charts": records}
+    payload: dict[str, Any] = {"split": split, "mode": mode, "summary": summaries, "charts": records}
+    if mode == "oracle-det":
+        payload["rec_sanity"] = rec_sanity(records)
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"results_{split}_{mode}.json"
     path.write_text(json.dumps(payload, indent=2, default=float), encoding="utf-8")
     return payload
+
+
+def polygon_text_angle(polygon: np.ndarray) -> float:
+    """Angle of the polygon's longer side in degrees, in [0, 180)."""
+
+    sides = (polygon[1] - polygon[0], polygon[2] - polygon[1])
+    lengths = [float(np.linalg.norm(side)) for side in sides]
+    along = sides[int(np.argmax(lengths))]
+    return float(np.degrees(np.arctan2(along[1], along[0])) % 180.0)
+
+
+def rotated_text_samples(
+    charts: list[Chart], *, per_angle: int = 10, tolerance: float = 6.0
+) -> list[tuple[Chart, dict]]:
+    """Annotated texts whose polygon runs at about 45° or 90° to the horizontal."""
+
+    found: dict[str, list[tuple[Chart, dict]]] = {"45": [], "90": []}
+    for chart in charts:
+        for text in chart.text:
+            polygon = np.array(
+                [[text["polygon"][f"{axis}{i}"] for axis in "xy"] for i in range(4)], dtype=np.float32
+            )
+            tilt = min((angle := polygon_text_angle(polygon)), 180.0 - angle)  # acute angle to horizontal
+            if abs(tilt - 45.0) <= tolerance:
+                found["45"].append((chart, text))
+            elif abs(tilt - 90.0) <= tolerance:
+                found["90"].append((chart, text))
+    return found["45"][:per_angle] + found["90"][:per_angle]
+
+
+def render_rotated_crops(
+    data: Path,
+    out: Path,
+    *,
+    split: Split = "dev",
+    per_angle: int = 10,
+    rec_model: Any = None,
+    cropper: Any = None,
+) -> dict[str, Any]:
+    """Crop rotated annotated polygons with the pipeline's crop routine and recognise them.
+
+    Writes one PNG per crop and a ``report.json`` under ``out``. Used to confirm that the
+    crops read upright and to record Benetech's polygon point order on rotated samples.
+    """
+
+    if rec_model is None:
+        rec_model = ocr_module.Ocr().ocr.paddlex_pipeline.text_rec_model
+    if cropper is None:
+        cropper = pipeline_cropper()
+    charts = load_charts(data, split)
+    samples = rotated_text_samples(charts, per_angle=per_angle)
+    out.mkdir(parents=True, exist_ok=True)
+    images: dict[str, np.ndarray] = {}
+    entries = []
+    for chart, text in samples:
+        if chart.stem not in images:
+            image = cv2.imread(str(chart.image_path))
+            if image is None:
+                raise ValueError(f"could not read image: {chart.image_path}")
+            images[chart.stem] = image
+        image = images[chart.stem]
+        polygon = np.array(
+            [[text["polygon"][f"{axis}{i}"] for axis in "xy"] for i in range(4)], dtype=np.float32
+        )
+        angle = polygon_text_angle(polygon)
+        crop = cropper(image, [polygon])[0]
+        recognition = next(iter(rec_model([crop], return_word_box=True)))
+        recognised = recognition["rec_text"]
+        if isinstance(recognised, (list, tuple)):
+            recognised = recognised[0]
+        recognised = str(recognised)
+        name = f"{chart.stem}_{text['id']}_{angle:.0f}deg.png"
+        cv2.imwrite(str(out / name), crop)
+        entries.append(
+            {
+                "file": name,
+                "chart": chart.stem,
+                "text_id": text["id"],
+                "role": text.get("role"),
+                "annotated": text["text"],
+                "recognised": recognised,
+                "score": float(recognition["rec_score"]),
+                "exact": label_matches(recognised, text["text"], tolerant=False),
+                "tolerant": label_matches(recognised, text["text"], tolerant=True),
+                "polygon_angle": angle,
+                "points": polygon.tolist(),
+                "crop_shape": list(crop.shape),
+            }
+        )
+    report = {
+        "count": len(entries),
+        "exact_share": (
+            sum(entry["exact"] for entry in entries) / len(entries) if entries else None
+        ),
+        "tolerant_share": (
+            sum(entry["tolerant"] for entry in entries) / len(entries) if entries else None
+        ),
+        "entries": entries,
+    }
+    (out / "report.json").write_text(json.dumps(report, indent=2, default=float), encoding="utf-8")
+    return report
 
 
 def main() -> None:
@@ -792,7 +1004,7 @@ def main() -> None:
     parser.add_argument("--data", type=Path, default=Path("train_data/benetech_raw/train"))
     parser.add_argument("-o", "--out", type=Path, default=Path("reports/axes"))
     parser.add_argument("--split", choices=("dev", "test", "all"), default="dev")
-    parser.add_argument("--ocr-mode", choices=("detected", "oracle"), default="detected")
+    parser.add_argument("--ocr-mode", choices=("detected", "oracle", "oracle-det"), default="detected")
     parser.add_argument("--jobs", type=int, default=6, help="worker processes")
     parser.add_argument("--threads", type=int, default=4, help="Paddle CPU threads per worker")
     args = parser.parse_args()
