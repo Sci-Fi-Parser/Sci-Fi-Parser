@@ -50,6 +50,31 @@ def test_numeric_corrections_are_only_applied_when_requested():
     assert corrected.correction_applied
 
 
+@pytest.mark.parametrize(("text", "value"), [("S8000", 8000.0), ("so", 0.0), ("025", 0.25), ("03", 0.3)])
+def test_cautious_corrections_restore_dollar_signs_and_lost_decimal_points(text, value):
+    corrected = parse_numeric_token(text, cautious_corrections=True)
+
+    assert corrected is not None
+    assert corrected.value == value
+    assert corrected.correction_applied
+
+
+@pytest.mark.parametrize("text", ["70-", "10 -", "0.0 -"])
+def test_axis_tick_mark_read_after_a_number_is_ignored(text):
+    parsed = parse_numeric_token(text)
+
+    assert parsed is not None
+    assert parsed.value == float(text.rstrip(" -"))
+
+
+@pytest.mark.parametrize(("text", "value"), [("0,015", 0.015), ("1,500", 1500.0), ("0,5", 0.5)])
+def test_comma_after_a_leading_zero_is_a_decimal_comma(text, value):
+    parsed = parse_numeric_token(text)
+
+    assert parsed is not None
+    assert parsed.value == value
+
+
 def test_normalize_text_canonicalizes_unicode_and_whitespace():
     assert normalize_text("  −１２\tkg\n") == "-12 kg"
 

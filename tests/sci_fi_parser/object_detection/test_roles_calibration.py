@@ -1,7 +1,10 @@
 import pytest
 
 from sci_fi_parser.object_detection.computer_vision.bars import BarCandidate, BoundingBox
-from sci_fi_parser.object_detection.computer_vision.calibration import calibrate_y_axis
+from sci_fi_parser.object_detection.computer_vision.calibration import (
+    calibrate_label_axis,
+    calibrate_y_axis,
+)
 from sci_fi_parser.object_detection.computer_vision.roles import infer_axis_roles
 from sci_fi_parser.object_detection.models import AxisCandidate, RoleInferenceResult
 from sci_fi_parser.object_detection.normalization import normalize_ocr_output
@@ -329,8 +332,9 @@ def test_calibration_rejects_material_disagreement():
 
 
 def test_calibration_rejects_three_high_confidence_inconsistent_labels():
+    # On neither a linear nor a log scale: evenly spaced 100, 10, 1 would be a log axis.
     ocr = normalize_ocr_output(
-        ["100", "10", "1"],
+        ["100", "90", "1"],
         [0.99] * 3,
         [[10, 15, 40, 25], [10, 75, 40, 85], [10, 135, 40, 145]],
     )
@@ -526,3 +530,307 @@ def test_band_keeps_labels_sharing_its_top_edge_where_bars_were_missed():
     assigned = {assignment.token_id: assignment.role for assignment in roles.assignments}
 
     assert [assigned[f"ocr-{index}"] for index in range(3, 9)] == ["x_label"] * 6
+
+
+def _distance_chart(extra_labels=(), extra_boxes=()):
+    # Five labels hang from the axis; the first and fourth wrap onto a second line.
+    labels = ["100", "50", "0", "Less than", "1-3Km", "3-5Km", "More than", "Undefined", *extra_labels]
+    boxes = [
+        [20, 40, 50, 58],
+        [26, 130, 50, 148],
+        [38, 220, 50, 238],
+        *[[x - 30, 244, x + 30, 262] for x in (110, 200, 290, 380, 470)],
+        *extra_boxes,
+    ]
+    return normalize_ocr_output(labels, [0.99] * len(labels), boxes)
+
+
+def test_wrapped_lines_join_their_labels_and_the_band_hangs_from_the_first_line():
+    # Bars were found under the wrapped labels only, so the band of second lines scores
+    # best; the one-line labels share the first line and must still be labels.
+    ocr = _distance_chart(["1Km", "5Km"], [[x - 16, 262, x + 16, 280] for x in (110, 380)])
+    bars = [BarCandidate(BoundingBox(x - 20, 120, 40, 110)) for x in (110, 380)]
+
+    roles = infer_axis_roles(ocr, (512, 300), bars)
+    assigned = {assignment.token_id: assignment for assignment in roles.assignments}
+
+    assert [assigned[f"ocr-{index}"].role for index in range(3, 10)] == ["x_label"] * 7
+    assert assigned["ocr-8"].reason == "wrapped line of x label ocr-3"
+    assert assigned["ocr-9"].reason == "wrapped line of x label ocr-6"
+
+
+def _value_column(texts, tops, left=20, right=44):
+    return normalize_ocr_output(texts, [0.99] * len(texts), [[left, top, right, top + 12] for top in tops])
+
+
+def test_column_with_two_stray_numbers_still_finds_its_scale():
+    ocr = _value_column(["7", "6", "5", "400", "3", "200"], [20, 70, 120, 170, 220, 270])
+
+    roles = infer_axis_roles(ocr, (512, 320))
+
+    selected = next(c for c in roles.y_candidates if c.candidate_id == roles.selected_y_candidate_id)
+    assert sorted(parsed.value for parsed in selected.parsed_values.values()) == [3, 5, 6, 7]
+
+
+def test_neat_minority_does_not_overrule_a_column_of_correct_ticks():
+    # "1,000" misread as "1.000" parses as 1, so the misreads form a line of their own.
+    texts = ["4.000", "3,500", "3,000", "2,500", "2.000", "1,500", "1.000", "500", "0"]
+    ocr = _value_column(texts, [20 + 30 * index for index in range(9)])
+
+    roles = infer_axis_roles(ocr, (512, 320))
+
+    values = {
+        tuple(sorted(parsed.value for parsed in candidate.parsed_values.values()))
+        for candidate in roles.y_candidates
+    }
+    assert (0.0, 1.0, 2.0, 4.0) not in values
+
+
+def test_axis_title_under_a_single_label_is_not_a_wrapped_line():
+    ocr = _distance_chart(["Distance"], [[260, 263, 320, 281]])
+
+    roles = infer_axis_roles(ocr, (512, 300))
+    assigned = {assignment.token_id: assignment.role for assignment in roles.assignments}
+
+    assert [assigned[f"ocr-{index}"] for index in range(3, 8)] == ["x_label"] * 5
+    assert assigned["ocr-8"] == "other"
+
+
+def test_lone_wrapped_line_away_from_the_band_centre_joins_its_label():
+    ocr = _distance_chart(["Kingdom"], [[445, 263, 495, 281]])
+
+    roles = infer_axis_roles(ocr, (512, 300))
+    assigned = {assignment.token_id: assignment for assignment in roles.assignments}
+
+    assert assigned["ocr-8"].role == "x_label"
+    assert assigned["ocr-8"].reason == "wrapped line of x label ocr-7"
+
+
+def test_text_under_a_row_of_numbers_is_a_title_not_a_wrapped_line():
+    labels = ["30", "20", "10", "1990", "2000", "2010", "2020", "Year"]
+    boxes = [[20, top, 44, top + 12] for top in (40, 130, 220)]
+    boxes += [[x - 15, 262, x + 15, 276] for x in (100, 200, 300, 400)]
+    boxes += [[385, 276, 415, 290]]
+    ocr = normalize_ocr_output(labels, [0.99] * len(labels), boxes)
+
+    assigned = {item.token_id: item.role for item in infer_axis_roles(ocr, (512, 300)).assignments}
+
+    assert assigned["ocr-7"] == "other"
+
+
+def test_a_word_inside_a_row_of_numbers_is_a_title():
+    labels = ["30", "20", "10", "2", "4", "pH", "6", "8"]
+    boxes = [[20, top, 44, top + 12] for top in (40, 130, 220)]
+    boxes += [[x - 10, 262, x + 10, 278] for x in (100, 180, 240, 300, 400)]
+    ocr = normalize_ocr_output(labels, [0.99] * len(labels), boxes)
+
+    assigned = {item.token_id: item.role for item in infer_axis_roles(ocr, (512, 300)).assignments}
+
+    assert assigned["ocr-5"] == "other"
+    assert [assigned[f"ocr-{index}"] for index in (3, 4, 6, 7)] == ["x_label"] * 4
+
+
+def test_first_lines_of_wrapped_ranges_are_not_numbers():
+    labels = ["30", "20", "10", "1983-", "1988-", "1993-", "1987", "1992", "1997"]
+    boxes = [[20, top, 44, top + 12] for top in (40, 130, 220)]
+    boxes += [[x - 18, 256, x + 18, 270] for x in (150, 280, 410)]
+    boxes += [[x - 16, 271, x + 16, 285] for x in (150, 280, 410)]
+    ocr = normalize_ocr_output(labels, [0.99] * len(labels), boxes)
+
+    assigned = {item.token_id: item.role for item in infer_axis_roles(ocr, (512, 300)).assignments}
+
+    assert [assigned[f"ocr-{index}"] for index in range(3, 9)] == ["x_label"] * 6
+
+
+def test_dot_among_thousands_commas_is_a_misread_comma():
+    texts = ["4.000", "3,500", "3,000", "2,500", "2.000", "1,500", "1.000", "500", "0"]
+    ocr = _value_column(texts, [20 + 30 * index for index in range(9)])
+
+    calibration = calibrate_y_axis(ocr, infer_axis_roles(ocr, (512, 320)), 320)
+
+    assert calibration.succeeded
+    assert calibration.visible_labeled_range == (0.0, 4000.0)
+
+
+def test_vertical_text_stacked_against_labels_is_not_a_wrapped_line():
+    # In the rotated frame of a horizontal bar chart, text printed beside two labels
+    # sits stacked against them but runs vertically.
+    ocr = _distance_chart(["ab", "cd"], [[x - 7, 219, x + 7, 243] for x in (110, 200)])
+
+    roles = infer_axis_roles(ocr, (512, 300))
+    assigned = {assignment.token_id: assignment.role for assignment in roles.assignments}
+
+    assert [assigned[f"ocr-{index}"] for index in range(3, 8)] == ["x_label"] * 5
+    assert [assigned["ocr-8"], assigned["ocr-9"]] == ["other", "other"]
+
+
+@pytest.mark.parametrize(
+    ("label_size", "title", "title_box"),
+    [
+        ((28, 12), "(Year)", [390, 240, 430, 252]),  # closes a row of level labels
+        ((12, 60), "Year", [215, 262, 245, 274]),  # centred under vertical labels, inside their row
+    ],
+)
+def test_axis_title_beside_or_under_the_label_row_is_not_a_label(label_size, title, title_box):
+    label_width, label_height = label_size
+    labels = ["100", "50", "0", "2014", "2015", "2016", "2017", title]
+    boxes = [
+        [15, 34, 40, 46],
+        [20, 124, 40, 136],
+        [28, 214, 40, 226],
+        *[[x - label_width / 2, 240, x + label_width / 2, 240 + label_height] for x in (90, 180, 270, 360)],
+        title_box,
+    ]
+    ocr = normalize_ocr_output(labels, [0.99] * len(labels), boxes)
+
+    roles = infer_axis_roles(ocr, (480, 300))
+    assigned = {assignment.token_id: assignment.role for assignment in roles.assignments}
+
+    assert [assigned[f"ocr-{index}"] for index in range(3, 7)] == ["x_label"] * 4
+    assert assigned["ocr-7"] == "other"
+
+
+def test_tick_with_a_lost_decimal_point_stays_on_the_scale():
+    ocr = _chart_ocr(y_values=("0.8", "04", "0"))
+
+    roles = infer_axis_roles(ocr, (320, 240), _bars())
+    calibration = calibrate_y_axis(ocr, roles, 240)
+
+    assert [assignment.role for assignment in roles.assignments[:3]] == ["y_tick"] * 3
+    assert sorted(label.value for label in calibration.inliers) == [0.0, 0.4, 0.8]
+
+
+def _log_column(texts=("10000", "1000", "100", "10", "1")):
+    tops = [30 + 50 * index for index in range(len(texts))]
+    return normalize_ocr_output(list(texts), [0.99] * len(texts), [[20, top, 50, top + 12] for top in tops])
+
+
+def _calibrated(ocr, size=(512, 320)):
+    return calibrate_y_axis(ocr, infer_axis_roles(ocr, size), size[1])
+
+
+def test_evenly_spaced_powers_of_ten_are_a_log_scale():
+    calibration = _calibrated(_log_column())
+
+    assert calibration.succeeded
+    assert calibration.scale == "log"
+    assert calibration.visible_labeled_range == (1.0, 10000.0)
+    assert calibration.value_at(36) == pytest.approx(10000, rel=1e-6)
+    # Halfway between two gridlines is the geometric, not the arithmetic, mean.
+    assert calibration.value_at(36 + 25) == pytest.approx(10000 / 10**0.5, rel=1e-6)
+
+
+def test_log_scale_fits_powers_of_any_base_and_mixed_steps():
+    assert _calibrated(_log_column(("32", "16", "8", "4", "2"))).scale == "log"
+
+    # 1-5-10 steps: ticks at their log positions, as on the charts in the wild.
+    values = ["100", "50", "10", "5", "1"]
+    tops = [30 + 100 * position for position in (0.0, 0.301, 1.0, 1.301, 2.0)]
+    ocr = normalize_ocr_output(values, [0.99] * 5, [[20, top, 50, top + 12] for top in tops])
+
+    assert _calibrated(ocr).scale == "log"
+
+
+def test_evenly_spaced_linear_ticks_stay_linear():
+    calibration = _calibrated(_log_column(("50", "40", "30", "20", "10")))
+
+    assert calibration.scale == "linear"
+    assert calibration.value_at(36) == pytest.approx(50, rel=1e-6)
+
+
+def test_two_labels_cannot_show_a_log_scale():
+    ocr = normalize_ocr_output(["1000", "10"], [0.99] * 2, [[20, 30, 50, 42], [20, 230, 50, 242]])
+
+    assert _calibrated(ocr).scale == "linear"
+
+
+def test_a_zero_tick_means_linear():
+    assert _calibrated(_log_column(("400", "300", "200", "100", "0"))).scale == "linear"
+
+
+def _label_row(texts, centres=None, y=280):
+    centres = centres or [100 + 80 * index for index in range(len(texts))]
+    y_values = ["30", "20", "10"]
+    boxes = [[20, top, 44, top + 12] for top in (40, 130, 220)]
+    boxes += [[centre - 15, y, centre + 15, y + 12] for centre in centres]
+    labels = [*y_values, *texts]
+    return normalize_ocr_output(labels, [0.99] * len(labels), boxes)
+
+
+def test_numeric_x_labels_get_a_range_and_a_pixel_scale():
+    ocr = _label_row(["1990", "2000", "2010", "2020"])
+
+    calibration = calibrate_label_axis(ocr, infer_axis_roles(ocr, (512, 320)), 512)
+
+    assert calibration.succeeded
+    assert calibration.value_axis == "x"
+    assert calibration.scale == "linear"
+    assert calibration.visible_labeled_range == (1990.0, 2020.0)
+    assert calibration.value_at(140) == pytest.approx(1995, rel=1e-6)
+
+
+def test_x_axis_may_run_backwards():
+    ocr = _label_row(["2020", "2010", "2000", "1990"])
+
+    calibration = calibrate_label_axis(ocr, infer_axis_roles(ocr, (512, 320)), 512)
+
+    assert calibration.succeeded
+    assert calibration.slope < 0
+    assert calibration.visible_labeled_range == (1990.0, 2020.0)
+
+
+def test_x_range_includes_labels_off_the_fitted_scale():
+    # The first gap is uneven, so "1801" is an outlier of the fit but still the axis start.
+    ocr = _label_row(["1801", "1900", "1910", "1920", "1930"], [100, 150, 230, 310, 390])
+
+    calibration = calibrate_label_axis(ocr, infer_axis_roles(ocr, (512, 320)), 512)
+
+    assert calibration.succeeded
+    assert calibration.visible_labeled_range == (1801.0, 1930.0)
+
+
+def test_x_axis_can_be_a_log_scale():
+    ocr = _label_row(["1", "10", "100", "1000"])
+
+    calibration = calibrate_label_axis(ocr, infer_axis_roles(ocr, (512, 320)), 512)
+
+    assert calibration.scale == "log"
+    assert calibration.value_at(140) == pytest.approx(10**0.5, rel=1e-6)
+
+
+def test_unevenly_spaced_numeric_categories_keep_their_range_without_a_scale():
+    # Equal-width bars labelled with unequal years have no pixel scale, but do have a range.
+    ocr = _label_row(["1990", "1991", "2005", "2020", "2021"])
+
+    calibration = calibrate_label_axis(ocr, infer_axis_roles(ocr, (512, 320)), 512)
+
+    assert not calibration.succeeded
+    assert calibration.visible_labeled_range == (1990.0, 2021.0)
+
+
+def test_text_categories_have_no_numeric_range():
+    ocr = _label_row(["Apples", "Pears", "Plums"])
+
+    calibration = calibrate_label_axis(ocr, infer_axis_roles(ocr, (512, 320)), 512)
+
+    assert not calibration.succeeded
+    assert calibration.visible_labeled_range is None
+    assert "not numeric" in calibration.failure_reason
+
+
+def test_a_legend_row_under_the_axis_labels_is_not_the_label_row():
+    years = [str(year) for year in range(2015, 2023)]
+    labels = ["300", "200", "100", *years, "Growth Fund", "Bond Index", "Stock Index"]
+    boxes = [
+        [10, 34, 40, 46],
+        [10, 114, 40, 126],
+        [10, 194, 40, 206],
+        *[[60 + 50 * index, 214, 90 + 50 * index, 226] for index in range(len(years))],
+        *[[70 + 130 * index, 280, 170 + 130 * index, 292] for index in range(3)],
+    ]
+    ocr = normalize_ocr_output(labels, [0.99] * len(labels), boxes)
+    roles = infer_axis_roles(ocr, (512, 320))
+    by_text = {token.original_text: token.token_id for token in ocr.tokens}
+    role = {assignment.token_id: assignment.role for assignment in roles.assignments}
+    assert all(role[by_text[year]] == "x_label" for year in years)
+    assert role[by_text["Growth Fund"]] == "other"

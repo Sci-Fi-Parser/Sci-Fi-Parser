@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 from sci_fi_parser.object_detection import detection_pipeline
 from sci_fi_parser.object_detection.computer_vision.bars import BarCandidate, BoundingBox
@@ -125,7 +127,8 @@ def test_start_ocr_writes_results_for_each_matching_image(monkeypatch, tmp_path)
         element_ocr_matches=[("bar-2", [[22, 0, 14, 0]])],
     )
 
-    def fake_extract(image_paths, _):
+    def fake_extract(image_paths, _, hints):
+        assert hints is None  # nothing was passed, and nothing is needed
         assert image_paths == [
             ("chart-1", first_path, "bar_chart"),
             ("chart-2", second_path, "bar_chart"),
@@ -164,7 +167,7 @@ def test_start_ocr_processes_bar_and_line_charts(monkeypatch, tmp_path):
 
     calls = []
 
-    def fake_extract(image_paths, ocr):
+    def fake_extract(image_paths, ocr, hints):
         calls.append((image_paths, ocr))
         return [
             detection_pipeline.OcrExtractionResult(
@@ -199,3 +202,237 @@ def test_image_set_stores_ocrcv_results(tmp_path):
     assert record["ocrcv"]["result"] == "ocr text"
     assert record["ocrcv"]["raw"] == {"confidence": [1.0]}
     assert "chart-1" in repr(image_set)
+
+
+def _traced_line_stage():
+    """A minimal line-chart stage with a value axis, labelled columns, and a trace."""
+
+    from sci_fi_parser.object_detection.computer_vision.series_points import read_line_series
+    from sci_fi_parser.object_detection.models import (
+        LineTrace,
+        OcrBox,
+        OcrCvStageResult,
+        PlotRegion,
+        RoleAssignment,
+        RoleInferenceResult,
+        YCalibrationResult,
+    )
+
+    texts = ["40", "30", "20", "10", "a", "b", "c"]
+    boxes = [
+        [20, 73, 46, 87],
+        [20, 133, 46, 147],
+        [20, 193, 46, 207],
+        [20, 253, 46, 267],
+        [120, 270, 136, 284],
+        [220, 270, 236, 284],
+        [320, 270, 336, 284],
+    ]
+    ocr = normalize_ocr_output(texts, [0.99] * len(texts), boxes)
+    roles = ["y_tick"] * 4 + ["x_label"] * 3
+    stage = OcrCvStageResult(
+        chart_type="line_chart",
+        image_width=512,
+        image_height=320,
+        ocr=ocr,
+        roles=RoleInferenceResult(
+            assignments=[
+                RoleAssignment(token_id=f"ocr-{index}", role=role, confidence=1.0, reason="")
+                for index, role in enumerate(roles)
+            ],
+            confidence=1.0,
+        ),
+        calibration=YCalibrationResult(succeeded=True, slope=-0.2, intercept=140.0),
+    )
+    stage.series_trace = LineTrace(
+        y_by_column={str(x): 128.0 for x in range(118, 340, 2)},
+        kind_by_column={str(x): "piece" for x in range(118, 340, 2)},
+        x_start=118,
+        x_end=338,
+        pieces=1,
+        confidence=1.0,
+    )
+    region = PlotRegion(box=OcrBox(left=100, top=60, right=360, bottom=260))
+    stage.plot_region = region
+    stage.line_series = read_line_series(
+        np.full((320, 512, 3), 255, np.uint8),
+        ocr,
+        stage.roles,
+        stage.calibration,
+        stage.label_calibration,
+        region,
+        stage.series_trace,
+    )
+    return stage
+
+
+def test_a_line_chart_with_a_series_gets_compact_evidence():
+    stage = _traced_line_stage()
+    result = detection_pipeline.OcrExtractionResult(
+        image_name="chart.png",
+        chart_type="line_chart",
+        element_candidates=[],
+        ocr_result=stage.ocr,
+        element_ocr_matches=[],
+        stage_result=stage,
+    )
+    evidence = json.loads(detection_pipeline.format_ocr_output(result))
+    # the trace is flat at y=128 with value = -0.2 * 128 + 140
+    assert [x for x, _ in evidence["measured_series"]["points"]] == ["a", "b", "c"]
+    assert [value for _, value in evidence["measured_series"]["points"]] == [pytest.approx(114.4)] * 3
+    assert evidence["measured_series"]["needs_review"] is True  # no risk model scored it
+    assert evidence["x_axis"] == {"labels": ["a", "b", "c"], "numeric": False}
+    assert "series_evidence" not in evidence and "ocr_tokens" not in evidence
+
+
+def test_series_evidence_is_absent_without_a_trace():
+    stage = _traced_line_stage()
+    stage.series_trace = None
+    result = detection_pipeline.OcrExtractionResult(
+        image_name="chart.png",
+        chart_type="line_chart",
+        element_candidates=[],
+        ocr_result=stage.ocr,
+        element_ocr_matches=[],
+        stage_result=stage,
+    )
+    evidence = json.loads(detection_pipeline.format_ocr_output(result))
+    assert evidence["series_evidence"] is None
+    assert "line-series extraction" in evidence["unsupported_scope"]
+
+
+def _result_for(stage):
+    return detection_pipeline.OcrExtractionResult(
+        image_name="chart.png",
+        chart_type=stage.chart_type,
+        element_candidates=[],
+        ocr_result=stage.ocr,
+        element_ocr_matches=[],
+        stage_result=stage,
+    )
+
+
+def _two_series_stage(*, measured_end=17950.0, names=("Fund", "Index"), unpaired=0.0):
+    """A line-chart stage with two named series that print their end values."""
+
+    from sci_fi_parser.object_detection.models import LineSeries, SeriesPoint
+
+    stage = _traced_line_stage()
+    stage.calibration.visible_labeled_range = (0.0, 20000.0)
+    stage.series = [
+        LineSeries(
+            points=[SeriesPoint(x="a", value=value, pixel_x=10, pixel_y=10, method="two_sided")],
+            colour=(10, 60, 120),
+            duty=duty,
+            name=name,
+            end_label=value,
+            diagnostics={"end_measured": measured, "end_labels_unpaired": unpaired},
+        )
+        for name, value, measured, duty in (
+            (names[0], 18000.0, measured_end, 1.0),
+            (names[1], 14000.0, 14010.0, 0.5),
+        )
+    ]
+    return stage
+
+
+def test_a_chart_with_several_series_reports_each_by_name():
+    stage = _two_series_stage()
+    result = detection_pipeline.cv_result(stage)
+    assert [series["name"] for series in result["chart_data"]["series"]] == ["Fund", "Index"]
+    assert result["chart_data"]["series"][0]["points"] == [{"x": "a", "y": 18000.0}]
+    assert result["needs_llm"] is False and result["probability"] is None
+    evidence = json.loads(detection_pipeline.format_ocr_output(_result_for(stage)))
+    assert evidence["measured_series"][0] == {
+        "name": "Fund",
+        "drawn": "solid #783c0a",
+        "points": [["a", 18000.0]],
+        "printed_end_value": 18000.0,
+    }
+    assert evidence["measured_series"][1]["drawn"].startswith("dotted")
+    assert evidence["needs_review"] is False
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [{"measured_end": 17000.0}, {"names": ("Fund", None)}, {"unpaired": 1.0}],
+    ids=["end disagrees", "unnamed", "an end value without a line"],
+)
+def test_several_series_need_the_llm_unless_names_and_end_values_check(changes):
+    result = detection_pipeline.cv_result(_two_series_stage(**changes))
+    assert result["needs_llm"] is True
+    assert result["chart_data"]["series"][1]["name"] in ("Index", "series 2")
+
+
+def test_a_pie_reports_its_printed_shares_as_one_series():
+    from sci_fi_parser.object_detection.axis_analysis import analyze_ocr_cv
+
+    image = np.full((200, 400, 3), 255, np.uint8)
+    ocr = normalize_ocr_output(
+        ["Stocks 60.0%", "Bonds 40.0%"], [0.99, 0.99], [[220, 40, 330, 56], [220, 70, 330, 86]]
+    )
+    stage = analyze_ocr_cv(image, ocr, "pie_chart")
+    result = detection_pipeline.cv_result(stage)
+    assert result["chart_data"] == {
+        "chart_type": "pie",
+        "log_scale": False,
+        "series": [{"name": "share", "points": [{"x": "Stocks", "y": 60.0}, {"x": "Bonds", "y": 40.0}]}],
+    }
+    assert result["needs_llm"] is False  # no round pie to measure, but the shares add up to 100
+    evidence = json.loads(detection_pipeline.format_ocr_output(_result_for(stage)))
+    assert evidence["measured_series"]["points"] == [["Stocks", 60.0], ["Bonds", 40.0]]
+    assert evidence["measured_series"]["printed_total"] == 100.0
+
+
+def test_a_bar_chart_that_prints_its_values_reports_them():
+    from sci_fi_parser.object_detection.axis_analysis import analyze_ocr_cv
+
+    image = np.full((220, 640, 3), 255, np.uint8)
+    rows = [("Technology", 40.0), ("Financials", 35.0), ("Energy", 25.0)]
+    texts = []
+    for index, (label, value) in enumerate(rows):
+        y = 40 + 50 * index
+        image[y - 8 : y + 8, 160 : 160 + int(6 * value)] = (90, 70, 10)
+        texts += [
+            (label, [20, y - 7, 140, y + 7]),
+            (f"{value}%", [170 + int(6 * value), y - 7, 215 + int(6 * value), y + 7]),
+        ]
+    ocr = normalize_ocr_output([text for text, _ in texts], [0.99] * len(texts), [box for _, box in texts])
+    stage = analyze_ocr_cv(image, ocr, "bar_chart")
+    result = detection_pipeline.cv_result(stage)
+    assert result["chart_data"]["chart_type"] == "horizontal_bar"
+    assert result["chart_data"]["series"][0]["points"][0] == {"x": "Technology", "y": 40.0}
+    assert result["needs_llm"] is False
+    evidence = json.loads(detection_pipeline.format_ocr_output(_result_for(stage)))
+    assert evidence["measured_series"]["points"][2] == ["Energy", 25.0]
+
+
+def test_hints_reach_the_analysis_by_image_id_and_the_evidence(monkeypatch, tmp_path):
+    import cv2
+
+    path = tmp_path / "pie.png"
+    cv2.imwrite(str(path), np.full((120, 200, 3), 255, np.uint8))
+
+    class _Ocr:
+        def read_image(self, image):
+            pass
+
+        def run_ocr(self):
+            return normalize_ocr_output(
+                ["Stocks 60.0%", "Bonds 40.0%"], [0.99, 0.99], [[20, 20, 130, 36], [20, 50, 130, 66]]
+            )
+
+    hints = {"chart-1": ["Portfolio composition as of March 31"], "another": ["not this chart's"]}
+    (result,) = detection_pipeline.extract_ocr_data([("chart-1", path, "pie_chart")], _Ocr(), hints)
+    assert result.stage_result.hints == ["Portfolio composition as of March 31"]
+    evidence = json.loads(detection_pipeline.format_ocr_output(result))
+    assert evidence["text_around_chart"] == ["Portfolio composition as of March 31"]
+    (plain,) = detection_pipeline.extract_ocr_data([("chart-1", path, "pie_chart")], _Ocr())
+    assert "text_around_chart" not in json.loads(detection_pipeline.format_ocr_output(plain))
+
+
+def test_long_hints_are_cut_for_the_model():
+    stage = _two_series_stage()
+    stage.hints = ["a" * 1000, "b" * 1000, "c" * 1000]
+    evidence = json.loads(detection_pipeline.format_ocr_output(_result_for(stage)))
+    assert [len(hint) for hint in evidence["text_around_chart"]] == [1000, 500]

@@ -34,12 +34,18 @@ COLORS = {
     "saturation": (20, 180, 240),
     "grayscale": (180, 180, 180),
     "outline": (240, 80, 180),
+    "plot_region": (0, 190, 190),
+    "line_series": (0, 120, 255),
 }
 CORE_VIEWS = (
     "raw_ocr",
     "roles",
     "axis_candidates",
     "calibration",
+)
+LINE_VIEWS = (
+    "plot_region",
+    "line_series",
 )
 BAR_VIEWS = (
     "initial_bars",
@@ -48,7 +54,7 @@ BAR_VIEWS = (
     "bar_outline_mask",
     "bar_contours",
 )
-VIEWS = CORE_VIEWS + BAR_VIEWS + ("combined",)
+VIEWS = CORE_VIEWS + LINE_VIEWS + BAR_VIEWS + ("combined",)
 
 
 def _rectangle(canvas: np.ndarray, box, color, thickness: int = 2) -> None:
@@ -199,7 +205,8 @@ def render_overlay(
                 COLORS["outlier"],
             )
         status = (
-            f"y={result.calibration.slope:.6g}*px+{result.calibration.intercept:.6g} "
+            f"{result.calibration.scale} y={result.calibration.slope:.6g}*px"
+            f"+{result.calibration.intercept:.6g} "
             f"confidence={result.calibration.confidence:.2f}"
             if result.calibration.succeeded
             else f"calibration abstained: {result.calibration.failure_reason}"
@@ -212,6 +219,46 @@ def render_overlay(
             COLORS["inlier"] if result.calibration.succeeded else COLORS["outlier"],
             0.5,
         )
+
+    if view in {"plot_region", "combined"} and result.plot_region is not None:
+        region = result.plot_region
+        _rectangle(canvas, region.box, COLORS["plot_region"], 3)
+        for edge, source in region.edge_sources.items():
+            position = {
+                "left": (region.box.left, region.box.top - 4),
+                "top": (region.box.left + 4, region.box.top + 13),
+                "right": (region.box.right, region.box.bottom + 13),
+                "bottom": (region.box.left, region.box.bottom + 13),
+            }
+            _label(canvas, f"{edge}={source}", *position[edge], COLORS["plot_region"], 0.5)
+
+    if view in {"line_series", "combined"} and result.series_trace is not None:
+        trace = result.series_trace
+        for column, y in trace.y_by_column.items():
+            color = COLORS["line_series"] if trace.kind_by_column[column] != "fill" else COLORS["raw"]
+            x = int(column)
+            cv2.circle(canvas, (x, round(y)), 0 if trace.kind_by_column[column] == "piece" else 1, color, -1)
+        _label(
+            canvas,
+            f"pieces={trace.pieces} confidence={trace.confidence:.2f} "
+            f"columns [{trace.x_start}..{trace.x_end}]",
+            8,
+            canvas.shape[0] - 8,
+            COLORS["line_series"],
+            0.5,
+        )
+        if result.line_series is not None:
+            for point in result.line_series.points:
+                center = (round(point.pixel_x), round(point.pixel_y))
+                cv2.circle(canvas, center, 5, COLORS["line_series"], 1)
+                _label(
+                    canvas,
+                    f"{point.x} {point.method}",
+                    center[0] + 6,
+                    center[1] - 6,
+                    COLORS["line_series"],
+                    0.35,
+                )
 
     if view in {"initial_bars", "combined"}:
         for element in result.initial_elements:
@@ -247,7 +294,10 @@ def write_debug_artifacts(
     sample_dir = output_dir / sample_id
     sample_dir.mkdir(parents=True, exist_ok=True)
     overlays = {}
-    views = CORE_VIEWS + (BAR_VIEWS if result.chart_type == "bar_chart" else ()) + ("combined",)
+    views = CORE_VIEWS + (BAR_VIEWS if result.chart_type == "bar_chart" else ())
+    if result.chart_type == "line_chart":
+        views = views + LINE_VIEWS
+    views = views + ("combined",)
     for view in views:
         path = sample_dir / f"{view}.png"
         if not cv2.imwrite(str(path), render_overlay(image, result, view, bar_diagnostics)):
@@ -255,14 +305,16 @@ def write_debug_artifacts(
         overlays[view] = str(path.relative_to(output_dir))
 
     deferred_views = {
-        "plot_region": "milestone 5 not implemented",
         "category_links": "milestone 6 not implemented",
         "estimated_values": "milestone 6 not implemented",
     }
     if result.chart_type == "bar_chart":
         deferred_views["refined_bars"] = "milestone 5 not implemented"
     else:
-        deferred_views["line_series"] = "line-series extraction not implemented"
+        if result.plot_region is None:
+            deferred_views["plot_region"] = "plot region not detected"
+        if result.series_trace is None:
+            deferred_views["line_series"] = "series not traced"
     sidecar = {
         "source_image": str(source_path),
         "available_views": list(views),

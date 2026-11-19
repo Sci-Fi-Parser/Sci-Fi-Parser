@@ -37,6 +37,12 @@ def cli_parse_folder():
         action="store_true",
     )
 
+    parser.add_argument(
+        "--skip-confident",
+        action="store_true",
+        help="Skip the VLM for charts the CV stage is confident about",
+    )
+
     args = parser.parse_args()
 
     input_path = Path(args.input)
@@ -46,6 +52,7 @@ def cli_parse_folder():
         "classify": not args.no_classify,
         "ocr": not args.no_ocr,
         "vlm": not args.no_vlm,
+        "skip_confident_charts": args.skip_confident,
     }
 
     result = parse_folder(

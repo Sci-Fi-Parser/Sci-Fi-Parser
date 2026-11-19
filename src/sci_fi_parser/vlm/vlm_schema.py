@@ -5,7 +5,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 ChartType = Literal[
-    "vertical_bar", "grouped_bar", "stacked_bar", "horizontal_bar", "line", "scatter", "dot", "none"
+    "vertical_bar", "grouped_bar", "stacked_bar", "horizontal_bar", "line", "scatter", "dot", "pie", "none"
 ]
 
 

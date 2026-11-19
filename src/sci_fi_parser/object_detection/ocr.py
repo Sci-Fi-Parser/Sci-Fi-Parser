@@ -4,6 +4,7 @@ Provides a small helper class for loading an input image path and running OCR
 with predefined PaddleOCR settings.
 """
 
+import re
 from typing import Any
 
 import cv2
@@ -15,6 +16,11 @@ from sci_fi_parser.object_detection.normalization import normalize_ocr_output, p
 
 # Diagonal tick labels nearly always rise at 45 degrees; cv2 angles are counter-clockwise.
 _DIAGONAL_ANGLE = -45.0
+# Paddle levels tall crops by turning them one way only, which leaves text running up the
+# page upside down ("1980-81" reads "18-0861"). A lone rotated axis title is not worth a pass.
+_VERTICAL_ANGLE = -90.0
+_TALL_ASPECT = 1.5
+_MIN_TALL_TOKENS = 3
 _LEVEL_TOLERANCE_DEGREES = 15.0
 _DIAGONAL_MIN_CONFIDENCE = 0.8
 # Short text (e.g. a tick value "70") gets near-square boxes whose angle means nothing.
@@ -24,6 +30,19 @@ _DIAGONAL_MIN_ELONGATION = 1.2
 _UPSCALED_LONG_SIDE = 1536
 _MAX_UPSCALE = 3.0
 _MIN_UPSCALE = 1.25
+# Paddle reads a row of neighbouring labels as one line. Blank runs between labels are at
+# least this many ink heights wide; spaces between words stay under about 0.45.
+_LABEL_GAP_HEIGHTS = 0.6
+_MIN_LABEL_GAP_PIXELS = 4
+# Tight rows have narrower gaps, but tick labels are evenly spaced and the words of a
+# phrase are not. Below this many ink heights a gap is the space between letters.
+_MIN_ROW_LABELS = 6
+_MAX_ROW_PITCH_SPREAD = 0.055
+_MIN_ROW_GAP_HEIGHTS = 0.25
+# Fragments of a decimal point or a minus sign read as their own word (".", "46") are glued
+# back onto the number they belong to; a comma never is, because it splits thousands.
+_GLUE_RUN = re.compile(r"^[.\-−]+$")
+_YEAR_RUN = re.compile(r"(?:(?:19|20)\d\d){2,}")
 
 
 class Ocr:
@@ -62,50 +81,74 @@ class Ocr:
         """Run OCR and immediately convert Paddle's parallel arrays to typed tokens.
 
         Small images are also read enlarged; wherever the two reads overlap, the more
-        confident one is kept. A further pass on the image rotated by 45 degrees re-reads
-        diagonal tick labels, which the upright pass often garbles; its level text replaces
-        the upright tokens it covers.
+        confident one is kept. Further passes on the (enlarged) image rotated by 45 degrees,
+        and by 90 degrees if there is tall text, re-read diagonal and vertical tick labels,
+        which the upright pass garbles; their level text replaces the upright tokens it covers.
         """
-        labels, confidences, boxes = _upright_tokens(self.ocr.predict(self.input_data))
-
         image = (
             self.input_data if isinstance(self.input_data, np.ndarray) else cv2.imread(str(self.input_data))
         )
+        scale = 1.0 if image is None else min(_MAX_UPSCALE, _UPSCALED_LONG_SIDE / max(image.shape[:2]))
+        enlarges = scale >= _MIN_UPSCALE
+        # Gaps a few pixels wide are too coarse to tell word spaces from label boundaries.
+        labels, confidences, boxes = _upright_tokens(
+            self.ocr.predict(self.input_data), None if enlarges else image
+        )
+
         if image is not None:
-            scale = min(_MAX_UPSCALE, _UPSCALED_LONG_SIDE / max(image.shape[:2]))
-            if scale >= _MIN_UPSCALE:
+            rotated_image, rotated_scale = image, 1.0
+            if enlarges:
                 enlarged = cv2.resize(image, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
-                big_labels, big_confidences, big_boxes = _upright_tokens(self.ocr.predict(enlarged))
+                rotated_image, rotated_scale = enlarged, scale
+                big_labels, big_confidences, big_boxes = _upright_tokens(self.ocr.predict(enlarged), enlarged)
                 big_boxes = [[float(value) / scale for value in _box_values(box)] for box in big_boxes]
                 labels, confidences, boxes = _merge_by_confidence(
                     (labels, confidences, boxes), (big_labels, big_confidences, big_boxes)
                 )
 
-            diagonal = _diagonal_tokens(self.ocr, image)
+            angles = [_DIAGONAL_ANGLE]
+            if sum(_is_tall(box) for box in boxes) >= _MIN_TALL_TOKENS:
+                angles.append(_VERTICAL_ANGLE)
+            rotated = [
+                (
+                    text,
+                    confidence,
+                    [value / rotated_scale for value in box],
+                    (polygon / rotated_scale).astype(np.float32),
+                    line_height / rotated_scale,
+                )
+                for angle in angles
+                for text, confidence, box, polygon, line_height in _rotated_tokens(
+                    self.ocr, rotated_image, angle
+                )
+            ]
             covered = [
                 any(
                     cv2.pointPolygonTest(polygon, _box_centre(box), False) >= 0
-                    for _, _, _, polygon, _ in diagonal
+                    for _, _, _, polygon, _ in rotated
                 )
                 for box in boxes
             ]
             labels = [label for label, drop in zip(labels, covered, strict=True) if not drop]
             confidences = [value for value, drop in zip(confidences, covered, strict=True) if not drop]
             boxes = [box for box, drop in zip(boxes, covered, strict=True) if not drop]
-            for text, confidence, box, _, _ in diagonal:
+            for text, confidence, box, _, _ in rotated:
                 labels.append(text)
                 confidences.append(confidence)
                 boxes.append(box)
         output = normalize_ocr_output(labels, confidences, boxes)
-        if image is not None and diagonal:
-            first = len(output.tokens) - len(diagonal)
-            for token, (*_, line_height) in zip(output.tokens[first:], diagonal, strict=True):
+        if image is not None and rotated:
+            first = len(output.tokens) - len(rotated)
+            for token, (*_, line_height) in zip(output.tokens[first:], rotated, strict=True):
                 token.text_height = line_height
         return output
 
 
-def _upright_tokens(result) -> tuple[list[Any], list[Any], list[Any]]:
+def _upright_tokens(result, image: np.ndarray | None) -> tuple[list[Any], list[Any], list[Any]]:
     """Flatten Paddle results into parallel label, confidence and box lists."""
+    gray = None
+    if image is not None:
+        gray = image if image.ndim == 2 else cv2.cvtColor(image[..., :3], cv2.COLOR_BGR2GRAY)
     labels: list[Any] = []
     confidences: list[Any] = []
     boxes: list[Any] = []
@@ -124,6 +167,8 @@ def _upright_tokens(result) -> tuple[list[Any], list[Any], list[Any]]:
             line_labels, line_confidences, line_boxes, line_words, line_word_boxes, strict=True
         ):
             split = _split_numeric_line(words, word_boxes)
+            if split is None and gray is not None:
+                split = _split_at_label_gaps(label, box, words, word_boxes, gray)
             if split is None:
                 split = [(label, box)]
             for text, text_box in split:
@@ -157,9 +202,9 @@ def _merge_by_confidence(native, enlarged):
     """Merge two reads of the same image, given as (labels, confidences, boxes) lists.
 
     Overlapping tokens from the two reads form groups; each group keeps the read whose
-    tokens are more confident on average. Where one read splits a group into more tokens
-    and all of them are numbers, it wins: the other has run adjacent tick labels together
-    ("19901992"). Tokens found by only one read are kept.
+    tokens are more confident on average. A read that splits a group into more tokens wins
+    if it is the enlarged one, or if all its tokens are numbers: the other has run adjacent
+    labels together ("19901992"). Tokens found by only one read are kept.
     """
     tokens = [
         (*token, source)
@@ -190,7 +235,10 @@ def _merge_by_confidence(native, enlarged):
         if (
             all(members)
             and len(members[0]) != len(members[1])
-            and all(parse_numeric_token(str(tokens[member][0])) is not None for member in members[finer])
+            and (
+                finer == 1
+                or all(parse_numeric_token(str(tokens[member][0])) is not None for member in members[finer])
+            )
         ):
             winner = finer
         for member in sorted(group):
@@ -200,14 +248,26 @@ def _merge_by_confidence(native, enlarged):
     return merged
 
 
-def _diagonal_tokens(ocr, image: np.ndarray) -> list[tuple[str, float, list[float], np.ndarray, float]]:
-    """Read text rising at 45 degrees by OCRing the image rotated clockwise by 45 degrees.
+def _box_polygon(box) -> np.ndarray:
+    left, top, right, bottom = _box_values(box)
+    return np.array([[left, top], [right, top], [right, bottom], [left, bottom]], dtype=np.float64)
+
+
+def _is_tall(box) -> bool:
+    left, top, right, bottom = _box_values(box)
+    return bottom - top >= _TALL_ASPECT * (right - left)
+
+
+def _rotated_tokens(
+    ocr, image: np.ndarray, angle: float
+) -> list[tuple[str, float, list[float], np.ndarray, float]]:
+    """Read text at an angle by OCRing the image rotated until that text is level.
 
     Returns (text, confidence, axis-aligned box, polygon, line height) in original image
-    coordinates for text that is level in the rotated image, i.e. diagonal in the original.
+    coordinates for text that is level in the rotated image.
     """
     height, width = image.shape[:2]
-    matrix = cv2.getRotationMatrix2D((width / 2, height / 2), _DIAGONAL_ANGLE, 1.0)
+    matrix = cv2.getRotationMatrix2D((width / 2, height / 2), angle, 1.0)
     cos, sin = abs(matrix[0, 0]), abs(matrix[0, 1])
     rotated_width, rotated_height = int(height * sin + width * cos), int(height * cos + width * sin)
     matrix[0, 2] += rotated_width / 2 - width / 2
@@ -220,7 +280,17 @@ def _diagonal_tokens(ocr, image: np.ndarray) -> list[tuple[str, float, list[floa
         texts, scores, polygons = res.get("rec_texts"), res.get("rec_scores"), res.get("rec_polys")
         if texts is None or scores is None or polygons is None:
             continue
-        for text, score, polygon in zip(texts, scores, polygons, strict=True):
+        words = res.get("text_word") or [None] * len(texts)
+        word_boxes = res.get("text_word_boxes") or [None] * len(texts)
+        lines = [
+            (piece_text, score, polygon if pieces is None else _box_polygon(piece_box))
+            for text, score, polygon, line_words, line_boxes in zip(
+                texts, scores, polygons, words, word_boxes, strict=True
+            )
+            for pieces in [_split_numeric_line(line_words, line_boxes)]
+            for piece_text, piece_box in pieces or [(text, polygon)]
+        ]
+        for text, score, polygon in lines:
             points = np.asarray(polygon, dtype=np.float64)
             # Paddle does not always list the long side first; measure the text direction along it.
             sides = (points[1] - points[0], points[2] - points[1])
@@ -243,8 +313,10 @@ def _split_numeric_line(words, word_boxes) -> list[tuple[str, Any]] | None:
     """Split a detected text line into words when every word is a number.
 
     PaddleOCR often merges a dense row of tick labels ("2000 2001 2002") into one
-    line. Lines with any non-numeric word are kept whole, so multi-word category
-    labels such as "United Kingdom" are not split.
+    line, and a stacked column of tiny labels into one line ("987654321", or
+    ".46 .48 .5" with the decimal points as words of their own). Lines with any
+    other non-numeric word are kept whole, so multi-word category labels such as
+    "United Kingdom" are not split.
     """
     if words is None or word_boxes is None:
         return None
@@ -253,9 +325,158 @@ def _split_numeric_line(words, word_boxes) -> list[tuple[str, Any]] | None:
         for word, box in zip(words, word_boxes, strict=True)
         if str(word).strip()
     ]
+    pairs = _glue_numeric_fragments(pairs)
+    if len(pairs) == 1 and _YEAR_RUN.fullmatch(pairs[0][0]):
+        return _cut_digit_run(*pairs[0], 4)
     if len(pairs) < 2 or any(parse_numeric_token(word) is None for word, _ in pairs):
         return None
-    return pairs
+    digits = int(np.median([len(word) for word, _ in pairs]))
+    return [
+        piece
+        for word, word_box in pairs
+        for piece in (
+            _cut_digit_run(word, word_box, digits)
+            if digits >= 2 and word.isdigit() and len(word) >= 2 * digits and len(word) % digits == 0
+            else [(word, word_box)]
+        )
+    ]
+
+
+def _glue_numeric_fragments(pairs: list[tuple[str, Any]]) -> list[tuple[str, Any]]:
+    """Rejoin a leading "." or "-" read as its own word to the number following it."""
+
+    glued: list[tuple[str, Any]] = []
+    pending = ("", None)
+    for word, box in pairs:
+        if _GLUE_RUN.fullmatch(word):
+            pending = (pending[0] + word, _union_box(pending[1], box))
+            continue
+        if pending[0]:
+            word, box = pending[0] + word, _union_box(pending[1], box)
+            pending = ("", None)
+        glued.append((word, box))
+    if pending[0]:
+        glued.append(pending)
+    return glued
+
+
+def _union_box(first, second) -> Any:
+    if first is None:
+        return second
+    values = [box.tolist() if hasattr(box, "tolist") else box for box in (first, second)]
+    return [
+        min(values[0][0], values[1][0]),
+        min(values[0][1], values[1][1]),
+        max(values[0][2], values[1][2]),
+        max(values[0][3], values[1][3]),
+    ]
+
+
+def _cut_digit_run(word: str, box, digits: int) -> list[tuple[str, list[float]]]:
+    """Cut digits run together ("100150") into equal parts, sharing out their box by width."""
+    left, top, right, bottom = _box_values(box)
+    step = (right - left) * digits / len(word)
+    return [
+        (word[start : start + digits], [left + index * step, top, left + (index + 1) * step, bottom])
+        for index, start in enumerate(range(0, len(word), digits))
+    ]
+
+
+def _label_row_gap(inked: np.ndarray, ink_height: int) -> float:
+    """Blank width that a cut must exceed to part an evenly spaced row of labels.
+
+    Tries the widest blanks first and stops once a finer cut breaks the spacing, because
+    the letters inside labels can be evenly spaced too. Infinite for any other line.
+    """
+    steps = np.diff(inked)
+    row_gap = np.inf
+    for step in sorted(set(steps[steps > max(_MIN_ROW_GAP_HEIGHTS * ink_height, 1)].tolist()), reverse=True):
+        cuts = np.flatnonzero(steps >= step)
+        if cuts.size + 1 < _MIN_ROW_LABELS:
+            continue
+        pitches = np.diff((inked[np.r_[0, cuts + 1]] + inked[np.r_[cuts, inked.size - 1]]) / 2)
+        if pitches.std() <= _MAX_ROW_PITCH_SPREAD * pitches.mean():
+            row_gap = step - 1
+        elif np.isfinite(row_gap):
+            break
+    return row_gap
+
+
+def _split_at_label_gaps(text: str, box, words, word_boxes, gray: np.ndarray) -> list[tuple[str, Any]] | None:
+    """Split a line where neighbouring labels were read together across a wide blank gap.
+
+    Gaps are measured on pixels: Paddle's word boxes are too coarse to tell a word space
+    from the gap between two labels. A line of several words is cut between words; a
+    single word ("192019301947") is shared out in proportion to each piece's ink width.
+    Each piece's box is tightened to its own ink.
+    """
+    left, top, right, bottom = (int(round(value)) for value in _box_values(box))
+    left, top = max(left, 0), max(top, 0)
+    crop = gray[top:bottom, left:right]
+    if crop.size == 0:
+        return None
+    _, binary = cv2.threshold(crop, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    # Text is the minority colour, whether dark on light or light on dark.
+    ink = binary == 0 if np.count_nonzero(binary == 0) < np.count_nonzero(binary) else binary == 255
+    rows = np.flatnonzero(ink.any(axis=1))
+    inked = np.flatnonzero(ink.any(axis=0))
+    if rows.size == 0:
+        return None
+    ink_height = int(rows[-1] - rows[0] + 1)
+    min_gap = max(_LABEL_GAP_HEIGHTS * ink_height, _MIN_LABEL_GAP_PIXELS)
+    min_gap = min(min_gap, _label_row_gap(inked, ink_height))
+    gaps = np.flatnonzero(np.diff(inked) > min_gap)
+    if gaps.size == 0:
+        return None
+    # Pieces as (first inked column, last inked column) within the crop.
+    spans = list(zip(inked[np.r_[0, gaps + 1]], inked[np.r_[gaps, inked.size - 1]], strict=True))
+
+    pairs = []
+    if words is not None and word_boxes is not None:
+        pairs = [
+            (str(word).strip(), _box_values(word_box))
+            for word, word_box in zip(words, word_boxes, strict=False)
+            if str(word).strip()
+        ]
+    if len(pairs) >= 2:
+        # Locate each word in the line text, so pieces keep the recognised spacing and punctuation.
+        offsets, cursor = [], 0
+        for word, _ in pairs:
+            position = text.find(word, cursor)
+            if position < 0:
+                return None
+            offsets.append(position)
+            cursor = position + len(word)
+        centres = [(word_box[0] + word_box[2]) / 2 - left for _, word_box in pairs]
+        firsts = [sum(centre < start for centre in centres) for start, _ in spans[1:]]
+        # A gap no word centre falls on either side of is inside a word; keep the word whole.
+        kept = [index for index, first in enumerate(firsts) if 0 < first < len(pairs)]
+        kept = [
+            index
+            for position, index in enumerate(kept)
+            if position == 0 or firsts[index] > firsts[kept[position - 1]]
+        ]
+        if not kept:
+            return None
+        cut_words = [0, *[firsts[index] for index in kept]]
+        cut_text = [offsets[first] for first in cut_words] + [len(text)]
+        span_groups = [0, *[index + 1 for index in kept], len(spans)]
+    elif " " not in text.strip():
+        widths = np.array([last - first + 1 for first, last in spans], dtype=float)
+        cut_text = [int(round(value)) for value in np.r_[0, np.cumsum(widths)] / widths.sum() * len(text)]
+        span_groups = list(range(len(spans) + 1))
+    else:
+        return None
+
+    pieces = []
+    for index in range(len(span_groups) - 1):
+        piece_text = text[cut_text[index] : cut_text[index + 1]].strip()
+        if not piece_text:
+            return None
+        first_column = spans[span_groups[index]][0]
+        last_column = spans[span_groups[index + 1] - 1][1]
+        pieces.append((piece_text, [float(left + first_column), top, float(left + last_column + 1), bottom]))
+    return pieces
 
 
 if __name__ == "__main__":

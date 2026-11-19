@@ -74,7 +74,8 @@ TokenRole = Literal["y_tick", "x_label", "other"]
 # Image axis carrying the numeric scale. Roles keep their names either way:
 # "y_tick" is a value-axis tick and "x_label" a category-axis label.
 ValueAxis = Literal["y", "x"]
-ChartType = Literal["bar_chart", "line_chart"]
+AxisScale = Literal["linear", "log"]
+ChartType = Literal["bar_chart", "line_chart", "pie_chart"]
 
 
 class AxisCandidate(StageModel):
@@ -151,15 +152,19 @@ class ExtrapolationLimits(StageModel):
 
 
 class YCalibrationResult(StageModel):
-    """Linear value = slope * pixel_y + intercept calibration evidence.
+    """One axis's scale: value = slope * pixel_y + intercept calibration evidence.
 
-    With ``value_axis="x"`` (horizontal bars) the value scale runs along the image x
-    axis: value = slope * pixel_x + intercept, and every ``pixel_y`` field holds the
-    pixel coordinate along that axis.
+    With ``value_axis="x"`` the scale runs along the image x axis: value = slope *
+    pixel_x + intercept, and every ``pixel_y`` field holds the pixel coordinate along
+    that axis. On a ``"log"`` scale the line fits log10(value), and residuals are in
+    log10 units; use ``value_at`` to read a value off either scale.
     """
 
     value_axis: ValueAxis = "y"
+    scale: AxisScale = "linear"
     succeeded: bool = False
+    # How far the fit was moved from label centres onto drawn tick marks.
+    tick_offset_pixels: float = 0.0
     slope: float | None = None
     intercept: float | None = None
     inliers: list[CalibrationLabel] = Field(default_factory=list)
@@ -174,6 +179,153 @@ class YCalibrationResult(StageModel):
     extrapolation_limits: ExtrapolationLimits | None = None
     confidence: float = Field(default=0.0, ge=0.0, le=1.0)
     failure_reason: str | None = None
+
+    def value_at(self, pixel: float) -> float | None:
+        """The axis value at a pixel coordinate along this axis, if a scale was fitted."""
+
+        if self.slope is None or self.intercept is None:
+            return None
+        fitted = self.slope * pixel + self.intercept
+        return 10.0**fitted if self.scale == "log" else fitted
+
+
+class AxisRisk(StageModel):
+    """How likely this chart's axes are to be wrong, for spending more on doubtful ones."""
+
+    probability: float = Field(ge=0.0, le=1.0)
+    needs_review: bool
+
+
+class PlotRegion(StageModel):
+    """The plotting area of a chart, from drawn spines and gridlines, not text.
+
+    ``edge_sources`` records which signal pinned each edge — ``spine`` (a drawn axis
+    line), ``band`` (a gridline extending across the labels' span), ``spine-ext`` (the
+    left spine's own extent), ``ink`` (data ink above the top tick), ``tick`` (a label
+    centre, weakest), or ``cv`` (image alone, after role failure).
+    """
+
+    box: OcrBox
+    edge_sources: dict[str, str] = Field(default_factory=dict)
+    confidence: float = Field(default=0.0, ge=0.0, le=1.0)
+
+
+class LineTrace(StageModel):
+    """A traced line series inside the plot area, as one y per pixel column.
+
+    Keys of ``y_by_column`` are pixel x coordinates as strings, spanning the plotted
+    line's own extent (``x_start`` to ``x_end``), not the whole plot. ``kind_by_column``
+    says how a column was read: ``piece`` (series ink), ``walk`` (ink followed between
+    pieces, only where the walk landed on the next piece), ``fill`` (interpolation over
+    a gap of at most ten columns). ``y_at`` reads the trace, reaching a few columns out
+    for endpoints that sit on the plot border.
+    """
+
+    y_by_column: dict[str, float] = Field(default_factory=dict)
+    kind_by_column: dict[str, str] = Field(default_factory=dict)
+    x_start: int
+    x_end: int
+    pieces: int
+    confidence: float = Field(ge=0.0, le=1.0)
+
+    def y_at(self, x: float, reach: float = 2.0) -> float | None:
+        """Mean traced y of the columns within ``reach`` of ``x``, else the nearest."""
+
+        close = [column for column in self.y_by_column if abs(float(column) - x) <= reach]
+        if close:
+            return sum(self.y_by_column[column] for column in close) / len(close)
+        columns = sorted(float(column) for column in self.y_by_column)
+        if columns and 0 < columns[0] - x <= 6:
+            return self.y_by_column[str(int(columns[0]))]
+        if columns and 0 < x - columns[-1] <= 6:
+            return self.y_by_column[str(int(columns[-1]))]
+        return None
+
+
+class SeriesPoint(StageModel):
+    """One data point read off the drawn line at an x label's tick."""
+
+    x: str  # label text as printed; wrapped lines joined by a space
+    x_value: float | None = None  # the label as a number, when it parses
+    value: float  # y in axis units, at full precision
+    pixel_x: float  # where the point was read
+    pixel_y: float
+    method: Literal["vertex", "two_sided", "one_sided", "column"]
+    residual: float = 0.0  # rms of the local line fit(s), pixels
+
+
+class SeriesRisk(StageModel):
+    """How likely the measured series is not fully right, and whether an LLM should repair it."""
+
+    probability: float = Field(ge=0.0, le=1.0)  # that the series is not fully right
+    needs_llm: bool
+
+
+class LineSeries(StageModel):
+    """The measured series of a line chart: its points at the labels, and the drawn curve."""
+
+    points: list[SeriesPoint] = Field(default_factory=list)
+    # The centreline simplified to its vertices, in pixels and, when both axes have a
+    # scale, in data coordinates: the dense (x, y) list of the drawn curve.
+    polyline_pixels: list[tuple[float, float]] = Field(default_factory=list)
+    polyline_values: list[tuple[float, float]] | None = None
+    diagnostics: dict[str, float] = Field(default_factory=dict)
+    risk: SeriesRisk | None = None
+    # How the series is drawn, on charts with several: BGR colour, stroke thickness in
+    # pixels and the inked share of its span (about 1 solid, less dashed or dotted).
+    colour: tuple[int, int, int] | None = None
+    thickness: float | None = None
+    duty: float | None = None
+    # The legend entry matched to this drawing style, and the value printed at the
+    # line's end (beside it, or in its legend entry) when the chart prints one.
+    name: str | None = None
+    end_label: float | None = None
+
+
+class PieSlice(StageModel):
+    """One labelled share of a pie chart."""
+
+    label: str
+    value: float  # percent, as printed
+    measured: float | None = None  # percent of the circle, from the drawn slice matched to it
+    printed: bool = True  # false when the chart prints no share for it and ``value`` is measured
+
+
+class PieChart(StageModel):
+    """A pie's printed entries and their check against the drawing.
+
+    ``verified`` when the printed shares add up to 100 and, on a round pie, the drawing
+    shows as many slices and one of each printed size.
+    """
+
+    slices: list[PieSlice] = Field(default_factory=list)
+    total: float = 0.0
+    drawn_slices: int | None = None  # ``None`` when the pie is not round or was not found
+    drawn_shares: list[float] = Field(default_factory=list)  # percent, in drawing order
+    agreement: float | None = None  # share of printed values with a drawn slice of that size
+    verified: bool = False
+    from_hints: bool = False  # labels and shares come from text around the chart, not from it
+
+
+class LabelledBar(StageModel):
+    """One row of a bar chart that prints its values."""
+
+    label: str
+    value: float  # as printed
+    length: float  # of the drawn bar, pixels
+
+
+class LabelledBars(StageModel):
+    """The bars of a chart that prints each one's value, checked against bar lengths.
+
+    ``agreement`` is the share of bars with a positive value that are as long as it says,
+    at one pixels-per-unit factor for the chart; ``verified`` when nearly all are.
+    """
+
+    bars: list[LabelledBar] = Field(default_factory=list)
+    vertical: bool = False  # values above the bars and labels under them
+    agreement: float = 0.0
+    verified: bool = False
 
 
 class ElementEvidence(StageModel):
@@ -195,7 +347,25 @@ class OcrCvStageResult(StageModel):
     initial_elements: list[ElementEvidence] = Field(default_factory=list)
     roles: RoleInferenceResult
     calibration: YCalibrationResult
+    # The scale of the other axis, when its labels are numbers; ``value_axis`` is on each.
+    label_calibration: YCalibrationResult = Field(default_factory=YCalibrationResult)
+    axis_risk: AxisRisk | None = None
     value_axis: ValueAxis = "y"
+    # The plot's bounding box; line charts only, after the axis roles are known.
+    plot_region: PlotRegion | None = None
+    # The traced series inside the plot area; line charts only.
+    series_trace: LineTrace | None = None
+    # The points read off the trace; line charts only.
+    line_series: LineSeries | None = None
+    # Every series of a line chart that draws several, strongest first; empty when the
+    # chart has one series, which is then ``line_series``.
+    series: list[LineSeries] = Field(default_factory=list)
+    # A pie chart's entries; pie charts only, which have no axes, so roles abstain.
+    pie: PieChart | None = None
+    # The rows of a bar chart that prints a percentage beside every bar, when it is one.
+    labelled_bars: LabelledBars | None = None
+    # Text found around the chart in its document, as the caller passed it in.
+    hints: list[str] = Field(default_factory=list)
     stage_runtime_ms: dict[str, float] = Field(default_factory=dict)
     unsupported_scope: list[str] = Field(
         default_factory=lambda: [

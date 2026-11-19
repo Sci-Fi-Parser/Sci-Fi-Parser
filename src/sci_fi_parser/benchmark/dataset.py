@@ -81,7 +81,12 @@ def _load_benetech(data: Path) -> list[Sample]:
         if image_path is None:
             continue
         record = json.loads(annotation_path.read_text(encoding="utf-8"))
-        points = [Point(x=item["x"], y=float(item["y"])) for item in record.get("data-series", [])]
+        points = []
+        for item in record.get("data-series", []):
+            try:
+                points.append(Point(x=item["x"], y=float(item["y"])))
+            except (TypeError, ValueError):
+                continue  # a handful of records carry non-numeric values
         finite = [point for point in points if math.isfinite(point.y)]
         series = [Series(name="series", points=finite)]
         samples.append(

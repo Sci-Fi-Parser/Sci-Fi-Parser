@@ -87,3 +87,34 @@ def test_load_benetech_samples_skips_nonfinite_values_and_missing_images(tmp_pat
     assert sample.chart_type == "vertical_bar"
     assert [(p.x, p.y) for p in sample.series[0].points] == [("x1", 2.0)]
     assert sample.metadata["skipped_nonfinite_y"] == 1
+
+
+def test_series_summary_counts_exact_charts_and_errors():
+    from sci_fi_parser.benchmark.axes import _series_summary
+
+    exact = {
+        "series_truth": 2, "series_pred": 2, "series_matched": 2, "series_tick_ok": 2,
+        "series_errors": [0.01, 0.03], "series_errors_raw": [0.02, 0.04],
+        "series_bias_px": [-0.5], "series_bias_px_raw": [-1.0],
+        "series_max_error": 0.03, "series_max_error_raw": 0.04,
+        "series_exact_x": True, "series_ok_5": True, "series_needs_llm": False,
+    }  # fmt: skip
+    extra = {
+        **exact,
+        "series_pred": 3,
+        "series_max_error": 0.01,
+        "series_exact_x": False,
+        "series_ok_5": False,
+    }
+    rejected = {**exact, "series_needs_llm": True}
+    summary = _series_summary([exact, extra])
+    assert summary["gate_accepted"] == 1.0
+    assert summary["gate_ok_5"] == 0.5
+    assert summary["gate_exact_x"] == 0.5
+    assert _series_summary([rejected])["gate_accepted"] == 0.0
+    assert _series_summary([rejected])["gate_ok_5"] is None
+    assert summary["series_exact_x"] == 0.5
+    assert summary["series_ok_5"] == 0.5
+    assert summary["series_ok_2"] == 0.0
+    assert summary["series_precision"] == 4 / 5
+    assert summary["tick_x_ok"] == 1.0

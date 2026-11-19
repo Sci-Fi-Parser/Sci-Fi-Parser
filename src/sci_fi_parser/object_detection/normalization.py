@@ -9,9 +9,10 @@ from typing import Any, Literal, cast
 
 from .models import OcrBox, OcrOutput, OcrToken, ParsedNumber
 
+# A trailing dash is the axis tick mark read together with its label ("70 -").
 _NUMBER_RE = re.compile(
     r"^(?P<sign>[+-]?)[$€£¥]?(?P<number>(?:\d[\d.,]*|[.,]\d+)(?:[eE][+-]?\d+)?)"
-    r"(?P<suffix>[kKmMbB]?)(?P<percent>%?)$"
+    r"(?P<suffix>[kKmMbB]?)(?P<percent>%?)-?$"
 )
 _PAREN_RE = re.compile(r"^\((.+)\)$")
 _CORRECTIONS = str.maketrans({"O": "0", "o": "0", "I": "1", "l": "1", "|": "1"})
@@ -41,7 +42,8 @@ def parse_numeric_token(text: str, *, cautious_corrections: bool = False) -> Par
     corrected = False
     match = _NUMBER_RE.fullmatch(candidate)
     if match is None and cautious_corrections:
-        corrected_candidate = candidate.translate(_CORRECTIONS)
+        # A leading "$" is often read as "S".
+        corrected_candidate = re.sub(r"^[Ss](?=[\dOo])", "$", candidate).translate(_CORRECTIONS)
         corrected = corrected_candidate != candidate
         candidate = corrected_candidate
         match = _NUMBER_RE.fullmatch(candidate)
@@ -49,6 +51,10 @@ def parse_numeric_token(text: str, *, cautious_corrections: bool = False) -> Par
         return None
 
     number_text = match.group("number")
+    if cautious_corrections and re.fullmatch(r"0\d+", number_text):
+        # Axis labels are not zero-padded, so "025" is 0.25 with its decimal point lost.
+        number_text = f"0.{number_text[1:]}"
+        corrected = True
     if "," in number_text and "." in number_text:
         if number_text.rfind(",") > number_text.rfind("."):
             number_text = number_text.replace(".", "").replace(",", ".")
@@ -56,7 +62,13 @@ def parse_numeric_token(text: str, *, cautious_corrections: bool = False) -> Par
             number_text = number_text.replace(",", "")
     elif "," in number_text:
         groups = number_text.split(",")
-        if len(groups) > 1 and all(len(group) == 3 for group in groups[1:]) and len(groups[0]) <= 3:
+        # A leading zero is no thousands group, so "0,015" has a decimal comma.
+        if (
+            len(groups) > 1
+            and all(len(group) == 3 for group in groups[1:])
+            and len(groups[0]) <= 3
+            and groups[0] != "0"
+        ):
             number_text = "".join(groups)
         else:
             number_text = number_text.replace(",", ".")

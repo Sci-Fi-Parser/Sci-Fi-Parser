@@ -134,9 +134,11 @@ def parse_folder(
     output_dir: str | Path | None = None,
     extracted_image_dir: str | Path = DEFAULT_EXTRACTED_IMAGE_DIR,
     vlm_config: str | Path = DEFAULT_VLM_CONFIG,
+    review_vlm_config: str | Path | None = None,
     classify: bool = True,
     ocr: bool = True,
     vlm: bool = True,
+    skip_confident_charts: bool = False,
 ) -> ParseResult:
     """Parse all PDFs inside a folder.
 
@@ -145,9 +147,12 @@ def parse_folder(
         output_dir: If provided, save JSONL and Parquet outputs.
         extracted_image_dir: Temporary folder used during image extraction.
         vlm_config: Path to the VLM configuration file.
+        review_vlm_config: Optional stronger VLM for charts whose axes are likely wrong.
         classify: Whether to run chart classification.
         ocr: Whether to run OCR.
         vlm: Whether to run VLM extraction.
+        skip_confident_charts: Skip the VLM for charts whose CV result says it is
+            confident enough to need no LLM.
 
     Returns:
         A parse result containing the populated image and PDF sets.
@@ -165,6 +170,9 @@ def parse_folder(
     if vlm:
         profile = load_profile(Path(vlm_config))
         vlm_instance = ChatCompletionsVLM(profile)
+        review_vlm_instance = (
+            ChatCompletionsVLM(load_profile(Path(review_vlm_config))) if review_vlm_config else None
+        )
 
     image_set = (
         ImageSet.from_jsonl(Path(output_dir) / "raw" / "image_set.jsonl") if output_dir else ImageSet()
@@ -196,6 +204,8 @@ def parse_folder(
                 start_vlm(
                     single_image_set,
                     vlm_instance,
+                    review_vlm_instance,
+                    skip_confident_charts,
                 )
 
             if output_dir is not None:

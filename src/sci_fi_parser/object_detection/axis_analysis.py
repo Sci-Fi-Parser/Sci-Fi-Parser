@@ -8,14 +8,23 @@ from collections.abc import Sequence
 import numpy as np
 
 from .computer_vision.bars import detect_bars
-from .computer_vision.calibration import calibrate_y_axis
+from .computer_vision.calibration import calibrate_label_axis, calibrate_y_axis
+from .computer_vision.chart_series import read_chart_series
+from .computer_vision.labelled_bars import read_labelled_bars
+from .computer_vision.line_series import trace_line_series
+from .computer_vision.pie import read_pie
+from .computer_vision.plot_region import detect_plot_region
+from .computer_vision.risk import SERIES_MODEL_FILE, load_risk_model, score_axis_risk, score_series_risk
 from .computer_vision.roles import infer_axis_roles
+from .computer_vision.series_points import read_line_series
+from .computer_vision.ticks import align_to_tick_marks, infer_missing_ticks
 from .models import (
     AxisCandidate,
     CalibrationLabel,
     ChartType,
     ElementEvidence,
     ExtrapolationLimits,
+    LineSeries,
     OcrBox,
     OcrCvStageResult,
     OcrOutput,
@@ -28,6 +37,7 @@ from .models import (
 # is clearly better. Tuned on Benetech extracted charts.
 _ROTATION_MARGIN = 0.05
 _RESCUE_CONFIDENCE = 0.8
+_FULL_SCALE_LABELS = 4
 
 
 def _serialize_elements(initial_elements: Sequence) -> list[ElementEvidence]:
@@ -86,29 +96,35 @@ def _unrotate_roles(roles: RoleInferenceResult, width: int, height: int) -> Role
     )
 
 
-def _unrotate_calibration(calibration: YCalibrationResult, width: int) -> YCalibrationResult:
-    """Express a rotated-frame fit, value = s * Y' + c with Y' = W - x, along the image x axis."""
+def _unrotate_calibration(
+    calibration: YCalibrationResult, extent: int, axis: ValueAxis
+) -> YCalibrationResult:
+    """Express a rotated-frame fit along an image axis.
+
+    Both rotated axes run against the image: value = s * Y' + c with Y' = W - x, and
+    likewise X' = H - y, so ``extent`` is the image's size along ``axis``.
+    """
 
     if not calibration.succeeded or calibration.slope is None or calibration.intercept is None:
-        return calibration.model_copy(update={"value_axis": "x"})
+        return calibration.model_copy(update={"value_axis": axis})
     slope, intercept = calibration.slope, calibration.intercept
 
     def unrotate(labels: list[CalibrationLabel]) -> list[CalibrationLabel]:
-        return [label.model_copy(update={"pixel_y": width - label.pixel_y}) for label in labels]
+        return [label.model_copy(update={"pixel_y": extent - label.pixel_y}) for label in labels]
 
     limits = calibration.extrapolation_limits
     if limits is not None:
         limits = ExtrapolationLimits(
-            pixel_y_min=width - limits.pixel_y_max,
-            pixel_y_max=width - limits.pixel_y_min,
+            pixel_y_min=extent - limits.pixel_y_max,
+            pixel_y_max=extent - limits.pixel_y_min,
             value_at_pixel_y_min=limits.value_at_pixel_y_max,
             value_at_pixel_y_max=limits.value_at_pixel_y_min,
         )
     return calibration.model_copy(
         update={
-            "value_axis": "x",
+            "value_axis": axis,
             "slope": -slope,
-            "intercept": slope * width + intercept,
+            "intercept": slope * extent + intercept,
             "inliers": unrotate(calibration.inliers),
             "outliers": unrotate(calibration.outliers),
             "extrapolation_limits": limits,
@@ -116,9 +132,7 @@ def _unrotate_calibration(calibration: YCalibrationResult, width: int) -> YCalib
     )
 
 
-def _is_yearlike(roles: RoleInferenceResult) -> bool:
-    """A selected value column of three or more years is a time axis, not a value scale."""
-
+def _selected_values(roles: RoleInferenceResult) -> list[float]:
     selected = next(
         (
             candidate
@@ -127,9 +141,13 @@ def _is_yearlike(roles: RoleInferenceResult) -> bool:
         ),
         None,
     )
-    if selected is None:
-        return False
-    values = [parsed.value for parsed in selected.parsed_values.values()]
+    return [] if selected is None else [parsed.value for parsed in selected.parsed_values.values()]
+
+
+def _is_yearlike(roles: RoleInferenceResult) -> bool:
+    """A selected value column of three or more years is a time axis, not a value scale."""
+
+    values = _selected_values(roles)
     return len(values) >= 3 and all(value.is_integer() and 1800 <= value <= 2100 for value in values)
 
 
@@ -147,6 +165,12 @@ def _prefer_rotated(
         return False
     if upright_years and not rotated_years:
         return True
+    # Two labels always fit a line; a full scale on the other axis is far stronger evidence.
+    if (
+        len(_selected_values(upright_roles)) == 2
+        and len(_selected_values(rotated_roles)) >= _FULL_SCALE_LABELS
+    ):
+        return True
     return (
         not upright_calibration.succeeded
         or rotated_roles.confidence > upright_roles.confidence + _ROTATION_MARGIN
@@ -158,21 +182,42 @@ def analyze_ocr_cv(
     ocr: OcrOutput,
     chart_type: ChartType,
     initial_elements: Sequence = (),
+    hints: Sequence[str] = (),
 ) -> OcrCvStageResult:
     """Build chart-neutral axis and calibration evidence without invoking a VLM.
 
-    Bar charts are also analysed rotated by a quarter turn, so a horizontal value
+    ``hints`` is any text found around the chart in its document (a caption, the lines
+    before and after it, a table beside it). It is optional and never required: a pie with
+    no labels of its own takes them from it, and it is handed on with the evidence for the
+    model. A pie chart has no axes: its entries are read and nothing else. Bar charts are also
+    analysed rotated by a quarter turn, so a horizontal value
     axis can be found; the better-supported orientation is kept and reported in
     ``value_axis``. Line charts are always analysed upright.
     """
 
     height, width = image.shape[:2]
     started = time.perf_counter()
+    if chart_type == "pie_chart":
+        pie = read_pie(image, ocr, hints)
+        reason = "a pie chart has no axes"
+        return OcrCvStageResult(
+            chart_type=chart_type,
+            image_width=width,
+            image_height=height,
+            ocr=ocr,
+            roles=RoleInferenceResult(confidence=0.0, abstention_reason=reason),
+            calibration=YCalibrationResult(failure_reason=reason),
+            pie=pie,
+            hints=list(hints),
+            stage_runtime_ms={"total_without_ocr": (time.perf_counter() - started) * 1000.0},
+            unsupported_scope=["pies that print no shares"],
+        )
     role_started = time.perf_counter()
     roles = infer_axis_roles(ocr, (width, height), initial_elements)
     role_ms = (time.perf_counter() - role_started) * 1000.0
     calibration_started = time.perf_counter()
-    calibration = calibrate_y_axis(ocr, roles, height)
+    calibration = align_to_tick_marks(image, ocr, calibrate_y_axis(ocr, roles, height))
+    label_calibration = calibrate_label_axis(ocr, roles, width)
     calibration_ms = (time.perf_counter() - calibration_started) * 1000.0
     value_axis: ValueAxis = "y"
     timings = {"role_inference": role_ms, "calibration": calibration_ms}
@@ -182,15 +227,50 @@ def analyze_ocr_cv(
         rotated_image = _rotate_image(image)
         rotated_ocr = _rotate_ocr(ocr, width, height)
         rotated_roles = infer_axis_roles(rotated_ocr, (height, width), detect_bars(rotated_image))
-        rotated_calibration = calibrate_y_axis(rotated_ocr, rotated_roles, width)
+        rotated_calibration = align_to_tick_marks(
+            rotated_image, rotated_ocr, calibrate_y_axis(rotated_ocr, rotated_roles, width)
+        )
         if _prefer_rotated((roles, calibration), (rotated_roles, rotated_calibration)):
+            filled_ocr, rotated_roles, rotated_calibration = infer_missing_ticks(
+                rotated_image, rotated_ocr, rotated_roles, rotated_calibration
+            )
+            inferred = [
+                token.model_copy(update={"box": _unrotate_box(token.box, width, height)})
+                for token in filled_ocr.tokens[len(ocr.tokens) :]
+            ]
+            ocr = ocr.model_copy(update={"tokens": [*ocr.tokens, *inferred]})
             roles = _unrotate_roles(rotated_roles, width, height)
-            calibration = _unrotate_calibration(rotated_calibration, width)
+            calibration = _unrotate_calibration(rotated_calibration, width, "x")
+            label_calibration = _unrotate_calibration(
+                calibrate_label_axis(rotated_ocr, rotated_roles, height), height, "y"
+            )
             value_axis = "x"
         timings["orientation"] = (time.perf_counter() - orientation_started) * 1000.0
 
+    if value_axis == "y":
+        ocr, roles, calibration = infer_missing_ticks(image, ocr, roles, calibration)
+    plot_region = None
+    series_trace = None
+    line_series = None
+    all_series: list[LineSeries] = []
+    if chart_type == "line_chart":
+        plot_started = time.perf_counter()
+        plot_region = detect_plot_region(image, ocr, roles)
+        series_trace = trace_line_series(image, plot_region, ocr) if plot_region is not None else None
+        if series_trace is not None:
+            line_series = read_line_series(
+                image, ocr, roles, calibration, label_calibration, plot_region, series_trace
+            )
+        timings["plot_region"] = (time.perf_counter() - plot_started) * 1000.0
+        multi_started = time.perf_counter()
+        if plot_region is not None:
+            # the scale comes back shifted when the chart prints its series' end values
+            all_series, calibration = read_chart_series(
+                image, ocr, roles, calibration, label_calibration, plot_region
+            )
+        timings["multi_series"] = (time.perf_counter() - multi_started) * 1000.0
     timings["total_without_ocr"] = (time.perf_counter() - started) * 1000.0
-    return OcrCvStageResult(
+    stage = OcrCvStageResult(
         chart_type=chart_type,
         image_width=width,
         image_height=height,
@@ -198,6 +278,26 @@ def analyze_ocr_cv(
         initial_elements=_serialize_elements(initial_elements),
         roles=roles,
         calibration=calibration,
+        label_calibration=label_calibration,
         value_axis=value_axis,
+        plot_region=plot_region,
+        series_trace=series_trace,
+        line_series=line_series,
+        series=all_series,
+        hints=list(hints),
         stage_runtime_ms=timings,
     )
+    if chart_type == "bar_chart":
+        stage.labelled_bars = read_labelled_bars(image, ocr)
+    if series_trace is not None:
+        # the series was traced, so the VLM no longer needs to cover it alone
+        stage.unsupported_scope = [
+            scope for scope in stage.unsupported_scope if scope != "line-series extraction"
+        ]
+    model = load_risk_model()
+    if model is not None:
+        stage.axis_risk = score_axis_risk(stage, model)
+    series_model = load_risk_model(SERIES_MODEL_FILE)
+    if series_model is not None and line_series is not None and line_series.points:
+        line_series.risk = score_series_risk(stage, series_model)
+    return stage

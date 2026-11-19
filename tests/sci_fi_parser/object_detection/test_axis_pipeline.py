@@ -6,6 +6,11 @@ import pytest
 
 from sci_fi_parser.object_detection.axis_analysis import _prefer_rotated, analyze_ocr_cv
 from sci_fi_parser.object_detection.computer_vision.bars import detect_bars
+from sci_fi_parser.object_detection.computer_vision.risk import (
+    axis_risk_features,
+    load_risk_model,
+    score_axis_risk,
+)
 from sci_fi_parser.object_detection.detection_pipeline import OcrExtractionResult, format_ocr_output
 from sci_fi_parser.object_detection.models import AxisCandidate, RoleInferenceResult, YCalibrationResult
 from sci_fi_parser.object_detection.normalization import normalize_ocr_output, parse_numeric_token
@@ -160,7 +165,128 @@ def _frame(confidence, succeeded, values=("100", "50", "0")):
         (_frame(0.00, False), _frame(0.70, True), False),  # nothing upright, weak rotated: abstain
         (_frame(0.00, False), _frame(0.90, True), True),
         (_frame(0.00, False), _frame(0.95, False), False),
+        (
+            _frame(0.90, True, ("0.5", "0")),
+            _frame(0.90, True, ("30", "20", "10", "0")),
+            True,
+        ),  # two labels upright against a full rotated scale
     ],
 )
 def test_orientation_selection(upright, rotated, expected):
     assert _prefer_rotated(upright, rotated) is expected
+
+
+def test_numeric_labels_of_a_horizontal_chart_are_calibrated_along_the_image_y_axis():
+    # Value axis along the bottom; numeric categories 1..4 down the left, 1 at the top.
+    labels = ["1", "2", "3", "4", "0", "50", "100"]
+    boxes = [[20, top, 34, top + 12] for top in (40, 100, 160, 220)]
+    boxes += [[centre - 12, 270, centre + 12, 282] for centre in (100, 250, 400)]
+    ocr = normalize_ocr_output(labels, [0.99] * len(labels), boxes)
+
+    result = analyze_ocr_cv(np.full((300, 512, 3), 255, np.uint8), ocr, "bar_chart")
+
+    assert result.value_axis == "x"
+    assert result.calibration.visible_labeled_range == (0.0, 100.0)
+    assert result.label_calibration.value_axis == "y"
+    assert result.label_calibration.visible_labeled_range == (1.0, 4.0)
+    assert result.label_calibration.value_at(166) == pytest.approx(3, rel=0.01)
+
+
+def test_ocr_evidence_lists_both_axes_with_their_scale_and_range():
+    labels = ["10000", "100", "1", "2000", "2010", "2020"]
+    boxes = [[20, top, 50, top + 12] for top in (30, 130, 230)]
+    boxes += [[centre - 15, 270, centre + 15, 282] for centre in (100, 250, 400)]
+    ocr = normalize_ocr_output(labels, [0.99] * len(labels), boxes)
+    stage = analyze_ocr_cv(np.full((300, 512, 3), 255, np.uint8), ocr, "line_chart")
+
+    evidence = json.loads(
+        format_ocr_output(
+            OcrExtractionResult(
+                image_name="line.png",
+                chart_type="line_chart",
+                element_candidates=[],
+                ocr_result=ocr,
+                element_ocr_matches=[],
+                stage_result=stage,
+            )
+        )
+    )
+
+    assert evidence["axes"]["y"]["scale"] == "log"
+    assert evidence["axes"]["y"]["role"] == "value"
+    assert evidence["axes"]["y"]["range"] == [1.0, 10000.0]
+    assert evidence["axes"]["x"]["scale"] == "linear"
+    assert evidence["axes"]["x"]["role"] == "label"
+    assert evidence["axes"]["x"]["range"] == [2000.0, 2020.0]
+    assert "10^(slope" in evidence["calibration_guidance"]
+
+
+def _stage():
+    labels = ["30", "20", "10", "Apples", "Pears", "Plums"]
+    boxes = [[20, top, 44, top + 12] for top in (40, 130, 220)]
+    boxes += [[centre - 20, 270, centre + 20, 282] for centre in (120, 250, 380)]
+    ocr = normalize_ocr_output(labels, [0.5] * len(labels), boxes)
+    return ocr, analyze_ocr_cv(np.full((300, 512, 3), 255, np.uint8), ocr, "line_chart")
+
+
+def _risk_model(weight):
+    return {
+        "features": ["label_confidence_min"],
+        "mean": [0.9],
+        "scale": [0.1],
+        "intercept": 0.0,
+        "weights": [weight],
+        "threshold": 0.5,
+    }
+
+
+def test_low_confidence_labels_raise_axis_risk():
+    _, stage = _stage()
+
+    risky = score_axis_risk(stage, _risk_model(-1.0))
+    safe = score_axis_risk(stage, _risk_model(1.0))
+
+    assert risky.needs_review and risky.probability > 0.9
+    assert not safe.needs_review and safe.probability < 0.1
+
+
+def test_every_risk_feature_is_a_finite_number():
+    _, stage = _stage()
+
+    assert all(np.isfinite(value) for value in axis_risk_features(stage).values())
+
+
+def test_a_chart_with_no_axes_still_has_risk_features():
+    ocr = normalize_ocr_output([], [], [])
+
+    stage = analyze_ocr_cv(np.full((300, 512, 3), 255, np.uint8), ocr, "line_chart")
+
+    assert axis_risk_features(stage)["calibration_failed"] == 1.0
+
+
+def test_flagged_charts_tell_the_vlm_to_doubt_the_axes():
+    ocr, stage = _stage()
+    stage.axis_risk = score_axis_risk(stage, _risk_model(-1.0))
+
+    evidence = json.loads(
+        format_ocr_output(
+            OcrExtractionResult(
+                image_name="line.png",
+                chart_type="line_chart",
+                element_candidates=[],
+                ocr_result=ocr,
+                element_ocr_matches=[],
+                stage_result=stage,
+            )
+        )
+    )
+
+    assert evidence["axis_risk"]["needs_review"] is True
+    assert "likely wrong" in evidence["axis_guidance"]
+
+
+def test_packaged_risk_model_scores_a_chart():
+    model = load_risk_model()
+    assert model is not None and set(model["features"]) == set(axis_risk_features(_stage()[1]))
+
+    assert _stage()[1].axis_risk is not None

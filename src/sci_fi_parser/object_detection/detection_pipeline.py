@@ -8,6 +8,8 @@ the whole pipeline over an `ImageSet` in batches.
 """
 
 import json
+import math
+from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import cast
@@ -16,12 +18,25 @@ import cv2
 
 from sci_fi_parser.object_detection.axis_analysis import analyze_ocr_cv
 from sci_fi_parser.object_detection.computer_vision.bars import detect_bars
-from sci_fi_parser.object_detection.models import ChartType, OcrCvStageResult, OcrOutput
-from sci_fi_parser.object_detection.normalization import normalize_ocr_output
+from sci_fi_parser.object_detection.computer_vision.risk import series_doubts, series_view
+from sci_fi_parser.object_detection.models import (
+    ChartType,
+    LineSeries,
+    OcrCvStageResult,
+    OcrOutput,
+    SeriesPoint,
+    YCalibrationResult,
+)
+from sci_fi_parser.object_detection.normalization import normalize_ocr_output, parse_numeric_token
 from sci_fi_parser.object_detection.ocr import Ocr
 from sci_fi_parser.schema import ImageSet
 
-SUPPORTED_CHARTS: tuple[ChartType, ...] = ("bar_chart", "line_chart")
+SUPPORTED_CHARTS: tuple[ChartType, ...] = ("bar_chart", "line_chart", "pie_chart")
+_TITLE_MIN_CONFIDENCE = 0.98
+# A printed end value and the measured one agree within this share of the axis span.
+_VERIFIED_SHARE = 0.015
+# Hints go to the model up to this many characters in all.
+_HINT_CHARACTERS = 1500
 
 
 @dataclass
@@ -50,15 +65,19 @@ class OcrExtractionResult:
         payload = asdict(self)
         payload["ocr_result"] = self.ocr_result.model_dump(mode="json")
         payload["stage_result"] = self.stage_result.model_dump(mode="json") if self.stage_result else None
+        payload["cv_result"] = cv_result(self.stage_result) if self.stage_result else None
         return payload
 
 
-def extract_ocr_data(paths: list[tuple[str, Path, ChartType]], ocr: Ocr) -> list[OcrExtractionResult]:
+def extract_ocr_data(
+    paths: list[tuple[str, Path, ChartType]], ocr: Ocr, hints: Mapping[str, Sequence[str]] | None = None
+) -> list[OcrExtractionResult]:
     """Run CV and OCR on a list of images.
 
     Args:
         paths: Tuples of image ID, path, and normalized chart type.
         ocr: Reusable OCR instance.
+        hints: Optional text found around each chart in its document, by image ID.
 
     Returns:
         A list of `OcrExtractionResult` instances, in the same order as
@@ -68,7 +87,7 @@ def extract_ocr_data(paths: list[tuple[str, Path, ChartType]], ocr: Ocr) -> list
     results = []
 
     for image in paths:
-        _, image_path, chart_type = image
+        image_id, image_path, chart_type = image
         image_array = cv2.imread(str(image_path))
         if image_array is None:
             raise ValueError(f"could not read image: {image_path}")
@@ -79,7 +98,9 @@ def extract_ocr_data(paths: list[tuple[str, Path, ChartType]], ocr: Ocr) -> list
         ocr_result = ocr.run_ocr()
 
         element_ocr_matches = match_bars_and_ocr(element_candidates, ocr_result)
-        stage_result = analyze_ocr_cv(image_array, ocr_result, chart_type, element_candidates)
+        stage_result = analyze_ocr_cv(
+            image_array, ocr_result, chart_type, element_candidates, (hints or {}).get(image_id, ())
+        )
 
         results.append(
             OcrExtractionResult(
@@ -135,12 +156,314 @@ def match_bars_and_ocr(bars: list, ocr_result: OcrOutput | dict) -> list:
     return linked
 
 
+def _axis_summary(calibration: YCalibrationResult, role: str) -> dict:
+    """One axis's scale and labelled range; a range with no fit has no pixel scale."""
+
+    return {
+        "role": role,
+        "scale": calibration.scale if calibration.succeeded else None,
+        "range": calibration.visible_labeled_range,
+        "slope": calibration.slope,
+        "intercept": calibration.intercept,
+    }
+
+
+def _round_value(point: SeriesPoint, calibration: YCalibrationResult) -> float:
+    """Round to a tenth of one pixel's worth of value, so no measured digit is lost."""
+
+    step = abs(calibration.value_at(point.pixel_y + 1.0) - point.value) / 10.0  # type: ignore[operator]
+    return round(point.value, max(0, math.ceil(-math.log10(step)))) if step > 0 else point.value
+
+
+def _proposed_points(stage: OcrCvStageResult) -> dict | None:
+    """One (x, value) pair per label column the traced series reaches.
+
+    Every data point of a single-series line chart sits on one of its label ticks
+    (measured on the Benetech annotations), so the trace read at each label's column,
+    mapped through the value calibration, is the series' proposed data. Labels the
+    trace does not reach get no proposal: the drawn line is absent there, and a wrapped
+    label's tokens are joined per column.
+    """
+
+    trace = stage.series_trace
+    if trace is None or stage.line_series is None:
+        return None
+    points = [
+        {
+            "x": point.x,
+            "value": _round_value(point, stage.calibration),
+            "source": "traced line at the label's column",
+        }
+        for point in stage.line_series.points
+    ]
+    box = stage.plot_region.box if stage.plot_region is not None else None
+    return {
+        "plot_box": box.model_dump(mode="json") if box else None,
+        "traced_columns": [trace.x_start, trace.x_end],
+        "trace_confidence": round(trace.confidence, 3),
+        "proposed_points": points,
+        "guidance": (
+            "The series was traced from the drawn line inside the plot box. Each proposed "
+            "value is the trace at its label tick's column, mapped through the value-axis "
+            "scale; labels without a proposal have no traced line at their column. Prefer "
+            "clearly printed data labels where present, otherwise use these values. Only "
+            "single-series line charts are traced."
+        ),
+    }
+
+
+def _series_name(stage: OcrCvStageResult) -> str:
+    """The y-axis title: the tallest other text left of the value ticks and alongside the plot.
+
+    Rotated titles are often misread ("Freqncy"). On dev a title read with confidence of
+    at least 0.98 matched the annotated one in 15 of 16 charts, below that in 3 of 63, so
+    a doubtful read gives no name.
+    """
+
+    roles = {assignment.token_id: assignment.role for assignment in stage.roles.assignments}
+    ticks = [token.box.left for token in stage.ocr.tokens if roles[token.token_id] == "y_tick"]
+    box = stage.plot_region.box if stage.plot_region else None
+    if box is None:
+        return "series"
+    edge = min(ticks, default=box.left)
+    titles = [
+        token
+        for token in stage.ocr.tokens
+        if roles[token.token_id] == "other"
+        and token.box.right <= edge
+        and box.top <= token.box.center_y <= box.bottom
+    ]
+    title = max(titles, key=lambda token: token.box.height, default=None)
+    if title is None or title.confidence < _TITLE_MIN_CONFIDENCE:
+        return "series"
+    return title.original_text.strip()
+
+
+def _texts(stage: OcrCvStageResult, role: str) -> list[str]:
+    """Printed text of the tokens with a role, top to bottom."""
+
+    roles = {assignment.token_id: assignment.role for assignment in stage.roles.assignments}
+    ordered = sorted(stage.ocr.tokens, key=lambda token: (token.box.center_y, token.box.left))
+    return [token.original_text for token in ordered if roles[token.token_id] == role]
+
+
+def series_verified(stage: OcrCvStageResult) -> bool:
+    """Whether a multi-series chart checks itself: every line named, every end value agreed.
+
+    A chart that prints each line's end value says what the tracer should have measured
+    there. When every series has a legend name and its measured end is within
+    ``_VERIFIED_SHARE`` of the axis span of the printed one, lines, scale and names fit
+    together, which they do not by accident. A printed end value left without a line
+    means a line was missed, and the chart is not verified.
+    """
+
+    span = stage.calibration.visible_labeled_range
+    if not stage.series or span is None or span[1] <= span[0]:
+        return False
+    return all(
+        one.name
+        and one.points
+        and one.end_label is not None
+        and not one.diagnostics.get("end_labels_unpaired")
+        and abs(one.diagnostics.get("end_measured", float("inf")) - one.end_label)
+        <= _VERIFIED_SHARE * (span[1] - span[0])
+        for one in stage.series
+    )
+
+
+def cv_result(stage: OcrCvStageResult) -> dict:
+    """The CV stage's own answer for a line chart, and whether an LLM should still look at it.
+
+    ``chart_data`` validates as ``ChartData`` and carries the measured values at full
+    precision; it is ``None`` when no point was read. A chart with one series needs the
+    series risk model to be let off the LLM; one with several needs to verify itself
+    (``series_verified``), and has no probability. A pie's values are its printed shares,
+    one series named "share", let off when the shares check against the drawing. A bar
+    chart that prints a percentage beside every bar is read the same way, as one series
+    named "value", let off when the bars are as long as their values say.
+    """
+
+    if stage.pie is not None:
+        points = [{"x": one.label, "y": one.value} for one in stage.pie.slices]
+        return {
+            "chart_data": {
+                "chart_type": "pie",
+                "log_scale": False,
+                "series": [{"name": "share", "points": points}],
+            }
+            if points
+            else None,
+            "needs_llm": not stage.pie.verified,
+            "probability": None,
+        }
+    if stage.labelled_bars is not None:
+        points = [{"x": bar.label, "y": bar.value} for bar in stage.labelled_bars.bars]
+        return {
+            "chart_data": {
+                "chart_type": "vertical_bar" if stage.labelled_bars.vertical else "horizontal_bar",
+                "log_scale": False,
+                "series": [{"name": "value", "points": points}],
+            },
+            "needs_llm": not stage.labelled_bars.verified,
+            "probability": None,
+        }
+    if stage.series:
+        return {
+            "chart_data": {
+                "chart_type": "line",
+                "log_scale": stage.calibration.scale == "log",
+                "series": [
+                    {
+                        "name": one.name or f"series {index}",
+                        "points": [{"x": point.x, "y": point.value} for point in one.points],
+                    }
+                    for index, one in enumerate(stage.series, start=1)
+                ],
+            },
+            "needs_llm": not series_verified(stage),
+            "probability": None,
+        }
+    series = stage.line_series
+    risk = series.risk if series else None
+    chart_data = None
+    if series is not None and series.points:
+        chart_data = {
+            "chart_type": "line",
+            "log_scale": stage.calibration.scale == "log",
+            "series": [
+                {
+                    "name": _series_name(stage),
+                    "points": [{"x": point.x, "y": point.value} for point in series.points],
+                }
+            ],
+        }
+    return {
+        "chart_data": chart_data,
+        "needs_llm": risk.needs_llm if risk else True,
+        "probability": risk.probability if risk else None,
+    }
+
+
+def _series_context(stage: OcrCvStageResult) -> dict:
+    """Compact evidence for a line chart with a measured series: axes, text, points and doubts."""
+
+    assert stage.line_series is not None
+    view = series_view(stage)
+    calibration = stage.calibration
+    risk = stage.line_series.risk
+    return {
+        "chart_type": stage.chart_type,
+        "image_size": [stage.image_width, stage.image_height],
+        "y_axis": {
+            "scale": calibration.scale if calibration.succeeded else None,
+            "range": calibration.visible_labeled_range,
+            "tick_labels": _texts(stage, "y_tick")[::-1],
+        },
+        "x_axis": {
+            "labels": view["labels"],
+            "numeric": all(parse_numeric_token(label) is not None for label in view["labels"]),
+        },
+        "other_text": _texts(stage, "other"),
+        **({"text_around_chart": _hint_text(stage)} if stage.hints else {}),
+        "measured_series": {
+            "points": [[point.x, _round_value(point, calibration)] for point in stage.line_series.points],
+            "labels_without_point": view["missing"],
+            "needs_review": risk.needs_llm if risk else True,
+            "doubts": series_doubts(stage),
+        },
+    }
+
+
+def _hint_text(stage: OcrCvStageResult) -> list[str]:
+    """The caller's hints, cut to what a prompt can carry."""
+
+    kept, room = [], _HINT_CHARACTERS
+    for hint in stage.hints:
+        if room <= 0:
+            break
+        kept.append(hint[:room])
+        room -= len(kept[-1])
+    return kept
+
+
+def _drawn(one: LineSeries) -> str:
+    """How a series is drawn, in words a model can match against the image."""
+
+    blue, green, red = one.colour or (0, 0, 0)
+    pattern = "solid" if (one.duty or 1.0) > 0.9 else "dashed" if (one.duty or 1.0) > 0.6 else "dotted"
+    return f"{pattern} #{red:02x}{green:02x}{blue:02x}"
+
+
+def _multi_series_context(stage: OcrCvStageResult) -> dict:
+    """Compact evidence for a line chart with several measured series."""
+
+    calibration = stage.calibration
+    return {
+        "chart_type": stage.chart_type,
+        "image_size": [stage.image_width, stage.image_height],
+        "y_axis": {
+            "scale": calibration.scale if calibration.succeeded else None,
+            "range": calibration.visible_labeled_range,
+            "tick_labels": _texts(stage, "y_tick")[::-1],
+        },
+        "x_axis": {"labels": _texts(stage, "x_label")},
+        "other_text": _texts(stage, "other"),
+        **({"text_around_chart": _hint_text(stage)} if stage.hints else {}),
+        "measured_series": [
+            {
+                "name": one.name,
+                "drawn": _drawn(one),
+                "points": [[point.x, _round_value(point, calibration)] for point in one.points],
+                "printed_end_value": one.end_label,
+            }
+            for one in stage.series
+        ],
+        "needs_review": not series_verified(stage),
+    }
+
+
+def _pie_context(stage: OcrCvStageResult) -> dict:
+    """Compact evidence for a pie chart: the entries read, and what the drawing says of them."""
+
+    assert stage.pie is not None
+    pie = stage.pie
+    return {
+        "chart_type": stage.chart_type,
+        "image_size": [stage.image_width, stage.image_height],
+        "text": [token.original_text for token in stage.ocr.tokens],
+        **({"text_around_chart": _hint_text(stage)} if stage.hints else {}),
+        "measured_series": {
+            "points": [[one.label, one.value] for one in pie.slices],
+            "printed_total": round(pie.total, 2),
+            "drawn_shares": pie.drawn_shares,
+            "shares_measured_not_printed": [one.label for one in pie.slices if not one.printed],
+            "shares_without_a_drawn_slice": [
+                one.label for one in pie.slices if pie.agreement is not None and one.measured is None
+            ],
+            "labels_from_text_around_chart": pie.from_hints,
+            "needs_review": not pie.verified,
+        },
+    }
+
+
 def format_ocr_output(result: OcrExtractionResult) -> str:
     """Create structured OCR/CV evidence for the VLM without claiming final data."""
 
     if result.stage_result is None:
         return ""
     stage = result.stage_result
+    if stage.pie is not None:
+        return json.dumps(_pie_context(stage), ensure_ascii=False, separators=(",", ":"))
+    if stage.series:
+        return json.dumps(_multi_series_context(stage), ensure_ascii=False, separators=(",", ":"))
+    if (
+        stage.chart_type == "line_chart"
+        and stage.line_series is not None
+        and stage.line_series.points
+        and stage.series_trace is not None
+        and stage.plot_region is not None
+    ):
+        return json.dumps(_series_context(stage), ensure_ascii=False, separators=(",", ":"))
     assignments = {assignment.token_id: assignment for assignment in stage.roles.assignments}
     tokens = [
         {
@@ -172,6 +495,7 @@ def format_ocr_output(result: OcrExtractionResult) -> str:
         ),
         None,
     )
+    fit = f"slope * pixel_{stage.value_axis} + intercept"
     context = {
         "scope": "OCR/CV evidence only; VLM remains responsible for final ChartData",
         "coordinate_system": "pixel coordinates with origin at the image's top-left",
@@ -189,9 +513,31 @@ def format_ocr_output(result: OcrExtractionResult) -> str:
             "selected_y_candidate": selected_y.model_dump(mode="json") if selected_y else None,
         },
         "value_axis": stage.value_axis,
+        "axes": {
+            calibration.value_axis: _axis_summary(calibration, role)
+            for calibration, role in ((stage.calibration, "value"), (stage.label_calibration, "label"))
+        },
         "y_calibration": stage.calibration.model_dump(mode="json"),
+        "axis_risk": stage.axis_risk.model_dump(mode="json") if stage.axis_risk else None,
+        "axis_guidance": (
+            "These axis readings are likely wrong: read the axes from the image and prefer it"
+            if stage.axis_risk and stage.axis_risk.needs_review
+            else None
+        ),
+        "series_evidence": _proposed_points(stage),
+        "measured_series": (
+            {
+                "points": [[bar.label, bar.value] for bar in stage.labelled_bars.bars],
+                "source": "the percentage printed beside each bar, paired with the label on its row",
+                "needs_review": not stage.labelled_bars.verified,
+            }
+            if stage.labelled_bars is not None
+            else None
+        ),
         "calibration_guidance": (
-            f"When calibration succeeded, value = slope * pixel_{stage.value_axis} + intercept"
+            f"When calibration succeeded, value = {fit} on a linear axis and "
+            f"value = 10^({fit}) on a log axis, where equal distances are equal ratios, so set "
+            "log_scale when the value axis is log"
             + (
                 " (horizontal value axis; pixel_y fields hold x coordinates, y_tick roles are value ticks)"
                 if stage.value_axis == "x"
@@ -201,11 +547,12 @@ def format_ocr_output(result: OcrExtractionResult) -> str:
             "clearly printed data labels are stronger evidence."
         ),
         "unsupported_scope": stage.unsupported_scope,
+        **({"text_around_chart": _hint_text(stage)} if stage.hints else {}),
     }
     return json.dumps(context, ensure_ascii=False, separators=(",", ":"))
 
 
-def start_ocr(image_set: ImageSet, ocr: Ocr) -> None:
+def start_ocr(image_set: ImageSet, ocr: Ocr, hints: Mapping[str, Sequence[str]] | None = None) -> None:
     """Run OCR + CV pipeline over an `ImageSet` and persist results.
 
     The function processes images in `image_set` by chart type defined in
@@ -217,6 +564,10 @@ def start_ocr(image_set: ImageSet, ocr: Ocr) -> None:
     Args:
         image_set: An `ImageSet` instance.
         ocr: Reusable OCR instance.
+        hints: Optional text found around each chart in its document (a caption, the
+            lines before and after it, a table beside it), by image ID. Nothing depends
+            on it; where given, it supplies the labels of a pie that carries none and
+            goes to the model with the rest of the evidence.
 
     Side effects:
         Updates the provided `image_set` by adding OCR/CV results for
@@ -231,7 +582,7 @@ def start_ocr(image_set: ImageSet, ocr: Ocr) -> None:
         )
         for image_id in chart_ids
     ]
-    results = extract_ocr_data(image_paths, ocr)
+    results = extract_ocr_data(image_paths, ocr, hints)
     for image_id, result in zip(chart_ids, results, strict=True):
         image_set.add_ocrcv_result(image_id, format_ocr_output(result))
         image_set.add_ocrcv_raw(image_id, result.to_dict())

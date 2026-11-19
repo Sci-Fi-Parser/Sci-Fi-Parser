@@ -1,13 +1,65 @@
-# Requested model for an Ollama server.
-# model = "qwen2.5vl:3b"
+# VLM / LLM endpoint profile. Every key is optional; missing keys keep the defaults
+# shown here. Any OpenAI-compatible chat completions service works.
 
-# VLM endpoint base url, default: "http://localhost:11434/v1"
-# 11434: ollama default port
-# 8080: llama.cpp default port
-# base_url = ""
+# Model to request.
+# model = "qwen2.5vl:7b"
 
-# VLM API key
-# api_key_env = ""
+# Server root, API root ending in a version segment, or the full chat completions URL.
+# The client completes it: ".../chat/completions" is used as is; a last segment
+# "v<digit>..." or "openai" gets "/chat/completions"; anything else gets
+# "/v1/chat/completions".
+# base_url = "http://localhost:11434"
 
-# VLM prompt
+# Name of an environment variable holding the API key. Wins over api_key when set.
+# api_key_env = "OPENAI_API_KEY"
+# Literal key (stored in plain text); default is a dummy for servers without auth.
+# api_key = "sk-no-key"
+
+# Seconds per request, and retries after connection errors, timeouts, 429 and 5xx.
+# timeout = 600
+# max_retries = 2
+
+# Not sent unless set.
+# max_tokens = 4096
+# seed and temperature are sent by default (1 and 0); TOML cannot unset them.
+# seed = 1
+# temperature = 0
+
+# How the JSON reply is requested:
+#   "json_schema": schema in response_format (Ollama, llama.cpp, OpenAI)
+#   "json_object": JSON mode, schema put in the prompt
+#   "none":        schema in the prompt only
+# structured_output = "json_schema"
+
+# false sends text only, for a model without vision.
+# send_image = true
+
+# Merged into the request body / headers (provider options).
+# [extra_body]
+# reasoning_effort = "low"
+# [extra_headers]
+# X-Example = "value"
+
+# Prompts: "prompt" for a plain extraction, "repair_prompt" when the CV stage already
+# measured the chart. Defaults are in vlm_config.py.
 # prompt = ""
+# repair_prompt = ""
+
+# ---- Examples (uncomment one block) ----
+
+# Local Ollama (default port 11434). Its default context of 4096 tokens is too small for
+# a chart with a thinking model, which then returns nothing. Ollama's OpenAI endpoint
+# ignores a context size sent with the request (checked on 0.40.16), so set it on the
+# server: a Modelfile with `PARAMETER num_ctx 16384`, or OLLAMA_CONTEXT_LENGTH.
+# model = "qwen3-vl:8b-16k"
+# base_url = "http://localhost:11434"
+
+# llama.cpp server (default port 8080).
+# model = "any-name"
+# base_url = "http://localhost:8080"
+
+# Hosted OpenAI-compatible API; the key stays in the environment.
+# model = "gpt-4o-mini"
+# base_url = "https://api.openai.com/v1"
+# api_key_env = "OPENAI_API_KEY"
+# structured_output = "json_object"

@@ -118,7 +118,7 @@ def test_extract_raises_on_http_error(monkeypatch, tmp_path):
     image_path = tmp_path / "chart.png"
     image_path.write_bytes(b"png-bytes")
     request = httpx.Request("POST", "http://localhost:11434/v1/chat/completions")
-    error = httpx.HTTPStatusError("boom", request=request, response=httpx.Response(500, request=request))
+    error = httpx.HTTPStatusError("boom", request=request, response=httpx.Response(400, request=request))
 
     monkeypatch.setattr(httpx, "post", lambda url, **kwargs: _FakeResponse({}, error=error))
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 from collections.abc import Sequence
 
 import numpy as np
@@ -17,9 +18,21 @@ from ..models import (
     RoleInferenceResult,
 )
 from ..normalization import parse_numeric_token
+from .calibration import could_be_log
 
 # A y token further than this many tick spacings from the column's scale is not one of its ticks.
 _OFF_GRID_SPACINGS = 0.25
+# Neighbouring wrapped labels leave room, so a line may run a little wider than the pitch.
+_WRAP_SLOT_WIDTHS = 1.3
+_NUMERIC_BAND_SHARE = 0.8
+_THOUSANDS_COMMA = re.compile(r"[-+(]?[$€£¥]?\d{1,3}(,\d{3})+\)?%?")
+_THOUSANDS_DOT = re.compile(r"[$€£¥]?\d{1,3}\.\d{3}")
+
+
+# A label row with this many more tokens than a row under it is the axis's; the lower
+# row's score is scaled by this.
+_FULLER_ROW = 3
+_UNDER_FULLER_ROW = 0.6
 
 
 def _bounds(tokens) -> OcrBox:
@@ -48,6 +61,22 @@ def _candidate_groups(items, coordinate, tolerance: float, minimum: int) -> list
     return list(groups.values())
 
 
+def _residual_pixels(ys: np.ndarray, fitted: np.ndarray) -> float:
+    """Mean distance in pixels of labels from the best line through them."""
+
+    slope, intercept = np.polyfit(ys, fitted, 1)
+    return float(np.mean(np.abs(fitted - (slope * ys + intercept))) / max(abs(float(slope)), 1e-12))
+
+
+def _straightest(ys: np.ndarray, vals: np.ndarray) -> np.ndarray:
+    """The label values, or their logs if that is the space they lie on a line in."""
+
+    if np.ptp(ys) < 1e-6 or not could_be_log(vals) or (vals <= 0).any():
+        return vals
+    log_vals = np.log10(vals)
+    return log_vals if _residual_pixels(ys, log_vals) < _residual_pixels(ys, vals) else vals
+
+
 def _without_worst_outlier(group, parsed_by_id: dict[str, ParsedNumber]) -> list | None:
     """Drop the token that fits the column's linear scale worst, as a competing candidate.
 
@@ -60,7 +89,7 @@ def _without_worst_outlier(group, parsed_by_id: dict[str, ParsedNumber]) -> list
     if len(group) < 4:
         return None
     ys = np.asarray([token.box.center_y for token in group], dtype=float)
-    vals = np.asarray([parsed_by_id[token.token_id].value for token in group], dtype=float)
+    vals = _straightest(ys, np.asarray([parsed_by_id[token.token_id].value for token in group], dtype=float))
     residual_pixels = []
     for index in range(len(group)):
         keep = np.arange(len(group)) != index
@@ -148,6 +177,78 @@ def _grow_x_band(band, tokens, excluded_ids, row_tolerance: float):
     ]
 
 
+def _trim_x_band(band):
+    """Drop axis titles that row grouping took for labels.
+
+    Labels hang from the axis by their top edge, so a line of text whose top is a line
+    or more below the others is a title centred under them. Labels of a rotated
+    horizontal-bar chart run vertically and may be left-aligned, which staggers this
+    edge, so only upright text is checked. In a row of numbers, a lone word anywhere
+    ("(Year)", "pH") is the axis title too.
+    """
+
+    top = float(np.median([token.box.top for token in band]))
+    line_height = float(np.median([_text_height(token) for token in band]))
+    trimmed = [
+        token
+        for token in band
+        if token.box.width < token.box.height or abs(token.box.top - top) < line_height
+    ]
+    ordered = sorted(trimmed, key=lambda token: token.box.center_x)
+    numeric = [parse_numeric_token(token.normalized_text) is not None for token in ordered]
+    if len(ordered) >= 4 and sum(numeric) == len(ordered) - 1:
+        ordered.pop(numeric.index(False))
+    return ordered if len(ordered) >= 2 else band
+
+
+def _wrapped_lines(band, tokens, excluded_ids) -> dict[str, str]:
+    """Map each further line of a wrapped band label to the band token it continues.
+
+    Wrapped labels stack centred lines of upright text, each no wider than a label slot,
+    with almost no gap, above or below the band's row depending on which line the band
+    was built from. Numbers do not wrap, so text under a row of them is a title. In the
+    rotated frame of a horizontal-value chart, text beside a label looks stacked but runs
+    vertically. An axis title centred under a single label looks
+    the same as a wrapped line, so a lone wrapped label must lie away from the band's centre.
+    """
+
+    if len(band) < 2:
+        return {}
+    # "1983-" is the first line of a range, not a number with a tick mark after it.
+    numeric = [
+        parse_numeric_token(token.normalized_text) is not None and not token.normalized_text.endswith("-")
+        for token in band
+    ]
+    numbers_only = np.mean(numeric) >= _NUMERIC_BAND_SHARE
+    slot = float(np.median(np.diff(sorted(token.box.center_x for token in band))))
+    head_by_id = {token.token_id: token.token_id for token in band}
+    stacks = list(band)
+    while stacks:
+        member = stacks.pop()
+        line_height = _text_height(member)
+        for token in tokens:
+            if token.token_id in head_by_id or token.token_id in excluded_ids:
+                continue
+            gap = max(token.box.top - member.box.bottom, member.box.top - token.box.bottom)
+            if (
+                abs(token.box.center_x - member.box.center_x) <= 0.35 * line_height
+                and token.box.height <= token.box.width <= _WRAP_SLOT_WIDTHS * slot
+                and (not numbers_only or token.normalized_text.endswith("-"))
+                and -0.5 * line_height <= gap <= 0.4 * line_height
+            ):
+                head_by_id[token.token_id] = head_by_id[member.token_id]
+                stacks.append(token)
+    continued = {token_id: head for token_id, head in head_by_id.items() if token_id != head}
+    if len(set(continued.values())) >= 2:
+        return continued
+    centres = [token.box.center_x for token in band]
+    middle = (min(centres) + max(centres)) / 2
+    is_title = any(
+        token.token_id in continued and abs(token.box.center_x - middle) <= slot / 2 for token in tokens
+    )
+    return {} if is_title else continued
+
+
 def _element_box(element):
     if hasattr(element, "bbox"):
         return element.bbox
@@ -164,7 +265,7 @@ def _axis_multiplier(tokens, all_tokens, values: dict[str, ParsedNumber], width:
     for token in all_tokens:
         if token.token_id in token_ids:
             continue
-        parsed = token.parsed_number or parse_numeric_token(token.normalized_text, cautious_corrections=True)
+        parsed = parse_numeric_token(token.normalized_text, cautious_corrections=True) or token.parsed_number
         if parsed is None or parsed.value < 100:
             continue
         explicit = "e" in token.normalized_text.lower() or parsed.magnitude_suffix is not None
@@ -220,6 +321,10 @@ def _score_y_candidate(
         slope, intercept = np.polyfit(ys, vals, 1)
         predicted = slope * ys + intercept
         residual_px = float(np.mean(np.abs(vals - predicted)) / max(abs(float(slope)), 1e-12))
+    # A log scale's ticks fit a straight line and regular steps only in log space.
+    fitted_vals = _straightest(ys, vals)
+    if fitted_vals is not vals:
+        residual_px = _residual_pixels(ys, fitted_vals)
     adjacent = np.diff(vals)
     monotonicity = float(np.mean(adjacent < 0)) if adjacent.size else 0.0
     median_height = float(np.median([_text_height(token) for token in tokens]))
@@ -230,7 +335,7 @@ def _score_y_candidate(
     span_score = min(1.0, span / max(height * 0.35, 1.0))
     linearity = math.exp(-residual_px / max(median_height, height * 0.015, 1.0))
     unique_score = min(1.0, len(set(vals.tolist())) / 4.0)
-    differences = np.abs(np.diff(vals))
+    differences = np.abs(np.diff(fitted_vals))
     regularity = 1.0
     if len(differences) > 1 and float(np.mean(differences)) > 0:
         regularity = 1.0 / (1.0 + float(np.std(differences) / np.mean(differences)))
@@ -352,17 +457,30 @@ def infer_axis_roles(
     y_tolerance = max(6.0, width * 0.018, float(np.median([_text_height(token) for token in tokens])) * 1.5)
     numeric = []
     parsed_by_id = {}
+    # Commas beside "1.000" show its dot is a misread thousands comma, not a decimal point.
+    has_commas = any(_THOUSANDS_COMMA.fullmatch(token.normalized_text) for token in tokens)
     for token in tokens:
-        parsed = token.parsed_number or parse_numeric_token(token.normalized_text, cautious_corrections=True)
+        text = token.normalized_text
+        if has_commas and _THOUSANDS_DOT.fullmatch(text):
+            text = text.replace(".", ",")
+        parsed = parse_numeric_token(text, cautious_corrections=True) or token.parsed_number
         if parsed is not None:
             numeric.append(token)
             parsed_by_id[token.token_id] = parsed
 
     y_groups = _candidate_groups(numeric, lambda token: token.box.right, y_tolerance, 2)
     y_groups += _candidate_groups(numeric, lambda token: token.box.center_x, y_tolerance, 2)
-    y_groups += [
-        trimmed for group in y_groups if (trimmed := _without_worst_outlier(group, parsed_by_id)) is not None
-    ]
+    trimmed_groups = []
+    for group in y_groups:
+        # A few misreads can line up on their own ("1.000", "2.000" among "1,500", "2,500"),
+        # so trimming must not let a minority of the column overrule the rest.
+        fewest_kept = len(group) // 2 + 1
+        trimmed: list | None = group
+        while trimmed is not None and len(trimmed) > fewest_kept:
+            trimmed = _without_worst_outlier(trimmed, parsed_by_id)
+            if trimmed is not None:
+                trimmed_groups.append(trimmed)
+    y_groups += trimmed_groups
     unique_y_groups = {tuple(sorted(token.token_id for token in group)): group for group in y_groups}.values()
     y_candidates = [
         _score_y_candidate(
@@ -391,6 +509,17 @@ def infer_axis_roles(
     for index, candidate in enumerate(x_candidates):
         candidate.candidate_id = f"x-{index}"
 
+    # A legend or a note under the axis is a row of text too, and lower in the image than
+    # the labels; but the labels' own row then lies above it, and holds clearly more tokens.
+    rows = [(candidate.bounds.center_y, len(candidate.token_ids)) for candidate in x_candidates]
+    under_fuller_row = {
+        candidate.candidate_id
+        for candidate in x_candidates
+        if any(
+            height * 0.45 <= row < candidate.bounds.top and count >= len(candidate.token_ids) + _FULLER_ROW
+            for row, count in rows
+        )
+    }
     token_by_id = {token.token_id: token for token in tokens}
     scored_pairs = []
     pair_diagnostics = []
@@ -454,6 +583,9 @@ def infer_axis_roles(
                 element_anchors,
             )
             effective_x.candidate_id = x_candidate.candidate_id
+            if x_candidate.candidate_id in under_fuller_row:
+                effective_x.score *= _UNDER_FULLER_ROW
+                effective_x.rejection_reasons.append("a fuller label row lies above it")
             vertical_order = 1.0 if effective_x.bounds.top >= pair_y.bounds.top else 0.5
             side_order = 1.0 if pair_y.bounds.right <= effective_x.bounds.right else 0.6
             pair_score = (
@@ -503,8 +635,14 @@ def infer_axis_roles(
     if selected_x is not None:
         band = [token_by_id[token_id] for token_id in selected_x.token_ids]
         excluded_ids = set(selected_y.token_ids if selected_y else [])
-        grown = _grow_x_band(band, tokens, excluded_ids, row_tolerance)
-        if len(grown) > len(band):
+        # A band built from the second line of wrapped labels misses the one-line labels,
+        # which share the wrapped labels' first line.
+        stacks = {member.token_id: [member] for member in band}
+        for token_id, head in _wrapped_lines(band, tokens, excluded_ids).items():
+            stacks[head].append(token_by_id[token_id])
+        first_lines = [min(stack, key=lambda token: token.box.top) for stack in stacks.values()]
+        grown = _trim_x_band(_grow_x_band(first_lines, tokens, excluded_ids, row_tolerance))
+        if {token.token_id for token in grown} != set(selected_x.token_ids):
             candidate_id = selected_x.candidate_id
             selected_x = _score_x_candidate(grown, width, height, element_anchors)
             selected_x.candidate_id = candidate_id
@@ -515,6 +653,11 @@ def infer_axis_roles(
 
     selected_y_ids = set(selected_y.token_ids if selected_y else [])
     selected_x_ids = set(selected_x.token_ids if selected_x else [])
+    continued_label = (
+        _wrapped_lines([token_by_id[token_id] for token_id in selected_x.token_ids], tokens, selected_y_ids)
+        if selected_x is not None
+        else {}
+    )
     assignments = []
     for token in tokens:
         if token.token_id in selected_y_ids:
@@ -535,6 +678,16 @@ def infer_axis_roles(
                     role="x_label",
                     confidence=selected_x.score,
                     reason=f"member of selected {selected_x.candidate_id}",
+                )
+            )
+        elif token.token_id in continued_label:
+            assert selected_x is not None
+            assignments.append(
+                RoleAssignment(
+                    token_id=token.token_id,
+                    role="x_label",
+                    confidence=selected_x.score,
+                    reason=f"wrapped line of x label {continued_label[token.token_id]}",
                 )
             )
         else:
