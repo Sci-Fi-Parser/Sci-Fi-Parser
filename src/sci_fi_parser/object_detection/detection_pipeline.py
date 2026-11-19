@@ -20,6 +20,7 @@ from sci_fi_parser.object_detection.axis_analysis import analyze_ocr_cv
 from sci_fi_parser.object_detection.computer_vision.bars import detect_bars
 from sci_fi_parser.object_detection.computer_vision.risk import series_doubts, series_view
 from sci_fi_parser.object_detection.models import (
+    ChartRisk,
     ChartType,
     LineSeries,
     OcrCvStageResult,
@@ -58,6 +59,9 @@ class OcrExtractionResult:
     ocr_result: OcrOutput
     element_ocr_matches: object
     stage_result: OcrCvStageResult | None = None
+    # Whole-chart doubt, copied from the stage (which scored it) for callers that read
+    # only this container; None before a chart risk model has been trained.
+    chart_risk: ChartRisk | None = None
 
     def to_dict(self) -> dict:
         """Return a JSON-safe stage payload for ImageSet storage."""
@@ -65,6 +69,7 @@ class OcrExtractionResult:
         payload = asdict(self)
         payload["ocr_result"] = self.ocr_result.model_dump(mode="json")
         payload["stage_result"] = self.stage_result.model_dump(mode="json") if self.stage_result else None
+        payload["chart_risk"] = self.chart_risk.model_dump(mode="json") if self.chart_risk else None
         payload["cv_result"] = cv_result(self.stage_result) if self.stage_result else None
         return payload
 
@@ -110,6 +115,7 @@ def extract_ocr_data(
                 ocr_result=ocr_result,
                 element_ocr_matches=element_ocr_matches,
                 stage_result=stage_result,
+                chart_risk=stage_result.chart_risk,
             )
         )
 
@@ -344,6 +350,24 @@ def cv_result(stage: OcrCvStageResult) -> dict:
     }
 
 
+def _chart_risk_fields(stage: OcrCvStageResult) -> dict:
+    """The chart-level doubt as JSON fields, and what to do about it.
+
+    Emitted only when a chart risk model scored the chart, so an installation without the
+    weights keeps its old output; the pie path never scores one.
+    """
+
+    if stage.chart_risk is None:
+        return {}
+    fields: dict = {"chart_risk": stage.chart_risk.model_dump(mode="json")}
+    if stage.chart_risk.needs_review:
+        fields["chart_guidance"] = (
+            "This chart's reading may be partly wrong: check the axes, labels and series"
+            " against the image before trusting the data"
+        )
+    return fields
+
+
 def _series_context(stage: OcrCvStageResult) -> dict:
     """Compact evidence for a line chart with a measured series: axes, text, points and doubts."""
 
@@ -364,6 +388,7 @@ def _series_context(stage: OcrCvStageResult) -> dict:
             "numeric": all(parse_numeric_token(label) is not None for label in view["labels"]),
         },
         "other_text": _texts(stage, "other"),
+        **_chart_risk_fields(stage),
         **({"text_around_chart": _hint_text(stage)} if stage.hints else {}),
         "measured_series": {
             "points": [[point.x, _round_value(point, calibration)] for point in stage.line_series.points],
@@ -408,6 +433,7 @@ def _multi_series_context(stage: OcrCvStageResult) -> dict:
         },
         "x_axis": {"labels": _texts(stage, "x_label")},
         "other_text": _texts(stage, "other"),
+        **_chart_risk_fields(stage),
         **({"text_around_chart": _hint_text(stage)} if stage.hints else {}),
         "measured_series": [
             {
@@ -524,6 +550,7 @@ def format_ocr_output(result: OcrExtractionResult) -> str:
             if stage.axis_risk and stage.axis_risk.needs_review
             else None
         ),
+        **_chart_risk_fields(stage),
         "series_evidence": _proposed_points(stage),
         "measured_series": (
             {

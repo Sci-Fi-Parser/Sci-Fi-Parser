@@ -9,11 +9,12 @@ from importlib import resources
 
 import numpy as np
 
-from ..models import AxisRisk, OcrCvStageResult, SeriesRisk
+from ..models import AxisRisk, ChartRisk, OcrCvStageResult, SeriesRisk
 from .series_points import _labels
 
 _MODEL_FILE = "axis_risk_model.json"
 SERIES_MODEL_FILE = "series_risk_model.json"
+CHART_MODEL_FILE = "chart_risk_model.json"
 _LOW_CONFIDENCE = 0.9
 
 
@@ -105,7 +106,7 @@ def axis_risk_features(stage: OcrCvStageResult) -> dict[str, float]:
     }
 
 
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=4)
 def load_risk_model(name: str = _MODEL_FILE) -> dict | None:
     """The packaged weights of ``name``, or None before a model has been trained."""
 
@@ -132,6 +133,155 @@ def score_series_risk(stage: OcrCvStageResult, model: dict) -> SeriesRisk:
 
     probability = _probability(series_risk_features(stage), model)
     return SeriesRisk(probability=probability, needs_llm=probability >= model["threshold"])
+
+
+def _chart_series_features(stage: OcrCvStageResult) -> dict[str, float]:
+    """The series signals a traced series carries, under a ``series_`` prefix.
+
+    Empty unless a line series was traced with points: a chart without them (every bar
+    chart, an empty plot) reports the block as zeros, with
+    ``series_features_present`` saying so.
+    """
+
+    series = stage.line_series
+    if series is None or not series.points:
+        return {}
+    return {f"series_{name}": value for name, value in series_risk_features(stage).items()}
+
+
+# Share of a plot's edges pinned only by the weakest sources (see PlotRegion.edge_sources).
+_WEAK_EDGE_SOURCES = ("tick", "cv")
+
+
+def _chart_generic_features(stage: OcrCvStageResult) -> dict[str, float]:
+    """Whole-chart signals: OCR quality, layout, role candidates and prior-stage flags.
+
+    Everything here is truth-free, cheap and available for any analysed chart, bar or
+    line (pie charts abstain from roles, so they never reach this code).
+    """
+
+    tokens = stage.ocr.tokens
+    heights = [token.box.height for token in tokens]
+
+    def token_share(flags: list[bool]) -> float:
+        return _mean([float(flag) for flag in flags])
+
+    bars = stage.labelled_bars
+    plot = stage.plot_region
+    pairs = stage.roles.pair_diagnostics
+
+    def series_feature(name: str) -> float:
+        return _mean([float(one.diagnostics.get(name, 0.0)) for one in stage.series])
+
+    return {
+        "ocr_tokens": math.log1p(len(tokens)),
+        "ocr_confidence_min": min((token.confidence for token in tokens), default=0.0),
+        "ocr_confidence_mean": _mean([token.confidence for token in tokens]),
+        "ocr_low_confidence": token_share([token.confidence < _LOW_CONFIDENCE for token in tokens]),
+        "ocr_numeric": token_share([token.parsed_number is not None for token in tokens]),
+        "ocr_tall": token_share([token.text_height is not None for token in tokens]),
+        "ocr_rotated_pass": token_share([token.polygon is not None for token in tokens]),
+        "ocr_height_spread": float(np.std(heights)) / max(float(np.mean(heights)), 1.0) if heights else 0.0,
+        "ocr_tiny": token_share([token.box.height < _TINY_TOKEN_HEIGHT for token in tokens]),
+        "chart_image_width": math.log(max(stage.image_width, 1)),
+        "chart_elements": math.log1p(len(stage.initial_elements)),
+        "plot_present": float(plot is not None),
+        "plot_confidence": plot.confidence if plot is not None else 0.0,
+        "plot_edges_weak": _mean(
+            [float(source in _WEAK_EDGE_SOURCES) for source in (plot.edge_sources.values() if plot else [])]
+        ),
+        "roles_abstained": float(stage.roles.abstention_reason is not None),
+        "x_abstained": float(stage.roles.x_abstention_reason is not None),
+        "y_abstained": float(stage.roles.y_abstention_reason is not None),
+        "y_candidates": math.log1p(len(stage.roles.y_candidates)),
+        "x_candidates": math.log1p(len(stage.roles.x_candidates)),
+        "pairs_rejected": _mean([float(not pair.accepted) for pair in pairs]),
+        "label_calibration_failed": float(not stage.label_calibration.succeeded),
+        "label_calibration_confidence": stage.label_calibration.confidence,
+        "axis_risk_probability": stage.axis_risk.probability if stage.axis_risk else 0.0,
+        "axis_risk_needs_review": float(bool(stage.axis_risk and stage.axis_risk.needs_review)),
+        "printed_values": float(bars is not None),
+        "printed_values_verified": float(bool(bars and bars.verified)),
+        "printed_values_agreement": bars.agreement if bars is not None else 0.0,
+        "series_multi": math.log1p(len(stage.series)),
+        "series_ends_printed": _mean([float(one.end_label is not None) for one in stage.series]),
+        "series_ends_unpaired": series_feature("end_labels_unpaired"),
+        "line_series_risk": stage.line_series.risk.probability
+        if stage.line_series is not None and stage.line_series.risk
+        else 0.0,
+        "line_series_needs_llm": _line_series_needs_llm(stage),
+    }
+
+
+def _line_series_needs_llm(stage: OcrCvStageResult) -> float:
+    series = stage.line_series
+    return float(bool(series is not None and series.risk and series.risk.needs_llm))
+
+
+# Below this many pixels of text height a token is tiny: often a misread or printer's noise.
+_TINY_TOKEN_HEIGHT = 8.0
+
+# The names ``series_risk_features`` returns, so every chart's feature vector has the same
+# keys: charts without a traced series report the whole block as zeros. Tests assert this
+# list matches ``series_risk_features`` exactly, so a change there shows up here.
+_SERIES_FEATURE_NAMES = (
+    "labels",
+    "points_share",
+    "labels_without_point",
+    "two_sided",
+    "one_sided",
+    "column_clean",
+    "sides_disagree",
+    "residual_median",
+    "residual_max",
+    "evidence_share",
+    "evidence_used",
+    "offset_spread",
+    "tick_offset",
+    "trace_coverage",
+    "trace_pieces",
+    "trace_confidence",
+    "trace_unread",
+    "reconstruction_mean",
+    "reconstruction_max",
+    "reconstruction_mean_px",
+    "off_trace_max",
+    "local_slope_max",
+    "data_range_px",
+    "data_range_share",
+    "steepest_segment",
+    "plot_confidence",
+    "calibration_confidence",
+    "fit_residual",
+    "points_outside_limits",
+    "axis_risk",
+    "text_rotated",
+)
+
+
+def chart_risk_features(stage: OcrCvStageResult) -> dict[str, float]:
+    """Signals that this chart's reading may be partly wrong, available without ground truth.
+
+    The axis and series signals of the two aspect models, plus whole-chart ones (OCR
+    quality and coverage, layout, the roles' uncertainty and the prior stages' flags).
+    Series signals are an empty block of zeros on charts without a traced series, with
+    ``series_features_present`` saying so, so every bar or line chart scores. Pie charts
+    are outside this model: they have no roles, and ``chart_risk`` stays None on them.
+    """
+
+    features = {**axis_risk_features(stage), **_chart_generic_features(stage)}
+    series = _chart_series_features(stage)
+    features["series_features_present"] = float(bool(series))
+    for name in _SERIES_FEATURE_NAMES:
+        features[f"series_{name}"] = series.get(f"series_{name}", 0.0)
+    return features
+
+
+def score_chart_risk(stage: OcrCvStageResult, model: dict) -> ChartRisk:
+    """Probability that this chart's reading is partly wrong somewhere, by a logistic model."""
+
+    probability = _probability(chart_risk_features(stage), model)
+    return ChartRisk(probability=probability, needs_review=probability >= model["threshold"])
 
 
 # Series signals.
@@ -169,7 +319,7 @@ def series_risk_features(stage: OcrCvStageResult) -> dict[str, float]:
     count = max(len(points), 1)
 
     def share(method: str, test=lambda point: True) -> float:
-        return sum(point.method == method and test(point) for point in points) / count
+        return float(sum(point.method == method and test(point) for point in points) / count)
 
     residuals = [point.residual for point in points]
     xs = np.array([point.pixel_x for point in points])

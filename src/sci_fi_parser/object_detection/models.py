@@ -199,6 +199,18 @@ class AxisRisk(StageModel):
     needs_review: bool
 
 
+class ChartRisk(StageModel):
+    """How likely this chart's reading is to be wrong somewhere, not any one stage of it.
+
+    A whole-chart doubt on top of the aspect flags: a chart that scores high may be at
+    least partly wrong in its axes, its series or its labels, and deserves review before
+    its data is trusted. ``None`` until a chart risk model has been trained, always.
+    """
+
+    probability: float = Field(ge=0.0, le=1.0)
+    needs_review: bool
+
+
 class PlotRegion(StageModel):
     """The plotting area of a chart, from drawn spines and gridlines, not text.
 
@@ -353,6 +365,9 @@ class OcrCvStageResult(StageModel):
     # The scale of the other axis, when its labels are numbers; ``value_axis`` is on each.
     label_calibration: YCalibrationResult = Field(default_factory=YCalibrationResult)
     axis_risk: AxisRisk | None = None
+    # Whole-chart doubt: the reading may be partly wrong somewhere (axes, series, labels).
+    # None for pie charts and before a chart risk model has been trained.
+    chart_risk: ChartRisk | None = None
     value_axis: ValueAxis = "y"
     # The plot's bounding box; line charts only, after the axis roles are known.
     plot_region: PlotRegion | None = None

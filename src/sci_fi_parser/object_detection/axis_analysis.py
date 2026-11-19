@@ -14,7 +14,14 @@ from .computer_vision.labelled_bars import read_labelled_bars
 from .computer_vision.line_series import trace_line_series
 from .computer_vision.pie import read_pie
 from .computer_vision.plot_region import detect_plot_region
-from .computer_vision.risk import SERIES_MODEL_FILE, load_risk_model, score_axis_risk, score_series_risk
+from .computer_vision.risk import (
+    CHART_MODEL_FILE,
+    SERIES_MODEL_FILE,
+    load_risk_model,
+    score_axis_risk,
+    score_chart_risk,
+    score_series_risk,
+)
 from .computer_vision.roles import infer_axis_roles
 from .computer_vision.series_points import read_line_series
 from .computer_vision.ticks import align_to_tick_marks, infer_missing_ticks
@@ -300,4 +307,8 @@ def analyze_ocr_cv(
     series_model = load_risk_model(SERIES_MODEL_FILE)
     if series_model is not None and line_series is not None and line_series.points:
         line_series.risk = score_series_risk(stage, series_model)
+    chart_model = load_risk_model(CHART_MODEL_FILE)
+    # a pie has no roles, so no axis or chart signals; it keeps its own pie.verified check
+    if chart_model is not None and chart_type != "pie_chart":
+        stage.chart_risk = score_chart_risk(stage, chart_model)
     return stage
