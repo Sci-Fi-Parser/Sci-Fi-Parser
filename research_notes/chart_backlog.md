@@ -1,0 +1,143 @@
+# Engineering backlog for unsupported chart kinds
+
+This is the working note for the coverage gap: the chart kinds our mf corpus actually
+contains that the chart reader cannot parse today. It follows the coverage survey
+(`reports/coverage/unsupported_charts.md` + `mf_coverage.{md,json}`, scanner:
+`src/sci_fi_parser/benchmark/coverage.py`, commit `684f0d1`). Every item below needs
+real engineering time — solutions, not patches. Ranked by (frequency ∧ parse-worth).
+
+Evidence basis: a visual survey of 129 sampled images from `label_pool` + `det_eval`
+(never `test`/`tagged`), plus quantitative self-check scans. Counts are a sampling
+basis, not a census.
+
+| # | kind | where it hides | status |
+|---|---|---|---|
+| 1 | Stacked bar charts | `bar_chart` (right class, missed kind) | **to engineer** |
+| 2 | Area / filled-region line charts | `line_chart` | **to engineer** |
+| 3 | Dark-background web screenshots | `line_chart` | **to engineer** |
+| 4 | Table pages posing as charts | all three chart classes | **to engineer** (routing) |
+| 5 | Donut / ring charts | `pie_chart` | **test first**, then engineer |
+| 6 | Grouped (clustered) bar charts | `bar_chart` | **to engineer** |
+
+Not observed anywhere in the sampled corpus (weak evidence, keep an eye out): scatter,
+waterfall, candlestick, true dual-axis, 3D, semi-circle gauges, multi-panel boards.
+No engineering planned until sightings exist.
+
+Facts to keep in mind while planning:
+
+* The bar-chart family (items 1 + 6) is where the self-check scan shows the reader
+  truly *breaks*: 17 of 53 cached label_pool bars produce no labelled bars at all
+  (`not_read`), and the "half of viewed bar charts are stacked" finding says a large
+  share of those are stacked charts the reader has no path for.
+* The line-chart `readable_but_unverified` mass (119 of 204 in label_pool) is normal
+  for multi-line charts without printed end values — items 2 and 3 are hypotheses for
+  part of it, not proven causes.
+* A bar chart plot-region detector is in flight (child agent, scores plot_iou for
+  vertical/horizontal bars against Benetech truth). Items 1 and 6 build on that
+  region + the existing `computer_vision/bars.py` rect detection: once "the chart
+  area" is known, segment tracing inside it becomes tractable.
+
+## 1. Stacked bar charts — the dominant real kind inside `bar_chart`
+
+~Half of all bar charts viewed are stacked (seen 14 of 30 viewed; class total 80).
+Examples: `train_data/mf_filings/label_pool/images/0000898531-22-000404_1.jpg`
+(horizontal stack, legend, top half cropped), `0000030146-26-000426_8.jpg` (vertical
+stack), `0001398344-22-018067_2.jpg` (multi-period stack).
+
+Why it fails: `labelled_bars.py` expects one printed value per bar and checks bar
+length against it. A stacked column is several segments with no per-segment printed
+values, so verification has nothing to check against, and the reader bails.
+
+Engineering direction (own problem class, like `series` is for lines):
+* kind detector: columns split into stacked segments (one column rect, N color bands)
+  vs simple bars — color-band structure inside the plot region;
+* segment tracing: per column, per color band, from the plot baseline up;
+* legend pairing: legend text ↔ band color (reuse the line-series legend machinery);
+* data model: per-category per-series values, cumulative from lengths + calibrated
+  axis (like stacked data-series truth in Benetech train annotations);
+* self-check: band lengths must tile the column exactly (gap-free, same order as the
+  legend); printed totals when present verified against column length.
+
+## 2. Area / filled-region line charts
+
+Filled fills under/around series (seen 2 of 25 sampled lines; class total 267).
+Examples: `train_data/mf_filings/label_pool/images/0001193125-25-047441_6.jpg` (grey
+fill under curve), `0000810305-23-000002_3.jpg` (shaded region).
+
+Why it fails (hypothesis): the fill boundary reads as a series line; `funds.py`'s
+truth files already flag "filled areas" `hard`.
+
+Engineering direction:
+* pre-trace fill detection: large uniform-color region whose top edge follows the
+  series; treat it as an *area band*, track its top edge as the series and suppress
+  the band as a line candidate;
+* feeds the tracer's candidate filtering (foreground mask minus filled regions),
+  not a separate chart kind;
+* regression corpus: keep the flagged `hard` examples as fixed test images.
+
+## 3. Dark-background web screenshots
+
+Navy/black plot backgrounds, thin anti-aliased series, right-hand axis labels, small
+rasters (~480 px; seen 2 of 25 sampled lines). Examples:
+`train_data/mf_filings/det_eval/images/0001398344-26-005988_4.jpg` (red on navy),
+`0000030162-24-000001_3.jpg` (green/red volume bars + line, 479x308).
+
+Why it fails: CV stages assume a light plot region; heuristics invert on dark
+backgrounds.
+
+Engineering direction: a cheap, global luminance probe of the plot region
+(background luminance < foreground); when dark, invert/normalize the foreground mask
+before tracing (and possibly upscale small rasters). Should be a preprocessing flag
+propagated into the line/bar/tick stages, not per-stage branching.
+
+## 4. Table pages posing as charts (routing problem)
+
+Photos/scans of performance tables misfiled by the classifier into chart classes
+(4 clear sightings, a scanned page even duplicated under two names). Examples:
+`train_data/mf_filings/det_eval/images/0000897569-25-000004_10.jpg` (labeled
+pie_chart), `_8.jpg` (labeled bar_chart), `train_data/mf_filings/label_pool/images/
+0001635295-21-000009_2.jpg` (labeled line_chart).
+
+Why it fails: not a chart; the reader produces garbage or nothing on a table grid.
+
+Engineering direction: a pre-parse gate — grid/table detector (texture of aligned
+row/column gutters, no plot geometry, many horizontal rules) that reroutes the image
+to the table reader (out of chart scope) or marks it `not-a-chart`, so chart metrics
+stop being polluted by misfiles and the table data stops being lost. Needs a small
+hand-checked routing set to score the gate (precision/recall).
+
+## 5. Donut / ring charts — TEST FIRST
+
+Ring pies with a center label (seen 1 clear + 1 candidate of 10 sampled pies; class
+total 103). Example: `train_data/mf_filings/label_pool/images/0001104659-26-071260_9.jpg`
+("Cash 3%" in the center).
+
+Unknown whether `read_pie` survives the hole (its `drawn_slices` check measures the
+"round pie", the hole may or may not break it). Cheapest item on the list:
+
+* concrete test images: run the pie reader on the sightings + synthetic donuts
+  (outer radius, hole size sweep);
+* if it fails: mask the hole (largest inner circle of background color) before slice
+  tracing — likely a small patch, not a new kind.
+
+## 6. Grouped (clustered) bar charts
+
+Side-by-side columns per category with a legend (seen 2 of 30 viewed).
+Example: `train_data/mf_filings/det_eval/images/0000894189-24-003554_4.jpg`.
+
+Why it fails: no legend-to-name pairing exists for bars; the printed-value check
+fails because typically only one column of the pair prints a value.
+
+Engineering direction: subsumed by the stacked-bar work (same ingredients: columns
+grouped by x-position across the plot region, group-size = columns per category,
+legend color pairing); build after #1, sharing its legend and calibration machinery.
+
+## Sequencing proposal
+
+1. **#5 donut test** — hours, decides if engineering is even needed.
+2. **#4 table gate** — small, unblocks clean metrics for everything else.
+3. **#1 stacked bars** — biggest parse win in the corpus; needs the bar plot-region
+   detector (in flight) as a base.
+4. **#6 grouped bars** — reuses #1's machinery.
+5. **#2 area fills** and **#3 dark backgrounds** — line-chart robustness; #3 likely
+   small, #2 moderate.
