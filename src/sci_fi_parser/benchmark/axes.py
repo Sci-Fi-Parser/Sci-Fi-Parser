@@ -908,9 +908,13 @@ def polygon_text_angle(polygon: np.ndarray) -> float:
 
 
 def rotated_text_samples(
-    charts: list[Chart], *, per_angle: int = 10, tolerance: float = 6.0
+    charts: list[Chart], *, per_angle: int = 10, tolerance: float = 6.0, min_aspect: float = 1.5
 ) -> list[tuple[Chart, dict]]:
-    """Annotated texts whose polygon runs at about 45° or 90° to the horizontal."""
+    """Annotated texts whose polygon runs at about 45° or 90° to the horizontal.
+
+    The 90° class requires an elongated polygon (long side at least ``min_aspect`` times
+    the short one), so a merely tall glyph box does not count as vertical text.
+    """
 
     found: dict[str, list[tuple[Chart, dict]]] = {"45": [], "90": []}
     for chart in charts:
@@ -918,10 +922,14 @@ def rotated_text_samples(
             polygon = np.array(
                 [[text["polygon"][f"{axis}{i}"] for axis in "xy"] for i in range(4)], dtype=np.float32
             )
+            sides = cv2.minAreaRect(polygon)[1]
+            if min(sides) <= 0:
+                continue
+            aspect = max(sides) / min(sides)
             tilt = min((angle := polygon_text_angle(polygon)), 180.0 - angle)  # acute angle to horizontal
             if abs(tilt - 45.0) <= tolerance:
                 found["45"].append((chart, text))
-            elif abs(tilt - 90.0) <= tolerance:
+            elif abs(tilt - 90.0) <= tolerance and aspect >= min_aspect:
                 found["90"].append((chart, text))
     return found["45"][:per_angle] + found["90"][:per_angle]
 
