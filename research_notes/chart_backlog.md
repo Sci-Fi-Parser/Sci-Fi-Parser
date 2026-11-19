@@ -37,12 +37,20 @@ Facts to keep in mind while planning:
   region + the existing `computer_vision/bars.py` rect detection: once "the chart
   area" is known, segment tracing inside it becomes tractable.
 
-## 1. Stacked bar charts — the dominant real kind inside `bar_chart`
+## 1. Stacked bar charts — RESOLVED (2026-11-19); the prevalence claim was wrong
 
-~Half of all bar charts viewed are stacked (seen 14 of 30 viewed; class total 80).
-Examples: `train_data/mf_filings/label_pool/images/0000898531-22-000404_1.jpg`
-(horizontal stack, legend, top half cropped), `0000030146-26-000426_8.jpg` (vertical
-stack), `0001398344-22-018067_2.jpg` (multi-period stack).
+The survey estimated ~half of viewed bar charts stacked ("seen 14 of 30"). Careful
+re-reading found the three named sightings are NOT stacked (a pos/neg sector chart,
+a plain allocation layout the existing reader verifies, a plain bucket chart), and
+a full-path sweep of 70 cached mf bar charts fired the stacked path twice, one
+verified end-to-end (`0001398344-19-022147_10`, 3 columns x 2 series, agreement 1.0).
+Stacked bars are REAL but RARE in the corpus, not dominant.
+
+Engineered anyway (computer_vision/stacked_bars.py, models.StackedBars): kind
+detector, segment tracing with span-weighted baseline voting, legend pairing,
+gap-free-tiling self-check. Synthetic grid 160 variants: recall 120/120, zero
+false-stacked, band-value MAE 0.19. Benetech carries no stacked truth, so truth
+scoring is impossible there (verified: 0/19,262 bar files with segment geometry).
 
 Why it fails: `labelled_bars.py` expects one printed value per bar and checks bar
 length against it. A stacked column is several segments with no per-segment printed
@@ -90,10 +98,17 @@ Engineering direction: a cheap, global luminance probe of the plot region
 before tracing (and possibly upscale small rasters). Should be a preprocessing flag
 propagated into the line/bar/tick stages, not per-stage branching.
 
-## 4. Table pages posing as charts (routing problem)
+## 4. Table pages posing as charts — GATED (2026-11-19)
 
-Photos/scans of performance tables misfiled by the classifier into chart classes
-(4 clear sightings, a scanned page even duplicated under two names). Examples:
+The survey's 4 clear sightings were partly wrong too (the two "table" det_eval
+pages are descending-bar infographics; the true chart-class tables are e.g.
+0001635295-21-000009_2, 0001398344-19-021826_4, 0001193125-17-194529_2). Engineered
+as a model-free gate (computer_vision/table_gate.py): 0/48 charts misflagged at the
+default threshold on a 136-image hand-checked set, full-cached-corpus flag rate 2.3%,
+and ZERO flags in the supported chart classes -- wired into the pipeline
+(OcrExtractionResult.table_gate, chart reading skipped when gated) and the coverage
+scan (table_page segment) so misfiled tables no longer count as broken charts.
+Original sighting record:
 `train_data/mf_filings/det_eval/images/0000897569-25-000004_10.jpg` (labeled
 pie_chart), `_8.jpg` (labeled bar_chart), `train_data/mf_filings/label_pool/images/
 0001635295-21-000009_2.jpg` (labeled line_chart).
