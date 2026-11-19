@@ -5,6 +5,7 @@ with predefined PaddleOCR settings.
 """
 
 import re
+from pathlib import Path
 from typing import Any
 
 import cv2
@@ -45,6 +46,16 @@ _GLUE_RUN = re.compile(r"^[.\-−]+$")
 _YEAR_RUN = re.compile(r"(?:(?:19|20)\d\d){2,}")
 
 
+def _exported_model_name(model_dir: Path) -> str:
+    """The model name recorded in an exported inference model's own config."""
+
+    from paddlex.inference.models.utils.model_config import (  # type: ignore[import-untyped]
+        load_model_config,
+    )
+
+    return str(load_model_config(model_dir)["Global"]["model_name"])
+
+
 class Ocr:
     """Wrapper around PaddleOCR.
 
@@ -52,17 +63,28 @@ class Ocr:
         input_data: Data to be predicted.
     """
 
-    def __init__(self, input_data=None):
+    def __init__(self, input_data=None, *, det_model_dir: str | Path | None = None):
         """Create an OCR helper and optionally set the input path.
 
         Attributes:
             input_data (optional): Data to be predicted. Can be `MatLike`, `numpy.ndarray`,
             `str` of local path of an image file or PDf file. See PaddleOCR
             documentation for predict() for more.
+            det_model_dir (optional): Directory of an exported text detection model to
+            use instead of the stock one. The matching model name is read from the
+            exported model's own config. When None, the engine is built exactly as
+            before.
         """
         if input_data:
             self.input_data = input_data
 
+        det_settings: dict[str, Any] = {}
+        if det_model_dir is not None:
+            det_model_dir = Path(det_model_dir)
+            det_settings = {
+                "text_detection_model_name": _exported_model_name(det_model_dir),
+                "text_detection_model_dir": str(det_model_dir),
+            }
         self.ocr = PaddleOCR(
             use_doc_orientation_classify=False,
             # Disables document orientation classification model
@@ -71,6 +93,7 @@ class Ocr:
             # Disables text line orientation classification model
             lang="en",
             return_word_box=True,  # Word boxes for splitting merged numeric rows
+            **det_settings,
         )
 
     def read_image(self, input_data) -> None:
@@ -258,13 +281,11 @@ def _is_tall(box) -> bool:
     return bottom - top >= _TALL_ASPECT * (right - left)
 
 
-def _rotated_tokens(
-    ocr, image: np.ndarray, angle: float
-) -> list[tuple[str, float, list[float], np.ndarray, float]]:
-    """Read text at an angle by OCRing the image rotated until that text is level.
+def _rotate_image(image: np.ndarray, angle: float) -> tuple[np.ndarray, np.ndarray]:
+    """Rotate ``image`` by ``angle`` (cv2 degrees) on a canvas that fits the result.
 
-    Returns (text, confidence, axis-aligned box, polygon, line height) in original image
-    coordinates for text that is level in the rotated image.
+    Returns the rotated image and the inverse affine matrix mapping rotated
+    coordinates back to the original image.
     """
     height, width = image.shape[:2]
     matrix = cv2.getRotationMatrix2D((width / 2, height / 2), angle, 1.0)
@@ -273,7 +294,18 @@ def _rotated_tokens(
     matrix[0, 2] += rotated_width / 2 - width / 2
     matrix[1, 2] += rotated_height / 2 - height / 2
     rotated = cv2.warpAffine(image, matrix, (rotated_width, rotated_height), borderValue=(255, 255, 255))
-    inverse = cv2.invertAffineTransform(matrix)
+    return rotated, cv2.invertAffineTransform(matrix)
+
+
+def _rotated_tokens(
+    ocr, image: np.ndarray, angle: float
+) -> list[tuple[str, float, list[float], np.ndarray, float]]:
+    """Read text at an angle by OCRing the image rotated until that text is level.
+
+    Returns (text, confidence, axis-aligned box, polygon, line height) in original image
+    coordinates for text that is level in the rotated image.
+    """
+    rotated, inverse = _rotate_image(image, angle)
 
     tokens = []
     for res in ocr.predict(rotated):

@@ -214,3 +214,6 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Fine-tuned detector training environment (spec section 5.1)
+tools/det_train/

@@ -384,3 +384,45 @@ def test_run_together_labels_are_shared_out_by_ink_width():
     tokens = _read_line("192019301947", ["192019301947"], [(10, 40), (70, 100), (130, 160)], [(10, 160)])
 
     assert [token.original_text for token in tokens] == ["1920", "1930", "1947"]
+
+
+@patch("sci_fi_parser.object_detection.ocr.PaddleOCR")
+def test_constructor_with_det_model_dir_passes_name_from_exported_config(mock_paddleocr, tmp_path):
+    model_dir = tmp_path / "chart_det_pilot"
+    model_dir.mkdir()
+    (model_dir / "inference.yml").write_text("Global:\n  model_name: chart_det_pilot\n", encoding="utf-8")
+
+    Ocr(det_model_dir=model_dir)
+
+    mock_paddleocr.assert_called_once_with(
+        use_doc_orientation_classify=False,
+        use_doc_unwarping=False,
+        use_textline_orientation=False,
+        lang="en",
+        return_word_box=True,
+        text_detection_model_name="chart_det_pilot",
+        text_detection_model_dir=str(model_dir),
+    )
+
+
+@patch("sci_fi_parser.object_detection.ocr.PaddleOCR")
+def test_constructor_without_det_model_dir_is_unchanged(mock_paddleocr, tmp_path):
+    Ocr()
+    kwargs = mock_paddleocr.call_args.kwargs
+    assert "text_detection_model_dir" not in kwargs
+    assert "text_detection_model_name" not in kwargs
+
+
+def test_rotate_image_round_trips_points():
+    import cv2
+
+    from sci_fi_parser.object_detection.ocr import _rotate_image
+
+    image = np.zeros((200, 300, 3), dtype=np.uint8)
+    rotated, inverse = _rotate_image(image, -45.0)
+    points = np.array([[10.0, 20.0], [250.0, 180.0], [150.0, 90.0]])
+    forward = cv2.invertAffineTransform(inverse)
+    mapped = np.hstack([points, np.ones((len(points), 1))]) @ forward.T
+    back = np.hstack([mapped, np.ones((len(mapped), 1))]) @ inverse.T
+    np.testing.assert_allclose(back[:, :2], points, atol=1e-6)
+    assert rotated.shape[0] > image.shape[0]  # canvas grows to fit the rotated image

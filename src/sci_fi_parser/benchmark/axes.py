@@ -188,16 +188,26 @@ def _load_chart(annotation_path: Path, record: dict, data: Path) -> Chart:
     )
 
 
-def load_charts(data: Path, split: Split) -> list[Chart]:
+def load_charts(data: Path, split: Split, *, exclude: set[str] | None = None) -> list[Chart]:
     charts = []
     for annotation_path in sorted((data / "annotations").glob("*.json")):
         if split != "all" and chart_split(annotation_path.stem) != split:
+            continue
+        if exclude is not None and annotation_path.stem in exclude:
             continue
         # Most of the dataset is generated; reading only the prefix would miss the fields.
         record = json.loads(annotation_path.read_text(encoding="utf-8"))
         if record["source"] == "extracted" and record["chart-type"] in CHART_TYPES:
             charts.append(_load_chart(annotation_path, record, data))
     return charts
+
+
+def load_exclude_file(path: Path) -> set[str]:
+    """Chart stems to exclude: a JSON list of stems, or an object with a ``stems`` list."""
+
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    stems = payload["stems"] if isinstance(payload, dict) else payload
+    return {str(stem) for stem in stems}
 
 
 class _CachedPaddle:
@@ -250,10 +260,10 @@ def _production_rec_model(threads: int, settings: dict) -> Any:
     return engine.paddlex_pipeline.text_rec_model
 
 
-def _init_worker(cache: Path, threads: int) -> None:
+def _init_worker(cache: Path, threads: int, det_model_dir: str | Path | None = None) -> None:
     global _engine, _rec_model, _cropper
     ocr_module.PaddleOCR = lambda **settings: _CachedPaddle(cache, threads, **settings)
-    _engine = ocr_module.Ocr()
+    _engine = ocr_module.Ocr(det_model_dir=det_model_dir)
     _rec_model = _production_rec_model(threads, dict(_engine.ocr.settings))
     _cropper = pipeline_cropper()
 
@@ -875,21 +885,31 @@ def run_benchmark(
     mode: OcrMode = "detected",
     jobs: int = 6,
     threads: int = 4,
+    det_model_dir: str | Path | None = None,
+    exclude: set[str] | None = None,
 ) -> dict[str, Any]:
     """Score axis recognition and write per-chart ``results.json`` to ``out``."""
 
-    charts = load_charts(data, split)
+    charts = load_charts(data, split, exclude=exclude)
     if not charts:
         raise ValueError(f"no extracted Benetech charts under {data}")
     cache = out / "paddle_cache"
-    with ProcessPoolExecutor(jobs, initializer=_init_worker, initargs=(cache, threads)) as pool:
+    with ProcessPoolExecutor(
+        jobs, initializer=_init_worker, initargs=(cache, threads, det_model_dir)
+    ) as pool:
         records = list(pool.map(_run_chart, charts, [mode] * len(charts), chunksize=4))
     groups: dict[str, list[dict]] = defaultdict(list)
     for record in records:
         groups[record["chart_type"]].append(record)
     summaries = {name: summarize(group) for name, group in sorted(groups.items())}
     summaries["all"] = summarize(records)
-    payload: dict[str, Any] = {"split": split, "mode": mode, "summary": summaries, "charts": records}
+    payload: dict[str, Any] = {
+        "split": split,
+        "mode": mode,
+        "det_model_dir": str(det_model_dir) if det_model_dir is not None else None,
+        "summary": summaries,
+        "charts": records,
+    }
     if mode == "oracle-det":
         payload["rec_sanity"] = rec_sanity(records)
     out.mkdir(parents=True, exist_ok=True)
@@ -1015,9 +1035,28 @@ def main() -> None:
     parser.add_argument("--ocr-mode", choices=("detected", "oracle", "oracle-det"), default="detected")
     parser.add_argument("--jobs", type=int, default=6, help="worker processes")
     parser.add_argument("--threads", type=int, default=4, help="Paddle CPU threads per worker")
+    parser.add_argument(
+        "--det-model-dir",
+        type=Path,
+        default=None,
+        help="exported text detection model to use instead of the stock one",
+    )
+    parser.add_argument(
+        "--exclude",
+        type=Path,
+        default=None,
+        help="JSON file of chart stems to leave out (selection set S-B)",
+    )
     args = parser.parse_args()
     payload = run_benchmark(
-        args.data, args.out, split=args.split, mode=args.ocr_mode, jobs=args.jobs, threads=args.threads
+        args.data,
+        args.out,
+        split=args.split,
+        mode=args.ocr_mode,
+        jobs=args.jobs,
+        threads=args.threads,
+        det_model_dir=args.det_model_dir,
+        exclude=load_exclude_file(args.exclude) if args.exclude is not None else None,
     )
     print(format_table(payload["summary"]))
 

@@ -208,3 +208,56 @@ def test_render_rotated_crops_writes_pngs_and_report(tmp_path: Path, monkeypatch
     saved = json.loads((out / "report.json").read_text(encoding="utf-8"))
     assert saved["count"] == 2
     assert all(entry["crop_shape"][1] >= entry["crop_shape"][0] for entry in saved["entries"])
+
+
+def test_cached_paddle_cache_misses_when_settings_change(tmp_path: Path, monkeypatch):
+    image = np.zeros((8, 8, 3), dtype=np.uint8)
+
+    class FakeEngine:
+        def __init__(self, **settings):
+            self.settings = settings
+
+        def predict(self, img):
+            return [{"rec_texts": ["x"], "rec_scores": [1.0], "rec_boxes": [[0, 0, 1, 1]]}]
+
+    monkeypatch.setattr(axes, "_REAL_PADDLE", FakeEngine)
+    first = axes._CachedPaddle(tmp_path / "c", 1, lang="en")
+    second = axes._CachedPaddle(tmp_path / "c", 1, lang="en", text_detection_model_dir="/m")
+    first.predict(image)
+    second.predict(image)
+    first_again = axes._CachedPaddle(tmp_path / "c", 1, lang="en")
+    first_again.predict(image)  # cache hit: no engine is built
+    assert first_again.engine is None
+    cached = list((tmp_path / "c").rglob("*.pkl"))
+    assert len(cached) == 2  # the new model produced a cache miss, not a hit
+
+
+def _annotation(stem: str) -> dict:
+    polygon = {"x0": 0, "y0": 0, "x1": 10, "y1": 0, "x2": 10, "y2": 10, "x3": 0, "y3": 10}
+    return {
+        "source": "extracted",
+        "chart-type": "line",
+        "text": [{"id": 0, "text": "A", "role": "tick_label", "polygon": polygon}],
+        "axes": {
+            "x-axis": {"ticks": [{"id": 0, "tick_pt": {"x": 5, "y": 90}}]},
+            "y-axis": {"ticks": [{"id": 0, "tick_pt": {"x": 0, "y": 90}}]},
+        },
+    }
+
+
+def test_load_charts_exclude(tmp_path: Path):
+    annotations = tmp_path / "annotations"
+    annotations.mkdir()
+    for stem in ("aaa", "bbb"):
+        (annotations / f"{stem}.json").write_text(json.dumps(_annotation(stem)), encoding="utf-8")
+    assert len(axes.load_charts(tmp_path, "all")) == 2
+    assert [c.stem for c in axes.load_charts(tmp_path, "all", exclude={"aaa"})] == ["bbb"]
+
+
+def test_load_exclude_file_accepts_list_and_object(tmp_path: Path):
+    plain = tmp_path / "plain.json"
+    plain.write_text(json.dumps(["aaa", "bbb"]), encoding="utf-8")
+    obj = tmp_path / "obj.json"
+    obj.write_text(json.dumps({"stems": ["ccc"]}), encoding="utf-8")
+    assert axes.load_exclude_file(plain) == {"aaa", "bbb"}
+    assert axes.load_exclude_file(obj) == {"ccc"}

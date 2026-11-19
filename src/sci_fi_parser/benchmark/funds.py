@@ -71,6 +71,13 @@ SHADE_KEPT = 25.0  # grey levels a series' shade may move between its halves
 SHADE_MIN_COLUMNS = 40
 
 _engine: ocr_module.Ocr | None = None
+_det_model_dir: Path | None = None
+
+
+def _init_worker(det_model_dir: Path | None) -> None:
+    global _engine, _det_model_dir
+    _det_model_dir = det_model_dir
+    _engine = ocr_module.Ocr(det_model_dir=det_model_dir)
 
 
 def load_image(path: Path) -> np.ndarray:
@@ -85,13 +92,21 @@ def load_image(path: Path) -> np.ndarray:
     return image
 
 
+def _ocr_cache_dir(data: Path) -> Path:
+    """``ocr/`` for the stock detector, ``ocr_<model_id>/`` for a custom one (never shared)."""
+
+    if _det_model_dir is None:
+        return data / "ocr"
+    return data / f"ocr_{_det_model_dir.name}"
+
+
 def _ocr(data: Path, name: str, image: np.ndarray) -> OcrOutput:
     global _engine
-    cached = data / "ocr" / f"{name}.json"
+    cached = _ocr_cache_dir(data) / f"{name}.json"
     if cached.exists():
         return OcrOutput.model_validate_json(cached.read_text(encoding="utf-8"))
     if _engine is None:
-        _engine = ocr_module.Ocr()
+        _engine = ocr_module.Ocr(det_model_dir=_det_model_dir)
     _engine.read_image(image)
     output = _engine.run_ocr()
     cached.parent.mkdir(exist_ok=True)
@@ -244,7 +259,7 @@ def format_summary(title: str, summary: dict) -> str:
     return "\n".join(lines)
 
 
-def run_benchmark(data: Path, out: Path, jobs: int) -> dict[str, Any]:
+def run_benchmark(data: Path, out: Path, jobs: int, det_model_dir: Path | None = None) -> dict[str, Any]:
     records = [json.loads(line) for line in (data / "meta.jsonl").read_text(encoding="utf-8").splitlines()]
     labels = {record["name"]: record["label"] for record in records}
     # the text the filing has just before and after the image, where the sample kept it
@@ -261,11 +276,12 @@ def run_benchmark(data: Path, out: Path, jobs: int) -> dict[str, Any]:
     ]
     pies = [(data, name, around[name]) for name, label in labels.items() if label == "pie_chart"]
     bars = [(data, name) for name, label in labels.items() if label == "bar_chart"]
-    with ProcessPoolExecutor(jobs) as pool:
+    with ProcessPoolExecutor(jobs, initializer=_init_worker, initargs=(det_model_dir,)) as pool:
         line_rows = list(pool.map(_run_line, lines))
         pie_rows = list(pool.map(_run_pie, pies))
         bar_rows = list(pool.map(_run_bars, bars))
     results = {
+        "det_model_dir": str(det_model_dir) if det_model_dir is not None else None,
         "lines": summarize_lines(line_rows),
         "lines_not_hard": summarize_lines([row for row in line_rows if not row["hard"]]),
         "pies": summarize_pies(pie_rows),
@@ -279,7 +295,8 @@ def run_benchmark(data: Path, out: Path, jobs: int) -> dict[str, Any]:
         "bar_charts": bar_rows,
     }
     out.mkdir(parents=True, exist_ok=True)
-    (out / f"results_{data.name}.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
+    suffix = f"_{det_model_dir.name}" if det_model_dir is not None else ""
+    (out / f"results_{data.name}{suffix}.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
     return results
 
 
@@ -288,8 +305,16 @@ def main() -> None:
     parser.add_argument("--data", type=Path, default=Path("train_data/mf_filings/dev"))
     parser.add_argument("--out", type=Path, default=Path("reports/funds"))
     parser.add_argument("--jobs", type=int, default=4)
+    parser.add_argument(
+        "--det-model-dir",
+        type=Path,
+        default=None,
+        help="exported text detection model to use instead of the stock one",
+    )
     arguments = parser.parse_args()
-    results = run_benchmark(arguments.data, arguments.out, arguments.jobs)
+    results = run_benchmark(
+        arguments.data, arguments.out, arguments.jobs, det_model_dir=arguments.det_model_dir
+    )
     print(format_summary("line charts", results["lines"]))
     print(format_summary("line charts, not marked hard", results["lines_not_hard"]))
     print(format_summary("pie charts", results["pies"]))
