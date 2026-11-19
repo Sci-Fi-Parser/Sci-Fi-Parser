@@ -29,6 +29,11 @@ What "breaks" means
       labelled bars came out but disagreed with their lengths; ``not_read`` when
       no labelled bars came out.
 
+    A chart-classed image the table gate recognizes (threshold 0.45; zero chart
+    misflags on the hand-checked scoring set) counts as ``table_page`` instead: a
+    performance table misfiled into the chart class, routed away from chart reading
+    by the production pipeline too -- not a broken chart.
+
     A supported-class image with no ``ocr/<name>.json`` cache is counted ``no_ocr``
     and NOT run: this scan only reads caches and never OCRs or writes anything
     inside ``train_data/``.  An image that cannot be decoded at all is ``error``.
@@ -51,12 +56,15 @@ from PIL import Image
 
 from sci_fi_parser.benchmark.funds import load_image
 from sci_fi_parser.object_detection.axis_analysis import analyze_ocr_cv
+from sci_fi_parser.object_detection.computer_vision.table_gate import detect_table_page
 from sci_fi_parser.object_detection.detection_pipeline import series_verified
 from sci_fi_parser.object_detection.models import OcrOutput
 
 SUPPORTED_CLASSES = ("line_chart", "pie_chart", "bar_chart")
 MIN_SIDE = 150  # the ocr_all.py cut: a chart smaller than this is not worth reading
-_SEGMENTS = ("ok", "readable_but_unverified", "not_read", "no_ocr", "error")
+# A chart-classed image the table gate routed away from chart reading: a table
+# misfiled into a chart class, not a broken chart.
+_SEGMENTS = ("ok", "readable_but_unverified", "not_read", "table_page", "no_ocr", "error")
 
 
 def read_classes(sample: Path) -> list[dict[str, Any]]:
@@ -161,6 +169,14 @@ def read_chart(sample: Path, name: str, label: str, hints: Sequence[str] = ()) -
     try:
         image = load_image(sample / "images" / name)
         ocr = OcrOutput.model_validate_json(cached.read_text(encoding="utf-8"))
+        gate = detect_table_page(image, tokens=ocr.tokens)
+        if gate.is_table:
+            return {
+                "name": name,
+                "label": label,
+                "outcome": "table_page",
+                "detail": {"confidence": round(gate.confidence, 3), "reasons": gate.reasons},
+            }
         if label == "pie_chart":
             outcome, detail = _pie_outcome(analyze_ocr_cv(image, ocr, "pie_chart", hints=hints).pie)
         elif label == "bar_chart":

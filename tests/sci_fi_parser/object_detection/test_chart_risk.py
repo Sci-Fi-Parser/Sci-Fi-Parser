@@ -291,7 +291,7 @@ def test_extract_ocr_data_copies_the_stage_chart_risk(monkeypatch, tmp_path):
         def run_ocr(self):
             return ocr_output
 
-    monkeypatch.setattr(detection_pipeline.cv2, "imread", lambda path: np.zeros((100, 100, 3)))
+    monkeypatch.setattr(detection_pipeline.cv2, "imread", lambda path: np.zeros((100, 100, 3), dtype=np.uint8))
     monkeypatch.setattr(detection_pipeline, "detect_bars", lambda image: [])
     monkeypatch.setattr(
         detection_pipeline, "analyze_ocr_cv", lambda *args, **kwargs: stage.model_copy(deep=True)

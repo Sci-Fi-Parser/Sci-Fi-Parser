@@ -19,6 +19,7 @@ import cv2
 from sci_fi_parser.object_detection.axis_analysis import analyze_ocr_cv
 from sci_fi_parser.object_detection.computer_vision.bars import detect_bars
 from sci_fi_parser.object_detection.computer_vision.risk import series_doubts, series_view
+from sci_fi_parser.object_detection.computer_vision.table_gate import TableGateDecision, detect_table_page
 from sci_fi_parser.object_detection.models import (
     ChartRisk,
     ChartType,
@@ -62,6 +63,11 @@ class OcrExtractionResult:
     # Whole-chart doubt, copied from the stage (which scored it) for callers that read
     # only this container; None before a chart risk model has been trained.
     chart_risk: ChartRisk | None = None
+    # Table-page gate decision (chart-classed images only): when it says is_table,
+    # the row was routed away from chart reading (stage_result is None) because the
+    # image is most likely a table misfiled into a chart class. Always present for
+    # supported chart classes; None for anything else.
+    table_gate: TableGateDecision | None = None
 
     def to_dict(self) -> dict:
         """Return a JSON-safe stage payload for ImageSet storage."""
@@ -70,6 +76,7 @@ class OcrExtractionResult:
         payload["ocr_result"] = self.ocr_result.model_dump(mode="json")
         payload["stage_result"] = self.stage_result.model_dump(mode="json") if self.stage_result else None
         payload["chart_risk"] = self.chart_risk.model_dump(mode="json") if self.chart_risk else None
+        payload["table_gate"] = self.table_gate.to_dict() if self.table_gate else None
         payload["cv_result"] = cv_result(self.stage_result) if self.stage_result else None
         return payload
 
@@ -97,10 +104,31 @@ def extract_ocr_data(
         if image_array is None:
             raise ValueError(f"could not read image: {image_path}")
 
-        element_candidates = detect_bars(image_array) if chart_type == "bar_chart" else []
-
         ocr.read_image(image_array)
         ocr_result = ocr.run_ocr()
+
+        # Chart-classed images pass the table gate first: performance tables misfiled
+        # into a chart class are routed away from chart reading (their OCR tokens are
+        # exactly what a future table reader needs), instead of failing as charts.
+        table_gate = None
+        if chart_type in SUPPORTED_CHARTS:
+            table_gate = detect_table_page(image_array, tokens=ocr_result.tokens)
+        if table_gate is not None and table_gate.is_table:
+            results.append(
+                OcrExtractionResult(
+                    image_name=image_path.name,
+                    chart_type=chart_type,
+                    element_candidates=[],
+                    ocr_result=ocr_result,
+                    element_ocr_matches=[],
+                    stage_result=None,
+                    chart_risk=None,
+                    table_gate=table_gate,
+                )
+            )
+            continue
+
+        element_candidates = detect_bars(image_array) if chart_type == "bar_chart" else []
 
         element_ocr_matches = match_bars_and_ocr(element_candidates, ocr_result)
         stage_result = analyze_ocr_cv(
@@ -116,6 +144,7 @@ def extract_ocr_data(
                 element_ocr_matches=element_ocr_matches,
                 stage_result=stage_result,
                 chart_risk=stage_result.chart_risk,
+                table_gate=table_gate,
             )
         )
 

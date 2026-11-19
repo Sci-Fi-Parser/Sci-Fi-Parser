@@ -160,10 +160,13 @@ def test_scan_sample_segments_pass_pie_hints_and_never_write(tmp_path: Path, mon
     report = coverage.scan_sample(sample, jobs=1)
     assert seen == [("line_chart", ()), ("pie_chart", ("allocations", "next")), ("bar_chart", ())]
     expected_segments = {
-        "ok": 0, "readable_but_unverified": 1, "not_read": 0, "no_ocr": 0, "error": 0,
-        "charts": 1, "has_ocr": 1,
+        "ok": 0, "readable_but_unverified": 1, "not_read": 0, "table_page": 0,
+        "no_ocr": 0, "error": 0, "charts": 1, "has_ocr": 1,
     }
     supported = report["supported"]
+    # the table gate ran over every cached chart without flagging any of it
+    for chart in supported.values():
+        assert "table_page" in chart["segments"]
     line = dict(expected_segments, charts=2, no_ocr=1, has_ocr=1)
     assert supported["line_chart"]["segments"] == line
     assert supported["pie_chart"]["segments"] == expected_segments
@@ -208,3 +211,19 @@ def test_run_scan_keys_reports_by_sample_name(tmp_path: Path, monkeypatch):
     assert set(report["samples"]) == {"one", "two"}
     assert report["samples"]["one"]["images"] == 1
     assert report["samples"]["two"]["supported"]["bar_chart"]["segments"]["charts"] == 0
+def test_read_chart_counts_table_gate_routed_pages_as_table_page(tmp_path: Path, monkeypatch):
+    sample = make_sample(tmp_path, [{"name": "t1.jpg", "label": "line_chart"}], ocr_for={"t1.jpg"})
+
+    class FakeDecision:
+        is_table = True
+        confidence = 0.87
+        reasons = ["rules", "row_grid"]
+
+    def fake_gate(image, tokens=None, threshold=0.45):
+        assert tokens is not None, "the gate sees the cached OCR tokens"
+        return FakeDecision()
+
+    monkeypatch.setattr(coverage, "detect_table_page", fake_gate)
+    row = coverage.read_chart(sample, "t1.jpg", "line_chart")
+    assert row["outcome"] == "table_page"
+    assert row["detail"] == {"confidence": 0.87, "reasons": ["rules", "row_grid"]}

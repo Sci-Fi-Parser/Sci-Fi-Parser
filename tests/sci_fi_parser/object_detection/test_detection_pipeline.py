@@ -436,3 +436,110 @@ def test_long_hints_are_cut_for_the_model():
     stage.hints = ["a" * 1000, "b" * 1000, "c" * 1000]
     evidence = json.loads(detection_pipeline.format_ocr_output(_result_for(stage)))
     assert [len(hint) for hint in evidence["text_around_chart"]] == [1000, 500]
+
+
+def test_extract_ocr_data_routes_table_pages_away_from_chart_reading(monkeypatch, tmp_path):
+    image_path = tmp_path / "table.png"
+    image_array = np.zeros((100, 100, 3), dtype=np.uint8)
+    ocr_output = normalize_ocr_output([], [], [])
+
+    class FakeOcr:
+        def read_image(self, input_image):
+            pass
+
+        def run_ocr(self):
+            return ocr_output
+
+    class FakeDecision:
+        is_table = True
+        confidence = 0.9
+        reasons = ["rules", "row_grid"]
+
+        def to_dict(self):
+            return {"is_table": True, "confidence": 0.9, "reasons": ["rules", "row_grid"], "signals": {}}
+
+    monkeypatch.setattr(detection_pipeline.cv2, "imread", lambda path: image_array)
+    monkeypatch.setattr(
+        detection_pipeline, "detect_table_page", lambda image, tokens=None, threshold=0.45: FakeDecision()
+    )
+    monkeypatch.setattr(
+        detection_pipeline,
+        "analyze_ocr_cv",
+        lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError("stage ran for a gated table")),
+    )
+
+    result = detection_pipeline.extract_ocr_data([("t-1", image_path, "line_chart")], FakeOcr())[0]
+
+    assert result.stage_result is None
+    assert result.chart_risk is None
+    assert result.element_candidates == []
+    assert result.element_ocr_matches == []
+    assert result.table_gate is not None and result.table_gate.is_table
+    payload = result.to_dict()
+    assert payload["table_gate"]["is_table"] is True
+    assert "signals" in payload["table_gate"]
+    assert detection_pipeline.format_ocr_output(result) == ""
+
+
+def test_extract_ocr_data_keeps_chart_reading_when_the_gate_does_not_fire(monkeypatch, tmp_path):
+    image_path = tmp_path / "chart.png"
+    image_array = np.zeros((100, 100, 3), dtype=np.uint8)
+    ocr_output = normalize_ocr_output([], [], [])
+
+    class FakeOcr:
+        def read_image(self, input_image):
+            pass
+
+        def run_ocr(self):
+            return ocr_output
+
+    class FakeDecision:
+        is_table = False
+        confidence = 0.1
+        reasons = []
+
+        def to_dict(self):
+            return {"is_table": False, "confidence": 0.1, "reasons": [], "signals": {}}
+
+    monkeypatch.setattr(detection_pipeline.cv2, "imread", lambda path: image_array)
+    monkeypatch.setattr(
+        detection_pipeline, "detect_table_page", lambda image, tokens=None, threshold=0.45: FakeDecision()
+    )
+
+    result = detection_pipeline.extract_ocr_data([("c-1", image_path, "line_chart")], FakeOcr())[0]
+
+    assert result.stage_result is not None
+    assert result.table_gate is not None and not result.table_gate.is_table
+    assert result.to_dict()["table_gate"]["is_table"] is False
+
+
+def test_gated_table_row_flows_through_start_ocr_with_empty_format(monkeypatch, tmp_path):
+    image_set = ImageSet()
+    image_path = tmp_path / "table.png"
+    image_array = np.full((100, 100, 3), 255, dtype=np.uint8)
+    monkeypatch.setattr(detection_pipeline.cv2, "imread", lambda path: image_array)
+    image_set.add("table", _empty_image_record(image_path, "line_chart"))
+    ocr_output = normalize_ocr_output([], [], [])
+
+    class FakeOcr:
+        def read_image(self, input_image):
+            pass
+
+        def run_ocr(self):
+            return ocr_output
+
+    class FakeDecision:
+        is_table = True
+        confidence = 0.9
+        reasons = []
+
+        def to_dict(self):
+            return {"is_table": True, "confidence": 0.9, "reasons": [], "signals": {}}
+
+    monkeypatch.setattr(
+        detection_pipeline, "detect_table_page", lambda image, tokens=None, threshold=0.45: FakeDecision()
+    )
+    detection_pipeline.start_ocr(image_set, FakeOcr())
+    assert image_set.get_ocrcv_result("table") == ""
+    raw = image_set.get_ocrcv_raw("table")
+    assert raw["table_gate"]["is_table"] is True
