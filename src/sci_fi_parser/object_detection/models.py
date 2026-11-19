@@ -369,7 +369,7 @@ class OcrCvStageResult(StageModel):
     # None for pie charts and before a chart risk model has been trained.
     chart_risk: ChartRisk | None = None
     value_axis: ValueAxis = "y"
-    # The plot's bounding box; line charts only, after the axis roles are known.
+    # The plot's bounding box; line and bar charts, after the axis roles are known.
     plot_region: PlotRegion | None = None
     # The traced series inside the plot area; line charts only.
     series_trace: LineTrace | None = None

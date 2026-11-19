@@ -451,10 +451,14 @@ def _box_iou(first: tuple[float, float, float, float], second: tuple[float, floa
     return intersection / union if union else 0.0
 
 
-def _plot_scores(chart: Chart, result) -> dict[str, Any]:
-    """Score the predicted plot box against the annotated one (line charts only)."""
+# Chart types whose predicted plot box is scored against the annotated plot-bb.
+_PLOT_TYPES = ("line", "vertical_bar", "horizontal_bar")
 
-    if chart.plot_box is None or chart.chart_type != "line":
+
+def _plot_scores(chart: Chart, result) -> dict[str, Any]:
+    """Score the predicted plot box against the annotated one (line and bar charts)."""
+
+    if chart.plot_box is None or chart.chart_type not in _PLOT_TYPES:
         return {}
     region = result.plot_region
     if region is None:
@@ -769,7 +773,7 @@ def summarize(records: list[dict]) -> dict[str, float | int | None]:
     true_logs = sum(truth == "log" for truth, _ in scales)
     found_logs = sum(predicted == "log" for _, predicted in scales)
     correct_logs = sum(truth == predicted == "log" for truth, predicted in scales)
-    # Plot-region scoring: only line charts get a predicted plot box today.
+    # Plot-region scoring: line and bar charts get a predicted plot box.
     plot_ious = [record["plot_iou"] for record in records if "plot_iou" in record]
     # Line-series scoring: trace recall, traced height, and mapped values.
     line_records = [record for record in records if "line_found" in record]
@@ -1015,12 +1019,8 @@ def render_rotated_crops(
         )
     report = {
         "count": len(entries),
-        "exact_share": (
-            sum(entry["exact"] for entry in entries) / len(entries) if entries else None
-        ),
-        "tolerant_share": (
-            sum(entry["tolerant"] for entry in entries) / len(entries) if entries else None
-        ),
+        "exact_share": (sum(entry["exact"] for entry in entries) / len(entries) if entries else None),
+        "tolerant_share": (sum(entry["tolerant"] for entry in entries) / len(entries) if entries else None),
         "entries": entries,
     }
     (out / "report.json").write_text(json.dumps(report, indent=2, default=float), encoding="utf-8")

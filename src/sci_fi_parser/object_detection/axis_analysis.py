@@ -7,6 +7,7 @@ from collections.abc import Sequence
 
 import numpy as np
 
+from .computer_vision.bar_plot_region import bars_from_rotated_frame, detect_plot_region_for_bars
 from .computer_vision.bars import detect_bars
 from .computer_vision.calibration import calibrate_label_axis, calibrate_y_axis
 from .computer_vision.chart_series import read_chart_series
@@ -35,6 +36,7 @@ from .models import (
     OcrBox,
     OcrCvStageResult,
     OcrOutput,
+    PlotRegion,
     RoleInferenceResult,
     ValueAxis,
     YCalibrationResult,
@@ -199,7 +201,8 @@ def analyze_ocr_cv(
     model. A pie chart has no axes: its entries are read and nothing else. Bar charts are also
     analysed rotated by a quarter turn, so a horizontal value
     axis can be found; the better-supported orientation is kept and reported in
-    ``value_axis``. Line charts are always analysed upright.
+    ``value_axis``. Line charts are always analysed upright. Both bar and line charts
+    end with a predicted plot region, each from its own detector.
     """
 
     height, width = image.shape[:2]
@@ -233,7 +236,8 @@ def analyze_ocr_cv(
         orientation_started = time.perf_counter()
         rotated_image = _rotate_image(image)
         rotated_ocr = _rotate_ocr(ocr, width, height)
-        rotated_roles = infer_axis_roles(rotated_ocr, (height, width), detect_bars(rotated_image))
+        rotated_bars = detect_bars(rotated_image)
+        rotated_roles = infer_axis_roles(rotated_ocr, (height, width), rotated_bars)
         rotated_calibration = align_to_tick_marks(
             rotated_image, rotated_ocr, calibrate_y_axis(rotated_ocr, rotated_roles, width)
         )
@@ -256,15 +260,29 @@ def analyze_ocr_cv(
 
     if value_axis == "y":
         ocr, roles, calibration = infer_missing_ticks(image, ocr, roles, calibration)
-    plot_region = None
+    plot_region: PlotRegion | None = None
     series_trace = None
     line_series = None
     all_series: list[LineSeries] = []
+    if chart_type == "bar_chart":
+        plot_started = time.perf_counter()
+        region_bars = (
+            list(initial_elements)
+            if value_axis == "y"
+            else bars_from_rotated_frame(rotated_bars, height, width)
+        )
+        plot_region = detect_plot_region_for_bars(
+            image,
+            ocr,
+            region_bars,
+            "horizontal" if value_axis == "x" else "vertical",
+        )
+        timings["plot_region"] = (time.perf_counter() - plot_started) * 1000.0
     if chart_type == "line_chart":
         plot_started = time.perf_counter()
         plot_region = detect_plot_region(image, ocr, roles)
         series_trace = trace_line_series(image, plot_region, ocr) if plot_region is not None else None
-        if series_trace is not None:
+        if series_trace is not None and plot_region is not None:
             line_series = read_line_series(
                 image, ocr, roles, calibration, label_calibration, plot_region, series_trace
             )
