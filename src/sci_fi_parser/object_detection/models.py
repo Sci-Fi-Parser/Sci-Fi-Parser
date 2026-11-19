@@ -343,6 +343,67 @@ class LabelledBars(StageModel):
     verified: bool = False
 
 
+class StackedSeries(StageModel):
+    """One stacked band's series identity: its drawing colour and legend name."""
+
+    index: int  # order from the plot baseline (0 is the band nearest it)
+    colour: tuple[int, int, int]  # BGR, as drawn
+    name: str | None = None  # the legend entry matched by colour, when one is read
+
+
+class StackedBand(StageModel):
+    """One colour band of one stacked column, traced from the plot baseline."""
+
+    series_index: int  # position in the chart's series order
+    colour: tuple[int, int, int]  # BGR, of the band's ink
+    # The band's extent along the value direction, in the image frame: for a
+    # vertical chart ``top``/``bottom`` are pixels y; for a horizontal one they
+    # hold pixel x with ``top <= bottom``. ``length`` is the band's own extent.
+    top: float
+    bottom: float
+    length: float
+    value: float | None = None  # of the band alone, from the calibrated axis
+    cumulative: float | None = None  # everything below the band's far edge, from 0 at the baseline
+    share: float | None = None  # the band's value as a share of its column's total
+
+
+class StackedColumn(StageModel):
+    """One category's column: its label, its bands, and the check on them."""
+
+    label: str = ""
+    bands: list[StackedBand] = Field(default_factory=list)
+    # The column's extent along the value direction, in the same terms as a band's.
+    top: float = 0.0
+    bottom: float = 0.0
+    total: float | None = None  # measured, from the axis
+    printed_total: float | None = None  # the value the chart prints beside the column, if any
+    tiled: bool = False  # the bands tile the column gap-free, in the legend's order
+
+
+class StackedBars(StageModel):
+    """A bar chart's columns as stacked colour bands, read only when they stack.
+
+    ``kind`` is the geometric verdict on how the columns are drawn: ``stacked``
+    (one column per category, several contiguous colour bands each, the same
+    colours in the same order across columns), ``plain`` (single-colour bars)
+    or ``grouped`` (side-by-side colours per category). Only ``stacked`` is
+    read here; the other kinds fall through to the bar readers that own them.
+    ``agreement`` is the share of columns with a printed total whose measured
+    total matches it; ``verified`` requires gap-free tiling in the legend's
+    order and, when totals are printed, agreement of nearly all of them.
+    """
+
+    kind: Literal["stacked", "plain", "grouped", "unknown"] = "unknown"
+    vertical: bool = True  # columns grow up the image's y axis; False when along x
+    confidence: float = Field(default=0.0, ge=0.0, le=1.0)
+    series: list[StackedSeries] = Field(default_factory=list)  # baseline order; the legend order
+    columns: list[StackedColumn] = Field(default_factory=list)
+    # How values were measured: the axis's fitted scale, or the printed totals.
+    axis_source: Literal["calibrated", "printed", "none"] = "none"
+    agreement: float = 0.0
+    verified: bool = False
+
+
 class ElementEvidence(StageModel):
     """Serializable geometry that can help anchor chart structure."""
 
@@ -382,6 +443,9 @@ class OcrCvStageResult(StageModel):
     pie: PieChart | None = None
     # The rows of a bar chart that prints a percentage beside every bar, when it is one.
     labelled_bars: LabelledBars | None = None
+    # The colour bands of a bar chart whose columns stack several series, when
+    # they stack; attached only when the kind detector says ``stacked``.
+    stacked_bars: StackedBars | None = None
     # Text found around the chart in its document, as the caller passed it in.
     hints: list[str] = Field(default_factory=list)
     stage_runtime_ms: dict[str, float] = Field(default_factory=dict)

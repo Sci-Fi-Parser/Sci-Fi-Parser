@@ -25,6 +25,7 @@ from .computer_vision.risk import (
 )
 from .computer_vision.roles import infer_axis_roles
 from .computer_vision.series_points import read_line_series
+from .computer_vision.stacked_bars import read_stacked_bars
 from .computer_vision.ticks import align_to_tick_marks, infer_missing_ticks
 from .models import (
     AxisCandidate,
@@ -314,6 +315,24 @@ def analyze_ocr_cv(
     )
     if chart_type == "bar_chart":
         stage.labelled_bars = read_labelled_bars(image, ocr)
+    if chart_type == "bar_chart" and plot_region is not None:
+        stacked_started = time.perf_counter()
+        stacked = read_stacked_bars(
+            image,
+            ocr,
+            roles,
+            plot_region,
+            "horizontal" if value_axis == "x" else "vertical",
+            calibration,
+        )
+        stage.stage_runtime_ms["stacked_bars"] = (time.perf_counter() - stacked_started) * 1000.0
+        if stacked.kind == "stacked":
+            stage.stacked_bars = stacked
+            if stacked.verified:
+                # the columns were traced, tiled and named; the VLM need not cover them
+                stage.unsupported_scope = [
+                    scope for scope in stage.unsupported_scope if scope != "stacked bars"
+                ]
     if series_trace is not None:
         # the series was traced, so the VLM no longer needs to cover it alone
         stage.unsupported_scope = [
