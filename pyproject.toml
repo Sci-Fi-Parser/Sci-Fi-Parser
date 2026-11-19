@@ -112,6 +112,10 @@ explicit = true
 torch = { index = "pytorch-cpu" }
 torchvision = { index = "pytorch-cpu" }
 
+[tool.pytest.ini_options]
+# tools/det_train/ holds the cloned PaddleOCR training repo (git-ignored); never collect it.
+testpaths = ["tests"]
+
 [tool.coverage.run]
 omit = [
     "config.py",
