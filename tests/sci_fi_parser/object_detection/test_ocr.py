@@ -453,6 +453,8 @@ def test_rotated_pass_tokens_carry_their_polygon(mock_paddleocr_cls):
     by_text = {token.original_text: token for token in tokens}
     rotated = by_text["1999"]
     assert rotated.polygon is not None
-    np.testing.assert_allclose(np.array(rotated.polygon), polygon, atol=1e-4)
+    # the polygon is stored mapped back to original image coordinates: x = y', y = H - x'
+    expected = np.array([[y, 1300 - x] for x, y in polygon])
+    np.testing.assert_allclose(np.array(rotated.polygon), expected, atol=1e-4)
     assert rotated.text_height is not None
     assert all(token.polygon is None for text, token in by_text.items() if text != "1999")
