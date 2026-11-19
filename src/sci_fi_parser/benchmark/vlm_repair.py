@@ -7,10 +7,14 @@ missed, or points missing from an existing series. Whatever the model replies
 is merged under rules that make corruption impossible: every CV point and
 series is deep-copied unchanged, a reply series whose name collides with an
 existing series becomes point-additions to that series (never a duplicate), and
-a proposed point survives only when no existing point in that series is closer
-than ``X_DUPLICATE_FRACTION`` of the x-range, its x is inside the chart's x
-range and its y inside the calibrated value range (each check applied only when
-that range is known). Kept/dropped proposal counts are recorded per chart.
+a proposed point survives only when (i) no existing point in that series is
+closer than ``X_DUPLICATE_FRACTION`` of the x-range, (ii) on a known categorical
+axis its x names a known category label (exact, or near-fuzzy at the
+``axes.label_matches`` tolerance), (iii) its numeric x is inside the chart's x
+range and its y inside the calibrated visible value range (each applied only
+when that range is known), and (iv) its y is consistent with the signs and
+magnitudes the CV measured in that series (the off-by-``MAGNITUDE_FOLD`` guard).
+Kept/dropped proposal counts are recorded per chart and per guard.
 
 The repairer interface is deliberately injectable: :class:`VlmRepairer` talks
 to any OpenAI-compatible endpoint through the repo's ``vlm`` client (nothing
@@ -57,6 +61,13 @@ X_DUPLICATE_FRACTION = 0.01
 # In-range checks are inclusive with this much margin on each side (a share of the
 # range's span), so a real value just past an end tick is not dropped by rounding.
 RANGE_MARGIN_FRACTION = 0.01
+# On a known categorical axis a proposed x must equal an existing category label
+# (normalized); a label is accepted as near-fuzzy when it is within one edit per six
+# characters of a known one, the tolerance ``axes.label_matches`` applies to misreads.
+LABEL_FUZZY_EDITS_PER_CHAR = 6
+# A proposed y whose magnitude is this many times the measured series' own extent is an
+# off-by-magnitude error (e.g. the 200K/2,000,000 slip), not a plausible addition.
+MAGNITUDE_FOLD = 10.0
 
 # Subset of the per-chart bench-axes record carried into the repair results, for
 # comparing the value-space baseline against the official pixel-corrected one.
@@ -81,8 +92,13 @@ ADDITIONS_PROMPT = (
     "- An added series whose name already exists in the reading only adds its points\n"
     "  to that series; it never creates a second series under any variant of the name.\n"
     "- A point identical or nearly identical in x to an existing point of the same\n"
-    "  series, or outside the chart's axis ranges, is discarded, so do not re-emit\n"
-    "  existing points; propose only what is missing.\n"
+    "  series is discarded, so do not re-emit existing points.\n"
+    "- On a category axis, use only category labels that are actually printed on the\n"
+    "  axis; a category the chart does not print is discarded.\n"
+    "- Read every y from the value-axis scale in the units of the existing points of\n"
+    "  its series (same sign, same order of magnitude); a value that has plainly\n"
+    "  slipped a decimal or a K/M suffix, or that lies outside the axis ranges, is\n"
+    "  discarded.\n"
     "- Read x labels exactly as printed on the axis, and every y from the value-axis\n"
     "  scale (plain numbers: '200K' = 200000). Do not invent points that are not on\n"
     "  the chart.\n"
@@ -253,6 +269,10 @@ class MergeStats:
     points_dropped_duplicate: int = 0
     points_dropped_x_range: int = 0
     points_dropped_y_range: int = 0
+    # A categorical x that matches no label of its known axis (and no measured point).
+    points_dropped_label: int = 0
+    # A y inconsistent with the series' measured signs and magnitudes.
+    points_dropped_implausible: int = 0
     # A y that is not a finite number (NaN, infinity) can never calibrate against an axis.
     points_dropped_invalid: int = 0
 
@@ -261,6 +281,8 @@ class MergeStats:
             self.points_dropped_duplicate
             + self.points_dropped_x_range
             + self.points_dropped_y_range
+            + self.points_dropped_label
+            + self.points_dropped_implausible
             + self.points_dropped_invalid
         )
 
@@ -299,6 +321,81 @@ def _is_duplicate(
     return any(abs(new_number - number) < X_DUPLICATE_FRACTION * span for number in numbers)
 
 
+def _edit_distance(first: str, second: str) -> int:
+    previous = list(range(len(second) + 1))
+    for row, left in enumerate(first, 1):
+        current = [row]
+        for column, right in enumerate(second, 1):
+            current.append(min(previous[column] + 1, current[-1] + 1, previous[column - 1] + (left != right)))
+        previous = current
+    return previous[-1]
+
+
+def known_label_keys(cv_chart_data: ChartData, context: ChartContext) -> set[str] | None:
+    """The category labels a proposed x must match on a *known categorical* axis.
+
+    The axis is known and categorical when it has no numeric range but printed
+    labels (``context.x_labels``) and/or measured points: a category the chart
+    never printed, and CV never measured, is not one the merge may invent. A
+    numeric axis (``x_range`` known) has value entries, not categories, so its
+    entries are only bounded by the range: None there.
+    """
+
+    if context.x_range is not None:
+        return None
+    keys = {_point_key(label) for label in context.x_labels}
+    for series in cv_chart_data.series:
+        for point in series.points:
+            keys.add(_point_key(point.x))
+    return keys or None
+
+
+def label_allowed(x: str | float, known: set[str]) -> bool:
+    """Whether a proposed x names a known category, exactly or near-fuzzily.
+
+    Near-fuzzy follows ``axes.label_matches``'s tolerant criterion: about one
+    edit in six characters of a known label is a misread, not a new category.
+    Short labels (fewer than six characters) must match exactly.
+    """
+
+    key = _point_key(x)
+    if key in known:
+        return True
+    return any(
+        _edit_distance(key, known_key) <= len(known_key) // LABEL_FUZZY_EDITS_PER_CHAR
+        for known_key in known
+        if abs(len(key) - len(known_key)) <= len(known_key) // LABEL_FUZZY_EDITS_PER_CHAR
+    )
+
+
+def plausible(y: float, measured: Sequence[float]) -> bool:
+    """Whether a proposed y fits the signs and magnitudes the CV measured in that series.
+
+    Guards against off-by-magnitude replies (the 200K / 2,000,000 slip) once the series
+    has measured values to compare with: a strictly positive series does not gain a
+    negative point (nor a strictly negative one a positive), and the proposal must stay
+    within ``MAGNITUDE_FOLD`` of the measured nonzero magnitudes on both sides. A series
+    the CV stage never measured (empty, or a genuinely new series), or one that measured
+    only zeros, has no signs or magnitudes to compare with, so anything inside the
+    visible range is accepted.
+    """
+
+    if not measured:
+        return True
+    positive = any(value > 0 for value in measured)
+    negative = any(value < 0 for value in measured)
+    if positive and not negative and y < 0:
+        return False
+    if negative and not positive and y > 0:
+        return False
+    magnitudes = [abs(value) for value in measured if value != 0]
+    if not magnitudes:
+        return True
+    low, high = min(magnitudes), max(magnitudes)
+    # A zero (an exactly measured baseline or a flat segment) fits any scale.
+    return y == 0.0 or low / MAGNITUDE_FOLD <= abs(y) <= high * MAGNITUDE_FOLD
+
+
 def merge_repair(cv_chart_data: ChartData, additions: ChartData, context: ChartContext) -> MergeResult:
     """Merge a repairer's proposal into the CV reading under the parts-only contract.
 
@@ -306,10 +403,13 @@ def merge_repair(cv_chart_data: ChartData, additions: ChartData, context: ChartC
     series whose normalized name matches an existing series contributes its points
     to that series only; one whose name is new becomes a new series. A proposed
     point is kept only when (i) no existing point of that series is closer than
-    ``X_DUPLICATE_FRACTION`` of the x-range (labels: not already present), (ii) its
-    x is inside the chart's numeric x range, when that range is known, and its y
-    inside the calibrated visible value range, when that is known; everything else
-    is dropped with a counted reason. The merged chart's type and log flag stay
+    ``X_DUPLICATE_FRACTION`` of the x-range (labels: not already present), (ii) on
+    a known categorical axis its x names a known category label, exactly or
+    near-fuzzily, (iii) its x is inside the chart's numeric x range, when that
+    range is known, and its y inside the calibrated visible value range, when
+    that is known, and (iv) its y is consistent with the signs and magnitudes
+    the CV measured in that series (:func:`plausible`); everything else is
+    dropped with a counted reason. The merged chart's type and log flag stay
     the CV reading's.
     """
 
@@ -320,6 +420,11 @@ def merge_repair(cv_chart_data: ChartData, additions: ChartData, context: ChartC
         for series in cv_chart_data.series
     ]
     keys = [_name_key(series["name"]) for series in merged_series]
+    # The category labels proposed x must name, on a known categorical axis.
+    known = known_label_keys(cv_chart_data, context)
+    # The CV's measured y per merged-series index, for the plausibility guard; a new
+    # series starts with nothing measured, so its guard stays off by construction.
+    measured_by_target: dict[int, list[float]] = {}
     # The kept additions per merged series, keyed by the series's final name.
     kept_by_name: dict[str, dict[str, Any]] = {}
     kept_series: list[dict[str, Any]] = []
@@ -341,6 +446,9 @@ def merge_repair(cv_chart_data: ChartData, additions: ChartData, context: ChartC
         else:
             # Name collision: a point addition to the existing series, never a duplicate.
             stats.series_merged_into_existing += 1
+        if target not in measured_by_target:
+            measured_by_target[target] = [entry["y"] for entry in merged_series[target]["points"]]
+        measured = measured_by_target[target]
         target_name = merged_series[target]["name"]
         kept = kept_by_name.get(target_name)
         if kept is None:
@@ -357,11 +465,17 @@ def merge_repair(cv_chart_data: ChartData, additions: ChartData, context: ChartC
             if _is_duplicate(point.x, [point_entry["x"] for point_entry in points], context.x_range):
                 stats.points_dropped_duplicate += 1
                 continue
+            if known is not None and not label_allowed(point.x, known):
+                stats.points_dropped_label += 1
+                continue
             if x_number is not None and not _within(x_number, context.x_range, RANGE_MARGIN_FRACTION):
                 stats.points_dropped_x_range += 1
                 continue
             if not _within(float(point.y), context.y_range, RANGE_MARGIN_FRACTION):
                 stats.points_dropped_y_range += 1
+                continue
+            if not plausible(float(point.y), measured):
+                stats.points_dropped_implausible += 1
                 continue
             points.append({"x": point.x, "y": point.y})
             kept["points"].append({"x": point.x, "y": point.y})
@@ -686,8 +800,10 @@ def summarize_repair_evals(evaluations: Sequence[RepairEvaluation]) -> dict[str,
         "points_proposed",
         "points_kept",
         "points_dropped_duplicate",
+        "points_dropped_label",
         "points_dropped_x_range",
         "points_dropped_y_range",
+        "points_dropped_implausible",
         "points_dropped_invalid",
     )
     totals = MergeStats(**{name: sum(getattr(stat, name) for stat in stats) for name in stat_fields})

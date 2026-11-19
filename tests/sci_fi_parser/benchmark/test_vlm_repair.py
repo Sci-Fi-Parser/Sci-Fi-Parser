@@ -21,8 +21,10 @@ from sci_fi_parser.benchmark.vlm_repair import (
     empty_line_chart,
     evaluate_chart,
     failing_line_records,
+    label_allowed,
     merge_repair,
     oracle_additions,
+    plausible,
     records_split,
     repair_prompt_payload,
     summarize_repair_evals,
@@ -91,7 +93,7 @@ def test_merge_copies_every_cv_point_unchanged() -> None:
 def test_merge_name_collision_becomes_point_additions_only() -> None:
     cv = chart_data({"name": "sales", "points": [point("Jan", 1.0)]})
     additions = chart_data({"name": "  Sales! ", "points": [point("Feb", 2.0), point("Jan ", 0.5)]})
-    merged = merge_repair(cv, additions, ChartContext())
+    merged = merge_repair(cv, additions, ChartContext(x_labels=["Jan", "Feb"]))
     names = [series.name for series in merged.merged.series]
     assert names == ["sales"]
     assert [p.x for p in merged.merged.series[0].points] == ["Jan", "Feb"]
@@ -113,7 +115,7 @@ def test_merge_new_series_are_added_beside_the_cv_ones() -> None:
             ],
         }
     )
-    merged = merge_repair(cv, additions, ChartContext())
+    merged = merge_repair(cv, additions, ChartContext(x_labels=["Jan", "Feb"]))
     names = [series.name for series in merged.merged.series]
     # A second reply series with an identical added name gates into the first added one.
     assert names == ["sales", "visits"]
@@ -149,13 +151,13 @@ def test_merge_categorical_duplicates_compare_by_normalised_label() -> None:
             "points": [point("q1", 1.5), point("May 2023", 2.5), point("Q2", 3.0)],
         }
     )
-    merged = merge_repair(cv, additions, ChartContext(x_labels=[]))
+    merged = merge_repair(cv, additions, ChartContext(x_labels=["Q 1", "May-2023", "Q2"]))
     assert [p.x for p in merged.merged.series[0].points] == ["Q 1", "May-2023", "Q2"]
     assert merged.stats.points_dropped_duplicate == 2
 
 
 def test_merge_drops_points_outside_the_known_ranges_with_one_percent_margin() -> None:
-    cv = chart_data({"name": "s", "points": [point("Jan", 1.0)]})
+    cv = chart_data({"name": "s", "points": [point("Jan", 1.0), point("Feb", 2.0)]})
     context = ChartContext(x_range=(0.0, 100.0), y_range=(0.0, 10.0))
     additions = chart_data(
         {
@@ -165,7 +167,8 @@ def test_merge_drops_points_outside_the_known_ranges_with_one_percent_margin() -
                 point(101.0, 5.0),  # x within the 1% margin: kept
                 point(50.0, 12.0),  # y clearly above the visible range: dropped
                 point(50.0, 10.09),  # y within the margin: kept
-                point("Feb", 5.0),  # categorical x: no numeric range applies, kept
+                point(90.5, 9.5),  # inside every range: kept
+                point("Mar", 5.0),  # categorical x: no numeric range applies, kept
             ],
         }
     )
@@ -173,13 +176,15 @@ def test_merge_drops_points_outside_the_known_ranges_with_one_percent_margin() -
     kept = [(p.x, p.y) for p in merged.merged.series[0].points]
     assert kept == [
         ("Jan", 1.0),
+        ("Feb", 2.0),
         (101.0, 5.0),
         (50.0, 10.09),
-        ("Feb", 5.0),
+        (90.5, 9.5),
+        ("Mar", 5.0),
     ]
     assert merged.stats.points_dropped_x_range == 1
     assert merged.stats.points_dropped_y_range == 1
-    assert merged.stats.points_kept == 3
+    assert merged.stats.points_kept == 4
 
 
 def test_merge_keeps_points_when_a_range_is_unknown() -> None:
@@ -188,6 +193,125 @@ def test_merge_keeps_points_when_a_range_is_unknown() -> None:
     merged = merge_repair(cv, additions, ChartContext())
     assert [(p.x, p.y) for p in merged.merged.series[0].points] == [(50.0, 12345.0), ("Feb", 7.0)]
     assert merged.stats.points_kept == 2
+
+
+def test_merge_drops_unknown_categorical_labels_and_counts_them() -> None:
+    cv = chart_data({"name": "s", "points": [point("2008", 65.4)]})
+    context = ChartContext(x_labels=["2008", "2010", "2012"])
+    additions = chart_data(
+        {
+            "name": "s",
+            "points": [
+                point("2010", 68.3),  # a printed category: kept
+                point("Q2", 70.0),  # invented category: dropped and counted
+                point("2099", 99.0),  # short label, one edit from nothing: dropped
+                point("2012", 71.0),  # kept
+            ],
+        }
+    )
+    merged = merge_repair(cv, additions, context)
+    assert [p.x for p in merged.merged.series[0].points] == ["2008", "2010", "2012"]
+    assert merged.stats.points_dropped_label == 2
+    assert merged.stats.points_kept == 2
+
+
+def test_merge_keeps_near_fuzzy_labels_and_labels_the_cv_measured() -> None:
+    cv = chart_data({"name": "s", "points": [point("Gutemala", 1.0)]})  # only the CV saw this label
+    context = ChartContext(x_labels=["El Salvador", "Honduras"])  # 2008 is not printed there
+    additions = chart_data(
+        {
+            "name": "s",
+            "points": [
+                point("Guatemala", 2.0),  # misread of a CV-measured label: near-fuzzy, kept
+                point("El Salvadoor", 3.0),  # misread of a printed label: near-fuzzy (11 chars), kept
+                point("Nicaragua", 4.0),  # matches nothing, too short to be fuzzy: dropped
+            ],
+        }
+    )
+    merged = merge_repair(cv, additions, context)
+    assert [p.x for p in merged.merged.series[0].points] == ["Gutemala", "Guatemala", "El Salvadoor"]
+    assert merged.stats.points_dropped_label == 1
+    assert merged.stats.points_kept == 2
+
+
+def test_merge_label_guard_applies_only_to_known_categorical_axes() -> None:
+    cv = chart_data({"name": "s", "points": [point(1.0, 1.0)]})
+    # Numeric axis: range applies, membership does not; a value no label covers is fine.
+    merged = merge_repair(
+        cv,
+        chart_data({"name": "s", "points": [point(2.5, 2.0)]}),
+        ChartContext(x_range=(0.0, 10.0), x_labels=["1", "2"]),
+    )
+    assert merged.stats.points_kept == 1
+    assert merged.stats.points_dropped_label == 0
+    # Nothing printed and nothing measured: the axis is unknown, so nothing to check.
+    merged = merge_repair(
+        empty_line_chart(),
+        chart_data({"name": "s", "points": [point("anything", 2.0)]}),
+        ChartContext(),
+    )
+    assert merged.stats.points_kept == 1
+
+
+def test_merge_drops_implausible_values_by_sign_and_magnitude() -> None:
+    cv = chart_data({"name": "s", "points": [point("Jan", 70000.0), point("Feb", 80000.0)]})
+    context = ChartContext(
+        y_range=(0.0, 50000000.0), x_labels=["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"]
+    )
+    additions = chart_data(
+        {
+            "name": "s",
+            "points": [
+                point("Mar", 90000.0),  # in line with the series: kept
+                point("Apr", 7000000.0),  # 87.5x the measured extent: a magnitude slip
+                point("May", 40.0),  # at the thousandth of the series: same slip, downwards
+                point("Jun", -100.0),  # all-positive series: sign mismatch
+                point("Jul", 700.0),  # below the tenth of the smallest magnitude: dropped
+            ],
+        }
+    )
+    merged = merge_repair(cv, additions, context)
+    assert [p.x for p in merged.merged.series[0].points] == ["Jan", "Feb", "Mar"]
+    assert merged.stats.points_dropped_implausible == 4
+    assert merged.stats.points_dropped_y_range == 0  # the slips were inside the axis
+    assert merged.stats.points_kept == 1
+
+
+def test_merge_plausibility_stays_off_for_unmeasured_series() -> None:
+    # A genuinely new series has nothing measured to compare with, and series the CV
+    # never read cannot have their rescue strangled at birth.
+    merged = merge_repair(
+        empty_line_chart(),
+        chart_data({"name": "new", "points": [point("Jan", 123456.0), point("Feb", -1.0)]}),
+        ChartContext(),
+    )
+    assert merged.stats.points_kept == 2
+    assert merged.stats.points_dropped_implausible == 0
+
+
+def test_plausible_guard_is_exact_at_the_ten_x_bound() -> None:
+    assert plausible(900.0, [10.0, 100.0]) is True
+    assert plausible(1000.0, [10.0, 100.0]) is True  # inclusive at 10x the largest magnitude
+    assert plausible(1001.0, [10.0, 100.0]) is False
+    assert plausible(1.0, [10.0, 100.0]) is True  # inclusive at a tenth of the smallest
+    assert plausible(0.9, [10.0, 100.0]) is False
+    assert plausible(-5.0, [-10.0, -2.0]) is True  # an all-negative series keeps its sign
+    assert plausible(5.0, [-10.0, -2.0]) is False
+    assert plausible(0.0, [0.0, 10.0]) is True  # measured zeros do not bound the magnitude
+    assert plausible(0.0, [0.0, 0.0]) is True  # all-zero series: any y inside the axis
+    assert plausible(3.0, [0.0, 0.0]) is True
+    assert plausible(-1.0, [0.0, 5.0]) is False  # a strictly positive series rejects negatives
+
+
+def test_label_allowed_is_tight_for_short_labels() -> None:
+    known = {"usa", "uk", "2012", "2013"}
+    assert label_allowed("USA", known)
+    assert label_allowed("uka", known) is False  # three characters: exact normalized match only
+    assert label_allowed("2013", known)
+    assert label_allowed("2014", known) is False  # one edit, but four characters: exact only
+    assert label_allowed("Gutemala", {"guatemala"})  # known has eight characters: one edit tolerated
+    assert label_allowed("frane", {"france"})  # known has six characters: one edit tolerated
+    assert label_allowed("frane", {"franc"}) is False  # known has five characters: exact only
 
 
 def test_merge_drops_unparseable_y_and_records_the_reason() -> None:
@@ -205,7 +329,7 @@ def test_merge_drops_unparseable_y_and_records_the_reason() -> None:
 def test_merge_kept_additions_list_only_survivors() -> None:
     cv = chart_data({"name": "s", "points": [point("Jan", 1.0)]})
     additions = chart_data({"name": "s", "points": [point("Jan", 1.5), point("Feb", 2.0)]})
-    merged = merge_repair(cv, additions, ChartContext())
+    merged = merge_repair(cv, additions, ChartContext(x_labels=["Jan", "Feb"]))
     assert merged.kept_additions.model_dump()["series"] == [{"name": "s", "points": [{"x": "Feb", "y": 2.0}]}]
 
 
@@ -498,7 +622,7 @@ def test_evaluate_chart_scores_before_and_after_with_the_same_metric(tmp_path: P
         repairer,
         image_path,
         cv,
-        ChartContext(y_range=(0.0, 6.0)),
+        ChartContext(y_range=(0.0, 6.0), x_labels=[entry["x"] for entry in TRUTH]),
         TRUTH,
         stem=stem,
     )
@@ -563,7 +687,8 @@ def test_oracle_repairer_end_to_end_upper_bound(tmp_path: Path) -> None:
     image_path = tmp_path / f"{stem}.jpg"
     image_path.write_bytes(b"")
     repairer = OracleRepairer({stem: TRUTH}, value_noise=0.02, seed=3)
-    evaluation = evaluate_chart(repairer, image_path, cv, ChartContext(y_range=(0.0, 5.0)), TRUTH, stem=stem)
+    context = ChartContext(y_range=(0.0, 5.0), x_labels=[entry["x"] for entry in TRUTH])
+    evaluation = evaluate_chart(repairer, image_path, cv, context, TRUTH, stem=stem)
     assert evaluation.before["series_matched"] == 2
     assert evaluation.after["series_matched"] == 5
     assert evaluation.after["series_ok_5"] is True
