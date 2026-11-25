@@ -1,0 +1,145 @@
+{
+ "image": "train_data/benetech_raw/train/images/9af7a21577d5.jpg",
+ "tokens": [
+  {
+   "text": "Money supply",
+   "box": {
+    "left": 223.0,
+    "top": 8.0,
+    "right": 351.0,
+    "bottom": 37.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.00050",
+   "box": {
+    "left": 5.0,
+    "top": 25.0,
+    "right": 86.0,
+    "bottom": 53.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.00040",
+   "box": {
+    "left": 8.0,
+    "top": 70.0,
+    "right": 84.0,
+    "bottom": 91.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.00030",
+   "box": {
+    "left": 7.0,
+    "top": 110.0,
+    "right": 85.0,
+    "bottom": 132.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.00020",
+   "box": {
+    "left": 8.0,
+    "top": 150.0,
+    "right": 84.0,
+    "bottom": 171.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.00010",
+   "box": {
+    "left": 6.0,
+    "top": 188.0,
+    "right": 85.0,
+    "bottom": 212.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.00000",
+   "box": {
+    "left": 7.0,
+    "top": 228.0,
+    "right": 84.0,
+    "bottom": 253.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 82.0,
+    "top": 248.0,
+    "right": 99.0,
+    "bottom": 266.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "50",
+   "box": {
+    "left": 124.0,
+    "top": 246.0,
+    "right": 139.33333333333334,
+    "bottom": 268.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "100150",
+   "box": {
+    "left": 160.0,
+    "top": 246.0,
+    "right": 221.0,
+    "bottom": 269.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "200",
+   "box": {
+    "left": 240.0,
+    "top": 246.0,
+    "right": 263.0,
+    "bottom": 269.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "250300",
+   "box": {
+    "left": 280.0,
+    "top": 246.0,
+    "right": 344.6666666666667,
+    "bottom": 268.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "350400450",
+   "box": {
+    "left": 359.0,
+    "top": 246.0,
+    "right": 459.0,
+    "bottom": 269.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "500",
+   "box": {
+    "left": 474.0,
+    "top": 246.0,
+    "right": 501.0,
+    "bottom": 269.0
+   },
+   "polygon": null
+  }
+ ]
+}

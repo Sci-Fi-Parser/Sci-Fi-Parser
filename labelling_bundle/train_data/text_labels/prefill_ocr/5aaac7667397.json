@@ -1,0 +1,175 @@
+{
+ "image": "train_data/benetech_raw/train/images/5aaac7667397.jpg",
+ "tokens": [
+  {
+   "text": "10.0",
+   "box": {
+    "left": 5.0,
+    "top": 7.0,
+    "right": 33.0,
+    "bottom": 23.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "95",
+   "box": {
+    "left": 8.0,
+    "top": 50.0,
+    "right": 32.0,
+    "bottom": 67.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "9.0",
+   "box": {
+    "left": 9.333333333333334,
+    "top": 98.33333333333333,
+    "right": 30.333333333333332,
+    "bottom": 113.33333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "8.5",
+   "box": {
+    "left": 10.0,
+    "top": 140.0,
+    "right": 33.0,
+    "bottom": 156.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "8.0",
+   "box": {
+    "left": 8.0,
+    "top": 185.0,
+    "right": 31.0,
+    "bottom": 202.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "7.5",
+   "box": {
+    "left": 10.0,
+    "top": 232.0,
+    "right": 33.0,
+    "bottom": 248.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "7.0",
+   "box": {
+    "left": 10.0,
+    "top": 276.0,
+    "right": 33.0,
+    "bottom": 292.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1900",
+   "box": {
+    "left": 25.666666666666668,
+    "top": 298.0,
+    "right": 56.333333333333336,
+    "bottom": 312.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "1910",
+   "box": {
+    "left": 74.0,
+    "top": 297.0,
+    "right": 105.0,
+    "bottom": 313.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1920",
+   "box": {
+    "left": 123.0,
+    "top": 297.0,
+    "right": 154.0,
+    "bottom": 313.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1930",
+   "box": {
+    "left": 168.0,
+    "top": 297.0,
+    "right": 201.0,
+    "bottom": 314.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1940",
+   "box": {
+    "left": 221.0,
+    "top": 297.0,
+    "right": 252.0,
+    "bottom": 313.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1950",
+   "box": {
+    "left": 269.0,
+    "top": 297.0,
+    "right": 300.0,
+    "bottom": 313.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1960",
+   "box": {
+    "left": 318.0,
+    "top": 297.0,
+    "right": 349.0,
+    "bottom": 312.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1970",
+   "box": {
+    "left": 366.0,
+    "top": 297.0,
+    "right": 397.0,
+    "bottom": 312.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1980",
+   "box": {
+    "left": 409.0,
+    "top": 297.0,
+    "right": 442.0,
+    "bottom": 312.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1990",
+   "box": {
+    "left": 462.0,
+    "top": 298.0,
+    "right": 492.0,
+    "bottom": 313.0
+   },
+   "polygon": null
+  }
+ ]
+}

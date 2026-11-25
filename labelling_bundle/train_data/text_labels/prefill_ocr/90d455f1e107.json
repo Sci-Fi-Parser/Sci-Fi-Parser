@@ -1,0 +1,275 @@
+{
+ "image": "train_data/benetech_raw/train/images/90d455f1e107.jpg",
+ "tokens": [
+  {
+   "text": "250",
+   "box": {
+    "left": 6.0,
+    "top": 8.0,
+    "right": 30.0,
+    "bottom": 24.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "200",
+   "box": {
+    "left": 7.0,
+    "top": 46.333333333333336,
+    "right": 28.0,
+    "bottom": 59.666666666666664
+   },
+   "polygon": null
+  },
+  {
+   "text": "184.8952517",
+   "box": {
+    "left": 73.0,
+    "top": 45.0,
+    "right": 137.0,
+    "bottom": 58.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "197.3838579",
+   "box": {
+    "left": 350.0,
+    "top": 36.0,
+    "right": 413.0,
+    "bottom": 49.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "150",
+   "box": {
+    "left": 6.0,
+    "top": 82.0,
+    "right": 30.0,
+    "bottom": 98.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "115.0920051",
+   "box": {
+    "left": 209.0,
+    "top": 96.0,
+    "right": 274.0,
+    "bottom": 112.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "100",
+   "box": {
+    "left": 7.0,
+    "top": 120.0,
+    "right": 31.0,
+    "bottom": 137.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "82.95904856",
+   "box": {
+    "left": 439.0,
+    "top": 120.0,
+    "right": 506.0,
+    "bottom": 137.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "68.68332592",
+   "box": {
+    "left": 166.66666666666666,
+    "top": 133.66666666666666,
+    "right": 227.0,
+    "bottom": 145.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "66.94520651",
+   "box": {
+    "left": 303.3333333333333,
+    "top": 134.33333333333334,
+    "right": 364.6666666666667,
+    "bottom": 146.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "50",
+   "box": {
+    "left": 18.0,
+    "top": 157.0,
+    "right": 25.0,
+    "bottom": 170.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "36.14485476",
+   "box": {
+    "left": 31.0,
+    "top": 157.0,
+    "right": 88.0,
+    "bottom": 170.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "48.69972106",
+   "box": {
+    "left": 119.66666666666667,
+    "top": 148.66666666666666,
+    "right": 182.33333333333334,
+    "bottom": 160.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "33.32912941",
+   "box": {
+    "left": 256.3333333333333,
+    "top": 158.0,
+    "right": 319.6666666666667,
+    "bottom": 171.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "19.00941676",
+   "box": {
+    "left": 395.0,
+    "top": 168.0,
+    "right": 460.0,
+    "bottom": 184.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 18.0,
+    "top": 195.33333333333334,
+    "right": 29.333333333333332,
+    "bottom": 209.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "China",
+   "box": {
+    "left": 43.666666666666664,
+    "top": 209.66666666666666,
+    "right": 74.66666666666667,
+    "bottom": 222.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "European",
+   "box": {
+    "left": 81.66666666666667,
+    "top": 210.0,
+    "right": 130.33333333333334,
+    "bottom": 223.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "USA",
+   "box": {
+    "left": 136.0,
+    "top": 209.0,
+    "right": 164.0,
+    "bottom": 223.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Japan",
+   "box": {
+    "left": 183.0,
+    "top": 210.66666666666666,
+    "right": 215.33333333333334,
+    "bottom": 224.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Germany",
+   "box": {
+    "left": 218.0,
+    "top": 210.33333333333334,
+    "right": 266.3333333333333,
+    "bottom": 224.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "India",
+   "box": {
+    "left": 275.0,
+    "top": 209.66666666666666,
+    "right": 302.0,
+    "bottom": 223.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Italy",
+   "box": {
+    "left": 321.0,
+    "top": 209.0,
+    "right": 349.0,
+    "bottom": 224.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "UK",
+   "box": {
+    "left": 370.0,
+    "top": 209.0,
+    "right": 393.0,
+    "bottom": 223.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Australia",
+   "box": {
+    "left": 407.0,
+    "top": 210.33333333333334,
+    "right": 448.3333333333333,
+    "bottom": 222.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "France",
+   "box": {
+    "left": 458.6666666666667,
+    "top": 210.33333333333334,
+    "right": 488.3333333333333,
+    "bottom": 222.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "Nations",
+   "box": {
+    "left": 85.33333333333333,
+    "top": 223.66666666666666,
+    "right": 124.66666666666667,
+    "bottom": 235.33333333333334
+   },
+   "polygon": null
+  }
+ ]
+}

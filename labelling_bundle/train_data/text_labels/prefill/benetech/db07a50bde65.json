@@ -1,0 +1,389 @@
+{
+ "chart_id": "benetech/db07a50bde65",
+ "boxes": [
+  {
+   "points": [
+    [
+     164.0,
+     5.0
+    ],
+    [
+     287.0,
+     5.0
+    ],
+    [
+     287.0,
+     17.0
+    ],
+    [
+     164.0,
+     17.0
+    ]
+   ],
+   "text": "Ice Cream Sold (Scoops)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3.0,
+     37.0
+    ],
+    [
+     22.0,
+     37.0
+    ],
+    [
+     22.0,
+     48.0
+    ],
+    [
+     3.0,
+     48.0
+    ]
+   ],
+   "text": "400",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3.0,
+     60.0
+    ],
+    [
+     22.0,
+     60.0
+    ],
+    [
+     22.0,
+     70.0
+    ],
+    [
+     3.0,
+     70.0
+    ]
+   ],
+   "text": "350",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3.0,
+     82.0
+    ],
+    [
+     22.0,
+     82.0
+    ],
+    [
+     22.0,
+     93.0
+    ],
+    [
+     3.0,
+     93.0
+    ]
+   ],
+   "text": "300",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3.0,
+     105.0
+    ],
+    [
+     22.0,
+     105.0
+    ],
+    [
+     22.0,
+     116.0
+    ],
+    [
+     3.0,
+     116.0
+    ]
+   ],
+   "text": "250",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3.0,
+     128.0
+    ],
+    [
+     22.0,
+     128.0
+    ],
+    [
+     22.0,
+     138.0
+    ],
+    [
+     3.0,
+     138.0
+    ]
+   ],
+   "text": "200",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3.0,
+     152.0
+    ],
+    [
+     22.0,
+     152.0
+    ],
+    [
+     22.0,
+     163.0
+    ],
+    [
+     3.0,
+     163.0
+    ]
+   ],
+   "text": "150",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3.0,
+     174.0
+    ],
+    [
+     22.0,
+     174.0
+    ],
+    [
+     22.0,
+     185.0
+    ],
+    [
+     3.0,
+     185.0
+    ]
+   ],
+   "text": "100",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     8.0,
+     197.0
+    ],
+    [
+     22.0,
+     197.0
+    ],
+    [
+     22.0,
+     208.0
+    ],
+    [
+     8.0,
+     208.0
+    ]
+   ],
+   "text": "50",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     13.0,
+     219.0
+    ],
+    [
+     22.0,
+     219.0
+    ],
+    [
+     22.0,
+     231.0
+    ],
+    [
+     13.0,
+     231.0
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     52.0,
+     234.0
+    ],
+    [
+     74.0,
+     234.0
+    ],
+    [
+     74.0,
+     246.0
+    ],
+    [
+     52.0,
+     246.0
+    ]
+   ],
+   "text": "May",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     123.0,
+     234.0
+    ],
+    [
+     146.0,
+     234.0
+    ],
+    [
+     146.0,
+     244.0
+    ],
+    [
+     123.0,
+     244.0
+    ]
+   ],
+   "text": "June",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     197.0,
+     234.0
+    ],
+    [
+     216.0,
+     234.0
+    ],
+    [
+     216.0,
+     245.0
+    ],
+    [
+     197.0,
+     245.0
+    ]
+   ],
+   "text": "July",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     261.0,
+     234.0
+    ],
+    [
+     295.0,
+     234.0
+    ],
+    [
+     295.0,
+     245.0
+    ],
+    [
+     261.0,
+     245.0
+    ]
+   ],
+   "text": "August",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     324.0,
+     233.0
+    ],
+    [
+     372.0,
+     233.0
+    ],
+    [
+     372.0,
+     245.0
+    ],
+    [
+     324.0,
+     245.0
+    ]
+   ],
+   "text": "September",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     394.0,
+     125.0
+    ],
+    [
+     452.0,
+     125.0
+    ],
+    [
+     452.0,
+     141.0
+    ],
+    [
+     394.0,
+     141.0
+    ]
+   ],
+   "text": "Ice Cream",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

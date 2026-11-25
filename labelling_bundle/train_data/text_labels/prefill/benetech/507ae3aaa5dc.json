@@ -1,0 +1,341 @@
+{
+ "chart_id": "benetech/507ae3aaa5dc",
+ "boxes": [
+  {
+   "points": [
+    [
+     47.0,
+     20.0
+    ],
+    [
+     411.0,
+     20.0
+    ],
+    [
+     411.0,
+     39.0
+    ],
+    [
+     47.0,
+     39.0
+    ]
+   ],
+   "text": "The money you're losing by joining the military",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     17.0,
+     65.0
+    ],
+    [
+     84.0,
+     65.0
+    ],
+    [
+     84.0,
+     79.0
+    ],
+    [
+     17.0,
+     79.0
+    ]
+   ],
+   "text": "$3,000,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     17.0,
+     114.0
+    ],
+    [
+     84.0,
+     114.0
+    ],
+    [
+     84.0,
+     129.0
+    ],
+    [
+     17.0,
+     129.0
+    ]
+   ],
+   "text": "$2,500,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     17.0,
+     165.0
+    ],
+    [
+     84.0,
+     165.0
+    ],
+    [
+     84.0,
+     180.0
+    ],
+    [
+     17.0,
+     180.0
+    ]
+   ],
+   "text": "$2,000,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     17.0,
+     215.0
+    ],
+    [
+     84.0,
+     215.0
+    ],
+    [
+     84.0,
+     230.0
+    ],
+    [
+     17.0,
+     230.0
+    ]
+   ],
+   "text": "$1,500,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     17.0,
+     264.0
+    ],
+    [
+     84.0,
+     264.0
+    ],
+    [
+     84.0,
+     279.0
+    ],
+    [
+     17.0,
+     279.0
+    ]
+   ],
+   "text": "$1,000,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     28.0,
+     315.0
+    ],
+    [
+     84.0,
+     315.0
+    ],
+    [
+     84.0,
+     330.0
+    ],
+    [
+     28.0,
+     330.0
+    ]
+   ],
+   "text": "$500,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     70.0,
+     365.0
+    ],
+    [
+     84.0,
+     365.0
+    ],
+    [
+     84.0,
+     378.0
+    ],
+    [
+     70.0,
+     378.0
+    ]
+   ],
+   "text": "$0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     83.0,
+     418.0
+    ],
+    [
+     118.0,
+     382.0
+    ],
+    [
+     128.0,
+     392.0
+    ],
+    [
+     93.0,
+     427.0
+    ]
+   ],
+   "text": "Intemist",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     90.0,
+     474.0
+    ],
+    [
+     179.0,
+     382.0
+    ],
+    [
+     190.0,
+     393.0
+    ],
+    [
+     100.0,
+     484.0
+    ]
+   ],
+   "text": "Emergency physician",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     169.0,
+     454.0
+    ],
+    [
+     239.0,
+     383.0
+    ],
+    [
+     250.0,
+     394.0
+    ],
+    [
+     180.0,
+     464.0
+    ]
+   ],
+   "text": "Anesthesiologist",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     254.0,
+     428.0
+    ],
+    [
+     304.0,
+     381.0
+    ],
+    [
+     315.0,
+     392.0
+    ],
+    [
+     265.0,
+     439.0
+    ]
+   ],
+   "text": "Radiologist",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     296.0,
+     448.0
+    ],
+    [
+     361.0,
+     384.0
+    ],
+    [
+     372.0,
+     395.0
+    ],
+    [
+     306.0,
+     459.0
+    ]
+   ],
+   "text": "Plastic Surgeon",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     359.0,
+     447.0
+    ],
+    [
+     423.0,
+     384.0
+    ],
+    [
+     433.0,
+     395.0
+    ],
+    [
+     370.0,
+     458.0
+    ]
+   ],
+   "text": "Spinal surgeon",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

@@ -1,0 +1,689 @@
+{
+ "version": 1,
+ "charts": [
+  {
+   "chart_id": "funds/0000950123-11-102507_1.gif",
+   "source": "funds",
+   "name": "0000950123-11-102507_1.gif",
+   "image": "train_data/mf_filings/det_eval/images/0000950123-11-102507_1.gif",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001580642-21-002693_2.jpg",
+   "source": "funds",
+   "name": "0001580642-21-002693_2.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001580642-21-002693_2.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001104659-25-057887_9.jpg",
+   "source": "funds",
+   "name": "0001104659-25-057887_9.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001104659-25-057887_9.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0000030146-26-000157_2.jpg",
+   "source": "funds",
+   "name": "0000030146-26-000157_2.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0000030146-26-000157_2.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0000893730-21-000082_4.jpg",
+   "source": "funds",
+   "name": "0000893730-21-000082_4.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0000893730-21-000082_4.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001193125-22-232720_14.jpg",
+   "source": "funds",
+   "name": "0001193125-22-232720_14.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001193125-22-232720_14.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001193125-21-186773_6.jpg",
+   "source": "funds",
+   "name": "0001193125-21-186773_6.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001193125-21-186773_6.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001104659-25-057887_6.jpg",
+   "source": "funds",
+   "name": "0001104659-25-057887_6.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001104659-25-057887_6.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0000894189-24-003554_3.jpg",
+   "source": "funds",
+   "name": "0000894189-24-003554_3.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0000894189-24-003554_3.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001193125-21-186773_3.jpg",
+   "source": "funds",
+   "name": "0001193125-21-186773_3.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001193125-21-186773_3.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0000897569-25-000004_5.jpg",
+   "source": "funds",
+   "name": "0000897569-25-000004_5.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0000897569-25-000004_5.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001213900-24-086440_12.jpg",
+   "source": "funds",
+   "name": "0001213900-24-086440_12.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001213900-24-086440_12.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0000828475-19-000014_2.jpg",
+   "source": "funds",
+   "name": "0000828475-19-000014_2.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0000828475-19-000014_2.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001193125-22-232720_13.jpg",
+   "source": "funds",
+   "name": "0001193125-22-232720_13.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001193125-22-232720_13.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0000737520-08-000008_5.jpg",
+   "source": "funds",
+   "name": "0000737520-08-000008_5.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0000737520-08-000008_5.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0000893730-21-000082_7.jpg",
+   "source": "funds",
+   "name": "0000893730-21-000082_7.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0000893730-21-000082_7.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001398344-24-011321_4.jpg",
+   "source": "funds",
+   "name": "0001398344-24-011321_4.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001398344-24-011321_4.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0000030162-24-000001_3.jpg",
+   "source": "funds",
+   "name": "0000030162-24-000001_3.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0000030162-24-000001_3.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001213900-26-066115_10.jpg",
+   "source": "funds",
+   "name": "0001213900-26-066115_10.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001213900-26-066115_10.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0000893730-21-000082_3.jpg",
+   "source": "funds",
+   "name": "0000893730-21-000082_3.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0000893730-21-000082_3.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001193125-24-205837_13.jpg",
+   "source": "funds",
+   "name": "0001193125-24-205837_13.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001193125-24-205837_13.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001213900-24-086440_6.jpg",
+   "source": "funds",
+   "name": "0001213900-24-086440_6.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001213900-24-086440_6.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0000762156-06-000004_5.jpg",
+   "source": "funds",
+   "name": "0000762156-06-000004_5.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0000762156-06-000004_5.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0000894189-24-003554_4.jpg",
+   "source": "funds",
+   "name": "0000894189-24-003554_4.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0000894189-24-003554_4.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001398344-20-011793_3.jpg",
+   "source": "funds",
+   "name": "0001398344-20-011793_3.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001398344-20-011793_3.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0000030146-26-000386_2.jpg",
+   "source": "funds",
+   "name": "0000030146-26-000386_2.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0000030146-26-000386_2.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0000897569-25-000004_11.jpg",
+   "source": "funds",
+   "name": "0000897569-25-000004_11.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0000897569-25-000004_11.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001193125-20-164463_2.jpg",
+   "source": "funds",
+   "name": "0001193125-20-164463_2.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001193125-20-164463_2.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001193125-26-094223_6.jpg",
+   "source": "funds",
+   "name": "0001193125-26-094223_6.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001193125-26-094223_6.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001213900-24-086440_4.jpg",
+   "source": "funds",
+   "name": "0001213900-24-086440_4.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001213900-24-086440_4.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001398344-25-012182_1.jpg",
+   "source": "funds",
+   "name": "0001398344-25-012182_1.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001398344-25-012182_1.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001144204-14-036464_2.jpg",
+   "source": "funds",
+   "name": "0001144204-14-036464_2.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001144204-14-036464_2.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0000897569-25-000004_1.jpg",
+   "source": "funds",
+   "name": "0000897569-25-000004_1.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0000897569-25-000004_1.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0000810305-20-000001_4.jpg",
+   "source": "funds",
+   "name": "0000810305-20-000001_4.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0000810305-20-000001_4.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001398344-25-013071_1.jpg",
+   "source": "funds",
+   "name": "0001398344-25-013071_1.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001398344-25-013071_1.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "funds/0001193125-14-433082_1.jpg",
+   "source": "funds",
+   "name": "0001193125-14-433082_1.jpg",
+   "image": "train_data/mf_filings/det_eval/images/0001193125-14-433082_1.jpg",
+   "data_dir": "train_data/mf_filings/det_eval",
+   "tier": "C",
+   "context": {
+    "self_check": "none"
+   }
+  },
+  {
+   "chart_id": "benetech/7933768500a5",
+   "source": "benetech",
+   "name": "7933768500a5",
+   "image": "train_data/benetech_raw/train/images/7933768500a5.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/7933768500a5.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/e69b4e100adc",
+   "source": "benetech",
+   "name": "e69b4e100adc",
+   "image": "train_data/benetech_raw/train/images/e69b4e100adc.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/e69b4e100adc.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/7df9c8e7e69f",
+   "source": "benetech",
+   "name": "7df9c8e7e69f",
+   "image": "train_data/benetech_raw/train/images/7df9c8e7e69f.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/7df9c8e7e69f.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/0fbf7007f12f",
+   "source": "benetech",
+   "name": "0fbf7007f12f",
+   "image": "train_data/benetech_raw/train/images/0fbf7007f12f.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/0fbf7007f12f.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/4ade69d83125",
+   "source": "benetech",
+   "name": "4ade69d83125",
+   "image": "train_data/benetech_raw/train/images/4ade69d83125.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/4ade69d83125.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/95e6ee7aebeb",
+   "source": "benetech",
+   "name": "95e6ee7aebeb",
+   "image": "train_data/benetech_raw/train/images/95e6ee7aebeb.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/95e6ee7aebeb.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/90d455f1e107",
+   "source": "benetech",
+   "name": "90d455f1e107",
+   "image": "train_data/benetech_raw/train/images/90d455f1e107.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/90d455f1e107.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/7cb20a60e9ba",
+   "source": "benetech",
+   "name": "7cb20a60e9ba",
+   "image": "train_data/benetech_raw/train/images/7cb20a60e9ba.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/7cb20a60e9ba.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/ed7741523fef",
+   "source": "benetech",
+   "name": "ed7741523fef",
+   "image": "train_data/benetech_raw/train/images/ed7741523fef.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/ed7741523fef.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/55874c9f27eb",
+   "source": "benetech",
+   "name": "55874c9f27eb",
+   "image": "train_data/benetech_raw/train/images/55874c9f27eb.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/55874c9f27eb.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/95812fbd6f6d",
+   "source": "benetech",
+   "name": "95812fbd6f6d",
+   "image": "train_data/benetech_raw/train/images/95812fbd6f6d.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/95812fbd6f6d.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/6cb3698bb629",
+   "source": "benetech",
+   "name": "6cb3698bb629",
+   "image": "train_data/benetech_raw/train/images/6cb3698bb629.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/6cb3698bb629.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/b03b0c6eb66a",
+   "source": "benetech",
+   "name": "b03b0c6eb66a",
+   "image": "train_data/benetech_raw/train/images/b03b0c6eb66a.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/b03b0c6eb66a.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/481c17b9bb9e",
+   "source": "benetech",
+   "name": "481c17b9bb9e",
+   "image": "train_data/benetech_raw/train/images/481c17b9bb9e.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/481c17b9bb9e.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/9af7a21577d5",
+   "source": "benetech",
+   "name": "9af7a21577d5",
+   "image": "train_data/benetech_raw/train/images/9af7a21577d5.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/9af7a21577d5.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/30f6f3323970",
+   "source": "benetech",
+   "name": "30f6f3323970",
+   "image": "train_data/benetech_raw/train/images/30f6f3323970.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/30f6f3323970.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/5aaac7667397",
+   "source": "benetech",
+   "name": "5aaac7667397",
+   "image": "train_data/benetech_raw/train/images/5aaac7667397.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/5aaac7667397.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/d37a24c1c97c",
+   "source": "benetech",
+   "name": "d37a24c1c97c",
+   "image": "train_data/benetech_raw/train/images/d37a24c1c97c.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/d37a24c1c97c.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/2062854b932f",
+   "source": "benetech",
+   "name": "2062854b932f",
+   "image": "train_data/benetech_raw/train/images/2062854b932f.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/2062854b932f.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/b59a1e7907e1",
+   "source": "benetech",
+   "name": "b59a1e7907e1",
+   "image": "train_data/benetech_raw/train/images/b59a1e7907e1.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/b59a1e7907e1.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/679dc4eee502",
+   "source": "benetech",
+   "name": "679dc4eee502",
+   "image": "train_data/benetech_raw/train/images/679dc4eee502.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/679dc4eee502.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/e4b82a9e5214",
+   "source": "benetech",
+   "name": "e4b82a9e5214",
+   "image": "train_data/benetech_raw/train/images/e4b82a9e5214.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/e4b82a9e5214.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/ff02f480a5e3",
+   "source": "benetech",
+   "name": "ff02f480a5e3",
+   "image": "train_data/benetech_raw/train/images/ff02f480a5e3.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/ff02f480a5e3.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  },
+  {
+   "chart_id": "benetech/36bf2b0f403d",
+   "source": "benetech",
+   "name": "36bf2b0f403d",
+   "image": "train_data/benetech_raw/train/images/36bf2b0f403d.jpg",
+   "annotation": "train_data/benetech_raw/train/annotations/36bf2b0f403d.json",
+   "tier": "C",
+   "split": "test",
+   "context": {
+    "missed_ticks": []
+   }
+  }
+ ]
+}

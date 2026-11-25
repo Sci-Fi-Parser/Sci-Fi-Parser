@@ -1,0 +1,295 @@
+{
+ "image": "train_data/benetech_raw/train/images/49e63788fa0c.jpg",
+ "tokens": [
+  {
+   "text": "1998 US government spending (in billions)",
+   "box": {
+    "left": 140.78125,
+    "top": 0.0,
+    "right": 411.30208333333337,
+    "bottom": 13.802083333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "B",
+   "box": {
+    "left": 3.4505208333333335,
+    "top": 39.680989583333336,
+    "right": 13.457031250000002,
+    "bottom": 52.79296875000001
+   },
+   "polygon": null
+  },
+  {
+   "text": "700",
+   "box": {
+    "left": 32.08984375,
+    "top": 39.680989583333336,
+    "right": 54.51822916666667,
+    "bottom": 53.48307291666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "600",
+   "box": {
+    "left": 31.0,
+    "top": 75.0,
+    "right": 56.0,
+    "bottom": 90.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "500",
+   "box": {
+    "left": 31.0,
+    "top": 110.0,
+    "right": 55.0,
+    "bottom": 126.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "400",
+   "box": {
+    "left": 31.744791666666668,
+    "top": 147.68229166666669,
+    "right": 54.51822916666667,
+    "bottom": 161.484375
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 2.0,
+    "top": 175.0,
+    "right": 14.0,
+    "bottom": 190.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "f",
+   "box": {
+    "left": 2.0,
+    "top": 188.0,
+    "right": 14.0,
+    "bottom": 202.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "300",
+   "box": {
+    "left": 32.434895833333336,
+    "top": 184.2578125,
+    "right": 54.86328125000001,
+    "bottom": 198.75
+   },
+   "polygon": null
+  },
+  {
+   "text": "D",
+   "box": {
+    "left": 2.0,
+    "top": 218.0,
+    "right": 15.0,
+    "bottom": 234.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "200",
+   "box": {
+    "left": 32.08984375,
+    "top": 220.14322916666669,
+    "right": 54.86328125000001,
+    "bottom": 234.63541666666669
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 3.0,
+    "top": 236.0,
+    "right": 13.0,
+    "bottom": 247.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "100",
+   "box": {
+    "left": 32.08984375,
+    "top": 256.02864583333337,
+    "right": 54.86328125000001,
+    "bottom": 270.52083333333337
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 46.0,
+    "top": 293.0,
+    "right": 55.0,
+    "bottom": 306.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Soc. programs",
+   "box": {
+    "left": 55.0,
+    "top": 306.0,
+    "right": 129.0,
+    "bottom": 323.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Defense & Foreign Affairs",
+   "box": {
+    "left": 187.36328125,
+    "top": 308.82161458333337,
+    "right": 313.3072916666667,
+    "bottom": 320.5533854166667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Law Enforcem't",
+   "box": {
+    "left": 333.66536458333337,
+    "top": 308.82161458333337,
+    "right": 405.09114583333337,
+    "bottom": 320.5533854166667
+   },
+   "polygon": null
+  },
+  {
+   "text": "&",
+   "box": {
+    "left": 409.921875,
+    "top": 308.82161458333337,
+    "right": 415.09765625000006,
+    "bottom": 320.5533854166667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Govt Admin.",
+   "box": {
+    "left": 419.9283854166667,
+    "top": 308.82161458333337,
+    "right": 479.27734375000006,
+    "bottom": 320.5533854166667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Soc. Security & Medicare",
+   "box": {
+    "left": 110.41666666666667,
+    "top": 322.96875,
+    "right": 231.52994791666669,
+    "bottom": 336.42578125
+   },
+   "polygon": null
+  },
+  {
+   "text": "Community & State Developm't",
+   "box": {
+    "left": 250.0,
+    "top": 323.0,
+    "right": 404.0,
+    "bottom": 336.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Debt Interest",
+   "box": {
+    "left": 450.0,
+    "top": 324.0,
+    "right": 516.0,
+    "bottom": 335.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Area of Spending",
+   "box": {
+    "left": 219.0,
+    "top": 344.0,
+    "right": 329.0,
+    "bottom": 358.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 3.4505208333333335,
+    "top": 116.28255208333334,
+    "right": 13.802083333333334,
+    "bottom": 128.01432291666669
+   },
+   "polygon": null
+  },
+  {
+   "text": "n",
+   "box": {
+    "left": 3.4505208333333335,
+    "top": 130.77473958333334,
+    "right": 13.457031250000002,
+    "bottom": 143.19661458333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "S",
+   "box": {
+    "left": 3.10546875,
+    "top": 146.64713541666669,
+    "right": 12.421875,
+    "bottom": 157.68880208333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "a",
+   "box": {
+    "left": 3.4505208333333335,
+    "top": 281.2174479166667,
+    "right": 13.111979166666668,
+    "bottom": 293.984375
+   },
+   "polygon": null
+  },
+  {
+   "text": "r",
+   "box": {
+    "left": 3.4505208333333335,
+    "top": 294.32942708333337,
+    "right": 12.766927083333334,
+    "bottom": 308.1315104166667
+   },
+   "polygon": null
+  },
+  {
+   "text": "S",
+   "box": {
+    "left": 2.760416666666667,
+    "top": 310.546875,
+    "right": 12.766927083333334,
+    "bottom": 323.31380208333337
+   },
+   "polygon": null
+  }
+ ]
+}

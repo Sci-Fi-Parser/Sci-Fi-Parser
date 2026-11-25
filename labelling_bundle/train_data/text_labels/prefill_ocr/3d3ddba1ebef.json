@@ -1,0 +1,175 @@
+{
+ "image": "train_data/benetech_raw/train/images/3d3ddba1ebef.jpg",
+ "tokens": [
+  {
+   "text": "Bar chart showing Diameter",
+   "box": {
+    "left": 197.0,
+    "top": 25.0,
+    "right": 328.0,
+    "bottom": 39.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Diameter (miles)",
+   "box": {
+    "left": 18.666666666666668,
+    "top": 39.666666666666664,
+    "right": 81.66666666666667,
+    "bottom": 49.666666666666664
+   },
+   "polygon": null
+  },
+  {
+   "text": "80,000",
+   "box": {
+    "left": 16.0,
+    "top": 75.0,
+    "right": 47.0,
+    "bottom": 89.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "60,000",
+   "box": {
+    "left": 17.666666666666668,
+    "top": 135.66666666666666,
+    "right": 47.0,
+    "bottom": 147.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "40,000",
+   "box": {
+    "left": 16.0,
+    "top": 195.0,
+    "right": 47.0,
+    "bottom": 209.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "20,000",
+   "box": {
+    "left": 17.333333333333332,
+    "top": 255.0,
+    "right": 46.666666666666664,
+    "bottom": 267.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 37.0,
+    "top": 316.0,
+    "right": 46.0,
+    "bottom": 327.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Mercury",
+   "box": {
+    "left": 55.0,
+    "top": 325.0,
+    "right": 87.0,
+    "bottom": 339.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Venus",
+   "box": {
+    "left": 106.66666666666667,
+    "top": 326.6666666666667,
+    "right": 131.66666666666666,
+    "bottom": 336.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "Earth",
+   "box": {
+    "left": 153.0,
+    "top": 322.0,
+    "right": 179.0,
+    "bottom": 338.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Mars",
+   "box": {
+    "left": 203.0,
+    "top": 325.0,
+    "right": 225.0,
+    "bottom": 337.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Jugter",
+   "box": {
+    "left": 250.0,
+    "top": 326.0,
+    "right": 276.0,
+    "bottom": 337.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Satum",
+   "box": {
+    "left": 294.0,
+    "top": 326.0,
+    "right": 323.3333333333333,
+    "bottom": 336.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Uranus",
+   "box": {
+    "left": 344.0,
+    "top": 326.0,
+    "right": 373.0,
+    "bottom": 337.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Neptune",
+   "box": {
+    "left": 390.0,
+    "top": 326.0,
+    "right": 422.0,
+    "bottom": 337.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Pluto",
+   "box": {
+    "left": 442.0,
+    "top": 325.0,
+    "right": 464.0,
+    "bottom": 337.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Planet",
+   "box": {
+    "left": 248.33333333333334,
+    "top": 340.6666666666667,
+    "right": 277.6666666666667,
+    "bottom": 351.6666666666667
+   },
+   "polygon": null
+  }
+ ]
+}

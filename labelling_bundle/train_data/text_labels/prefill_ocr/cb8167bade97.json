@@ -1,0 +1,255 @@
+{
+ "image": "train_data/benetech_raw/train/images/cb8167bade97.jpg",
+ "tokens": [
+  {
+   "text": "Number of Flies Remaining at End of Simulations",
+   "box": {
+    "left": 164.0,
+    "top": 0.0,
+    "right": 352.0,
+    "bottom": 13.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "130",
+   "box": {
+    "left": 17.0,
+    "top": 23.0,
+    "right": 32.0,
+    "bottom": 37.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1",
+   "box": {
+    "left": 17.0,
+    "top": 32.0,
+    "right": 32.0,
+    "bottom": 55.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "120",
+   "box": {
+    "left": 18.0,
+    "top": 50.0,
+    "right": 31.0,
+    "bottom": 69.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "140",
+   "box": {
+    "left": 18.0,
+    "top": 69.0,
+    "right": 31.0,
+    "bottom": 86.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "810",
+   "box": {
+    "left": 17.0,
+    "top": 85.0,
+    "right": 31.0,
+    "bottom": 102.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "ruthen",
+   "box": {
+    "left": 47.0,
+    "top": 20.0,
+    "right": 78.0,
+    "bottom": 34.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "140",
+   "box": {
+    "left": 14.666666666666666,
+    "top": 99.66666666666667,
+    "right": 35.0,
+    "bottom": 120.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "110",
+   "box": {
+    "left": 17.666666666666668,
+    "top": 119.66666666666667,
+    "right": 32.333333333333336,
+    "bottom": 133.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "220",
+   "box": {
+    "left": 18.333333333333332,
+    "top": 138.0,
+    "right": 31.666666666666668,
+    "bottom": 147.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "110",
+   "box": {
+    "left": 18.0,
+    "top": 153.33333333333334,
+    "right": 32.666666666666664,
+    "bottom": 164.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "",
+   "box": {
+    "left": 8.0,
+    "top": 173.0,
+    "right": 16.0,
+    "bottom": 191.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 57.0,
+    "top": 349.0,
+    "right": 73.0,
+    "bottom": 362.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2",
+   "box": {
+    "left": 100.0,
+    "top": 349.0,
+    "right": 115.0,
+    "bottom": 362.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3",
+   "box": {
+    "left": 147.0,
+    "top": 349.0,
+    "right": 161.0,
+    "bottom": 362.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6",
+   "box": {
+    "left": 238.0,
+    "top": 351.0,
+    "right": 247.0,
+    "bottom": 360.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "9",
+   "box": {
+    "left": 326.0,
+    "top": 350.0,
+    "right": 336.0,
+    "bottom": 361.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 366.0,
+    "top": 349.0,
+    "right": 385.0,
+    "bottom": 362.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "11",
+   "box": {
+    "left": 402.0,
+    "top": 348.0,
+    "right": 427.0,
+    "bottom": 363.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "13",
+   "box": {
+    "left": 457.0,
+    "top": 349.0,
+    "right": 475.0,
+    "bottom": 362.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Number of Flies(bin mid point)",
+   "box": {
+    "left": 203.0,
+    "top": 361.0,
+    "right": 325.0,
+    "bottom": 375.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "140",
+   "box": {
+    "left": 18.333333333333332,
+    "top": 169.33333333333334,
+    "right": 32.0,
+    "bottom": 180.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "\u5bb62\u8bfb\u51432\u4e09",
+   "box": {
+    "left": 16.333333333333332,
+    "top": 183.33333333333334,
+    "right": 29.666666666666668,
+    "bottom": 327.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "4",
+   "box": {
+    "left": 192.66666666666666,
+    "top": 351.0,
+    "right": 202.0,
+    "bottom": 360.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "7",
+   "box": {
+    "left": 279.6666666666667,
+    "top": 350.0,
+    "right": 292.6666666666667,
+    "bottom": 361.3333333333333
+   },
+   "polygon": null
+  }
+ ]
+}

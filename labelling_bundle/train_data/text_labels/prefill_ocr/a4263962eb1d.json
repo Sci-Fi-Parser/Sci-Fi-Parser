@@ -1,0 +1,155 @@
+{
+ "image": "train_data/benetech_raw/train/images/a4263962eb1d.jpg",
+ "tokens": [
+  {
+   "text": "Product Sales",
+   "box": {
+    "left": 224.0,
+    "top": 13.0,
+    "right": 286.0,
+    "bottom": 24.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "14",
+   "box": {
+    "left": 25.0,
+    "top": 36.0,
+    "right": 42.0,
+    "bottom": 50.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "12",
+   "box": {
+    "left": 24.0,
+    "top": 71.0,
+    "right": 42.0,
+    "bottom": 87.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 26.0,
+    "top": 109.0,
+    "right": 42.0,
+    "bottom": 122.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "8",
+   "box": {
+    "left": 30.0,
+    "top": 144.0,
+    "right": 42.0,
+    "bottom": 157.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6",
+   "box": {
+    "left": 31.0,
+    "top": 180.0,
+    "right": 42.0,
+    "bottom": 194.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4",
+   "box": {
+    "left": 30.0,
+    "top": 216.0,
+    "right": 42.0,
+    "bottom": 230.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2",
+   "box": {
+    "left": 30.0,
+    "top": 252.0,
+    "right": 42.0,
+    "bottom": 265.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 32.0,
+    "top": 289.0,
+    "right": 41.0,
+    "bottom": 301.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Strawberry Shortcake",
+   "box": {
+    "left": 129.0,
+    "top": 302.0,
+    "right": 217.0,
+    "bottom": 315.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Pecan Pie",
+   "box": {
+    "left": 281.0,
+    "top": 303.0,
+    "right": 324.0,
+    "bottom": 314.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Cupcakes",
+   "box": {
+    "left": 407.0,
+    "top": 302.0,
+    "right": 451.0,
+    "bottom": 316.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Bread",
+   "box": {
+    "left": 95.0,
+    "top": 316.0,
+    "right": 125.0,
+    "bottom": 329.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Apple Pie",
+   "box": {
+    "left": 217.0,
+    "top": 318.0,
+    "right": 258.0,
+    "bottom": 328.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Lemon Pie",
+   "box": {
+    "left": 342.3333333333333,
+    "top": 316.0,
+    "right": 389.3333333333333,
+    "bottom": 328.3333333333333
+   },
+   "polygon": null
+  }
+ ]
+}

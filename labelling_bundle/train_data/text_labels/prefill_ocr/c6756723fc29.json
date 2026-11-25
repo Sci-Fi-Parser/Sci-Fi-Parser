@@ -1,0 +1,95 @@
+{
+ "image": "train_data/benetech_raw/train/images/c6756723fc29.jpg",
+ "tokens": [
+  {
+   "text": "100",
+   "box": {
+    "left": 8.0,
+    "top": 7.0,
+    "right": 54.0,
+    "bottom": 38.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "80",
+   "box": {
+    "left": 16.0,
+    "top": 88.0,
+    "right": 49.0,
+    "bottom": 118.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "60",
+   "box": {
+    "left": 19.0,
+    "top": 173.0,
+    "right": 51.0,
+    "bottom": 203.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "40",
+   "box": {
+    "left": 20.0,
+    "top": 253.0,
+    "right": 52.0,
+    "bottom": 283.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "20",
+   "box": {
+    "left": 17.0,
+    "top": 341.0,
+    "right": 50.0,
+    "bottom": 372.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 28.666666666666668,
+    "top": 423.3333333333333,
+    "right": 45.666666666666664,
+    "bottom": 448.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Pizza",
+   "box": {
+    "left": 80.0,
+    "top": 443.6666666666667,
+    "right": 141.33333333333334,
+    "bottom": 472.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "Cheeseburger",
+   "box": {
+    "left": 157.33333333333334,
+    "top": 442.6666666666667,
+    "right": 307.6666666666667,
+    "bottom": 474.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Pasta",
+   "box": {
+    "left": 320.3333333333333,
+    "top": 445.3333333333333,
+    "right": 386.0,
+    "bottom": 473.6666666666667
+   },
+   "polygon": null
+  }
+ ]
+}

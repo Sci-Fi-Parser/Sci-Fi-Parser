@@ -1,0 +1,701 @@
+{
+ "chart_id": "benetech/33d08d44a23e",
+ "boxes": [
+  {
+   "points": [
+    [
+     204.0,
+     7.0
+    ],
+    [
+     313.0,
+     7.0
+    ],
+    [
+     313.0,
+     26.0
+    ],
+    [
+     204.0,
+     26.0
+    ]
+   ],
+   "text": "Share of Giving",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     6.0,
+     34.0
+    ],
+    [
+     36.0,
+     34.0
+    ],
+    [
+     36.0,
+     44.0
+    ],
+    [
+     6.0,
+     44.0
+    ]
+   ],
+   "text": "30.0%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     6.0,
+     60.0
+    ],
+    [
+     36.0,
+     60.0
+    ],
+    [
+     36.0,
+     70.0
+    ],
+    [
+     6.0,
+     70.0
+    ]
+   ],
+   "text": "25.0%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     6.0,
+     86.0
+    ],
+    [
+     35.0,
+     86.0
+    ],
+    [
+     35.0,
+     96.0
+    ],
+    [
+     6.0,
+     96.0
+    ]
+   ],
+   "text": "20.0%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     7.0,
+     112.0
+    ],
+    [
+     36.0,
+     112.0
+    ],
+    [
+     36.0,
+     122.0
+    ],
+    [
+     7.0,
+     122.0
+    ]
+   ],
+   "text": "15.0%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     7.0,
+     138.0
+    ],
+    [
+     35.0,
+     138.0
+    ],
+    [
+     35.0,
+     148.0
+    ],
+    [
+     7.0,
+     148.0
+    ]
+   ],
+   "text": "10.0%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11.0,
+     165.0
+    ],
+    [
+     37.0,
+     165.0
+    ],
+    [
+     37.0,
+     175.0
+    ],
+    [
+     11.0,
+     175.0
+    ]
+   ],
+   "text": "5.0%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11.0,
+     191.0
+    ],
+    [
+     37.0,
+     191.0
+    ],
+    [
+     37.0,
+     201.0
+    ],
+    [
+     11.0,
+     201.0
+    ]
+   ],
+   "text": "0.0%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     35.0,
+     227.0
+    ],
+    [
+     67.0,
+     203.0
+    ],
+    [
+     74.0,
+     213.0
+    ],
+    [
+     43.0,
+     237.0
+    ]
+   ],
+   "text": "Relegion",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     78.0,
+     234.0
+    ],
+    [
+     110.0,
+     201.0
+    ],
+    [
+     118.0,
+     209.0
+    ],
+    [
+     86.0,
+     241.0
+    ]
+   ],
+   "text": "Education",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     104.0,
+     253.0
+    ],
+    [
+     156.0,
+     202.0
+    ],
+    [
+     163.0,
+     210.0
+    ],
+    [
+     112.0,
+     261.0
+    ]
+   ],
+   "text": "Human Services",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     137.0,
+     265.0
+    ],
+    [
+     201.0,
+     201.0
+    ],
+    [
+     209.0,
+     209.0
+    ],
+    [
+     145.0,
+     273.0
+    ]
+   ],
+   "text": "Gifts to Foundation",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     225.0,
+     223.0
+    ],
+    [
+     247.0,
+     201.0
+    ],
+    [
+     255.0,
+     209.0
+    ],
+    [
+     233.0,
+     231.0
+    ]
+   ],
+   "text": "Health",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     223.0,
+     272.0
+    ],
+    [
+     293.0,
+     201.0
+    ],
+    [
+     302.0,
+     211.0
+    ],
+    [
+     232.0,
+     281.0
+    ]
+   ],
+   "text": "Public-Socity Benefit",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     275.0,
+     265.0
+    ],
+    [
+     339.0,
+     201.0
+    ],
+    [
+     347.0,
+     209.0
+    ],
+    [
+     283.0,
+     273.0
+    ]
+   ],
+   "text": "International Affairs",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     305.0,
+     281.0
+    ],
+    [
+     385.0,
+     202.0
+    ],
+    [
+     393.0,
+     210.0
+    ],
+    [
+     314.0,
+     289.0
+    ]
+   ],
+   "text": "Arts, Culture, Humanities",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     361.0,
+     271.0
+    ],
+    [
+     430.0,
+     201.0
+    ],
+    [
+     438.0,
+     209.0
+    ],
+    [
+     369.0,
+     278.0
+    ]
+   ],
+   "text": "Environment/Animals",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     415.0,
+     262.0
+    ],
+    [
+     476.0,
+     201.0
+    ],
+    [
+     484.0,
+     209.0
+    ],
+    [
+     423.0,
+     270.0
+    ]
+   ],
+   "text": "Gifts to Individuals",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     49.0,
+     30.0
+    ],
+    [
+     85.0,
+     30.0
+    ],
+    [
+     85.0,
+     44.0
+    ],
+    [
+     49.0,
+     44.0
+    ]
+   ],
+   "text": "28.2%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     96.0,
+     103.0
+    ],
+    [
+     130.0,
+     103.0
+    ],
+    [
+     130.0,
+     118.0
+    ],
+    [
+     96.0,
+     118.0
+    ]
+   ],
+   "text": "14.1%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     142.0,
+     113.0
+    ],
+    [
+     176.0,
+     113.0
+    ],
+    [
+     176.0,
+     128.0
+    ],
+    [
+     142.0,
+     128.0
+    ]
+   ],
+   "text": "12.3%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     188.0,
+     115.33333333333333
+    ],
+    [
+     221.33333333333334,
+     115.33333333333333
+    ],
+    [
+     221.33333333333334,
+     129.33333333333334
+    ],
+    [
+     188.0,
+     129.33333333333334
+    ]
+   ],
+   "text": "11.8%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     237.0,
+     128.0
+    ],
+    [
+     264.0,
+     128.0
+    ],
+    [
+     264.0,
+     144.0
+    ],
+    [
+     237.0,
+     144.0
+    ]
+   ],
+   "text": "9.1%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     281.0,
+     134.0
+    ],
+    [
+     311.0,
+     134.0
+    ],
+    [
+     311.0,
+     150.0
+    ],
+    [
+     281.0,
+     150.0
+    ]
+   ],
+   "text": "8.2%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     326.6666666666667,
+     144.66666666666666
+    ],
+    [
+     356.6666666666667,
+     144.66666666666666
+    ],
+    [
+     356.6666666666667,
+     159.33333333333334
+    ],
+    [
+     326.6666666666667,
+     159.33333333333334
+    ]
+   ],
+   "text": "6.3%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     374.0,
+     153.0
+    ],
+    [
+     402.0,
+     153.0
+    ],
+    [
+     402.0,
+     168.0
+    ],
+    [
+     374.0,
+     168.0
+    ]
+   ],
+   "text": "4.8%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     420.0,
+     160.0
+    ],
+    [
+     447.0,
+     160.0
+    ],
+    [
+     447.0,
+     175.0
+    ],
+    [
+     420.0,
+     175.0
+    ]
+   ],
+   "text": "3.1%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     465.0,
+     167.0
+    ],
+    [
+     493.0,
+     167.0
+    ],
+    [
+     493.0,
+     180.0
+    ],
+    [
+     465.0,
+     180.0
+    ]
+   ],
+   "text": "2.2%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     472.0,
+     183.0
+    ],
+    [
+     488.0,
+     183.0
+    ],
+    [
+     488.0,
+     197.0
+    ],
+    [
+     472.0,
+     197.0
+    ]
+   ],
+   "text": "1",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

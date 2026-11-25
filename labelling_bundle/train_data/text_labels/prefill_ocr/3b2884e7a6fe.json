@@ -1,0 +1,295 @@
+{
+ "image": "train_data/benetech_raw/train/images/3b2884e7a6fe.jpg",
+ "tokens": [
+  {
+   "text": "Entropies of 4-level DWT Subimages tor Qstep=50,100,200",
+   "box": {
+    "left": 81.0,
+    "top": 5.0,
+    "right": 430.0,
+    "bottom": 22.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.5",
+   "box": {
+    "left": 23.0,
+    "top": 19.0,
+    "right": 48.0,
+    "bottom": 34.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.45",
+   "box": {
+    "left": 20.0,
+    "top": 50.0,
+    "right": 48.0,
+    "bottom": 66.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.4",
+   "box": {
+    "left": 26.0,
+    "top": 84.0,
+    "right": 49.0,
+    "bottom": 99.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Haar",
+   "box": {
+    "left": 86.0,
+    "top": 79.0,
+    "right": 124.0,
+    "bottom": 101.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "LeGall",
+   "box": {
+    "left": 144.0,
+    "top": 85.0,
+    "right": 189.0,
+    "bottom": 102.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "EntrR  Vpel)",
+   "box": {
+    "left": 4.0,
+    "top": 113.0,
+    "right": 24.0,
+    "bottom": 268.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Inv-LeGall",
+   "box": {
+    "left": 194.0,
+    "top": 107.0,
+    "right": 258.0,
+    "bottom": 124.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "035",
+   "box": {
+    "left": 20.666666666666668,
+    "top": 117.66666666666667,
+    "right": 47.666666666666664,
+    "bottom": 132.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5,7-tap",
+   "box": {
+    "left": 261.0,
+    "top": 120.33333333333333,
+    "right": 308.3333333333333,
+    "bottom": 138.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "13,19-tap",
+   "box": {
+    "left": 313.0,
+    "top": 130.0,
+    "right": 376.0,
+    "bottom": 151.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "03",
+   "box": {
+    "left": 27.333333333333332,
+    "top": 150.33333333333334,
+    "right": 48.0,
+    "bottom": 164.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Level 4",
+   "box": {
+    "left": 379.3333333333333,
+    "top": 165.33333333333334,
+    "right": 428.3333333333333,
+    "bottom": 182.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "025",
+   "box": {
+    "left": 21.0,
+    "top": 183.0,
+    "right": 48.0,
+    "bottom": 199.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "02",
+   "box": {
+    "left": 26.0,
+    "top": 215.0,
+    "right": 48.0,
+    "bottom": 230.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Level 3",
+   "box": {
+    "left": 379.3333333333333,
+    "top": 216.66666666666666,
+    "right": 428.3333333333333,
+    "bottom": 232.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.15",
+   "box": {
+    "left": 21.0,
+    "top": 248.0,
+    "right": 48.0,
+    "bottom": 264.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.1",
+   "box": {
+    "left": 25.0,
+    "top": 282.0,
+    "right": 47.0,
+    "bottom": 297.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Level2",
+   "box": {
+    "left": 379.0,
+    "top": 286.0,
+    "right": 431.0,
+    "bottom": 303.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.05",
+   "box": {
+    "left": 20.0,
+    "top": 313.0,
+    "right": 48.0,
+    "bottom": 329.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Level 1",
+   "box": {
+    "left": 379.0,
+    "top": 336.0,
+    "right": 428.0,
+    "bottom": 353.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 37.0,
+    "top": 349.0,
+    "right": 47.0,
+    "bottom": 360.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "a",
+   "box": {
+    "left": 41.666666666666664,
+    "top": 356.3333333333333,
+    "right": 53.666666666666664,
+    "bottom": 369.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "1",
+   "box": {
+    "left": 101.0,
+    "top": 355.0,
+    "right": 113.0,
+    "bottom": 370.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2",
+   "box": {
+    "left": 158.0,
+    "top": 354.0,
+    "right": 176.0,
+    "bottom": 371.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3",
+   "box": {
+    "left": 218.0,
+    "top": 355.0,
+    "right": 233.0,
+    "bottom": 370.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4",
+   "box": {
+    "left": 278.0,
+    "top": 355.0,
+    "right": 291.0,
+    "bottom": 369.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5",
+   "box": {
+    "left": 338.0,
+    "top": 355.0,
+    "right": 351.0,
+    "bottom": 370.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6",
+   "box": {
+    "left": 393.0,
+    "top": 354.0,
+    "right": 410.0,
+    "bottom": 372.0
+   },
+   "polygon": null
+  }
+ ]
+}

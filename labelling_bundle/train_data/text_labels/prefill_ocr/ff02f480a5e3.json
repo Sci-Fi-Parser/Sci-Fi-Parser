@@ -1,0 +1,175 @@
+{
+ "image": "train_data/benetech_raw/train/images/ff02f480a5e3.jpg",
+ "tokens": [
+  {
+   "text": "Don't know/Not stated",
+   "box": {
+    "left": 100.0,
+    "top": 15.0,
+    "right": 226.0,
+    "bottom": 32.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Other",
+   "box": {
+    "left": 189.0,
+    "top": 44.0,
+    "right": 228.0,
+    "bottom": 62.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Wanted to retain Seanad (ie voted wrong...",
+   "box": {
+    "left": 4.0,
+    "top": 75.0,
+    "right": 233.66666666666666,
+    "bottom": 89.66666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Tired of waiting for it be reformed",
+   "box": {
+    "left": 41.666666666666664,
+    "top": 104.33333333333333,
+    "right": 225.33333333333334,
+    "bottom": 118.33333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "Voting system is elitist/undemocratic",
+   "box": {
+    "left": 26.0,
+    "top": 131.0,
+    "right": 225.0,
+    "bottom": 147.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "It is inefficient/badly run",
+   "box": {
+    "left": 94.0,
+    "top": 163.0,
+    "right": 225.0,
+    "bottom": 176.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Wanted to get rid of Seanad (unspecified)",
+   "box": {
+    "left": 2.0,
+    "top": 193.0,
+    "right": 225.0,
+    "bottom": 206.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "It is unnecessary/not needed",
+   "box": {
+    "left": 70.66666666666667,
+    "top": 222.0,
+    "right": 225.66666666666666,
+    "bottom": 235.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "Costs too much/save money",
+   "box": {
+    "left": 72.0,
+    "top": 250.0,
+    "right": 227.0,
+    "bottom": 266.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 231.0,
+    "top": 282.0,
+    "right": 244.66666666666666,
+    "bottom": 296.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "5",
+   "box": {
+    "left": 260.6666666666667,
+    "top": 277.0,
+    "right": 285.0,
+    "bottom": 301.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 299.3333333333333,
+    "top": 281.6666666666667,
+    "right": 320.3333333333333,
+    "bottom": 296.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "15",
+   "box": {
+    "left": 334.0,
+    "top": 281.3333333333333,
+    "right": 359.3333333333333,
+    "bottom": 296.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "20",
+   "box": {
+    "left": 372.3333333333333,
+    "top": 281.3333333333333,
+    "right": 397.0,
+    "bottom": 296.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "25",
+   "box": {
+    "left": 405.3333333333333,
+    "top": 281.3333333333333,
+    "right": 433.0,
+    "bottom": 296.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "30",
+   "box": {
+    "left": 445.6666666666667,
+    "top": 281.6666666666667,
+    "right": 466.6666666666667,
+    "bottom": 296.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "35",
+   "box": {
+    "left": 478.6666666666667,
+    "top": 281.6666666666667,
+    "right": 502.3333333333333,
+    "bottom": 297.0
+   },
+   "polygon": null
+  }
+ ]
+}

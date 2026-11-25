@@ -1,0 +1,335 @@
+{
+ "image": "train_data/benetech_raw/train/images/8f678bd731ba.jpg",
+ "tokens": [
+  {
+   "text": "6.00%",
+   "box": {
+    "left": 9.0,
+    "top": 47.0,
+    "right": 80.0,
+    "bottom": 72.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5.00%",
+   "box": {
+    "left": 10.0,
+    "top": 109.0,
+    "right": 77.0,
+    "bottom": 131.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4.00%",
+   "box": {
+    "left": 8.72265625,
+    "top": 166.5234375,
+    "right": 79.296875,
+    "bottom": 191.8984375
+   },
+   "polygon": null
+  },
+  {
+   "text": "3.00%",
+   "box": {
+    "left": 9.515625,
+    "top": 226.7890625,
+    "right": 79.296875,
+    "bottom": 252.1640625
+   },
+   "polygon": null
+  },
+  {
+   "text": "5.04%",
+   "box": {
+    "left": 121.32421875,
+    "top": 257.71484375,
+    "right": 191.10546875,
+    "bottom": 280.7109375
+   },
+   "polygon": null
+  },
+  {
+   "text": "2.00%",
+   "box": {
+    "left": 9.515625,
+    "top": 285.46875,
+    "right": 79.296875,
+    "bottom": 312.4296875
+   },
+   "polygon": null
+  },
+  {
+   "text": "2.88%",
+   "box": {
+    "left": 229.9609375,
+    "top": 321.9453125,
+    "right": 300.53515625,
+    "bottom": 347.3203125
+   },
+   "polygon": null
+  },
+  {
+   "text": "1.00%",
+   "box": {
+    "left": 10.0,
+    "top": 347.0,
+    "right": 79.0,
+    "bottom": 372.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1.16%",
+   "box": {
+    "left": 341.0,
+    "top": 373.0,
+    "right": 411.0,
+    "bottom": 398.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1.19%",
+   "box": {
+    "left": 451.19921875,
+    "top": 369.5234375,
+    "right": 521.7734375,
+    "bottom": 398.0703125
+   },
+   "polygon": null
+  },
+  {
+   "text": "1.20%",
+   "box": {
+    "left": 563.0,
+    "top": 372.0,
+    "right": 632.0,
+    "bottom": 397.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1.10%",
+   "box": {
+    "left": 673.0,
+    "top": 375.0,
+    "right": 742.0,
+    "bottom": 400.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.98%",
+   "box": {
+    "left": 781.07421875,
+    "top": 378.24609375,
+    "right": 851.6484375,
+    "bottom": 404.4140625
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.85%",
+   "box": {
+    "left": 892.08984375,
+    "top": 381.41796875,
+    "right": 961.87109375,
+    "bottom": 407.5859375
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.61%",
+   "box": {
+    "left": 1112.53515625,
+    "top": 388.5546875,
+    "right": 1183.109375,
+    "bottom": 414.72265625
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.00%",
+   "box": {
+    "left": 8.72265625,
+    "top": 406.79296875,
+    "right": 79.296875,
+    "bottom": 432.16796875
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.18%",
+   "box": {
+    "left": 994.0,
+    "top": 404.0,
+    "right": 1079.0,
+    "bottom": 425.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "CEO",
+   "box": {
+    "left": 139.5625,
+    "top": 433.75390625,
+    "right": 172.07421875,
+    "bottom": 451.19921875
+   },
+   "polygon": null
+  },
+  {
+   "text": "President/COO",
+   "box": {
+    "left": 216.0,
+    "top": 434.0,
+    "right": 315.0,
+    "bottom": 451.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "CFO",
+   "box": {
+    "left": 359.21484375,
+    "top": 432.9609375,
+    "right": 391.7265625,
+    "bottom": 451.9921875
+   },
+   "polygon": null
+  },
+  {
+   "text": "Head of",
+   "box": {
+    "left": 459.12890625,
+    "top": 433.75390625,
+    "right": 513.05078125,
+    "bottom": 451.19921875
+   },
+   "polygon": null
+  },
+  {
+   "text": "Head of",
+   "box": {
+    "left": 570.0,
+    "top": 434.0,
+    "right": 624.0,
+    "bottom": 451.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Head of Sales",
+   "box": {
+    "left": 663.0,
+    "top": 434.0,
+    "right": 750.0,
+    "bottom": 451.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Head of",
+   "box": {
+    "left": 789.796875,
+    "top": 433.75390625,
+    "right": 844.51171875,
+    "bottom": 451.19921875
+   },
+   "polygon": null
+  },
+  {
+   "text": "Head of Bus.",
+   "box": {
+    "left": 886.0,
+    "top": 434.0,
+    "right": 968.0,
+    "bottom": 451.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Head of HR",
+   "box": {
+    "left": 1000.0,
+    "top": 434.0,
+    "right": 1075.0,
+    "bottom": 451.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Head of",
+   "box": {
+    "left": 1121.0,
+    "top": 433.0,
+    "right": 1175.0,
+    "bottom": 451.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Technology/CTO",
+   "box": {
+    "left": 432.0,
+    "top": 453.0,
+    "right": 541.0,
+    "bottom": 470.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Engineering",
+   "box": {
+    "left": 556.0,
+    "top": 454.0,
+    "right": 636.0,
+    "bottom": 471.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Marketing",
+   "box": {
+    "left": 782.66015625,
+    "top": 451.9921875,
+    "right": 851.6484375,
+    "bottom": 471.81640625
+   },
+   "polygon": null
+  },
+  {
+   "text": "Dev.",
+   "box": {
+    "left": 909.0,
+    "top": 453.0,
+    "right": 945.0,
+    "bottom": 471.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Professional",
+   "box": {
+    "left": 1108.0,
+    "top": 454.0,
+    "right": 1188.0,
+    "bottom": 468.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Services",
+   "box": {
+    "left": 1120.0,
+    "top": 474.0,
+    "right": 1175.0,
+    "bottom": 488.0
+   },
+   "polygon": null
+  }
+ ]
+}

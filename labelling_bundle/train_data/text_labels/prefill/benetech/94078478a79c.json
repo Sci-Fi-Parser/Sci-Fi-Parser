@@ -1,0 +1,389 @@
+{
+ "chart_id": "benetech/94078478a79c",
+ "boxes": [
+  {
+   "points": [
+    [
+     68.0,
+     3.0
+    ],
+    [
+     323.0,
+     3.0
+    ],
+    [
+     323.0,
+     18.0
+    ],
+    [
+     68.0,
+     18.0
+    ]
+   ],
+   "text": "Rainy days per week, Auckland, 2006",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     127.0,
+     279.0
+    ],
+    [
+     264.0,
+     279.0
+    ],
+    [
+     264.0,
+     293.0
+    ],
+    [
+     127.0,
+     293.0
+    ]
+   ],
+   "text": "Number of days with rain",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1.0,
+     85.0
+    ],
+    [
+     13.0,
+     85.0
+    ],
+    [
+     13.0,
+     184.0
+    ],
+    [
+     1.0,
+     184.0
+    ]
+   ],
+   "text": "Number of weeks",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     30.0,
+     30.0
+    ],
+    [
+     42.0,
+     30.0
+    ],
+    [
+     42.0,
+     45.0
+    ],
+    [
+     30.0,
+     45.0
+    ]
+   ],
+   "text": "20",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     30.0,
+     79.0
+    ],
+    [
+     42.0,
+     79.0
+    ],
+    [
+     42.0,
+     94.0
+    ],
+    [
+     30.0,
+     94.0
+    ]
+   ],
+   "text": "15",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     30.0,
+     128.0
+    ],
+    [
+     42.0,
+     128.0
+    ],
+    [
+     42.0,
+     142.0
+    ],
+    [
+     30.0,
+     142.0
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     30.0,
+     180.0
+    ],
+    [
+     42.0,
+     180.0
+    ],
+    [
+     42.0,
+     188.0
+    ],
+    [
+     30.0,
+     188.0
+    ]
+   ],
+   "text": "5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     30.0,
+     229.0
+    ],
+    [
+     42.0,
+     229.0
+    ],
+    [
+     42.0,
+     237.0
+    ],
+    [
+     30.0,
+     237.0
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     76.0,
+     250.0
+    ],
+    [
+     84.0,
+     250.0
+    ],
+    [
+     84.0,
+     262.0
+    ],
+    [
+     76.0,
+     262.0
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     109.0,
+     250.0
+    ],
+    [
+     115.0,
+     250.0
+    ],
+    [
+     115.0,
+     262.0
+    ],
+    [
+     109.0,
+     262.0
+    ]
+   ],
+   "text": "1",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     142.0,
+     250.0
+    ],
+    [
+     150.0,
+     250.0
+    ],
+    [
+     150.0,
+     262.0
+    ],
+    [
+     142.0,
+     262.0
+    ]
+   ],
+   "text": "2",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     176.0,
+     250.0
+    ],
+    [
+     184.0,
+     250.0
+    ],
+    [
+     184.0,
+     262.0
+    ],
+    [
+     176.0,
+     262.0
+    ]
+   ],
+   "text": "3",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     209.0,
+     250.0
+    ],
+    [
+     217.0,
+     250.0
+    ],
+    [
+     217.0,
+     262.0
+    ],
+    [
+     209.0,
+     262.0
+    ]
+   ],
+   "text": "4",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     242.0,
+     250.0
+    ],
+    [
+     250.0,
+     250.0
+    ],
+    [
+     250.0,
+     262.0
+    ],
+    [
+     242.0,
+     262.0
+    ]
+   ],
+   "text": "5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     275.0,
+     250.0
+    ],
+    [
+     283.0,
+     250.0
+    ],
+    [
+     283.0,
+     262.0
+    ],
+    [
+     275.0,
+     262.0
+    ]
+   ],
+   "text": "6",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     309.0,
+     250.0
+    ],
+    [
+     317.0,
+     250.0
+    ],
+    [
+     317.0,
+     262.0
+    ],
+    [
+     309.0,
+     262.0
+    ]
+   ],
+   "text": "7",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

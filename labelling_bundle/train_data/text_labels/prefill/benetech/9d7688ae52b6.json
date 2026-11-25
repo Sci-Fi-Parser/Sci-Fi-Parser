@@ -1,0 +1,365 @@
+{
+ "chart_id": "benetech/9d7688ae52b6",
+ "boxes": [
+  {
+   "points": [
+    [
+     13.0,
+     65.0
+    ],
+    [
+     32.0,
+     65.0
+    ],
+    [
+     32.0,
+     426.0
+    ],
+    [
+     13.0,
+     426.0
+    ]
+   ],
+   "text": "Standardised mean difference (pretest to posttest)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46.0,
+     91.0
+    ],
+    [
+     78.0,
+     91.0
+    ],
+    [
+     78.0,
+     106.0
+    ],
+    [
+     46.0,
+     106.0
+    ]
+   ],
+   "text": "0.12",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46.0,
+     174.0
+    ],
+    [
+     78.0,
+     174.0
+    ],
+    [
+     78.0,
+     189.0
+    ],
+    [
+     46.0,
+     189.0
+    ]
+   ],
+   "text": "0.09",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46.0,
+     257.0
+    ],
+    [
+     78.0,
+     257.0
+    ],
+    [
+     78.0,
+     271.0
+    ],
+    [
+     46.0,
+     271.0
+    ]
+   ],
+   "text": "0.06",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46.0,
+     341.0
+    ],
+    [
+     76.0,
+     341.0
+    ],
+    [
+     76.0,
+     355.0
+    ],
+    [
+     46.0,
+     355.0
+    ]
+   ],
+   "text": "0.03",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46.0,
+     424.0
+    ],
+    [
+     76.0,
+     424.0
+    ],
+    [
+     76.0,
+     438.0
+    ],
+    [
+     46.0,
+     438.0
+    ]
+   ],
+   "text": "0.00",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     84.0,
+     31.0
+    ],
+    [
+     222.0,
+     31.0
+    ],
+    [
+     222.0,
+     57.0
+    ],
+    [
+     84.0,
+     57.0
+    ]
+   ],
+   "text": "Community-level outcomes (n=640)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     98.0,
+     64.0
+    ],
+    [
+     205.0,
+     64.0
+    ],
+    [
+     205.0,
+     92.0
+    ],
+    [
+     98.0,
+     92.0
+    ]
+   ],
+   "text": "Evaluative well-being (life satisfaction)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     224.0,
+     64.0
+    ],
+    [
+     352.0,
+     64.0
+    ],
+    [
+     352.0,
+     92.0
+    ],
+    [
+     224.0,
+     92.0
+    ]
+   ],
+   "text": "Positive well-being (WGO-5 wellbeing index)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     397.0,
+     68.0
+    ],
+    [
+     455.0,
+     68.0
+    ],
+    [
+     455.0,
+     84.0
+    ],
+    [
+     397.0,
+     84.0
+    ]
+   ],
+   "text": "Site quality",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     149.0,
+     447.0
+    ],
+    [
+     153.0,
+     447.0
+    ],
+    [
+     153.0,
+     456.0
+    ],
+    [
+     149.0,
+     456.0
+    ]
+   ],
+   "text": "1",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     286.0,
+     446.0
+    ],
+    [
+     291.0,
+     446.0
+    ],
+    [
+     291.0,
+     456.0
+    ],
+    [
+     286.0,
+     456.0
+    ]
+   ],
+   "text": "1",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     423.0,
+     447.0
+    ],
+    [
+     428.0,
+     447.0
+    ],
+    [
+     428.0,
+     456.0
+    ],
+    [
+     423.0,
+     456.0
+    ]
+   ],
+   "text": "1",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     81.0,
+     41.0
+    ],
+    [
+     128.0,
+     41.0
+    ],
+    [
+     128.0,
+     59.0
+    ],
+    [
+     81.0,
+     59.0
+    ]
+   ],
+   "text": "(n=640)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     143.0,
+     445.0
+    ],
+    [
+     157.0,
+     445.0
+    ],
+    [
+     157.0,
+     458.0
+    ],
+    [
+     143.0,
+     458.0
+    ]
+   ],
+   "text": "001",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

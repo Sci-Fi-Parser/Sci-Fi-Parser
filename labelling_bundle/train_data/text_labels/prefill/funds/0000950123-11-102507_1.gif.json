@@ -1,0 +1,293 @@
+{
+ "chart_id": "funds/0000950123-11-102507_1.gif",
+ "boxes": [
+  {
+   "points": [
+    [
+     54.0,
+     0.0
+    ],
+    [
+     146.0,
+     0.0
+    ],
+    [
+     146.0,
+     13.0
+    ],
+    [
+     54.0,
+     13.0
+    ]
+   ],
+   "text": "Relative Value",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     76.0,
+     16.0
+    ],
+    [
+     126.0,
+     16.0
+    ],
+    [
+     126.0,
+     31.0
+    ],
+    [
+     76.0,
+     31.0
+    ]
+   ],
+   "text": "12.63%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     255.0,
+     13.0
+    ],
+    [
+     345.0,
+     13.0
+    ],
+    [
+     345.0,
+     27.0
+    ],
+    [
+     255.0,
+     27.0
+    ]
+   ],
+   "text": "Event Driven -",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     259.0,
+     29.0
+    ],
+    [
+     340.0,
+     29.0
+    ],
+    [
+     340.0,
+     44.0
+    ],
+    [
+     259.0,
+     44.0
+    ]
+   ],
+   "text": "Core 16.69%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     324.0,
+     104.0
+    ],
+    [
+     416.0,
+     104.0
+    ],
+    [
+     416.0,
+     118.0
+    ],
+    [
+     324.0,
+     118.0
+    ]
+   ],
+   "text": "Event Driven -",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0.0,
+     113.0
+    ],
+    [
+     90.0,
+     113.0
+    ],
+    [
+     90.0,
+     133.0
+    ],
+    [
+     0.0,
+     133.0
+    ]
+   ],
+   "text": "Opportunistic/",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     316.0,
+     121.0
+    ],
+    [
+     421.0,
+     121.0
+    ],
+    [
+     421.0,
+     135.0
+    ],
+    [
+     316.0,
+     135.0
+    ]
+   ],
+   "text": "Distressed 6.91%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0.0,
+     132.0
+    ],
+    [
+     92.0,
+     132.0
+    ],
+    [
+     92.0,
+     150.0
+    ],
+    [
+     0.0,
+     150.0
+    ]
+   ],
+   "text": "Macro 18.11%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     303.0,
+     226.0
+    ],
+    [
+     379.0,
+     226.0
+    ],
+    [
+     379.0,
+     248.0
+    ],
+    [
+     303.0,
+     248.0
+    ]
+   ],
+   "text": "Diversified",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     314.0,
+     246.0
+    ],
+    [
+     367.0,
+     246.0
+    ],
+    [
+     367.0,
+     265.0
+    ],
+    [
+     314.0,
+     265.0
+    ]
+   ],
+   "text": "23.43%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     86.0,
+     267.0
+    ],
+    [
+     160.0,
+     267.0
+    ],
+    [
+     160.0,
+     285.0
+    ],
+    [
+     86.0,
+     285.0
+    ]
+   ],
+   "text": "Long/Short",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     72.0,
+     285.0
+    ],
+    [
+     172.0,
+     285.0
+    ],
+    [
+     172.0,
+     300.0
+    ],
+    [
+     72.0,
+     300.0
+    ]
+   ],
+   "text": "Equities 22.23%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

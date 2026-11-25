@@ -1,0 +1,295 @@
+{
+ "image": "train_data/benetech_raw/train/images/fa18c7160e74.jpg",
+ "tokens": [
+  {
+   "text": "8",
+   "box": {
+    "left": 32.333333333333336,
+    "top": 8.333333333333334,
+    "right": 45.666666666666664,
+    "bottom": 23.666666666666668
+   },
+   "polygon": null
+  },
+  {
+   "text": "7.5",
+   "box": {
+    "left": 456.0,
+    "top": 9.0,
+    "right": 481.0,
+    "bottom": 26.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "o      s)",
+   "box": {
+    "left": 5.0,
+    "top": 22.0,
+    "right": 24.0,
+    "bottom": 258.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "7",
+   "box": {
+    "left": 32.333333333333336,
+    "top": 40.0,
+    "right": 46.0,
+    "bottom": 55.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6.0",
+   "box": {
+    "left": 381.0,
+    "top": 53.0,
+    "right": 408.0,
+    "bottom": 73.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6",
+   "box": {
+    "left": 33.0,
+    "top": 71.0,
+    "right": 45.666666666666664,
+    "bottom": 86.33333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "5",
+   "box": {
+    "left": 33.0,
+    "top": 102.33333333333333,
+    "right": 47.0,
+    "bottom": 117.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4",
+   "box": {
+    "left": 33.0,
+    "top": 133.33333333333334,
+    "right": 46.666666666666664,
+    "bottom": 148.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3.7",
+   "box": {
+    "left": 305.0,
+    "top": 126.0,
+    "right": 331.0,
+    "bottom": 146.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3.4",
+   "box": {
+    "left": 231.0,
+    "top": 136.0,
+    "right": 256.0,
+    "bottom": 153.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3",
+   "box": {
+    "left": 33.333333333333336,
+    "top": 164.33333333333334,
+    "right": 45.0,
+    "bottom": 178.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "2",
+   "box": {
+    "left": 32.666666666666664,
+    "top": 195.0,
+    "right": 45.666666666666664,
+    "bottom": 210.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1.7",
+   "box": {
+    "left": 153.0,
+    "top": 188.0,
+    "right": 179.0,
+    "bottom": 208.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1.0",
+   "box": {
+    "left": 80.0,
+    "top": 211.0,
+    "right": 105.0,
+    "bottom": 229.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "831",
+   "box": {
+    "left": 78.0,
+    "top": 241.0,
+    "right": 107.0,
+    "bottom": 260.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "174",
+   "box": {
+    "left": 153.0,
+    "top": 241.66666666666666,
+    "right": 180.0,
+    "bottom": 258.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "148",
+   "box": {
+    "left": 229.0,
+    "top": 240.0,
+    "right": 258.0,
+    "bottom": 259.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "134",
+   "box": {
+    "left": 304.3333333333333,
+    "top": 242.0,
+    "right": 330.0,
+    "bottom": 258.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "50",
+   "box": {
+    "left": 383.0,
+    "top": 241.0,
+    "right": 404.0,
+    "bottom": 259.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "67",
+   "box": {
+    "left": 461.3333333333333,
+    "top": 241.33333333333334,
+    "right": 480.6666666666667,
+    "bottom": 259.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 32.666666666666664,
+    "top": 256.6666666666667,
+    "right": 47.333333333333336,
+    "bottom": 272.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "0 to <0.4",
+   "box": {
+    "left": 56.666666666666664,
+    "top": 276.0,
+    "right": 116.66666666666667,
+    "bottom": 290.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.4 to <1.0",
+   "box": {
+    "left": 126.33333333333333,
+    "top": 276.0,
+    "right": 198.0,
+    "bottom": 290.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "1.0 to <2.0",
+   "box": {
+    "left": 207.66666666666666,
+    "top": 276.0,
+    "right": 277.3333333333333,
+    "bottom": 290.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "2.0 to <5.0",
+   "box": {
+    "left": 285.3333333333333,
+    "top": 276.0,
+    "right": 356.3333333333333,
+    "bottom": 290.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "5.0 to <9.0",
+   "box": {
+    "left": 364.6666666666667,
+    "top": 276.0,
+    "right": 435.3333333333333,
+    "bottom": 290.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "\u22659.0",
+   "box": {
+    "left": 454.6666666666667,
+    "top": 275.3333333333333,
+    "right": 490.3333333333333,
+    "bottom": 291.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "Cardiac troponin I (ng/mL)",
+   "box": {
+    "left": 204.0,
+    "top": 305.6666666666667,
+    "right": 376.3333333333333,
+    "bottom": 322.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1",
+   "box": {
+    "left": 33.333333333333336,
+    "top": 226.0,
+    "right": 47.0,
+    "bottom": 241.33333333333334
+   },
+   "polygon": null
+  }
+ ]
+}

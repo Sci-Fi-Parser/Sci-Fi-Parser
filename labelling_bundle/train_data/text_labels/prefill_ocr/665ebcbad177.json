@@ -1,0 +1,232 @@
+{
+ "image": "train_data/benetech_raw/train/images/665ebcbad177.jpg",
+ "tokens": [
+  {
+   "text": "Velocity vs. Time",
+   "box": {
+    "left": 207.0,
+    "top": 15.333333333333334,
+    "right": 355.6666666666667,
+    "bottom": 40.666666666666664
+   },
+   "polygon": null
+  },
+  {
+   "text": "9",
+   "box": {
+    "left": 69.33333333333333,
+    "top": 40.666666666666664,
+    "right": 84.33333333333333,
+    "bottom": 60.333333333333336
+   },
+   "polygon": null
+  },
+  {
+   "text": "8",
+   "box": {
+    "left": 69.0,
+    "top": 66.33333333333333,
+    "right": 84.0,
+    "bottom": 87.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "7",
+   "box": {
+    "left": 68.0,
+    "top": 92.0,
+    "right": 84.0,
+    "bottom": 113.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6",
+   "box": {
+    "left": 69.0,
+    "top": 119.66666666666667,
+    "right": 84.33333333333333,
+    "bottom": 140.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "5",
+   "box": {
+    "left": 69.33333333333333,
+    "top": 146.66666666666666,
+    "right": 82.66666666666667,
+    "bottom": 167.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "4",
+   "box": {
+    "left": 68.66666666666667,
+    "top": 172.33333333333334,
+    "right": 84.0,
+    "bottom": 193.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3",
+   "box": {
+    "left": 68.66666666666667,
+    "top": 198.66666666666666,
+    "right": 83.66666666666667,
+    "bottom": 220.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "2",
+   "box": {
+    "left": 70.0,
+    "top": 226.0,
+    "right": 84.0,
+    "bottom": 247.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1",
+   "box": {
+    "left": 70.0,
+    "top": 254.0,
+    "right": 82.0,
+    "bottom": 271.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 68.0,
+    "top": 290.0,
+    "right": 85.0,
+    "bottom": 310.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 140.0,
+    "top": 300.0,
+    "right": 168.0,
+    "bottom": 321.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "20",
+   "box": {
+    "left": 204.0,
+    "top": 300.0,
+    "right": 231.0,
+    "bottom": 322.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "30",
+   "box": {
+    "left": 268.0,
+    "top": 299.0,
+    "right": 295.0,
+    "bottom": 321.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "40",
+   "box": {
+    "left": 331.0,
+    "top": 298.0,
+    "right": 358.0,
+    "bottom": 320.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "50",
+   "box": {
+    "left": 394.0,
+    "top": 298.0,
+    "right": 420.0,
+    "bottom": 320.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "60",
+   "box": {
+    "left": 457.0,
+    "top": 298.0,
+    "right": 484.0,
+    "bottom": 320.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Time (s)",
+   "box": {
+    "left": 242.66666666666666,
+    "top": 320.6666666666667,
+    "right": 318.3333333333333,
+    "bottom": 346.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "T",
+   "box": {
+    "left": 84.0,
+    "top": 45.666666666666664,
+    "right": 98.66666666666667,
+    "bottom": 66.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1",
+   "box": {
+    "left": 464.3333333333333,
+    "top": 282.6666666666667,
+    "right": 475.6666666666667,
+    "bottom": 296.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "Velocity (m/s)",
+   "box": {
+    "left": 9.666666666666691,
+    "top": 110.33333333333333,
+    "right": 36.66666666666669,
+    "bottom": 233.0
+   },
+   "polygon": [
+    [
+     9.666666984558105,
+     232.6666717529297
+    ],
+    [
+     11.0,
+     110.33333587646484
+    ],
+    [
+     36.66666793823242,
+     110.66666412353516
+    ],
+    [
+     35.0,
+     233.0
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "chart_id": "funds/0001213900-26-066115_10.jpg",
+ "boxes": [
+  {
+   "points": [
+    [
+     741.0,
+     146.0
+    ],
+    [
+     1200.0,
+     146.0
+    ],
+    [
+     1200.0,
+     189.0
+    ],
+    [
+     741.0,
+     189.0
+    ]
+   ],
+   "text": "Portfolio Companies - 82.7%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     743.0,
+     229.0
+    ],
+    [
+     1092.0,
+     229.0
+    ],
+    [
+     1092.0,
+     267.0
+    ],
+    [
+     743.0,
+     267.0
+    ]
+   ],
+   "text": "Portfolio Funds - 5.2%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     742.0,
+     311.0
+    ],
+    [
+     1137.0,
+     311.0
+    ],
+    [
+     1137.0,
+     355.0
+    ],
+    [
+     742.0,
+     355.0
+    ]
+   ],
+   "text": "Money Market Securities",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     743.0,
+     356.0
+    ],
+    [
+     1267.0,
+     356.0
+    ],
+    [
+     1267.0,
+     399.0
+    ],
+    [
+     743.0,
+     399.0
+    ]
+   ],
+   "text": "and Other Liabilities, net - 12.1%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

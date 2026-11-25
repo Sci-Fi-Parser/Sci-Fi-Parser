@@ -1,0 +1,215 @@
+{
+ "image": "train_data/benetech_raw/train/images/6e11ee43f6a9.jpg",
+ "tokens": [
+  {
+   "text": "Reasons for using substances",
+   "box": {
+    "left": 129.49479166666666,
+    "top": 0.34440104166666663,
+    "right": 414.314453125,
+    "bottom": 22.73046875
+   },
+   "polygon": null
+  },
+  {
+   "text": "Affordability",
+   "box": {
+    "left": 17.0,
+    "top": 51.0,
+    "right": 88.0,
+    "bottom": 67.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "18.8%",
+   "box": {
+    "left": 159.0,
+    "top": 51.0,
+    "right": 197.0,
+    "bottom": 68.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Accessibility",
+   "box": {
+    "left": 19.630859375,
+    "top": 92.29947916666666,
+    "right": 87.13346354166666,
+    "bottom": 107.453125
+   },
+   "polygon": null
+  },
+  {
+   "text": "21.9%",
+   "box": {
+    "left": 169.0,
+    "top": 93.0,
+    "right": 206.0,
+    "bottom": 107.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Availability",
+   "box": {
+    "left": 25.485677083333332,
+    "top": 131.56119791666666,
+    "right": 86.44466145833333,
+    "bottom": 147.40364583333331
+   },
+   "polygon": null
+  },
+  {
+   "text": "20.8%",
+   "box": {
+    "left": 165.0,
+    "top": 133.0,
+    "right": 202.0,
+    "bottom": 147.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Fear of isolation",
+   "box": {
+    "left": 1.0,
+    "top": 172.0,
+    "right": 88.0,
+    "bottom": 188.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Reasons for using",
+   "box": {
+    "left": 434.97851562499994,
+    "top": 164.96809895833331,
+    "right": 528.6555989583333,
+    "bottom": 177.7109375
+   },
+   "polygon": null
+  },
+  {
+   "text": "25.0%",
+   "box": {
+    "left": 177.0,
+    "top": 173.0,
+    "right": 215.0,
+    "bottom": 187.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "substances",
+   "box": {
+    "left": 434.97851562499994,
+    "top": 180.46614583333331,
+    "right": 496.28190104166663,
+    "bottom": 193.55338541666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "Curiosity",
+   "box": {
+    "left": 36.85091145833333,
+    "top": 211.11783854166666,
+    "right": 87.13346354166666,
+    "bottom": 227.64908854166666
+   },
+   "polygon": null
+  },
+  {
+   "text": "38.5%",
+   "box": {
+    "left": 220.0,
+    "top": 213.0,
+    "right": 256.0,
+    "bottom": 227.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Peer presure",
+   "box": {
+    "left": 13.0,
+    "top": 251.0,
+    "right": 88.0,
+    "bottom": 269.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "86.5%",
+   "box": {
+    "left": 365.0,
+    "top": 253.0,
+    "right": 401.0,
+    "bottom": 267.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0%",
+   "box": {
+    "left": 87.0,
+    "top": 288.0,
+    "right": 108.0,
+    "bottom": 303.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "20%",
+   "box": {
+    "left": 144.0,
+    "top": 288.0,
+    "right": 172.0,
+    "bottom": 303.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "40%",
+   "box": {
+    "left": 204.0,
+    "top": 288.0,
+    "right": 232.0,
+    "bottom": 303.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "60%",
+   "box": {
+    "left": 264.0,
+    "top": 288.0,
+    "right": 293.0,
+    "bottom": 303.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "80%",
+   "box": {
+    "left": 326.0,
+    "top": 288.0,
+    "right": 353.0,
+    "bottom": 303.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "100%",
+   "box": {
+    "left": 383.0,
+    "top": 289.0,
+    "right": 417.0,
+    "bottom": 303.0
+   },
+   "polygon": null
+  }
+ ]
+}

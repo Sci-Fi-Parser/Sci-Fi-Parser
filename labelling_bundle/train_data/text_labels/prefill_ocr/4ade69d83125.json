@@ -1,0 +1,265 @@
+{
+ "image": "train_data/benetech_raw/train/images/4ade69d83125.jpg",
+ "tokens": [
+  {
+   "text": "Initial creep stiffness versus polypropylene amount",
+   "box": {
+    "left": 91.0,
+    "top": 5.0,
+    "right": 418.0,
+    "bottom": 22.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Crees s (M1a)",
+   "box": {
+    "left": 2.0,
+    "top": 49.0,
+    "right": 19.0,
+    "bottom": 171.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "225",
+   "box": {
+    "left": 22.0,
+    "top": 43.0,
+    "right": 45.0,
+    "bottom": 59.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "200",
+   "box": {
+    "left": 22.0,
+    "top": 59.0,
+    "right": 46.0,
+    "bottom": 78.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "175",
+   "box": {
+    "left": 21.0,
+    "top": 76.0,
+    "right": 45.0,
+    "bottom": 93.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "150",
+   "box": {
+    "left": 22.0,
+    "top": 93.0,
+    "right": 45.0,
+    "bottom": 110.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "125",
+   "box": {
+    "left": 22.0,
+    "top": 110.0,
+    "right": 45.0,
+    "bottom": 128.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "100",
+   "box": {
+    "left": 21.666666666666668,
+    "top": 128.33333333333334,
+    "right": 45.333333333333336,
+    "bottom": 144.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "75",
+   "box": {
+    "left": 28.0,
+    "top": 145.0,
+    "right": 44.666666666666664,
+    "bottom": 163.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "50",
+   "box": {
+    "left": 28.333333333333332,
+    "top": 162.33333333333334,
+    "right": 45.0,
+    "bottom": 177.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.0",
+   "box": {
+    "left": 57.0,
+    "top": 184.0,
+    "right": 79.0,
+    "bottom": 195.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.5",
+   "box": {
+    "left": 86.0,
+    "top": 183.0,
+    "right": 108.0,
+    "bottom": 195.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1.0",
+   "box": {
+    "left": 117.0,
+    "top": 183.0,
+    "right": 137.0,
+    "bottom": 195.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1.5",
+   "box": {
+    "left": 148.0,
+    "top": 183.0,
+    "right": 168.0,
+    "bottom": 195.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2.0",
+   "box": {
+    "left": 177.0,
+    "top": 183.0,
+    "right": 199.0,
+    "bottom": 195.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2.5",
+   "box": {
+    "left": 208.0,
+    "top": 183.0,
+    "right": 228.0,
+    "bottom": 195.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3.0",
+   "box": {
+    "left": 238.0,
+    "top": 183.0,
+    "right": 260.0,
+    "bottom": 195.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3.5",
+   "box": {
+    "left": 269.0,
+    "top": 183.0,
+    "right": 289.0,
+    "bottom": 195.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4.0",
+   "box": {
+    "left": 291.0,
+    "top": 182.0,
+    "right": 321.0,
+    "bottom": 196.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4.5",
+   "box": {
+    "left": 328.0,
+    "top": 183.0,
+    "right": 351.0,
+    "bottom": 195.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5.0",
+   "box": {
+    "left": 359.0,
+    "top": 183.0,
+    "right": 380.0,
+    "bottom": 195.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5.5",
+   "box": {
+    "left": 390.0,
+    "top": 183.0,
+    "right": 410.0,
+    "bottom": 195.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6.0",
+   "box": {
+    "left": 420.0,
+    "top": 183.0,
+    "right": 440.0,
+    "bottom": 195.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6.5",
+   "box": {
+    "left": 449.0,
+    "top": 183.0,
+    "right": 470.0,
+    "bottom": 195.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "7.0",
+   "box": {
+    "left": 479.0,
+    "top": 183.0,
+    "right": 499.0,
+    "bottom": 195.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Polypropylene (%)",
+   "box": {
+    "left": 227.0,
+    "top": 205.66666666666666,
+    "right": 330.3333333333333,
+    "bottom": 220.66666666666666
+   },
+   "polygon": null
+  }
+ ]
+}

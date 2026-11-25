@@ -1,0 +1,145 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #1b1e24;
+  color: #d7dae0;
+  font: 13px/1.45 "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+#main {
+  display: flex;
+  height: 100%;
+}
+
+#canvas-wrap {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #101216;
+}
+
+#view {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+}
+
+#side {
+  width: 300px;
+  min-width: 300px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  overflow-y: auto;
+  background: #22262e;
+  border-left: 1px solid #333a45;
+}
+
+.panel-title {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #8ab4f8;
+  margin-bottom: 6px;
+}
+
+.mono {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+#chart-id { color: #e8eaed; margin-bottom: 4px; }
+#position, #status-line, #progress, #median, #seconds { margin: 2px 0; }
+#status-line { font-weight: 600; }
+#status-line.done { color: #81c995; }
+#status-line.skipped { color: #fdd663; }
+#status-line.unsure { color: #f28b82; }
+
+#text-field-label {
+  display: block;
+  margin: 10px 0 2px;
+  color: #9aa0a6;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+#box-text {
+  width: 100%;
+  box-sizing: border-box;
+  background: #14171c;
+  color: #e8eaed;
+  border: 1px solid #3c4043;
+  border-radius: 4px;
+  padding: 5px 7px;
+  font: 13px ui-monospace, Consolas, monospace;
+}
+
+#box-text:focus { outline: 1px solid #8ab4f8; }
+
+#warnings { margin-top: 8px; }
+#warnings .warn {
+  background: #4a3319;
+  border: 1px solid #8a5a1e;
+  color: #fdd663;
+  border-radius: 4px;
+  padding: 3px 6px;
+  margin: 3px 0;
+  font-size: 12px;
+}
+
+#context { margin-top: 8px; color: #b6bcc6; }
+#context .ctx-title { color: #9aa0a6; font-size: 11px; text-transform: uppercase; margin-bottom: 2px; }
+#context .tick-chip {
+  display: inline-block;
+  background: #2d3a4d;
+  border: 1px solid #4a6a8f;
+  color: #8ab4f8;
+  border-radius: 10px;
+  padding: 1px 8px;
+  margin: 2px 3px 2px 0;
+  cursor: pointer;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+}
+#context .tick-chip:hover { background: #3a4c63; }
+#context .tick-chip.flash { background: #8ab4f8; color: #14171c; }
+
+.hint { color: #5f6368; font-size: 11px; margin-top: 10px; }
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 16, 0.82);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+#overlay.hidden { display: none; }
+
+#overlay-content {
+  background: #22262e;
+  border: 1px solid #3c4043;
+  border-radius: 8px;
+  padding: 18px 22px;
+  max-width: 720px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+#overlay-content h2 { margin-top: 0; color: #8ab4f8; }
+#overlay-content table { border-collapse: collapse; }
+#overlay-content td {
+  padding: 2px 10px 2px 0;
+  vertical-align: top;
+  white-space: nowrap;
+}
+#overlay-content td.key {
+  font-family: ui-monospace, Consolas, monospace;
+  color: #fdd663;
+  font-weight: 600;
+}
+#overlay-content ol.guidelines li { margin: 4px 0; white-space: normal; }

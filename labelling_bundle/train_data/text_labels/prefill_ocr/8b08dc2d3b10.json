@@ -1,0 +1,195 @@
+{
+ "image": "train_data/benetech_raw/train/images/8b08dc2d3b10.jpg",
+ "tokens": [
+  {
+   "text": "Unemployment rates of persons 25 years old and over, by",
+   "box": {
+    "left": 101.0,
+    "top": 0.0,
+    "right": 492.0,
+    "bottom": 17.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "highest level of education: 2004",
+   "box": {
+    "left": 187.0,
+    "top": 17.0,
+    "right": 405.0,
+    "bottom": 34.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Less than high school completion",
+   "box": {
+    "left": 25.666666666666668,
+    "top": 66.33333333333333,
+    "right": 253.0,
+    "bottom": 85.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "8.5",
+   "box": {
+    "left": 422.0,
+    "top": 66.0,
+    "right": 450.0,
+    "bottom": 86.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "igion",
+   "box": {
+    "left": 3.0,
+    "top": 127.0,
+    "right": 22.0,
+    "bottom": 310.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "High school",
+   "box": {
+    "left": 171.0,
+    "top": 123.0,
+    "right": 254.0,
+    "bottom": 141.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5",
+   "box": {
+    "left": 356.0,
+    "top": 124.0,
+    "right": 369.0,
+    "bottom": 141.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Some college,",
+   "box": {
+    "left": 151.0,
+    "top": 179.0,
+    "right": 254.0,
+    "bottom": 199.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4.5",
+   "box": {
+    "left": 345.0,
+    "top": 179.0,
+    "right": 373.0,
+    "bottom": 199.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Associate's",
+   "box": {
+    "left": 169.0,
+    "top": 237.0,
+    "right": 254.0,
+    "bottom": 254.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3.7",
+   "box": {
+    "left": 329.0,
+    "top": 236.0,
+    "right": 356.0,
+    "bottom": 257.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Bachelor's or",
+   "box": {
+    "left": 156.0,
+    "top": 293.0,
+    "right": 255.0,
+    "bottom": 310.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2.7",
+   "box": {
+    "left": 309.0,
+    "top": 291.0,
+    "right": 337.0,
+    "bottom": 312.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 249.0,
+    "top": 336.0,
+    "right": 265.0,
+    "bottom": 354.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2.5",
+   "box": {
+    "left": 292.0,
+    "top": 335.0,
+    "right": 320.0,
+    "bottom": 355.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5",
+   "box": {
+    "left": 346.0,
+    "top": 335.0,
+    "right": 362.0,
+    "bottom": 354.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "7.5",
+   "box": {
+    "left": 388.0,
+    "top": 334.0,
+    "right": 418.0,
+    "bottom": 355.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 439.0,
+    "top": 334.0,
+    "right": 464.0,
+    "bottom": 355.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "%unemployed",
+   "box": {
+    "left": 244.0,
+    "top": 363.3333333333333,
+    "right": 348.3333333333333,
+    "bottom": 380.6666666666667
+   },
+   "polygon": null
+  }
+ ]
+}

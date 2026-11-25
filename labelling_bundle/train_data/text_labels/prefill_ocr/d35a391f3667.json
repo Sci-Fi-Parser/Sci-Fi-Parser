@@ -1,0 +1,105 @@
+{
+ "image": "train_data/benetech_raw/train/images/d35a391f3667.jpg",
+ "tokens": [
+  {
+   "text": "80",
+   "box": {
+    "left": 42.333333333333336,
+    "top": 55.666666666666664,
+    "right": 66.66666666666667,
+    "bottom": 76.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "umb  nie",
+   "box": {
+    "left": 10.333333333333334,
+    "top": 66.33333333333333,
+    "right": 32.0,
+    "bottom": 206.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "40",
+   "box": {
+    "left": 40.0,
+    "top": 231.0,
+    "right": 67.0,
+    "bottom": 254.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "I",
+   "box": {
+    "left": 127.66666666666667,
+    "top": 293.3333333333333,
+    "right": 137.33333333333334,
+    "bottom": 307.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2",
+   "box": {
+    "left": 176.0,
+    "top": 290.0,
+    "right": 193.0,
+    "bottom": 310.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3",
+   "box": {
+    "left": 229.0,
+    "top": 290.0,
+    "right": 247.0,
+    "bottom": 310.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4",
+   "box": {
+    "left": 286.0,
+    "top": 291.0,
+    "right": 301.0,
+    "bottom": 308.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5",
+   "box": {
+    "left": 340.0,
+    "top": 291.0,
+    "right": 354.0,
+    "bottom": 309.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6",
+   "box": {
+    "left": 394.0,
+    "top": 291.0,
+    "right": 408.0,
+    "bottom": 309.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "weeks",
+   "box": {
+    "left": 393.0,
+    "top": 312.0,
+    "right": 439.0,
+    "bottom": 332.0
+   },
+   "polygon": null
+  }
+ ]
+}

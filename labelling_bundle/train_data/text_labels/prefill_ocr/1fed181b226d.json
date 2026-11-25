@@ -1,0 +1,185 @@
+{
+ "image": "train_data/benetech_raw/train/images/1fed181b226d.jpg",
+ "tokens": [
+  {
+   "text": "56",
+   "box": {
+    "left": 33.333333333333336,
+    "top": 8.0,
+    "right": 46.0,
+    "bottom": 24.333333333333332
+   },
+   "polygon": null
+  },
+  {
+   "text": "GQ or",
+   "box": {
+    "left": 16.0,
+    "top": 23.0,
+    "right": 30.0,
+    "bottom": 120.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "52",
+   "box": {
+    "left": 31.0,
+    "top": 32.0,
+    "right": 49.0,
+    "bottom": 38.0
+   },
+   "polygon": null
+  },
+  {
+   "text": ".54",
+   "box": {
+    "left": 31.0,
+    "top": 50.0,
+    "right": 49.0,
+    "bottom": 71.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5",
+   "box": {
+    "left": 34.0,
+    "top": 73.0,
+    "right": 47.0,
+    "bottom": 90.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "48",
+   "box": {
+    "left": 34.0,
+    "top": 94.0,
+    "right": 45.0,
+    "bottom": 113.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "46",
+   "box": {
+    "left": 33.0,
+    "top": 117.0,
+    "right": 46.0,
+    "bottom": 134.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1994",
+   "box": {
+    "left": 45.0,
+    "top": 133.0,
+    "right": 72.0,
+    "bottom": 148.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1996",
+   "box": {
+    "left": 89.66666666666667,
+    "top": 134.33333333333334,
+    "right": 116.66666666666667,
+    "bottom": 147.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "1998",
+   "box": {
+    "left": 137.0,
+    "top": 134.0,
+    "right": 162.33333333333334,
+    "bottom": 147.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "2000",
+   "box": {
+    "left": 176.0,
+    "top": 133.0,
+    "right": 211.0,
+    "bottom": 147.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2002",
+   "box": {
+    "left": 229.0,
+    "top": 134.0,
+    "right": 255.66666666666666,
+    "bottom": 147.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "2004",
+   "box": {
+    "left": 275.3333333333333,
+    "top": 134.0,
+    "right": 301.3333333333333,
+    "bottom": 147.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "2006",
+   "box": {
+    "left": 321.3333333333333,
+    "top": 134.33333333333334,
+    "right": 348.0,
+    "bottom": 148.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2008",
+   "box": {
+    "left": 367.25,
+    "top": 129.0,
+    "right": 406.5,
+    "bottom": 147.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2010",
+   "box": {
+    "left": 414.0,
+    "top": 134.0,
+    "right": 440.3333333333333,
+    "bottom": 147.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "2012",
+   "box": {
+    "left": 461.0,
+    "top": 133.66666666666666,
+    "right": 487.0,
+    "bottom": 147.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "Year",
+   "box": {
+    "left": 253.33333333333334,
+    "top": 149.66666666666666,
+    "right": 280.0,
+    "bottom": 162.66666666666666
+   },
+   "polygon": null
+  }
+ ]
+}

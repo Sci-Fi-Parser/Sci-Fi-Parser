@@ -1,0 +1,155 @@
+{
+ "image": "train_data/benetech_raw/train/images/196e1da0fe27.jpg",
+ "tokens": [
+  {
+   "text": "600",
+   "box": {
+    "left": 18.0,
+    "top": 27.0,
+    "right": 56.0,
+    "bottom": 51.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "547",
+   "box": {
+    "left": 110.33333333333333,
+    "top": 30.0,
+    "right": 145.33333333333334,
+    "bottom": 51.666666666666664
+   },
+   "polygon": null
+  },
+  {
+   "text": "500",
+   "box": {
+    "left": 18.0,
+    "top": 51.0,
+    "right": 57.0,
+    "bottom": 80.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "400",
+   "box": {
+    "left": 18.0,
+    "top": 79.0,
+    "right": 57.0,
+    "bottom": 107.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "310",
+   "box": {
+    "left": 251.0,
+    "top": 92.0,
+    "right": 289.0,
+    "bottom": 117.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "300",
+   "box": {
+    "left": 18.0,
+    "top": 106.0,
+    "right": 57.0,
+    "bottom": 133.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "225",
+   "box": {
+    "left": 391.6666666666667,
+    "top": 120.66666666666667,
+    "right": 425.0,
+    "bottom": 140.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "200",
+   "box": {
+    "left": 18.0,
+    "top": 134.0,
+    "right": 57.0,
+    "bottom": 161.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "100",
+   "box": {
+    "left": 18.0,
+    "top": 161.0,
+    "right": 57.0,
+    "bottom": 189.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 37.0,
+    "top": 191.0,
+    "right": 54.0,
+    "bottom": 211.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Highly-developed",
+   "box": {
+    "left": 46.0,
+    "top": 207.33333333333334,
+    "right": 179.66666666666666,
+    "bottom": 229.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "Moderately-developed Under-develope",
+   "box": {
+    "left": 193.33333333333334,
+    "top": 207.33333333333334,
+    "right": 484.3333333333333,
+    "bottom": 229.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "areas",
+   "box": {
+    "left": 93.66666666666667,
+    "top": 231.66666666666666,
+    "right": 135.66666666666666,
+    "bottom": 248.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "areas",
+   "box": {
+    "left": 238.66666666666666,
+    "top": 231.0,
+    "right": 281.3333333333333,
+    "bottom": 249.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "areas",
+   "box": {
+    "left": 401.0,
+    "top": 228.0,
+    "right": 450.0,
+    "bottom": 251.0
+   },
+   "polygon": null
+  }
+ ]
+}

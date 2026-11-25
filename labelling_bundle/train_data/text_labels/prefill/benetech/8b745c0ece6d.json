@@ -1,0 +1,605 @@
+{
+ "chart_id": "benetech/8b745c0ece6d",
+ "boxes": [
+  {
+   "points": [
+    [
+     82.0,
+     15.0
+    ],
+    [
+     436.0,
+     15.0
+    ],
+    [
+     436.0,
+     35.0
+    ],
+    [
+     82.0,
+     35.0
+    ]
+   ],
+   "text": "Distribution of people aged over 60 years",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     220.0,
+     311.0
+    ],
+    [
+     262.0,
+     311.0
+    ],
+    [
+     262.0,
+     322.0
+    ],
+    [
+     220.0,
+     322.0
+    ]
+   ],
+   "text": "Precinct",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     30.0,
+     119.0
+    ],
+    [
+     43.0,
+     119.0
+    ],
+    [
+     43.0,
+     172.0
+    ],
+    [
+     30.0,
+     172.0
+    ]
+   ],
+   "text": "Percentage",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     51.0,
+     278.0
+    ],
+    [
+     82.0,
+     247.0
+    ],
+    [
+     89.0,
+     254.0
+    ],
+    [
+     58.0,
+     285.0
+    ]
+   ],
+   "text": "Bundoora",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     104.0,
+     263.0
+    ],
+    [
+     121.0,
+     247.0
+    ],
+    [
+     128.0,
+     254.0
+    ],
+    [
+     112.0,
+     270.0
+    ]
+   ],
+   "text": "Lalor",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     119.0,
+     286.0
+    ],
+    [
+     160.0,
+     247.0
+    ],
+    [
+     167.0,
+     255.0
+    ],
+    [
+     126.0,
+     294.0
+    ]
+   ],
+   "text": "Thomastown",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     175.0,
+     267.0
+    ],
+    [
+     200.0,
+     247.0
+    ],
+    [
+     207.0,
+     256.0
+    ],
+    [
+     183.0,
+     276.0
+    ]
+   ],
+   "text": "Epping",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     195.0,
+     287.0
+    ],
+    [
+     237.0,
+     247.0
+    ],
+    [
+     245.0,
+     256.0
+    ],
+    [
+     204.0,
+     296.0
+    ]
+   ],
+   "text": "Epping North",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     247.0,
+     273.0
+    ],
+    [
+     275.0,
+     247.0
+    ],
+    [
+     282.0,
+     255.0
+    ],
+    [
+     254.0,
+     281.0
+    ]
+   ],
+   "text": "Mill Park",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     269.0,
+     289.0
+    ],
+    [
+     314.0,
+     247.0
+    ],
+    [
+     322.0,
+     256.0
+    ],
+    [
+     277.0,
+     298.0
+    ]
+   ],
+   "text": "South Morang",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     327.0,
+     271.0
+    ],
+    [
+     354.0,
+     247.0
+    ],
+    [
+     361.0,
+     255.0
+    ],
+    [
+     334.0,
+     279.0
+    ]
+   ],
+   "text": "Memda",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     367.0,
+     270.0
+    ],
+    [
+     392.0,
+     247.0
+    ],
+    [
+     399.0,
+     254.0
+    ],
+    [
+     374.0,
+     277.0
+    ]
+   ],
+   "text": "Doreen",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     365.0,
+     309.0
+    ],
+    [
+     430.0,
+     247.0
+    ],
+    [
+     438.0,
+     255.0
+    ],
+    [
+     373.0,
+     318.0
+    ]
+   ],
+   "text": "Whittlesea Township",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     432.0,
+     283.0
+    ],
+    [
+     468.0,
+     246.0
+    ],
+    [
+     476.0,
+     254.0
+    ],
+    [
+     440.0,
+     290.0
+    ]
+   ],
+   "text": "Rural North",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     45.0,
+     45.0
+    ],
+    [
+     58.0,
+     45.0
+    ],
+    [
+     58.0,
+     55.0
+    ],
+    [
+     45.0,
+     55.0
+    ]
+   ],
+   "text": "50",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     44.0,
+     63.0
+    ],
+    [
+     58.0,
+     63.0
+    ],
+    [
+     58.0,
+     73.0
+    ],
+    [
+     44.0,
+     73.0
+    ]
+   ],
+   "text": "45",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     45.0,
+     83.0
+    ],
+    [
+     58.0,
+     83.0
+    ],
+    [
+     58.0,
+     93.0
+    ],
+    [
+     45.0,
+     93.0
+    ]
+   ],
+   "text": "40",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     45.0,
+     102.0
+    ],
+    [
+     58.0,
+     102.0
+    ],
+    [
+     58.0,
+     111.0
+    ],
+    [
+     45.0,
+     111.0
+    ]
+   ],
+   "text": "35",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     45.0,
+     120.0
+    ],
+    [
+     58.0,
+     120.0
+    ],
+    [
+     58.0,
+     130.0
+    ],
+    [
+     45.0,
+     130.0
+    ]
+   ],
+   "text": "30",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     45.0,
+     140.0
+    ],
+    [
+     58.0,
+     140.0
+    ],
+    [
+     58.0,
+     150.0
+    ],
+    [
+     45.0,
+     150.0
+    ]
+   ],
+   "text": "25",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     44.0,
+     159.0
+    ],
+    [
+     58.0,
+     159.0
+    ],
+    [
+     58.0,
+     168.0
+    ],
+    [
+     44.0,
+     168.0
+    ]
+   ],
+   "text": "20",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     45.0,
+     177.0
+    ],
+    [
+     58.0,
+     177.0
+    ],
+    [
+     58.0,
+     187.0
+    ],
+    [
+     45.0,
+     187.0
+    ]
+   ],
+   "text": "15",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     45.0,
+     197.0
+    ],
+    [
+     57.0,
+     197.0
+    ],
+    [
+     57.0,
+     207.0
+    ],
+    [
+     45.0,
+     207.0
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     50.0,
+     216.0
+    ],
+    [
+     58.0,
+     216.0
+    ],
+    [
+     58.0,
+     225.0
+    ],
+    [
+     50.0,
+     225.0
+    ]
+   ],
+   "text": "5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     50.0,
+     235.0
+    ],
+    [
+     58.0,
+     235.0
+    ],
+    [
+     58.0,
+     244.0
+    ],
+    [
+     50.0,
+     244.0
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

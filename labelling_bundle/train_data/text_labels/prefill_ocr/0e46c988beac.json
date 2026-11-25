@@ -1,0 +1,135 @@
+{
+ "image": "train_data/benetech_raw/train/images/0e46c988beac.jpg",
+ "tokens": [
+  {
+   "text": "Temperature in Crete (in celsius) from January to May.",
+   "box": {
+    "left": 48.0,
+    "top": 12.0,
+    "right": 436.0,
+    "bottom": 31.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "to",
+   "box": {
+    "left": 46.0,
+    "top": 205.0,
+    "right": 55.0,
+    "bottom": 215.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Jan",
+   "box": {
+    "left": 92.0,
+    "top": 263.0,
+    "right": 123.0,
+    "bottom": 282.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Feb",
+   "box": {
+    "left": 143.0,
+    "top": 262.3333333333333,
+    "right": 174.33333333333334,
+    "bottom": 280.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Mar",
+   "box": {
+    "left": 195.0,
+    "top": 263.0,
+    "right": 228.0,
+    "bottom": 282.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "April",
+   "box": {
+    "left": 246.0,
+    "top": 262.6666666666667,
+    "right": 286.6666666666667,
+    "bottom": 282.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "May",
+   "box": {
+    "left": 291.6666666666667,
+    "top": 262.3333333333333,
+    "right": 326.3333333333333,
+    "bottom": 283.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Months",
+   "box": {
+    "left": 171.33333333333334,
+    "top": 291.6666666666667,
+    "right": 224.33333333333334,
+    "bottom": 310.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "\u00b0C",
+   "box": {
+    "left": 12.333333333333334,
+    "top": 47.666666666666664,
+    "right": 42.666666666666664,
+    "bottom": 75.33333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "T",
+   "box": {
+    "left": 4.333333333333333,
+    "top": 74.66666666666667,
+    "right": 20.0,
+    "bottom": 92.66666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "EPULa",
+   "box": {
+    "left": 3.0,
+    "top": 89.66666666666667,
+    "right": 22.666666666666668,
+    "bottom": 213.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "L",
+   "box": {
+    "left": 6.666666666666667,
+    "top": 205.33333333333334,
+    "right": 18.0,
+    "bottom": 222.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "e",
+   "box": {
+    "left": 7.0,
+    "top": 221.66666666666666,
+    "right": 18.0,
+    "bottom": 233.33333333333334
+   },
+   "polygon": null
+  }
+ ]
+}

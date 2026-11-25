@@ -1,0 +1,115 @@
+{
+ "image": "train_data/benetech_raw/train/images/6cb3698bb629.jpg",
+ "tokens": [
+  {
+   "text": "Exponential decay",
+   "box": {
+    "left": 191.0,
+    "top": 10.333333333333334,
+    "right": 337.3333333333333,
+    "bottom": 34.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 38.0,
+    "top": 56.0,
+    "right": 59.0,
+    "bottom": 60.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1.0",
+   "box": {
+    "left": 38.0,
+    "top": 215.0,
+    "right": 59.0,
+    "bottom": 229.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "\u00e9otion",
+   "box": {
+    "left": 7.333333333333333,
+    "top": 96.33333333333333,
+    "right": 26.0,
+    "bottom": 182.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 80.0,
+    "top": 241.0,
+    "right": 95.0,
+    "bottom": 257.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2",
+   "box": {
+    "left": 150.0,
+    "top": 241.0,
+    "right": 164.0,
+    "bottom": 258.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4",
+   "box": {
+    "left": 222.0,
+    "top": 242.0,
+    "right": 236.0,
+    "bottom": 257.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6",
+   "box": {
+    "left": 294.0,
+    "top": 240.0,
+    "right": 307.0,
+    "bottom": 258.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "8",
+   "box": {
+    "left": 363.0,
+    "top": 240.0,
+    "right": 376.0,
+    "bottom": 258.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 431.0,
+    "top": 239.0,
+    "right": 452.0,
+    "bottom": 259.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "time",
+   "box": {
+    "left": 247.0,
+    "top": 271.0,
+    "right": 281.0,
+    "bottom": 291.0
+   },
+   "polygon": null
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "image": "train_data/benetech_raw/train/images/f74f8b586f73.jpg",
+ "tokens": [
+  {
+   "text": "Figure 3. Number of students at Diversity College who are immigrants,",
+   "box": {
+    "left": 3.0,
+    "top": 3.0,
+    "right": 438.0,
+    "bottom": 18.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "by last country of permanent residence",
+   "box": {
+    "left": 65.0,
+    "top": 18.0,
+    "right": 307.0,
+    "bottom": 32.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Australia",
+   "box": {
+    "left": 34.0,
+    "top": 43.0,
+    "right": 83.0,
+    "bottom": 57.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Brazi",
+   "box": {
+    "left": 51.0,
+    "top": 76.0,
+    "right": 83.0,
+    "bottom": 91.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "China",
+   "box": {
+    "left": 48.0,
+    "top": 108.66666666666667,
+    "right": 83.33333333333333,
+    "bottom": 124.33333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "Frante",
+   "box": {
+    "left": 42.0,
+    "top": 141.0,
+    "right": 82.0,
+    "bottom": 158.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Korea",
+   "box": {
+    "left": 47.0,
+    "top": 175.0,
+    "right": 82.0,
+    "bottom": 190.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "United States",
+   "box": {
+    "left": 12.0,
+    "top": 207.0,
+    "right": 82.0,
+    "bottom": 223.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 84.0,
+    "top": 240.0,
+    "right": 93.0,
+    "bottom": 251.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "40",
+   "box": {
+    "left": 116.0,
+    "top": 238.0,
+    "right": 131.0,
+    "bottom": 252.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "80",
+   "box": {
+    "left": 149.0,
+    "top": 238.0,
+    "right": 164.0,
+    "bottom": 252.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "120",
+   "box": {
+    "left": 181.0,
+    "top": 239.0,
+    "right": 203.0,
+    "bottom": 253.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "160",
+   "box": {
+    "left": 215.0,
+    "top": 239.0,
+    "right": 236.0,
+    "bottom": 253.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "200",
+   "box": {
+    "left": 248.0,
+    "top": 239.0,
+    "right": 270.0,
+    "bottom": 253.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "240",
+   "box": {
+    "left": 283.0,
+    "top": 239.0,
+    "right": 304.0,
+    "bottom": 253.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "280",
+   "box": {
+    "left": 317.0,
+    "top": 239.0,
+    "right": 336.0,
+    "bottom": 252.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "320",
+   "box": {
+    "left": 351.0,
+    "top": 239.0,
+    "right": 372.0,
+    "bottom": 253.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "360",
+   "box": {
+    "left": 385.0,
+    "top": 239.0,
+    "right": 406.0,
+    "bottom": 253.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "400",
+   "box": {
+    "left": 420.0,
+    "top": 240.0,
+    "right": 438.0,
+    "bottom": 251.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Namber ofimmigrants",
+   "box": {
+    "left": 200.66666666666666,
+    "top": 257.6666666666667,
+    "right": 318.0,
+    "bottom": 272.0
+   },
+   "polygon": null
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "image": "train_data/benetech_raw/train/images/0729ca4ed74d.jpg",
+ "tokens": [
+  {
+   "text": "Cancer Incidence by Type",
+   "box": {
+    "left": 162.0,
+    "top": 16.0,
+    "right": 372.0,
+    "bottom": 39.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "N = 1,274,928 cancer cases",
+   "box": {
+    "left": 262.0,
+    "top": 82.0,
+    "right": 485.0,
+    "bottom": 104.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.1",
+   "box": {
+    "left": 16.0,
+    "top": 168.0,
+    "right": 29.0,
+    "bottom": 184.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Prostate",
+   "box": {
+    "left": 56.0,
+    "top": 342.0,
+    "right": 81.0,
+    "bottom": 354.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Breast",
+   "box": {
+    "left": 99.0,
+    "top": 342.0,
+    "right": 120.0,
+    "bottom": 354.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Lung",
+   "box": {
+    "left": 141.0,
+    "top": 342.0,
+    "right": 159.0,
+    "bottom": 355.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Colon",
+   "box": {
+    "left": 180.0,
+    "top": 342.0,
+    "right": 199.0,
+    "bottom": 354.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Bladde",
+   "box": {
+    "left": 260.0,
+    "top": 343.0,
+    "right": 279.0,
+    "bottom": 352.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Lymphoma",
+   "box": {
+    "left": 295.0,
+    "top": 343.0,
+    "right": 325.0,
+    "bottom": 354.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Theroid",
+   "box": {
+    "left": 338.0,
+    "top": 342.0,
+    "right": 361.0,
+    "bottom": 354.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "KaneyLeulama",
+   "box": {
+    "left": 382.3333333333333,
+    "top": 340.6666666666667,
+    "right": 398.0,
+    "bottom": 353.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Pancreas",
+   "box": {
+    "left": 419.0,
+    "top": 340.6666666666667,
+    "right": 481.3333333333333,
+    "bottom": 353.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Melanonsa",
+   "box": {
+    "left": 211.0,
+    "top": 343.0,
+    "right": 244.33333333333334,
+    "bottom": 351.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "Proportion",
+   "box": {
+    "left": 2.4730659483037964e-14,
+    "top": 159.33333333333334,
+    "right": 11.666666666666694,
+    "bottom": 215.0
+   },
+   "polygon": [
+    [
+     2.473066002472383e-14,
+     215.0
+    ],
+    [
+     2.8139259517878483e-14,
+     159.3333282470703
+    ],
+    [
+     11.666666984558105,
+     159.3333282470703
+    ],
+    [
+     11.666666984558105,
+     215.0
+    ]
+   ]
+  },
+  {
+   "text": "0.05",
+   "box": {
+    "left": 13.333333333333357,
+    "top": 242.33333333333334,
+    "right": 30.333333333333353,
+    "bottom": 266.0
+   },
+   "polygon": [
+    [
+     14.333333015441895,
+     266.0
+    ],
+    [
+     13.333333015441895,
+     243.0
+    ],
+    [
+     29.33333396911621,
+     242.3333282470703
+    ],
+    [
+     30.33333396911621,
+     265.3333435058594
+    ]
+   ]
+  },
+  {
+   "text": "0.15",
+   "box": {
+    "left": 14.333333333333366,
+    "top": 87.0,
+    "right": 30.000000000000032,
+    "bottom": 110.33333333333333
+   },
+   "polygon": [
+    [
+     14.333333015441895,
+     110.33333587646484
+    ],
+    [
+     14.333333015441895,
+     87.0
+    ],
+    [
+     30.0,
+     87.0
+    ],
+    [
+     30.0,
+     110.33333587646484
+    ]
+   ]
+  }
+ ]
+}

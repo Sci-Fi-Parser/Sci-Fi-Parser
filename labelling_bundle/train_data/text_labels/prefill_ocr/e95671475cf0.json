@@ -1,0 +1,175 @@
+{
+ "image": "train_data/benetech_raw/train/images/e95671475cf0.jpg",
+ "tokens": [
+  {
+   "text": "Average Height of Plant",
+   "box": {
+    "left": 192.29166666666666,
+    "top": 8.463541666666666,
+    "right": 342.60416666666663,
+    "bottom": 28.776041666666664
+   },
+   "polygon": null
+  },
+  {
+   "text": "8.0",
+   "box": {
+    "left": 38.0,
+    "top": 49.0,
+    "right": 66.0,
+    "bottom": 71.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1111",
+   "box": {
+    "left": 69.0,
+    "top": 54.0,
+    "right": 519.0,
+    "bottom": 261.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "7.0",
+   "box": {
+    "left": 38.0,
+    "top": 73.0,
+    "right": 66.0,
+    "bottom": 94.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Heies",
+   "box": {
+    "left": 15.0,
+    "top": 95.0,
+    "right": 36.0,
+    "bottom": 211.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6.0",
+   "box": {
+    "left": 36.5625,
+    "top": 94.11458333333333,
+    "right": 66.35416666666666,
+    "bottom": 116.45833333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "5.0",
+   "box": {
+    "left": 38.0,
+    "top": 118.0,
+    "right": 66.0,
+    "bottom": 140.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4.0",
+   "box": {
+    "left": 37.578125,
+    "top": 142.52604166666666,
+    "right": 66.69270833333333,
+    "bottom": 163.85416666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "3.0",
+   "box": {
+    "left": 35.885416666666664,
+    "top": 163.17708333333331,
+    "right": 67.03125,
+    "bottom": 187.21354166666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "2.0",
+   "box": {
+    "left": 37.0,
+    "top": 185.0,
+    "right": 66.0,
+    "bottom": 211.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1.0",
+   "box": {
+    "left": 38.0,
+    "top": 211.0,
+    "right": 66.0,
+    "bottom": 232.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.0",
+   "box": {
+    "left": 38.0,
+    "top": 234.0,
+    "right": 66.0,
+    "bottom": 254.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Water",
+   "box": {
+    "left": 92.76041666666666,
+    "top": 253.22916666666666,
+    "right": 141.51041666666666,
+    "bottom": 276.25
+   },
+   "polygon": null
+  },
+  {
+   "text": "Miracle Gro",
+   "box": {
+    "left": 165.0,
+    "top": 254.0,
+    "right": 245.0,
+    "bottom": 275.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Peters",
+   "box": {
+    "left": 268.0,
+    "top": 255.0,
+    "right": 317.0,
+    "bottom": 274.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Spectrum",
+   "box": {
+    "left": 352.0833333333333,
+    "top": 254.921875,
+    "right": 413.69791666666663,
+    "bottom": 276.25
+   },
+   "polygon": null
+  },
+  {
+   "text": "Oscomocote",
+   "box": {
+    "left": 430.625,
+    "top": 254.921875,
+    "right": 510.5208333333333,
+    "bottom": 276.25
+   },
+   "polygon": null
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+__pycache__/
+*.tmp-*
+# the repo ignores train_data/ everywhere; this bundle ships its own
+!train_data/

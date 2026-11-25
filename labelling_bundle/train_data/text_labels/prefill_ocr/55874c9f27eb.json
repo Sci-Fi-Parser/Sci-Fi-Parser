@@ -1,0 +1,315 @@
+{
+ "image": "train_data/benetech_raw/train/images/55874c9f27eb.jpg",
+ "tokens": [
+  {
+   "text": "1,600",
+   "box": {
+    "left": 29.0,
+    "top": 6.666666666666667,
+    "right": 60.333333333333336,
+    "bottom": 22.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1,496",
+   "box": {
+    "left": 72.33333333333333,
+    "top": 17.666666666666668,
+    "right": 103.0,
+    "bottom": 31.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1,423",
+   "box": {
+    "left": 119.66666666666667,
+    "top": 31.0,
+    "right": 151.0,
+    "bottom": 45.666666666666664
+   },
+   "polygon": null
+  },
+  {
+   "text": "1,400",
+   "box": {
+    "left": 29.666666666666668,
+    "top": 43.666666666666664,
+    "right": 61.0,
+    "bottom": 57.333333333333336
+   },
+   "polygon": null
+  },
+  {
+   "text": "1,265",
+   "box": {
+    "left": 168.66666666666666,
+    "top": 60.0,
+    "right": 199.33333333333334,
+    "bottom": 74.66666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "R (      d)",
+   "box": {
+    "left": 6.666666666666667,
+    "top": 72.33333333333333,
+    "right": 23.0,
+    "bottom": 248.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1,200",
+   "box": {
+    "left": 29.0,
+    "top": 80.0,
+    "right": 60.0,
+    "bottom": 94.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1,016",
+   "box": {
+    "left": 216.66666666666666,
+    "top": 106.66666666666667,
+    "right": 247.66666666666666,
+    "bottom": 120.33333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "1,000",
+   "box": {
+    "left": 29.333333333333332,
+    "top": 117.66666666666667,
+    "right": 60.0,
+    "bottom": 131.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1992 goal - 1,002 million pounds",
+   "box": {
+    "left": 280.0,
+    "top": 109.0,
+    "right": 442.3333333333333,
+    "bottom": 122.33333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "898",
+   "box": {
+    "left": 269.0,
+    "top": 128.0,
+    "right": 291.3333333333333,
+    "bottom": 142.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "804",
+   "box": {
+    "left": 318.0,
+    "top": 145.33333333333334,
+    "right": 339.3333333333333,
+    "bottom": 158.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "1995 goal -",
+   "box": {
+    "left": 393.3333333333333,
+    "top": 138.0,
+    "right": 450.3333333333333,
+    "bottom": 153.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "800",
+   "box": {
+    "left": 36.0,
+    "top": 154.0,
+    "right": 62.0,
+    "bottom": 169.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "748",
+   "box": {
+    "left": 365.0,
+    "top": 154.0,
+    "right": 388.0,
+    "bottom": 170.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "748 million pounds",
+   "box": {
+    "left": 394.0,
+    "top": 152.0,
+    "right": 492.0,
+    "bottom": 166.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "672",
+   "box": {
+    "left": 413.0,
+    "top": 171.0,
+    "right": 435.0,
+    "bottom": 185.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "600",
+   "box": {
+    "left": 36.0,
+    "top": 191.0,
+    "right": 61.0,
+    "bottom": 205.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "601",
+   "box": {
+    "left": 462.0,
+    "top": 182.0,
+    "right": 484.0,
+    "bottom": 197.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "400",
+   "box": {
+    "left": 36.0,
+    "top": 227.0,
+    "right": 61.0,
+    "bottom": 242.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "200",
+   "box": {
+    "left": 36.0,
+    "top": 264.0,
+    "right": 60.0,
+    "bottom": 279.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 47.0,
+    "top": 302.0,
+    "right": 61.666666666666664,
+    "bottom": 315.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1988",
+   "box": {
+    "left": 72.0,
+    "top": 313.0,
+    "right": 101.0,
+    "bottom": 327.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1989",
+   "box": {
+    "left": 120.0,
+    "top": 313.0,
+    "right": 149.0,
+    "bottom": 327.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1990",
+   "box": {
+    "left": 169.0,
+    "top": 313.0,
+    "right": 198.0,
+    "bottom": 328.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1991",
+   "box": {
+    "left": 217.0,
+    "top": 313.6666666666667,
+    "right": 244.33333333333334,
+    "bottom": 327.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1992",
+   "box": {
+    "left": 265.0,
+    "top": 313.0,
+    "right": 294.0,
+    "bottom": 328.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1993",
+   "box": {
+    "left": 313.0,
+    "top": 313.0,
+    "right": 342.0,
+    "bottom": 328.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1994",
+   "box": {
+    "left": 362.0,
+    "top": 313.0,
+    "right": 390.0,
+    "bottom": 327.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1995",
+   "box": {
+    "left": 410.0,
+    "top": 313.0,
+    "right": 438.0,
+    "bottom": 327.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1996",
+   "box": {
+    "left": 458.3333333333333,
+    "top": 313.6666666666667,
+    "right": 486.0,
+    "bottom": 327.0
+   },
+   "polygon": null
+  }
+ ]
+}

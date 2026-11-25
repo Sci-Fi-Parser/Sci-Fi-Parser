@@ -1,0 +1,293 @@
+{
+ "chart_id": "benetech/accfec347d8f",
+ "boxes": [
+  {
+   "points": [
+    [
+     42.0,
+     239.0
+    ],
+    [
+     136.0,
+     239.0
+    ],
+    [
+     136.0,
+     254.0
+    ],
+    [
+     42.0,
+     254.0
+    ]
+   ],
+   "text": "Stock Market",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     159.0,
+     240.0
+    ],
+    [
+     232.0,
+     240.0
+    ],
+    [
+     232.0,
+     272.0
+    ],
+    [
+     159.0,
+     272.0
+    ]
+   ],
+   "text": "Corporate Bonds",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     265.0,
+     239.0
+    ],
+    [
+     337.0,
+     239.0
+    ],
+    [
+     337.0,
+     272.0
+    ],
+    [
+     265.0,
+     272.0
+    ]
+   ],
+   "text": "Sovereign Bonds",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     365.0,
+     239.0
+    ],
+    [
+     450.0,
+     239.0
+    ],
+    [
+     450.0,
+     254.0
+    ],
+    [
+     365.0,
+     254.0
+    ]
+   ],
+   "text": "Total Bonds",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     5.0,
+     10.0
+    ],
+    [
+     30.0,
+     10.0
+    ],
+    [
+     30.0,
+     23.0
+    ],
+    [
+     5.0,
+     23.0
+    ]
+   ],
+   "text": "140",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     5.0,
+     39.0
+    ],
+    [
+     29.0,
+     39.0
+    ],
+    [
+     29.0,
+     53.0
+    ],
+    [
+     5.0,
+     53.0
+    ]
+   ],
+   "text": "120",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     5.0,
+     69.0
+    ],
+    [
+     30.0,
+     69.0
+    ],
+    [
+     30.0,
+     83.0
+    ],
+    [
+     5.0,
+     83.0
+    ]
+   ],
+   "text": "100",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12.0,
+     100.0
+    ],
+    [
+     30.0,
+     100.0
+    ],
+    [
+     30.0,
+     114.0
+    ],
+    [
+     12.0,
+     114.0
+    ]
+   ],
+   "text": "80",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12.0,
+     130.0
+    ],
+    [
+     30.0,
+     130.0
+    ],
+    [
+     30.0,
+     144.0
+    ],
+    [
+     12.0,
+     144.0
+    ]
+   ],
+   "text": "60",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12.0,
+     160.0
+    ],
+    [
+     30.0,
+     160.0
+    ],
+    [
+     30.0,
+     174.0
+    ],
+    [
+     12.0,
+     174.0
+    ]
+   ],
+   "text": "40",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12.0,
+     190.0
+    ],
+    [
+     30.0,
+     190.0
+    ],
+    [
+     30.0,
+     203.0
+    ],
+    [
+     12.0,
+     203.0
+    ]
+   ],
+   "text": "20",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     20.0,
+     221.0
+    ],
+    [
+     30.0,
+     221.0
+    ],
+    [
+     30.0,
+     234.0
+    ],
+    [
+     20.0,
+     234.0
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

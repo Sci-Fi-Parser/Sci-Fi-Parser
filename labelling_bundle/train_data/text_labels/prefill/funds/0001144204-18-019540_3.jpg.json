@@ -1,0 +1,173 @@
+{
+ "chart_id": "funds/0001144204-18-019540_3.jpg",
+ "boxes": [
+  {
+   "points": [
+    [
+     71.0,
+     0.0
+    ],
+    [
+     465.0,
+     0.0
+    ],
+    [
+     465.0,
+     13.0
+    ],
+    [
+     71.0,
+     13.0
+    ]
+   ],
+   "text": "Investment Strategy as a Percentage of Investments in Portfolio Funds",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     358.0,
+     45.0
+    ],
+    [
+     498.0,
+     45.0
+    ],
+    [
+     498.0,
+     64.0
+    ],
+    [
+     358.0,
+     64.0
+    ]
+   ],
+   "text": "Fixed Income Arbitrage,",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     405.0,
+     63.0
+    ],
+    [
+     454.0,
+     63.0
+    ],
+    [
+     454.0,
+     78.0
+    ],
+    [
+     405.0,
+     78.0
+    ]
+   ],
+   "text": "31.89%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     401.0,
+     161.0
+    ],
+    [
+     506.0,
+     161.0
+    ],
+    [
+     506.0,
+     176.0
+    ],
+    [
+     401.0,
+     176.0
+    ]
+   ],
+   "text": "Long/Short Credit.",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     434.0,
+     176.33333333333334
+    ],
+    [
+     476.0,
+     176.33333333333334
+    ],
+    [
+     476.0,
+     194.66666666666666
+    ],
+    [
+     434.0,
+     194.66666666666666
+    ]
+   ],
+   "text": "6.96%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0.0,
+     206.33333333333334
+    ],
+    [
+     135.0,
+     206.33333333333334
+    ],
+    [
+     135.0,
+     223.33333333333334
+    ],
+    [
+     0.0,
+     223.33333333333334
+    ]
+   ],
+   "text": "Event Driven Arbitrage,",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     43.0,
+     223.0
+    ],
+    [
+     90.0,
+     223.0
+    ],
+    [
+     90.0,
+     238.0
+    ],
+    [
+     43.0,
+     238.0
+    ]
+   ],
+   "text": "61.15%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

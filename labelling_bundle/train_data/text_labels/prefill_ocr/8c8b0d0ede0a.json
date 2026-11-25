@@ -1,0 +1,155 @@
+{
+ "image": "train_data/benetech_raw/train/images/8c8b0d0ede0a.jpg",
+ "tokens": [
+  {
+   "text": "12,000",
+   "box": {
+    "left": 36.0,
+    "top": 17.0,
+    "right": 92.0,
+    "bottom": 38.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10,000",
+   "box": {
+    "left": 36.666666666666664,
+    "top": 70.33333333333333,
+    "right": 90.0,
+    "bottom": 92.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "8,000",
+   "box": {
+    "left": 41.666666666666664,
+    "top": 125.33333333333333,
+    "right": 87.33333333333333,
+    "bottom": 145.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Yen",
+   "box": {
+    "left": 0.0,
+    "top": 149.33333333333334,
+    "right": 21.0,
+    "bottom": 185.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "6,000",
+   "box": {
+    "left": 41.333333333333336,
+    "top": 178.0,
+    "right": 87.33333333333333,
+    "bottom": 198.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "4,000",
+   "box": {
+    "left": 41.0,
+    "top": 231.0,
+    "right": 87.0,
+    "bottom": 250.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2,000",
+   "box": {
+    "left": 39.0,
+    "top": 284.0,
+    "right": 88.0,
+    "bottom": 306.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 61.0,
+    "top": 340.0,
+    "right": 75.0,
+    "bottom": 356.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "30-99",
+   "box": {
+    "left": 118.0,
+    "top": 356.0,
+    "right": 167.0,
+    "bottom": 374.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "100-299",
+   "box": {
+    "left": 193.0,
+    "top": 355.6666666666667,
+    "right": 256.6666666666667,
+    "bottom": 373.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "300\u2013999",
+   "box": {
+    "left": 276.6666666666667,
+    "top": 356.0,
+    "right": 336.3333333333333,
+    "bottom": 373.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "1,000\u20134,999",
+   "box": {
+    "left": 345.0,
+    "top": 356.0,
+    "right": 430.3333333333333,
+    "bottom": 373.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "more than",
+   "box": {
+    "left": 440.6666666666667,
+    "top": 356.0,
+    "right": 511.6666666666667,
+    "bottom": 373.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "5,000",
+   "box": {
+    "left": 453.3333333333333,
+    "top": 375.3333333333333,
+    "right": 498.0,
+    "bottom": 395.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Size of company: number of employees",
+   "box": {
+    "left": 178.33333333333334,
+    "top": 397.0,
+    "right": 468.3333333333333,
+    "bottom": 416.0
+   },
+   "polygon": null
+  }
+ ]
+}

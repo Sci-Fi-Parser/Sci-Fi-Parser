@@ -1,0 +1,275 @@
+{
+ "image": "train_data/benetech_raw/train/images/b6818aa7d7a8.jpg",
+ "tokens": [
+  {
+   "text": "Team 1",
+   "box": {
+    "left": 2.96875,
+    "top": 15.95703125,
+    "right": 47.12890625,
+    "bottom": 30.4296875
+   },
+   "polygon": null
+  },
+  {
+   "text": "24",
+   "box": {
+    "left": 305.0,
+    "top": 15.0,
+    "right": 324.0,
+    "bottom": 32.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Team 2",
+   "box": {
+    "left": 0.0,
+    "top": 40.0,
+    "right": 49.0,
+    "bottom": 60.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "36",
+   "box": {
+    "left": 428.0,
+    "top": 42.0,
+    "right": 446.0,
+    "bottom": 59.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Team 3",
+   "box": {
+    "left": 0.0,
+    "top": 66.0,
+    "right": 48.0,
+    "bottom": 86.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "12",
+   "box": {
+    "left": 182.0,
+    "top": 69.0,
+    "right": 201.0,
+    "bottom": 87.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Team 4",
+   "box": {
+    "left": 0.0,
+    "top": 95.0,
+    "right": 48.0,
+    "bottom": 113.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "38",
+   "box": {
+    "left": 448.0,
+    "top": 97.0,
+    "right": 465.0,
+    "bottom": 110.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Team 5",
+   "box": {
+    "left": 1.0,
+    "top": 122.0,
+    "right": 48.0,
+    "bottom": 140.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "29",
+   "box": {
+    "left": 357.0,
+    "top": 124.0,
+    "right": 374.0,
+    "bottom": 138.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Team 6",
+   "box": {
+    "left": 1.0,
+    "top": 150.0,
+    "right": 47.0,
+    "bottom": 165.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "32",
+   "box": {
+    "left": 388.0,
+    "top": 151.0,
+    "right": 404.0,
+    "bottom": 164.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Team 7",
+   "box": {
+    "left": 2.0,
+    "top": 177.0,
+    "right": 47.0,
+    "bottom": 192.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "15",
+   "box": {
+    "left": 215.0,
+    "top": 178.0,
+    "right": 232.0,
+    "bottom": 192.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Team 8",
+   "box": {
+    "left": 2.0,
+    "top": 204.0,
+    "right": 47.0,
+    "bottom": 218.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "41",
+   "box": {
+    "left": 480.0,
+    "top": 206.0,
+    "right": 495.0,
+    "bottom": 218.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Team 9",
+   "box": {
+    "left": 1.0,
+    "top": 231.0,
+    "right": 47.0,
+    "bottom": 245.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "27",
+   "box": {
+    "left": 335.0,
+    "top": 231.0,
+    "right": 353.0,
+    "bottom": 247.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Team",
+   "box": {
+    "left": 0.0,
+    "top": 257.16796875,
+    "right": 28.57421875,
+    "bottom": 271.640625
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 33.76953125,
+    "top": 257.16796875,
+    "right": 45.2734375,
+    "bottom": 271.640625
+   },
+   "polygon": null
+  },
+  {
+   "text": "17",
+   "box": {
+    "left": 234.0,
+    "top": 257.0,
+    "right": 252.0,
+    "bottom": 273.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 46.0,
+    "top": 288.0,
+    "right": 57.0,
+    "bottom": 304.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 143.0,
+    "top": 288.0,
+    "right": 162.0,
+    "bottom": 304.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "20",
+   "box": {
+    "left": 245.0,
+    "top": 287.0,
+    "right": 265.0,
+    "bottom": 304.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "30",
+   "box": {
+    "left": 347.0,
+    "top": 287.0,
+    "right": 367.0,
+    "bottom": 304.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "40",
+   "box": {
+    "left": 448.0,
+    "top": 288.0,
+    "right": 469.0,
+    "bottom": 304.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "50",
+   "box": {
+    "left": 551.4453125,
+    "top": 287.59765625,
+    "right": 570.0,
+    "bottom": 303.92578125
+   },
+   "polygon": null
+  }
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "image": "train_data/benetech_raw/train/images/b71ea63692a3.jpg",
+ "tokens": [
+  {
+   "text": "Alaska Crude Oil Production",
+   "box": {
+    "left": 156.0,
+    "top": 7.666666666666667,
+    "right": 412.0,
+    "bottom": 29.333333333333332
+   },
+   "polygon": null
+  },
+  {
+   "text": "2200",
+   "box": {
+    "left": 35.0,
+    "top": 29.0,
+    "right": 82.0,
+    "bottom": 52.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "per day",
+   "box": {
+    "left": 3.0,
+    "top": 52.666666666666664,
+    "right": 29.333333333333332,
+    "bottom": 127.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "S",
+   "box": {
+    "left": 9.666666666666666,
+    "top": 123.33333333333333,
+    "right": 23.666666666666668,
+    "bottom": 137.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "2000",
+   "box": {
+    "left": 35.0,
+    "top": 52.0,
+    "right": 80.0,
+    "bottom": 75.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1800",
+   "box": {
+    "left": 36.0,
+    "top": 75.0,
+    "right": 80.0,
+    "bottom": 98.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1600",
+   "box": {
+    "left": 35.0,
+    "top": 98.0,
+    "right": 80.0,
+    "bottom": 121.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1400",
+   "box": {
+    "left": 35.0,
+    "top": 121.0,
+    "right": 80.0,
+    "bottom": 144.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1200",
+   "box": {
+    "left": 36.0,
+    "top": 143.0,
+    "right": 80.0,
+    "bottom": 165.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1000",
+   "box": {
+    "left": 36.0,
+    "top": 167.33333333333334,
+    "right": 80.33333333333333,
+    "bottom": 188.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "800",
+   "box": {
+    "left": 44.0,
+    "top": 189.0,
+    "right": 79.0,
+    "bottom": 210.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "600",
+   "box": {
+    "left": 45.0,
+    "top": 212.0,
+    "right": 80.0,
+    "bottom": 233.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "400",
+   "box": {
+    "left": 45.0,
+    "top": 235.0,
+    "right": 79.0,
+    "bottom": 256.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "200",
+   "box": {
+    "left": 44.0,
+    "top": 256.0,
+    "right": 81.0,
+    "bottom": 280.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 63.0,
+    "top": 281.0,
+    "right": 80.0,
+    "bottom": 301.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1975",
+   "box": {
+    "left": 92.0,
+    "top": 304.3333333333333,
+    "right": 138.0,
+    "bottom": 327.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "1980",
+   "box": {
+    "left": 141.66666666666666,
+    "top": 304.6666666666667,
+    "right": 192.0,
+    "bottom": 326.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "1985",
+   "box": {
+    "left": 194.0,
+    "top": 305.0,
+    "right": 242.33333333333334,
+    "bottom": 326.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "1990",
+   "box": {
+    "left": 247.66666666666666,
+    "top": 305.6666666666667,
+    "right": 301.0,
+    "bottom": 326.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "1995",
+   "box": {
+    "left": 298.6666666666667,
+    "top": 305.3333333333333,
+    "right": 350.0,
+    "bottom": 326.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "2000",
+   "box": {
+    "left": 360.6666666666667,
+    "top": 303.6666666666667,
+    "right": 404.1666666666667,
+    "bottom": 327.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "2005",
+   "box": {
+    "left": 404.1666666666667,
+    "top": 303.6666666666667,
+    "right": 447.6666666666667,
+    "bottom": 327.6666666666667
+   },
+   "polygon": null
+  }
+ ]
+}

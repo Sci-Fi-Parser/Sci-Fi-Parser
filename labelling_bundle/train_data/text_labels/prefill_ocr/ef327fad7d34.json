@@ -1,0 +1,265 @@
+{
+ "image": "train_data/benetech_raw/train/images/ef327fad7d34.jpg",
+ "tokens": [
+  {
+   "text": "6-Month sales report and forecast",
+   "box": {
+    "left": 4.0,
+    "top": 3.0,
+    "right": 408.0,
+    "bottom": 34.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "IN THOUSANDS (USD)",
+   "box": {
+    "left": 10.0,
+    "top": 81.0,
+    "right": 169.0,
+    "bottom": 98.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "90",
+   "box": {
+    "left": 10.0,
+    "top": 101.0,
+    "right": 34.0,
+    "bottom": 121.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "80",
+   "box": {
+    "left": 10.0,
+    "top": 136.0,
+    "right": 34.0,
+    "bottom": 155.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "70",
+   "box": {
+    "left": 8.0,
+    "top": 169.0,
+    "right": 35.0,
+    "bottom": 193.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "62.5",
+   "box": {
+    "left": 110.33333333333333,
+    "top": 174.66666666666666,
+    "right": 145.66666666666666,
+    "bottom": 195.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "60",
+   "box": {
+    "left": 9.0,
+    "top": 206.0,
+    "right": 34.0,
+    "bottom": 227.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "50",
+   "box": {
+    "left": 10.0,
+    "top": 242.0,
+    "right": 34.0,
+    "bottom": 262.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "44.3",
+   "box": {
+    "left": 356.0,
+    "top": 239.0,
+    "right": 392.0,
+    "bottom": 260.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "40",
+   "box": {
+    "left": 10.0,
+    "top": 278.0,
+    "right": 34.0,
+    "bottom": 298.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "31.6",
+   "box": {
+    "left": 201.33333333333334,
+    "top": 281.6666666666667,
+    "right": 236.66666666666666,
+    "bottom": 302.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "34.0",
+   "box": {
+    "left": 274.3333333333333,
+    "top": 277.3333333333333,
+    "right": 309.6666666666667,
+    "bottom": 296.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "30",
+   "box": {
+    "left": 10.0,
+    "top": 314.0,
+    "right": 32.0,
+    "bottom": 332.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "35.0",
+   "box": {
+    "left": 58.0,
+    "top": 305.0,
+    "right": 95.0,
+    "bottom": 324.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "20",
+   "box": {
+    "left": 10.666666666666666,
+    "top": 349.0,
+    "right": 34.333333333333336,
+    "bottom": 369.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "11.0",
+   "box": {
+    "left": 446.6666666666667,
+    "top": 355.0,
+    "right": 482.3333333333333,
+    "bottom": 375.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 11.0,
+    "top": 385.0,
+    "right": 33.0,
+    "bottom": 403.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 17.0,
+    "top": 420.0,
+    "right": 34.0,
+    "bottom": 439.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "OCT",
+   "box": {
+    "left": 26.0,
+    "top": 441.0,
+    "right": 64.0,
+    "bottom": 460.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "NOV",
+   "box": {
+    "left": 109.0,
+    "top": 441.0,
+    "right": 148.33333333333334,
+    "bottom": 461.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "DEC",
+   "box": {
+    "left": 191.0,
+    "top": 441.0,
+    "right": 228.0,
+    "bottom": 461.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "JAN",
+   "box": {
+    "left": 274.0,
+    "top": 441.0,
+    "right": 310.0,
+    "bottom": 461.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "FEB",
+   "box": {
+    "left": 356.0,
+    "top": 441.0,
+    "right": 391.0,
+    "bottom": 461.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "MAR",
+   "box": {
+    "left": 436.0,
+    "top": 440.0,
+    "right": 477.0,
+    "bottom": 462.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2019",
+   "box": {
+    "left": 23.0,
+    "top": 459.6666666666667,
+    "right": 63.0,
+    "bottom": 479.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "2020",
+   "box": {
+    "left": 275.0,
+    "top": 460.3333333333333,
+    "right": 313.6666666666667,
+    "bottom": 479.0
+   },
+   "polygon": null
+  }
+ ]
+}

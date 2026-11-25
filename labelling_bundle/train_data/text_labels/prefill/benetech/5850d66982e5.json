@@ -1,0 +1,389 @@
+{
+ "chart_id": "benetech/5850d66982e5",
+ "boxes": [
+  {
+   "points": [
+    [
+     220.0,
+     7.0
+    ],
+    [
+     374.0,
+     7.0
+    ],
+    [
+     374.0,
+     22.0
+    ],
+    [
+     220.0,
+     22.0
+    ]
+   ],
+   "text": "Average U.S. Income, 2015",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     276.0,
+     305.0
+    ],
+    [
+     322.0,
+     305.0
+    ],
+    [
+     322.0,
+     315.0
+    ],
+    [
+     276.0,
+     315.0
+    ]
+   ],
+   "text": "Earners",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3.0,
+     110.0
+    ],
+    [
+     17.0,
+     110.0
+    ],
+    [
+     17.0,
+     173.0
+    ],
+    [
+     3.0,
+     173.0
+    ]
+   ],
+   "text": "Income ($)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     23.0,
+     41.0
+    ],
+    [
+     78.0,
+     41.0
+    ],
+    [
+     78.0,
+     54.0
+    ],
+    [
+     23.0,
+     54.0
+    ]
+   ],
+   "text": "7,000,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     23.0,
+     75.0
+    ],
+    [
+     78.0,
+     75.0
+    ],
+    [
+     78.0,
+     88.0
+    ],
+    [
+     23.0,
+     88.0
+    ]
+   ],
+   "text": "6,000,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     24.0,
+     109.0
+    ],
+    [
+     78.0,
+     109.0
+    ],
+    [
+     78.0,
+     121.0
+    ],
+    [
+     24.0,
+     121.0
+    ]
+   ],
+   "text": "5,000,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     23.0,
+     142.0
+    ],
+    [
+     78.0,
+     142.0
+    ],
+    [
+     78.0,
+     155.0
+    ],
+    [
+     23.0,
+     155.0
+    ]
+   ],
+   "text": "4,000,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     23.0,
+     176.0
+    ],
+    [
+     78.0,
+     176.0
+    ],
+    [
+     78.0,
+     189.0
+    ],
+    [
+     23.0,
+     189.0
+    ]
+   ],
+   "text": "3,000,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     23.0,
+     209.0
+    ],
+    [
+     78.0,
+     209.0
+    ],
+    [
+     78.0,
+     222.0
+    ],
+    [
+     23.0,
+     222.0
+    ]
+   ],
+   "text": "2,000,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     24.0,
+     243.0
+    ],
+    [
+     77.0,
+     243.0
+    ],
+    [
+     77.0,
+     256.0
+    ],
+    [
+     24.0,
+     256.0
+    ]
+   ],
+   "text": "1,000,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     70.0,
+     277.0
+    ],
+    [
+     78.0,
+     277.0
+    ],
+    [
+     78.0,
+     288.0
+    ],
+    [
+     70.0,
+     288.0
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     83.0,
+     286.0
+    ],
+    [
+     151.0,
+     286.0
+    ],
+    [
+     151.0,
+     298.0
+    ],
+    [
+     83.0,
+     298.0
+    ]
+   ],
+   "text": "Bottom 90%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     182.0,
+     286.0
+    ],
+    [
+     231.0,
+     286.0
+    ],
+    [
+     231.0,
+     300.0
+    ],
+    [
+     182.0,
+     300.0
+    ]
+   ],
+   "text": "Top 10%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     276.0,
+     286.0
+    ],
+    [
+     318.0,
+     286.0
+    ],
+    [
+     318.0,
+     301.0
+    ],
+    [
+     276.0,
+     301.0
+    ]
+   ],
+   "text": "Top 5%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     366.0,
+     286.0
+    ],
+    [
+     408.0,
+     286.0
+    ],
+    [
+     408.0,
+     301.0
+    ],
+    [
+     366.0,
+     301.0
+    ]
+   ],
+   "text": "Top 1%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     452.0,
+     286.0
+    ],
+    [
+     503.0,
+     286.0
+    ],
+    [
+     503.0,
+     300.0
+    ],
+    [
+     452.0,
+     300.0
+    ]
+   ],
+   "text": "Top 0.1%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

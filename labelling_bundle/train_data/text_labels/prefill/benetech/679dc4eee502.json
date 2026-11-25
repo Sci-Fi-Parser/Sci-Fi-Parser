@@ -1,0 +1,749 @@
+{
+ "chart_id": "benetech/679dc4eee502",
+ "boxes": [
+  {
+   "points": [
+    [
+     261.0,
+     383.0
+    ],
+    [
+     424.0,
+     383.0
+    ],
+    [
+     424.0,
+     397.0
+    ],
+    [
+     261.0,
+     397.0
+    ]
+   ],
+   "text": "Degree of Corporate Reforms",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     5.0,
+     145.0
+    ],
+    [
+     17.0,
+     145.0
+    ],
+    [
+     17.0,
+     235.0
+    ],
+    [
+     5.0,
+     235.0
+    ]
+   ],
+   "text": "Industrial Sector",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     167.0,
+     358.0
+    ],
+    [
+     176.0,
+     358.0
+    ],
+    [
+     176.0,
+     370.0
+    ],
+    [
+     167.0,
+     370.0
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     210.0,
+     358.0
+    ],
+    [
+     229.0,
+     358.0
+    ],
+    [
+     229.0,
+     370.0
+    ],
+    [
+     210.0,
+     370.0
+    ]
+   ],
+   "text": "0.5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     265.0,
+     358.0
+    ],
+    [
+     272.0,
+     358.0
+    ],
+    [
+     272.0,
+     369.0
+    ],
+    [
+     265.0,
+     369.0
+    ]
+   ],
+   "text": "1",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     309.0,
+     358.0
+    ],
+    [
+     327.0,
+     358.0
+    ],
+    [
+     327.0,
+     370.0
+    ],
+    [
+     309.0,
+     370.0
+    ]
+   ],
+   "text": "1.5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     362.0,
+     358.0
+    ],
+    [
+     371.0,
+     358.0
+    ],
+    [
+     371.0,
+     370.0
+    ],
+    [
+     362.0,
+     370.0
+    ]
+   ],
+   "text": "2",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     406.0,
+     358.0
+    ],
+    [
+     426.0,
+     358.0
+    ],
+    [
+     426.0,
+     370.0
+    ],
+    [
+     406.0,
+     370.0
+    ]
+   ],
+   "text": "2.5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     460.0,
+     358.0
+    ],
+    [
+     469.0,
+     358.0
+    ],
+    [
+     469.0,
+     370.0
+    ],
+    [
+     460.0,
+     370.0
+    ]
+   ],
+   "text": "3",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     73.0,
+     35.0
+    ],
+    [
+     168.0,
+     35.0
+    ],
+    [
+     168.0,
+     46.0
+    ],
+    [
+     73.0,
+     46.0
+    ]
+   ],
+   "text": "Electrical Appliances",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     76.0,
+     50.0
+    ],
+    [
+     168.0,
+     50.0
+    ],
+    [
+     168.0,
+     61.0
+    ],
+    [
+     76.0,
+     61.0
+    ]
+   ],
+   "text": "Precision Machinery",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     82.0,
+     64.0
+    ],
+    [
+     168.0,
+     64.0
+    ],
+    [
+     168.0,
+     75.0
+    ],
+    [
+     82.0,
+     75.0
+    ]
+   ],
+   "text": "Electricity and Gas",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     75.0,
+     79.0
+    ],
+    [
+     168.0,
+     79.0
+    ],
+    [
+     168.0,
+     90.0
+    ],
+    [
+     75.0,
+     90.0
+    ]
+   ],
+   "text": "Transport Machinery",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     40.0,
+     93.0
+    ],
+    [
+     168.0,
+     93.0
+    ],
+    [
+     168.0,
+     104.0
+    ],
+    [
+     40.0,
+     104.0
+    ]
+   ],
+   "text": "Communications and others",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     23.0,
+     108.0
+    ],
+    [
+     167.0,
+     108.0
+    ],
+    [
+     167.0,
+     119.0
+    ],
+    [
+     23.0,
+     119.0
+    ]
+   ],
+   "text": "Chemicals and Pharmaceuticals",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     75.0,
+     123.0
+    ],
+    [
+     166.0,
+     123.0
+    ],
+    [
+     166.0,
+     133.0
+    ],
+    [
+     75.0,
+     133.0
+    ]
+   ],
+   "text": "Wholesale and retail",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     138.0,
+     137.0
+    ],
+    [
+     168.0,
+     137.0
+    ],
+    [
+     168.0,
+     148.0
+    ],
+    [
+     138.0,
+     148.0
+    ]
+   ],
+   "text": "Foods",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     77.0,
+     151.0
+    ],
+    [
+     168.0,
+     151.0
+    ],
+    [
+     168.0,
+     162.0
+    ],
+    [
+     77.0,
+     162.0
+    ]
+   ],
+   "text": "Petrol and materials",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     82.0,
+     166.0
+    ],
+    [
+     167.0,
+     166.0
+    ],
+    [
+     167.0,
+     177.0
+    ],
+    [
+     82.0,
+     177.0
+    ]
+   ],
+   "text": "Service and others",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     141.0,
+     180.0
+    ],
+    [
+     166.0,
+     180.0
+    ],
+    [
+     166.0,
+     191.0
+    ],
+    [
+     141.0,
+     191.0
+    ]
+   ],
+   "text": "Retail",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     74.0,
+     195.0
+    ],
+    [
+     168.0,
+     195.0
+    ],
+    [
+     168.0,
+     206.0
+    ],
+    [
+     74.0,
+     206.0
+    ]
+   ],
+   "text": "Other manufacturing",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     119.0,
+     209.0
+    ],
+    [
+     166.0,
+     209.0
+    ],
+    [
+     166.0,
+     222.0
+    ],
+    [
+     119.0,
+     222.0
+    ]
+   ],
+   "text": "Machinery",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     131.0,
+     223.0
+    ],
+    [
+     165.0,
+     223.0
+    ],
+    [
+     165.0,
+     234.0
+    ],
+    [
+     131.0,
+     234.0
+    ]
+   ],
+   "text": "Textiles",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     93.0,
+     239.0
+    ],
+    [
+     165.0,
+     239.0
+    ],
+    [
+     165.0,
+     251.0
+    ],
+    [
+     93.0,
+     251.0
+    ]
+   ],
+   "text": "Pulp and papers",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     115.0,
+     252.0
+    ],
+    [
+     168.0,
+     252.0
+    ],
+    [
+     168.0,
+     263.0
+    ],
+    [
+     115.0,
+     263.0
+    ]
+   ],
+   "text": "Real Estate",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     106.0,
+     267.0
+    ],
+    [
+     164.0,
+     267.0
+    ],
+    [
+     164.0,
+     278.0
+    ],
+    [
+     106.0,
+     278.0
+    ]
+   ],
+   "text": "Other finance",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     82.0,
+     281.0
+    ],
+    [
+     168.0,
+     281.0
+    ],
+    [
+     168.0,
+     292.0
+    ],
+    [
+     82.0,
+     292.0
+    ]
+   ],
+   "text": "Service and others",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     75.0,
+     296.0
+    ],
+    [
+     167.0,
+     296.0
+    ],
+    [
+     167.0,
+     307.0
+    ],
+    [
+     75.0,
+     307.0
+    ]
+   ],
+   "text": "Wholesale and retail",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     108.0,
+     310.0
+    ],
+    [
+     167.0,
+     310.0
+    ],
+    [
+     167.0,
+     321.0
+    ],
+    [
+     108.0,
+     321.0
+    ]
+   ],
+   "text": "Construction",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     86.0,
+     325.0
+    ],
+    [
+     167.0,
+     325.0
+    ],
+    [
+     167.0,
+     337.0
+    ],
+    [
+     86.0,
+     337.0
+    ]
+   ],
+   "text": "Transport Related",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     56.0,
+     339.0
+    ],
+    [
+     168.0,
+     339.0
+    ],
+    [
+     168.0,
+     352.0
+    ],
+    [
+     56.0,
+     352.0
+    ]
+   ],
+   "text": "Fisheries and Agriculture",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

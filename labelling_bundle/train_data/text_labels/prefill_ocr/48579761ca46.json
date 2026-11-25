@@ -1,0 +1,295 @@
+{
+ "image": "train_data/benetech_raw/train/images/48579761ca46.jpg",
+ "tokens": [
+  {
+   "text": "100%",
+   "box": {
+    "left": 2.0,
+    "top": 7.0,
+    "right": 40.0,
+    "bottom": 23.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "80%",
+   "box": {
+    "left": 7.0,
+    "top": 62.0,
+    "right": 42.0,
+    "bottom": 80.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "88%",
+   "box": {
+    "left": 390.0,
+    "top": 55.0,
+    "right": 421.0,
+    "bottom": 71.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "80%",
+   "box": {
+    "left": 128.66666666666666,
+    "top": 77.33333333333333,
+    "right": 160.0,
+    "bottom": 93.33333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "82%",
+   "box": {
+    "left": 325.0,
+    "top": 71.0,
+    "right": 355.0,
+    "bottom": 87.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "78%",
+   "box": {
+    "left": 194.0,
+    "top": 82.0,
+    "right": 224.0,
+    "bottom": 99.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "78%",
+   "box": {
+    "left": 259.0,
+    "top": 83.0,
+    "right": 290.0,
+    "bottom": 99.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "80%",
+   "box": {
+    "left": 455.0,
+    "top": 77.0,
+    "right": 486.0,
+    "bottom": 94.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "74%",
+   "box": {
+    "left": 63.0,
+    "top": 94.0,
+    "right": 94.0,
+    "bottom": 110.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "60%",
+   "box": {
+    "left": 8.0,
+    "top": 119.0,
+    "right": 41.0,
+    "bottom": 137.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "40%",
+   "box": {
+    "left": 9.0,
+    "top": 176.0,
+    "right": 40.0,
+    "bottom": 192.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "20%",
+   "box": {
+    "left": 8.666666666666666,
+    "top": 232.66666666666666,
+    "right": 40.0,
+    "bottom": 249.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0%",
+   "box": {
+    "left": 15.0,
+    "top": 288.0,
+    "right": 42.0,
+    "bottom": 306.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Pilot",
+   "box": {
+    "left": 62.0,
+    "top": 304.0,
+    "right": 92.66666666666667,
+    "bottom": 320.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "GEF-1",
+   "box": {
+    "left": 121.0,
+    "top": 304.0,
+    "right": 162.0,
+    "bottom": 320.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "GEF-2",
+   "box": {
+    "left": 186.0,
+    "top": 304.0,
+    "right": 228.0,
+    "bottom": 320.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "GEF-3",
+   "box": {
+    "left": 252.0,
+    "top": 304.0,
+    "right": 294.0,
+    "bottom": 320.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "GEF-4",
+   "box": {
+    "left": 318.0,
+    "top": 304.0,
+    "right": 359.0,
+    "bottom": 320.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "GEF-5",
+   "box": {
+    "left": 383.0,
+    "top": 304.0,
+    "right": 424.0,
+    "bottom": 320.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "All",
+   "box": {
+    "left": 459.0,
+    "top": 303.0,
+    "right": 479.0,
+    "bottom": 321.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Phase",
+   "box": {
+    "left": 57.0,
+    "top": 321.3333333333333,
+    "right": 96.66666666666667,
+    "bottom": 336.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "(n = 112)",
+   "box": {
+    "left": 115.33333333333333,
+    "top": 321.0,
+    "right": 170.0,
+    "bottom": 337.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "(n=296)",
+   "box": {
+    "left": 180.0,
+    "top": 322.0,
+    "right": 234.0,
+    "bottom": 336.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "(n=476)",
+   "box": {
+    "left": 245.0,
+    "top": 322.0,
+    "right": 299.0,
+    "bottom": 336.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "(n =568)",
+   "box": {
+    "left": 309.0,
+    "top": 321.0,
+    "right": 365.0,
+    "bottom": 338.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "(n=153)",
+   "box": {
+    "left": 365.3333333333333,
+    "top": 321.6666666666667,
+    "right": 430.0,
+    "bottom": 337.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "projects",
+   "box": {
+    "left": 443.6666666666667,
+    "top": 321.6666666666667,
+    "right": 493.3333333333333,
+    "bottom": 338.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "(n=76)",
+   "box": {
+    "left": 54.0,
+    "top": 337.0,
+    "right": 102.0,
+    "bottom": 356.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "(n=1,686)",
+   "box": {
+    "left": 435.0,
+    "top": 336.0,
+    "right": 501.0,
+    "bottom": 354.0
+   },
+   "polygon": null
+  }
+ ]
+}

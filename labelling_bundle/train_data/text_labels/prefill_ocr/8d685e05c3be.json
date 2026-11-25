@@ -1,0 +1,175 @@
+{
+ "image": "train_data/benetech_raw/train/images/8d685e05c3be.jpg",
+ "tokens": [
+  {
+   "text": "25",
+   "box": {
+    "left": 38.333333333333336,
+    "top": 14.666666666666666,
+    "right": 57.0,
+    "bottom": 30.666666666666668
+   },
+   "polygon": null
+  },
+  {
+   "text": "20",
+   "box": {
+    "left": 38.0,
+    "top": 49.0,
+    "right": 57.0,
+    "bottom": 65.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "15",
+   "box": {
+    "left": 39.0,
+    "top": 85.0,
+    "right": 57.0,
+    "bottom": 102.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Perent",
+   "box": {
+    "left": 20.0,
+    "top": 96.0,
+    "right": 35.0,
+    "bottom": 135.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 39.0,
+    "top": 119.0,
+    "right": 57.0,
+    "bottom": 137.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5",
+   "box": {
+    "left": 44.0,
+    "top": 157.0,
+    "right": 57.0,
+    "bottom": 174.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 43.0,
+    "top": 191.0,
+    "right": 58.0,
+    "bottom": 206.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "T",
+   "box": {
+    "left": 78.0,
+    "top": 208.0,
+    "right": 92.0,
+    "bottom": 223.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "O(-T)",
+   "box": {
+    "left": 115.0,
+    "top": 206.0,
+    "right": 146.0,
+    "bottom": 226.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1",
+   "box": {
+    "left": 174.33333333333334,
+    "top": 209.33333333333334,
+    "right": 184.33333333333334,
+    "bottom": 222.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2",
+   "box": {
+    "left": 214.0,
+    "top": 207.0,
+    "right": 233.0,
+    "bottom": 224.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3",
+   "box": {
+    "left": 266.0,
+    "top": 208.0,
+    "right": 280.0,
+    "bottom": 222.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4+4n",
+   "box": {
+    "left": 305.0,
+    "top": 208.0,
+    "right": 334.0,
+    "bottom": 223.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5+4n",
+   "box": {
+    "left": 351.6666666666667,
+    "top": 208.0,
+    "right": 382.0,
+    "bottom": 223.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "6+4n",
+   "box": {
+    "left": 399.0,
+    "top": 208.33333333333334,
+    "right": 428.6666666666667,
+    "bottom": 224.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "7+4n",
+   "box": {
+    "left": 446.0,
+    "top": 208.0,
+    "right": 476.3333333333333,
+    "bottom": 223.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "Ovarian age category",
+   "box": {
+    "left": 216.33333333333334,
+    "top": 229.66666666666666,
+    "right": 329.3333333333333,
+    "bottom": 244.66666666666666
+   },
+   "polygon": null
+  }
+ ]
+}

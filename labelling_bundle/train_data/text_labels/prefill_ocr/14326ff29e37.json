@@ -1,0 +1,115 @@
+{
+ "image": "train_data/benetech_raw/train/images/14326ff29e37.jpg",
+ "tokens": [
+  {
+   "text": "1.0",
+   "box": {
+    "left": 24.0,
+    "top": 11.0,
+    "right": 49.0,
+    "bottom": 28.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "iindex",
+   "box": {
+    "left": 2.0,
+    "top": 150.0,
+    "right": 23.0,
+    "bottom": 241.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.5",
+   "box": {
+    "left": 23.0,
+    "top": 185.0,
+    "right": 50.0,
+    "bottom": 205.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 36.333333333333336,
+    "top": 364.3333333333333,
+    "right": 46.0,
+    "bottom": 377.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 49.0,
+    "top": 375.6666666666667,
+    "right": 59.333333333333336,
+    "bottom": 388.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "2",
+   "box": {
+    "left": 135.0,
+    "top": 373.0,
+    "right": 149.0,
+    "bottom": 390.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4",
+   "box": {
+    "left": 223.0,
+    "top": 374.0,
+    "right": 236.0,
+    "bottom": 389.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6",
+   "box": {
+    "left": 311.0,
+    "top": 374.0,
+    "right": 323.6666666666667,
+    "bottom": 389.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "8",
+   "box": {
+    "left": 398.0,
+    "top": 374.0,
+    "right": 411.0,
+    "bottom": 390.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 481.0,
+    "top": 373.0,
+    "right": 505.0,
+    "bottom": 392.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Mixing time (h)",
+   "box": {
+    "left": 222.33333333333334,
+    "top": 393.6666666666667,
+    "right": 324.6666666666667,
+    "bottom": 413.3333333333333
+   },
+   "polygon": null
+  }
+ ]
+}

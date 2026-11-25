@@ -1,0 +1,165 @@
+{
+ "image": "train_data/benetech_raw/train/images/5850d66982e5.jpg",
+ "tokens": [
+  {
+   "text": "Average U.S. Income, 2015",
+   "box": {
+    "left": 219.0,
+    "top": 4.333333333333333,
+    "right": 375.6666666666667,
+    "bottom": 21.333333333333332
+   },
+   "polygon": null
+  },
+  {
+   "text": "7,000,000",
+   "box": {
+    "left": 20.0,
+    "top": 36.0,
+    "right": 84.0,
+    "bottom": 57.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6,000,000",
+   "box": {
+    "left": 22.666666666666668,
+    "top": 72.0,
+    "right": 80.33333333333333,
+    "bottom": 88.33333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "Income (s)",
+   "box": {
+    "left": 1.0,
+    "top": 108.0,
+    "right": 18.0,
+    "bottom": 176.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5,000,000",
+   "box": {
+    "left": 22.0,
+    "top": 105.66666666666667,
+    "right": 80.33333333333333,
+    "bottom": 122.66666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "4,000,000",
+   "box": {
+    "left": 20.0,
+    "top": 138.0,
+    "right": 83.0,
+    "bottom": 159.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3,000,000",
+   "box": {
+    "left": 23.0,
+    "top": 173.33333333333334,
+    "right": 80.33333333333333,
+    "bottom": 190.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2,000,000",
+   "box": {
+    "left": 22.333333333333332,
+    "top": 206.0,
+    "right": 80.33333333333333,
+    "bottom": 223.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "1,000,000",
+   "box": {
+    "left": 20.0,
+    "top": 238.0,
+    "right": 84.0,
+    "bottom": 259.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 67.0,
+    "top": 276.0,
+    "right": 81.0,
+    "bottom": 290.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Bottom 90%",
+   "box": {
+    "left": 80.0,
+    "top": 283.0,
+    "right": 153.0,
+    "bottom": 300.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Top 10%",
+   "box": {
+    "left": 180.66666666666666,
+    "top": 283.0,
+    "right": 233.33333333333334,
+    "bottom": 301.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Top 5%",
+   "box": {
+    "left": 270.0,
+    "top": 280.0,
+    "right": 323.0,
+    "bottom": 304.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Top 1%",
+   "box": {
+    "left": 363.0,
+    "top": 283.0,
+    "right": 411.0,
+    "bottom": 302.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Top 0.1%",
+   "box": {
+    "left": 450.0,
+    "top": 283.0,
+    "right": 505.6666666666667,
+    "bottom": 301.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Earners",
+   "box": {
+    "left": 274.3333333333333,
+    "top": 303.3333333333333,
+    "right": 323.0,
+    "bottom": 317.6666666666667
+   },
+   "polygon": null
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "image": "train_data/benetech_raw/train/images/103e998b062a.jpg",
+ "tokens": [
+  {
+   "text": "Y\u2191",
+   "box": {
+    "left": 18.333333333333332,
+    "top": 4.0,
+    "right": 47.333333333333336,
+    "bottom": 26.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Dozens of Hot Dogs Sold per Day",
+   "box": {
+    "left": 116.33333333333333,
+    "top": 7.666666666666667,
+    "right": 351.3333333333333,
+    "bottom": 25.333333333333332
+   },
+   "polygon": null
+  },
+  {
+   "text": "9",
+   "box": {
+    "left": 22.0,
+    "top": 38.666666666666664,
+    "right": 37.0,
+    "bottom": 59.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "8",
+   "box": {
+    "left": 22.666666666666668,
+    "top": 59.666666666666664,
+    "right": 36.333333333333336,
+    "bottom": 80.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Dozn  os of o old",
+   "box": {
+    "left": 6.333333333333333,
+    "top": 87.66666666666667,
+    "right": 23.0,
+    "bottom": 246.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "7",
+   "box": {
+    "left": 23.0,
+    "top": 82.33333333333333,
+    "right": 35.666666666666664,
+    "bottom": 103.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 22.666666666666668,
+    "top": 244.0,
+    "right": 36.666666666666664,
+    "bottom": 260.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Mon",
+   "box": {
+    "left": 71.0,
+    "top": 253.0,
+    "right": 109.0,
+    "bottom": 271.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Tue",
+   "box": {
+    "left": 128.0,
+    "top": 253.66666666666666,
+    "right": 159.66666666666666,
+    "bottom": 271.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "Wed",
+   "box": {
+    "left": 181.0,
+    "top": 253.66666666666666,
+    "right": 217.0,
+    "bottom": 271.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Thu",
+   "box": {
+    "left": 236.0,
+    "top": 253.66666666666666,
+    "right": 269.3333333333333,
+    "bottom": 271.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "Fri",
+   "box": {
+    "left": 293.0,
+    "top": 254.0,
+    "right": 320.0,
+    "bottom": 270.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Sat",
+   "box": {
+    "left": 346.0,
+    "top": 254.0,
+    "right": 378.0,
+    "bottom": 271.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Sun",
+   "box": {
+    "left": 396.0,
+    "top": 253.0,
+    "right": 432.0,
+    "bottom": 272.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "X",
+   "box": {
+    "left": 473.0,
+    "top": 256.0,
+    "right": 489.0,
+    "bottom": 274.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Day",
+   "box": {
+    "left": 217.33333333333334,
+    "top": 277.6666666666667,
+    "right": 251.0,
+    "bottom": 297.0
+   },
+   "polygon": null
+  }
+ ]
+}

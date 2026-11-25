@@ -1,0 +1,437 @@
+{
+ "chart_id": "benetech/ff02f480a5e3",
+ "boxes": [
+  {
+   "points": [
+    [
+     102.0,
+     18.0
+    ],
+    [
+     225.0,
+     18.0
+    ],
+    [
+     225.0,
+     32.0
+    ],
+    [
+     102.0,
+     32.0
+    ]
+   ],
+   "text": "Don't know/Not stated",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     193.0,
+     47.0
+    ],
+    [
+     226.0,
+     47.0
+    ],
+    [
+     226.0,
+     58.0
+    ],
+    [
+     193.0,
+     58.0
+    ]
+   ],
+   "text": "Other",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     4.0,
+     76.0
+    ],
+    [
+     231.0,
+     76.0
+    ],
+    [
+     231.0,
+     90.0
+    ],
+    [
+     4.0,
+     90.0
+    ]
+   ],
+   "text": "Wanted to retain Seanad (ie voted wrong...",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     42.0,
+     105.0
+    ],
+    [
+     225.0,
+     105.0
+    ],
+    [
+     225.0,
+     119.0
+    ],
+    [
+     42.0,
+     119.0
+    ]
+   ],
+   "text": "Tired of waiting for it be reformed",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     27.0,
+     134.0
+    ],
+    [
+     225.0,
+     134.0
+    ],
+    [
+     225.0,
+     147.0
+    ],
+    [
+     27.0,
+     147.0
+    ]
+   ],
+   "text": "Voting system is elitist/undemocratic",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     94.0,
+     165.0
+    ],
+    [
+     225.0,
+     165.0
+    ],
+    [
+     225.0,
+     178.0
+    ],
+    [
+     94.0,
+     178.0
+    ]
+   ],
+   "text": "It is inefficient/badly run",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     2.0,
+     193.0
+    ],
+    [
+     225.0,
+     193.0
+    ],
+    [
+     225.0,
+     207.0
+    ],
+    [
+     2.0,
+     207.0
+    ]
+   ],
+   "text": "Wanted to get rid of Seanad (unspecified)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     71.0,
+     222.0
+    ],
+    [
+     225.0,
+     222.0
+    ],
+    [
+     225.0,
+     235.0
+    ],
+    [
+     71.0,
+     235.0
+    ]
+   ],
+   "text": "It is unnecessary/not needed",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     74.0,
+     251.0
+    ],
+    [
+     226.0,
+     251.0
+    ],
+    [
+     226.0,
+     265.0
+    ],
+    [
+     74.0,
+     265.0
+    ]
+   ],
+   "text": "Costs too much/save money",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     232.0,
+     284.0
+    ],
+    [
+     241.0,
+     284.0
+    ],
+    [
+     241.0,
+     295.0
+    ],
+    [
+     232.0,
+     295.0
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     269.0,
+     284.0
+    ],
+    [
+     277.0,
+     284.0
+    ],
+    [
+     277.0,
+     295.0
+    ],
+    [
+     269.0,
+     295.0
+    ]
+   ],
+   "text": "5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     302.0,
+     284.0
+    ],
+    [
+     317.0,
+     284.0
+    ],
+    [
+     317.0,
+     295.0
+    ],
+    [
+     302.0,
+     295.0
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     339.0,
+     284.0
+    ],
+    [
+     354.0,
+     284.0
+    ],
+    [
+     354.0,
+     295.0
+    ],
+    [
+     339.0,
+     295.0
+    ]
+   ],
+   "text": "15",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     376.0,
+     284.0
+    ],
+    [
+     390.0,
+     284.0
+    ],
+    [
+     390.0,
+     295.0
+    ],
+    [
+     376.0,
+     295.0
+    ]
+   ],
+   "text": "20",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     412.0,
+     284.0
+    ],
+    [
+     427.0,
+     284.0
+    ],
+    [
+     427.0,
+     295.0
+    ],
+    [
+     412.0,
+     295.0
+    ]
+   ],
+   "text": "25",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     449.0,
+     284.0
+    ],
+    [
+     463.0,
+     284.0
+    ],
+    [
+     463.0,
+     295.0
+    ],
+    [
+     449.0,
+     295.0
+    ]
+   ],
+   "text": "30",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     485.0,
+     284.0
+    ],
+    [
+     500.0,
+     284.0
+    ],
+    [
+     500.0,
+     295.0
+    ],
+    [
+     485.0,
+     295.0
+    ]
+   ],
+   "text": "35",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     260.6666666666667,
+     277.0
+    ],
+    [
+     285.0,
+     277.0
+    ],
+    [
+     285.0,
+     301.0
+    ],
+    [
+     260.6666666666667,
+     301.0
+    ]
+   ],
+   "text": "5",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

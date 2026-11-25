@@ -1,0 +1,605 @@
+{
+ "chart_id": "benetech/0d90f922e80b",
+ "boxes": [
+  {
+   "points": [
+    [
+     188.0,
+     308.0
+    ],
+    [
+     202.0,
+     308.0
+    ],
+    [
+     202.0,
+     317.0
+    ],
+    [
+     188.0,
+     317.0
+    ]
+   ],
+   "text": "0.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     238.0,
+     308.0
+    ],
+    [
+     252.0,
+     308.0
+    ],
+    [
+     252.0,
+     317.0
+    ],
+    [
+     238.0,
+     317.0
+    ]
+   ],
+   "text": "5.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     287.0,
+     308.0
+    ],
+    [
+     305.0,
+     308.0
+    ],
+    [
+     305.0,
+     317.0
+    ],
+    [
+     287.0,
+     317.0
+    ]
+   ],
+   "text": "100.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     337.0,
+     308.0
+    ],
+    [
+     355.0,
+     308.0
+    ],
+    [
+     355.0,
+     317.0
+    ],
+    [
+     337.0,
+     317.0
+    ]
+   ],
+   "text": "15.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     386.0,
+     308.0
+    ],
+    [
+     405.0,
+     308.0
+    ],
+    [
+     405.0,
+     317.0
+    ],
+    [
+     386.0,
+     317.0
+    ]
+   ],
+   "text": "20.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     436.0,
+     308.0
+    ],
+    [
+     455.0,
+     308.0
+    ],
+    [
+     455.0,
+     317.0
+    ],
+    [
+     436.0,
+     317.0
+    ]
+   ],
+   "text": "25.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     487.0,
+     308.0
+    ],
+    [
+     506.0,
+     308.0
+    ],
+    [
+     506.0,
+     317.0
+    ],
+    [
+     487.0,
+     317.0
+    ]
+   ],
+   "text": "30.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     69.0,
+     35.0
+    ],
+    [
+     190.0,
+     35.0
+    ],
+    [
+     190.0,
+     46.0
+    ],
+    [
+     69.0,
+     46.0
+    ]
+   ],
+   "text": "In the process of the registering",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     5.0,
+     65.0
+    ],
+    [
+     192.0,
+     65.0
+    ],
+    [
+     192.0,
+     77.0
+    ],
+    [
+     5.0,
+     77.0
+    ]
+   ],
+   "text": "No time/never given NHIF registration attention",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     72.0,
+     97.0
+    ],
+    [
+     190.0,
+     97.0
+    ],
+    [
+     190.0,
+     108.0
+    ],
+    [
+     72.0,
+     108.0
+    ]
+   ],
+   "text": "No knowledge about insurance",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     74.0,
+     127.0
+    ],
+    [
+     190.0,
+     127.0
+    ],
+    [
+     190.0,
+     138.0
+    ],
+    [
+     74.0,
+     138.0
+    ]
+   ],
+   "text": "Benefit from spouse insurance",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     82.0,
+     158.0
+    ],
+    [
+     190.0,
+     158.0
+    ],
+    [
+     190.0,
+     168.0
+    ],
+    [
+     82.0,
+     168.0
+    ]
+   ],
+   "text": "Procedures too complicated",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     32.0,
+     189.0
+    ],
+    [
+     191.0,
+     189.0
+    ],
+    [
+     191.0,
+     200.0
+    ],
+    [
+     32.0,
+     200.0
+    ]
+   ],
+   "text": "Low quality of the social insurance service",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     16.0,
+     218.0
+    ],
+    [
+     191.0,
+     218.0
+    ],
+    [
+     191.0,
+     230.0
+    ],
+    [
+     16.0,
+     230.0
+    ]
+   ],
+   "text": "I am healthy/have no specific health problems",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     92.0,
+     250.0
+    ],
+    [
+     190.0,
+     250.0
+    ],
+    [
+     190.0,
+     261.0
+    ],
+    [
+     92.0,
+     261.0
+    ]
+   ],
+   "text": "I prefer to save up myself",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     119.0,
+     281.0
+    ],
+    [
+     189.0,
+     281.0
+    ],
+    [
+     189.0,
+     292.0
+    ],
+    [
+     119.0,
+     292.0
+    ]
+   ],
+   "text": "It is too expensive",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     211.0,
+     34.0
+    ],
+    [
+     229.0,
+     34.0
+    ],
+    [
+     229.0,
+     47.0
+    ],
+    [
+     211.0,
+     47.0
+    ]
+   ],
+   "text": "1.5",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     290.0,
+     64.0
+    ],
+    [
+     308.0,
+     64.0
+    ],
+    [
+     308.0,
+     77.0
+    ],
+    [
+     290.0,
+     77.0
+    ]
+   ],
+   "text": "9.3",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     403.3333333333333,
+     95.0
+    ],
+    [
+     425.3333333333333,
+     95.0
+    ],
+    [
+     425.3333333333333,
+     107.66666666666667
+    ],
+    [
+     403.3333333333333,
+     107.66666666666667
+    ]
+   ],
+   "text": "20.5",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     201.0,
+     126.0
+    ],
+    [
+     221.0,
+     126.0
+    ],
+    [
+     221.0,
+     138.0
+    ],
+    [
+     201.0,
+     138.0
+    ]
+   ],
+   "text": "0.5",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     260.0,
+     156.0
+    ],
+    [
+     280.0,
+     156.0
+    ],
+    [
+     280.0,
+     169.0
+    ],
+    [
+     260.0,
+     169.0
+    ]
+   ],
+   "text": "6.3",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     314.0,
+     187.0
+    ],
+    [
+     337.0,
+     187.0
+    ],
+    [
+     337.0,
+     199.0
+    ],
+    [
+     314.0,
+     199.0
+    ]
+   ],
+   "text": "11.7",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     230.0,
+     218.0
+    ],
+    [
+     249.0,
+     218.0
+    ],
+    [
+     249.0,
+     231.0
+    ],
+    [
+     230.0,
+     231.0
+    ]
+   ],
+   "text": "3.4",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     226.0,
+     248.0
+    ],
+    [
+     244.0,
+     248.0
+    ],
+    [
+     244.0,
+     262.0
+    ],
+    [
+     226.0,
+     262.0
+    ]
+   ],
+   "text": "2.9",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     451.0,
+     278.0
+    ],
+    [
+     475.0,
+     278.0
+    ],
+    [
+     475.0,
+     293.0
+    ],
+    [
+     451.0,
+     293.0
+    ]
+   ],
+   "text": "25.4",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

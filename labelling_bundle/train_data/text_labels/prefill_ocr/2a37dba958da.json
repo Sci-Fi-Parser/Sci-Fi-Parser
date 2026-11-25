@@ -1,0 +1,165 @@
+{
+ "image": "train_data/benetech_raw/train/images/2a37dba958da.jpg",
+ "tokens": [
+  {
+   "text": "Age and Height Chart",
+   "box": {
+    "left": 175.33333333333334,
+    "top": 15.333333333333334,
+    "right": 310.3333333333333,
+    "bottom": 32.666666666666664
+   },
+   "polygon": null
+  },
+  {
+   "text": "150",
+   "box": {
+    "left": 30.0,
+    "top": 105.0,
+    "right": 47.333333333333336,
+    "bottom": 130.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "ei tes",
+   "box": {
+    "left": 6.333333333333333,
+    "top": 159.33333333333334,
+    "right": 20.666666666666668,
+    "bottom": 267.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "100",
+   "box": {
+    "left": 30.333333333333332,
+    "top": 191.0,
+    "right": 47.666666666666664,
+    "bottom": 215.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "50",
+   "box": {
+    "left": 30.0,
+    "top": 278.0,
+    "right": 48.0,
+    "bottom": 297.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "o",
+   "box": {
+    "left": 26.0,
+    "top": 362.0,
+    "right": 53.0,
+    "bottom": 387.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5",
+   "box": {
+    "left": 79.0,
+    "top": 392.0,
+    "right": 92.0,
+    "bottom": 405.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6",
+   "box": {
+    "left": 111.0,
+    "top": 392.0,
+    "right": 130.0,
+    "bottom": 404.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "8",
+   "box": {
+    "left": 182.0,
+    "top": 392.0,
+    "right": 196.0,
+    "bottom": 404.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "9",
+   "box": {
+    "left": 220.0,
+    "top": 393.0,
+    "right": 229.0,
+    "bottom": 403.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 249.0,
+    "top": 390.0,
+    "right": 269.0,
+    "bottom": 406.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "11",
+   "box": {
+    "left": 287.0,
+    "top": 392.0,
+    "right": 303.0,
+    "bottom": 404.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "12",
+   "box": {
+    "left": 320.0,
+    "top": 392.0,
+    "right": 337.0,
+    "bottom": 405.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "13",
+   "box": {
+    "left": 352.0,
+    "top": 392.0,
+    "right": 373.0,
+    "bottom": 404.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "14",
+   "box": {
+    "left": 388.0,
+    "top": 392.0,
+    "right": 406.0,
+    "bottom": 404.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Age in Years",
+   "box": {
+    "left": 207.0,
+    "top": 416.0,
+    "right": 274.0,
+    "bottom": 433.0
+   },
+   "polygon": null
+  }
+ ]
+}

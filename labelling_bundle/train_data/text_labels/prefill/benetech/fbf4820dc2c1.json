@@ -1,0 +1,365 @@
+{
+ "chart_id": "benetech/fbf4820dc2c1",
+ "boxes": [
+  {
+   "points": [
+    [
+     202.0,
+     343.0
+    ],
+    [
+     327.0,
+     343.0
+    ],
+    [
+     327.0,
+     358.0
+    ],
+    [
+     202.0,
+     358.0
+    ]
+   ],
+   "text": "Completed family size",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     27.0,
+     8.0
+    ],
+    [
+     154.0,
+     8.0
+    ],
+    [
+     154.0,
+     22.0
+    ],
+    [
+     27.0,
+     22.0
+    ]
+   ],
+   "text": "Number of generations",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     6.0,
+     22.0
+    ],
+    [
+     23.0,
+     22.0
+    ],
+    [
+     23.0,
+     34.0
+    ],
+    [
+     6.0,
+     34.0
+    ]
+   ],
+   "text": "20",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     7.0,
+     93.0
+    ],
+    [
+     25.0,
+     93.0
+    ],
+    [
+     25.0,
+     106.0
+    ],
+    [
+     7.0,
+     106.0
+    ]
+   ],
+   "text": "15",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     7.0,
+     163.0
+    ],
+    [
+     25.0,
+     163.0
+    ],
+    [
+     25.0,
+     175.0
+    ],
+    [
+     7.0,
+     175.0
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     15.0,
+     234.0
+    ],
+    [
+     25.0,
+     234.0
+    ],
+    [
+     25.0,
+     245.0
+    ],
+    [
+     15.0,
+     245.0
+    ]
+   ],
+   "text": "5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     14.0,
+     303.0
+    ],
+    [
+     25.0,
+     303.0
+    ],
+    [
+     25.0,
+     315.0
+    ],
+    [
+     14.0,
+     315.0
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     23.0,
+     319.0
+    ],
+    [
+     33.0,
+     319.0
+    ],
+    [
+     33.0,
+     330.0
+    ],
+    [
+     23.0,
+     330.0
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     92.0,
+     319.0
+    ],
+    [
+     101.0,
+     319.0
+    ],
+    [
+     101.0,
+     331.0
+    ],
+    [
+     92.0,
+     331.0
+    ]
+   ],
+   "text": "2",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     158.0,
+     319.0
+    ],
+    [
+     168.0,
+     319.0
+    ],
+    [
+     168.0,
+     331.0
+    ],
+    [
+     158.0,
+     331.0
+    ]
+   ],
+   "text": "4",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     226.0,
+     319.0
+    ],
+    [
+     236.0,
+     319.0
+    ],
+    [
+     236.0,
+     332.0
+    ],
+    [
+     226.0,
+     332.0
+    ]
+   ],
+   "text": "6",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     294.0,
+     319.0
+    ],
+    [
+     304.0,
+     319.0
+    ],
+    [
+     304.0,
+     332.0
+    ],
+    [
+     294.0,
+     332.0
+    ]
+   ],
+   "text": "8",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     359.0,
+     320.0
+    ],
+    [
+     374.0,
+     320.0
+    ],
+    [
+     374.0,
+     332.0
+    ],
+    [
+     359.0,
+     332.0
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     428.0,
+     320.0
+    ],
+    [
+     442.0,
+     320.0
+    ],
+    [
+     442.0,
+     332.0
+    ],
+    [
+     428.0,
+     332.0
+    ]
+   ],
+   "text": "12",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     494.0,
+     320.0
+    ],
+    [
+     509.0,
+     320.0
+    ],
+    [
+     509.0,
+     332.0
+    ],
+    [
+     494.0,
+     332.0
+    ]
+   ],
+   "text": "14",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

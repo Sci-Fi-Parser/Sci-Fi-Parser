@@ -1,0 +1,185 @@
+{
+ "image": "train_data/benetech_raw/train/images/6dd91099b5f4.jpg",
+ "tokens": [
+  {
+   "text": "100%",
+   "box": {
+    "left": 4.0,
+    "top": 1.0,
+    "right": 42.0,
+    "bottom": 19.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "89%",
+   "box": {
+    "left": 355.0,
+    "top": 15.666666666666666,
+    "right": 385.3333333333333,
+    "bottom": 31.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "57%",
+   "box": {
+    "left": 262.0,
+    "top": 85.0,
+    "right": 296.0,
+    "bottom": 104.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "37%",
+   "box": {
+    "left": 445.0,
+    "top": 130.0,
+    "right": 478.0,
+    "bottom": 148.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "19% of",
+   "box": {
+    "left": 73.0,
+    "top": 157.0,
+    "right": 118.0,
+    "bottom": 171.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "28%",
+   "box": {
+    "left": 170.66666666666666,
+    "top": 151.66666666666666,
+    "right": 202.33333333333334,
+    "bottom": 167.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "students",
+   "box": {
+    "left": 64.0,
+    "top": 172.0,
+    "right": 124.0,
+    "bottom": 186.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0%",
+   "box": {
+    "left": 15.0,
+    "top": 225.0,
+    "right": 42.0,
+    "bottom": 242.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "08",
+   "box": {
+    "left": 81.0,
+    "top": 239.0,
+    "right": 110.0,
+    "bottom": 259.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "09",
+   "box": {
+    "left": 176.33333333333334,
+    "top": 241.0,
+    "right": 199.33333333333334,
+    "bottom": 257.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 269.6666666666667,
+    "top": 241.33333333333334,
+    "right": 289.0,
+    "bottom": 257.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "m",
+   "box": {
+    "left": 361.0,
+    "top": 240.0,
+    "right": 379.0,
+    "bottom": 258.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "72",
+   "box": {
+    "left": 451.0,
+    "top": 240.0,
+    "right": 473.0,
+    "bottom": 258.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "graduates",
+   "box": {
+    "left": 61.666666666666664,
+    "top": 256.3333333333333,
+    "right": 129.33333333333334,
+    "bottom": 275.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "graduates",
+   "box": {
+    "left": 153.0,
+    "top": 256.6666666666667,
+    "right": 221.0,
+    "bottom": 274.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "graduates",
+   "box": {
+    "left": 245.0,
+    "top": 257.0,
+    "right": 314.0,
+    "bottom": 274.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "graduates",
+   "box": {
+    "left": 336.0,
+    "top": 257.0,
+    "right": 405.0,
+    "bottom": 274.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "graduates",
+   "box": {
+    "left": 429.3333333333333,
+    "top": 258.0,
+    "right": 496.3333333333333,
+    "bottom": 274.3333333333333
+   },
+   "polygon": null
+  }
+ ]
+}

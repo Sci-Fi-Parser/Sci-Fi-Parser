@@ -1,0 +1,185 @@
+{
+ "image": "train_data/benetech_raw/train/images/e4b82a9e5214.jpg",
+ "tokens": [
+  {
+   "text": "Others Teleconference",
+   "box": {
+    "left": 0.0,
+    "top": 12.0,
+    "right": 127.0,
+    "bottom": 28.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Skype",
+   "box": {
+    "left": 87.33333333333333,
+    "top": 31.666666666666668,
+    "right": 126.66666666666667,
+    "bottom": 48.666666666666664
+   },
+   "polygon": null
+  },
+  {
+   "text": "Youtube",
+   "box": {
+    "left": 77.0,
+    "top": 49.333333333333336,
+    "right": 128.0,
+    "bottom": 66.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "GoogleMeet",
+   "box": {
+    "left": 50.0,
+    "top": 70.0,
+    "right": 126.0,
+    "bottom": 84.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Microsoft Teams",
+   "box": {
+    "left": 29.0,
+    "top": 88.0,
+    "right": 124.0,
+    "bottom": 103.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Others",
+   "box": {
+    "left": 86.0,
+    "top": 106.0,
+    "right": 128.0,
+    "bottom": 122.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "GoogleDrive",
+   "box": {
+    "left": 53.0,
+    "top": 124.66666666666667,
+    "right": 128.33333333333334,
+    "bottom": 141.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "Email",
+   "box": {
+    "left": 90.0,
+    "top": 143.0,
+    "right": 126.0,
+    "bottom": 159.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "LMS",
+   "box": {
+    "left": 97.0,
+    "top": 161.0,
+    "right": 127.0,
+    "bottom": 180.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Zoom",
+   "box": {
+    "left": 87.0,
+    "top": 182.0,
+    "right": 124.0,
+    "bottom": 197.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "Instant Messaging",
+   "box": {
+    "left": 23.0,
+    "top": 198.0,
+    "right": 127.0,
+    "bottom": 218.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "GoogleClassroom",
+   "box": {
+    "left": 23.0,
+    "top": 220.0,
+    "right": 124.0,
+    "bottom": 235.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 130.0,
+    "top": 245.0,
+    "right": 144.0,
+    "bottom": 261.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 200.0,
+    "top": 244.0,
+    "right": 220.0,
+    "bottom": 262.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "20",
+   "box": {
+    "left": 272.0,
+    "top": 244.0,
+    "right": 292.0,
+    "bottom": 262.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "30",
+   "box": {
+    "left": 346.0,
+    "top": 245.0,
+    "right": 363.0,
+    "bottom": 260.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "40",
+   "box": {
+    "left": 419.0,
+    "top": 245.0,
+    "right": 436.0,
+    "bottom": 260.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "50",
+   "box": {
+    "left": 489.0,
+    "top": 244.0,
+    "right": 511.0,
+    "bottom": 262.0
+   },
+   "polygon": null
+  }
+ ]
+}

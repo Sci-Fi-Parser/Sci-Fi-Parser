@@ -1,0 +1,215 @@
+{
+ "image": "train_data/benetech_raw/train/images/e368f3735933.jpg",
+ "tokens": [
+  {
+   "text": "urusan see\u2192",
+   "box": {
+    "left": 16.0,
+    "top": 28.0,
+    "right": 30.0,
+    "bottom": 254.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2000",
+   "box": {
+    "left": 36.0,
+    "top": 46.0,
+    "right": 59.0,
+    "bottom": 58.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1800",
+   "box": {
+    "left": 34.666666666666664,
+    "top": 61.666666666666664,
+    "right": 62.0,
+    "bottom": 78.33333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "1600",
+   "box": {
+    "left": 36.0,
+    "top": 82.0,
+    "right": 58.0,
+    "bottom": 94.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1400",
+   "box": {
+    "left": 35.0,
+    "top": 98.0,
+    "right": 60.0,
+    "bottom": 113.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1200",
+   "box": {
+    "left": 36.0,
+    "top": 117.0,
+    "right": 59.0,
+    "bottom": 129.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1000",
+   "box": {
+    "left": 36.0,
+    "top": 135.0,
+    "right": 59.0,
+    "bottom": 146.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "200",
+   "box": {
+    "left": 40.0,
+    "top": 153.0,
+    "right": 59.0,
+    "bottom": 165.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "600",
+   "box": {
+    "left": 41.0,
+    "top": 171.0,
+    "right": 59.0,
+    "bottom": 182.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "400",
+   "box": {
+    "left": 41.0,
+    "top": 187.0,
+    "right": 58.0,
+    "bottom": 199.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "200",
+   "box": {
+    "left": 41.0,
+    "top": 206.0,
+    "right": 59.0,
+    "bottom": 217.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Jon",
+   "box": {
+    "left": 94.33333333333333,
+    "top": 235.33333333333334,
+    "right": 111.0,
+    "bottom": 247.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "feb",
+   "box": {
+    "left": 133.0,
+    "top": 233.66666666666666,
+    "right": 153.0,
+    "bottom": 247.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "March",
+   "box": {
+    "left": 168.0,
+    "top": 234.0,
+    "right": 198.0,
+    "bottom": 248.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "April",
+   "box": {
+    "left": 214.0,
+    "top": 235.0,
+    "right": 238.0,
+    "bottom": 247.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "May",
+   "box": {
+    "left": 254.0,
+    "top": 233.33333333333334,
+    "right": 277.0,
+    "bottom": 248.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "aute",
+   "box": {
+    "left": 294.3333333333333,
+    "top": 235.33333333333334,
+    "right": 317.6666666666667,
+    "bottom": 246.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "July",
+   "box": {
+    "left": 336.0,
+    "top": 235.0,
+    "right": 354.0,
+    "bottom": 247.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Augast",
+   "box": {
+    "left": 371.0,
+    "top": 233.66666666666666,
+    "right": 404.0,
+    "bottom": 248.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Months of the year",
+   "box": {
+    "left": 194.66666666666666,
+    "top": 254.0,
+    "right": 294.0,
+    "bottom": 268.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "o",
+   "box": {
+    "left": 51.333333333333336,
+    "top": 224.33333333333334,
+    "right": 60.0,
+    "bottom": 234.33333333333334
+   },
+   "polygon": null
+  }
+ ]
+}

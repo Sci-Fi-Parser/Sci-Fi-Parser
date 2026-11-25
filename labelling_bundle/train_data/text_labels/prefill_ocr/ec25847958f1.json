@@ -1,0 +1,85 @@
+{
+ "image": "train_data/benetech_raw/train/images/ec25847958f1.jpg",
+ "tokens": [
+  {
+   "text": "$500",
+   "box": {
+    "left": 10.0,
+    "top": 9.0,
+    "right": 87.0,
+    "bottom": 48.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "$400",
+   "box": {
+    "left": 11.0,
+    "top": 91.0,
+    "right": 88.0,
+    "bottom": 129.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "$300",
+   "box": {
+    "left": 11.333333333333334,
+    "top": 170.33333333333334,
+    "right": 85.33333333333333,
+    "bottom": 209.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "$200",
+   "box": {
+    "left": 11.0,
+    "top": 251.0,
+    "right": 87.0,
+    "bottom": 289.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "$100",
+   "box": {
+    "left": 11.0,
+    "top": 331.0,
+    "right": 87.0,
+    "bottom": 368.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "$0",
+   "box": {
+    "left": 42.0,
+    "top": 411.0,
+    "right": 88.0,
+    "bottom": 449.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Mar Apr May Jun Jul Aug",
+   "box": {
+    "left": 140.0,
+    "top": 432.0,
+    "right": 493.0,
+    "bottom": 465.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Cumulative Line Graph",
+   "box": {
+    "left": 108.0,
+    "top": 476.0,
+    "right": 405.0,
+    "bottom": 505.0
+   },
+   "polygon": null
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "image": "train_data/benetech_raw/train/images/7df9c8e7e69f.jpg",
+ "tokens": [
+  {
+   "text": "Risk Assessment: Acute Toxicity",
+   "box": {
+    "left": 133.33333333333334,
+    "top": 40.333333333333336,
+    "right": 486.0,
+    "bottom": 66.33333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "EC50",
+   "box": {
+    "left": 101.33333333333333,
+    "top": 87.66666666666667,
+    "right": 144.66666666666666,
+    "bottom": 109.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "30",
+   "box": {
+    "left": 109.0,
+    "top": 117.0,
+    "right": 135.0,
+    "bottom": 139.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "25",
+   "box": {
+    "left": 110.33333333333333,
+    "top": 152.66666666666666,
+    "right": 134.0,
+    "bottom": 175.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "20",
+   "box": {
+    "left": 110.66666666666667,
+    "top": 187.66666666666666,
+    "right": 133.33333333333334,
+    "bottom": 208.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "mg",
+   "box": {
+    "left": 29.0,
+    "top": 211.0,
+    "right": 65.0,
+    "bottom": 237.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "15",
+   "box": {
+    "left": 110.0,
+    "top": 221.0,
+    "right": 135.0,
+    "bottom": 242.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "SPMD/mL",
+   "box": {
+    "left": 9.0,
+    "top": 235.0,
+    "right": 90.0,
+    "bottom": 256.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 110.0,
+    "top": 255.0,
+    "right": 134.0,
+    "bottom": 276.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5",
+   "box": {
+    "left": 118.66666666666667,
+    "top": 290.3333333333333,
+    "right": 132.66666666666666,
+    "bottom": 309.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 119.0,
+    "top": 326.0,
+    "right": 132.0,
+    "bottom": 342.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1",
+   "box": {
+    "left": 169.0,
+    "top": 340.0,
+    "right": 180.0,
+    "bottom": 356.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2",
+   "box": {
+    "left": 225.0,
+    "top": 339.0,
+    "right": 240.0,
+    "bottom": 359.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3",
+   "box": {
+    "left": 284.0,
+    "top": 339.0,
+    "right": 297.0,
+    "bottom": 357.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5",
+   "box": {
+    "left": 400.0,
+    "top": 337.0,
+    "right": 416.0,
+    "bottom": 357.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6",
+   "box": {
+    "left": 458.6666666666667,
+    "top": 337.6666666666667,
+    "right": 473.6666666666667,
+    "bottom": 357.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "TIME (wk)",
+   "box": {
+    "left": 260.0,
+    "top": 364.0,
+    "right": 376.0,
+    "bottom": 395.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4",
+   "box": {
+    "left": 342.0,
+    "top": 338.6666666666667,
+    "right": 357.3333333333333,
+    "bottom": 358.3333333333333
+   },
+   "polygon": null
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "image": "train_data/benetech_raw/train/images/679dc4eee502.jpg",
+ "tokens": [
+  {
+   "text": "Electrical Appliances",
+   "box": {
+    "left": 73.0,
+    "top": 34.0,
+    "right": 168.0,
+    "bottom": 47.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Precision Machinery",
+   "box": {
+    "left": 74.0,
+    "top": 49.0,
+    "right": 167.0,
+    "bottom": 62.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Electricity and Gas",
+   "box": {
+    "left": 81.0,
+    "top": 63.0,
+    "right": 168.0,
+    "bottom": 76.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Transport Machinery",
+   "box": {
+    "left": 72.66666666666667,
+    "top": 79.0,
+    "right": 168.0,
+    "bottom": 91.33333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "Communications andothers",
+   "box": {
+    "left": 40.0,
+    "top": 93.33333333333333,
+    "right": 167.33333333333334,
+    "bottom": 103.66666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Chemicals and Pharmaceuticals",
+   "box": {
+    "left": 23.0,
+    "top": 107.0,
+    "right": 168.0,
+    "bottom": 119.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Wholesale and retail",
+   "box": {
+    "left": 75.0,
+    "top": 121.0,
+    "right": 168.0,
+    "bottom": 134.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "dus ector",
+   "box": {
+    "left": 4.0,
+    "top": 143.33333333333334,
+    "right": 18.333333333333332,
+    "bottom": 236.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "Foods",
+   "box": {
+    "left": 136.33333333333334,
+    "top": 136.0,
+    "right": 168.66666666666666,
+    "bottom": 149.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "Petrol and materials",
+   "box": {
+    "left": 76.0,
+    "top": 150.0,
+    "right": 168.0,
+    "bottom": 162.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Service and others",
+   "box": {
+    "left": 80.0,
+    "top": 165.0,
+    "right": 169.0,
+    "bottom": 178.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Retail",
+   "box": {
+    "left": 139.66666666666666,
+    "top": 178.66666666666666,
+    "right": 168.66666666666666,
+    "bottom": 192.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Other manufacturing",
+   "box": {
+    "left": 72.0,
+    "top": 193.0,
+    "right": 169.0,
+    "bottom": 208.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Machinery",
+   "box": {
+    "left": 118.33333333333333,
+    "top": 208.0,
+    "right": 168.33333333333334,
+    "bottom": 222.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Textiles",
+   "box": {
+    "left": 130.33333333333334,
+    "top": 221.33333333333334,
+    "right": 168.66666666666666,
+    "bottom": 235.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "Pulp and papers",
+   "box": {
+    "left": 93.0,
+    "top": 239.0,
+    "right": 168.0,
+    "bottom": 250.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Real Estate",
+   "box": {
+    "left": 115.0,
+    "top": 252.0,
+    "right": 168.0,
+    "bottom": 263.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Other finance",
+   "box": {
+    "left": 105.0,
+    "top": 266.0,
+    "right": 168.0,
+    "bottom": 280.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Service and others",
+   "box": {
+    "left": 81.0,
+    "top": 281.0,
+    "right": 168.0,
+    "bottom": 293.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Wholesale and retail",
+   "box": {
+    "left": 73.0,
+    "top": 294.0,
+    "right": 167.0,
+    "bottom": 307.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Construction",
+   "box": {
+    "left": 108.33333333333333,
+    "top": 310.0,
+    "right": 168.0,
+    "bottom": 321.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "Transport Related",
+   "box": {
+    "left": 85.0,
+    "top": 324.0,
+    "right": 168.0,
+    "bottom": 337.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Fisheries and Agriculture",
+   "box": {
+    "left": 55.333333333333336,
+    "top": 338.6666666666667,
+    "right": 167.66666666666666,
+    "bottom": 351.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 167.0,
+    "top": 358.0,
+    "right": 176.0,
+    "bottom": 370.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.5",
+   "box": {
+    "left": 207.0,
+    "top": 356.0,
+    "right": 231.0,
+    "bottom": 371.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1.5",
+   "box": {
+    "left": 305.0,
+    "top": 356.0,
+    "right": 329.0,
+    "bottom": 371.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2",
+   "box": {
+    "left": 360.0,
+    "top": 357.0,
+    "right": 373.0,
+    "bottom": 371.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2.5",
+   "box": {
+    "left": 404.0,
+    "top": 356.0,
+    "right": 427.0,
+    "bottom": 372.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3",
+   "box": {
+    "left": 460.0,
+    "top": 358.0,
+    "right": 469.0,
+    "bottom": 370.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Degree of Corporate Reforms",
+   "box": {
+    "left": 260.0,
+    "top": 384.0,
+    "right": 423.0,
+    "bottom": 396.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1",
+   "box": {
+    "left": 264.3333333333333,
+    "top": 358.3333333333333,
+    "right": 272.3333333333333,
+    "bottom": 370.0
+   },
+   "polygon": null
+  }
+ ]
+}

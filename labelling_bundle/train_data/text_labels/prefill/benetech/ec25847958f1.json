@@ -1,0 +1,341 @@
+{
+ "chart_id": "benetech/ec25847958f1",
+ "boxes": [
+  {
+   "points": [
+    [
+     16.0,
+     18.0
+    ],
+    [
+     81.0,
+     18.0
+    ],
+    [
+     81.0,
+     46.0
+    ],
+    [
+     16.0,
+     46.0
+    ]
+   ],
+   "text": "$500",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     16.0,
+     98.0
+    ],
+    [
+     82.0,
+     98.0
+    ],
+    [
+     82.0,
+     126.0
+    ],
+    [
+     16.0,
+     126.0
+    ]
+   ],
+   "text": "$400",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     16.0,
+     178.0
+    ],
+    [
+     82.0,
+     178.0
+    ],
+    [
+     82.0,
+     206.0
+    ],
+    [
+     16.0,
+     206.0
+    ]
+   ],
+   "text": "$300",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     16.0,
+     258.0
+    ],
+    [
+     82.0,
+     258.0
+    ],
+    [
+     82.0,
+     286.0
+    ],
+    [
+     16.0,
+     286.0
+    ]
+   ],
+   "text": "$200",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     16.0,
+     338.0
+    ],
+    [
+     82.0,
+     338.0
+    ],
+    [
+     82.0,
+     366.0
+    ],
+    [
+     16.0,
+     366.0
+    ]
+   ],
+   "text": "$100",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     49.0,
+     418.0
+    ],
+    [
+     81.0,
+     418.0
+    ],
+    [
+     81.0,
+     445.0
+    ],
+    [
+     49.0,
+     445.0
+    ]
+   ],
+   "text": "$0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     145.0,
+     438.0
+    ],
+    [
+     187.0,
+     438.0
+    ],
+    [
+     187.0,
+     459.0
+    ],
+    [
+     145.0,
+     459.0
+    ]
+   ],
+   "text": "Mar",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     207.0,
+     438.0
+    ],
+    [
+     251.0,
+     438.0
+    ],
+    [
+     251.0,
+     462.0
+    ],
+    [
+     207.0,
+     462.0
+    ]
+   ],
+   "text": "Apr",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     263.0,
+     438.0
+    ],
+    [
+     307.0,
+     438.0
+    ],
+    [
+     307.0,
+     463.0
+    ],
+    [
+     263.0,
+     463.0
+    ]
+   ],
+   "text": "May",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     327.0,
+     438.0
+    ],
+    [
+     369.0,
+     438.0
+    ],
+    [
+     369.0,
+     459.0
+    ],
+    [
+     327.0,
+     459.0
+    ]
+   ],
+   "text": "Jun",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     390.0,
+     437.0
+    ],
+    [
+     423.0,
+     437.0
+    ],
+    [
+     423.0,
+     459.0
+    ],
+    [
+     390.0,
+     459.0
+    ]
+   ],
+   "text": "Jul",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     444.0,
+     438.0
+    ],
+    [
+     488.0,
+     438.0
+    ],
+    [
+     488.0,
+     463.0
+    ],
+    [
+     444.0,
+     463.0
+    ]
+   ],
+   "text": "Aug",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     110.0,
+     480.0
+    ],
+    [
+     402.0,
+     480.0
+    ],
+    [
+     402.0,
+     505.0
+    ],
+    [
+     110.0,
+     505.0
+    ]
+   ],
+   "text": "Cumulative Line Graph",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     140.0,
+     432.0
+    ],
+    [
+     493.0,
+     432.0
+    ],
+    [
+     493.0,
+     465.0
+    ],
+    [
+     140.0,
+     465.0
+    ]
+   ],
+   "text": "Mar Apr May Jun Jul Aug",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "image": "train_data/benetech_raw/train/images/7933768500a5.jpg",
+ "tokens": [
+  {
+   "text": "0.50",
+   "box": {
+    "left": 28.0,
+    "top": 10.0,
+    "right": 49.0,
+    "bottom": 21.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.45",
+   "box": {
+    "left": 29.0,
+    "top": 29.0,
+    "right": 50.0,
+    "bottom": 40.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.40",
+   "box": {
+    "left": 29.0,
+    "top": 47.0,
+    "right": 50.0,
+    "bottom": 59.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.35",
+   "box": {
+    "left": 28.333333333333332,
+    "top": 65.33333333333333,
+    "right": 49.0,
+    "bottom": 77.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.30",
+   "box": {
+    "left": 28.0,
+    "top": 84.0,
+    "right": 49.0,
+    "bottom": 96.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "%",
+   "box": {
+    "left": 0.0,
+    "top": 101.66666666666667,
+    "right": 14.666666666666666,
+    "bottom": 114.66666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.25",
+   "box": {
+    "left": 28.0,
+    "top": 104.0,
+    "right": 48.0,
+    "bottom": 115.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.20",
+   "box": {
+    "left": 29.0,
+    "top": 122.0,
+    "right": 49.0,
+    "bottom": 134.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.15",
+   "box": {
+    "left": 28.0,
+    "top": 141.0,
+    "right": 49.0,
+    "bottom": 153.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.10",
+   "box": {
+    "left": 28.333333333333332,
+    "top": 159.33333333333334,
+    "right": 48.666666666666664,
+    "bottom": 171.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.05",
+   "box": {
+    "left": 28.0,
+    "top": 179.0,
+    "right": 48.0,
+    "bottom": 192.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.00",
+   "box": {
+    "left": 28.0,
+    "top": 198.0,
+    "right": 48.0,
+    "bottom": 209.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "MSA1",
+   "box": {
+    "left": 81.33333333333333,
+    "top": 208.0,
+    "right": 107.33333333333333,
+    "bottom": 218.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "MSA2a",
+   "box": {
+    "left": 154.66666666666666,
+    "top": 207.66666666666666,
+    "right": 184.66666666666666,
+    "bottom": 218.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "MSA2b",
+   "box": {
+    "left": 228.66666666666666,
+    "top": 208.0,
+    "right": 260.3333333333333,
+    "bottom": 219.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Howieson's",
+   "box": {
+    "left": 294.6666666666667,
+    "top": 208.33333333333334,
+    "right": 338.6666666666667,
+    "bottom": 218.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "MSA3",
+   "box": {
+    "left": 382.0,
+    "top": 207.0,
+    "right": 408.0,
+    "bottom": 220.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Final MSA",
+   "box": {
+    "left": 443.0,
+    "top": 207.0,
+    "right": 485.0,
+    "bottom": 219.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Poort/Stillbay",
+   "box": {
+    "left": 294.0,
+    "top": 218.0,
+    "right": 343.0,
+    "bottom": 230.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "& Transitional",
+   "box": {
+    "left": 443.0,
+    "top": 218.33333333333334,
+    "right": 496.6666666666667,
+    "bottom": 228.0
+   },
+   "polygon": null
+  }
+ ]
+}

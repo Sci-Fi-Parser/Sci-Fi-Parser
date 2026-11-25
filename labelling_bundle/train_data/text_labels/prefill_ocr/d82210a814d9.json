@@ -1,0 +1,155 @@
+{
+ "image": "train_data/benetech_raw/train/images/d82210a814d9.jpg",
+ "tokens": [
+  {
+   "text": "Both Latin/a",
+   "box": {
+    "left": 66.0,
+    "top": 13.0,
+    "right": 127.0,
+    "bottom": 31.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Both Asian",
+   "box": {
+    "left": 73.0,
+    "top": 39.0,
+    "right": 127.0,
+    "bottom": 56.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Both Black",
+   "box": {
+    "left": 73.0,
+    "top": 64.0,
+    "right": 127.0,
+    "bottom": 82.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Black man / White woman",
+   "box": {
+    "left": 6.0,
+    "top": 89.0,
+    "right": 126.0,
+    "bottom": 106.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "White man /Latina woman",
+   "box": {
+    "left": 1.0,
+    "top": 113.0,
+    "right": 127.0,
+    "bottom": 131.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "White man / Asian woman",
+   "box": {
+    "left": 4.0,
+    "top": 137.0,
+    "right": 126.0,
+    "bottom": 155.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "White man / Black woman",
+   "box": {
+    "left": 5.0,
+    "top": 162.0,
+    "right": 127.0,
+    "bottom": 180.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Both white",
+   "box": {
+    "left": 74.0,
+    "top": 190.33333333333334,
+    "right": 124.66666666666667,
+    "bottom": 202.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 121.0,
+    "top": 215.0,
+    "right": 134.0,
+    "bottom": 230.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5",
+   "box": {
+    "left": 183.0,
+    "top": 217.0,
+    "right": 193.0,
+    "bottom": 232.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 239.0,
+    "top": 215.0,
+    "right": 258.0,
+    "bottom": 232.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "15%",
+   "box": {
+    "left": 302.6666666666667,
+    "top": 214.0,
+    "right": 319.0,
+    "bottom": 248.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "20",
+   "box": {
+    "left": 364.0,
+    "top": 216.0,
+    "right": 380.0,
+    "bottom": 230.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "25",
+   "box": {
+    "left": 424.0,
+    "top": 216.0,
+    "right": 440.0,
+    "bottom": 230.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "30",
+   "box": {
+    "left": 486.0,
+    "top": 216.0,
+    "right": 503.0,
+    "bottom": 230.0
+   },
+   "polygon": null
+  }
+ ]
+}

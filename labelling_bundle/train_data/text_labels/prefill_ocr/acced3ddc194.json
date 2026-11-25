@@ -1,0 +1,225 @@
+{
+ "image": "train_data/benetech_raw/train/images/acced3ddc194.jpg",
+ "tokens": [
+  {
+   "text": "y",
+   "box": {
+    "left": 51.0,
+    "top": 20.0,
+    "right": 70.0,
+    "bottom": 40.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Russel's height at 3-year interval",
+   "box": {
+    "left": 111.0,
+    "top": 13.0,
+    "right": 416.0,
+    "bottom": 36.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "8",
+   "box": {
+    "left": 28.0,
+    "top": 32.0,
+    "right": 45.333333333333336,
+    "bottom": 55.333333333333336
+   },
+   "polygon": null
+  },
+  {
+   "text": "7",
+   "box": {
+    "left": 28.333333333333332,
+    "top": 76.66666666666667,
+    "right": 44.333333333333336,
+    "bottom": 99.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6",
+   "box": {
+    "left": 28.0,
+    "top": 126.0,
+    "right": 45.0,
+    "bottom": 148.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Height  eet)",
+   "box": {
+    "left": 5.0,
+    "top": 162.0,
+    "right": 29.0,
+    "bottom": 280.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5",
+   "box": {
+    "left": 29.0,
+    "top": 172.33333333333334,
+    "right": 44.666666666666664,
+    "bottom": 194.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "4",
+   "box": {
+    "left": 28.333333333333332,
+    "top": 223.0,
+    "right": 44.333333333333336,
+    "bottom": 246.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3",
+   "box": {
+    "left": 28.666666666666668,
+    "top": 271.3333333333333,
+    "right": 44.666666666666664,
+    "bottom": 293.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2",
+   "box": {
+    "left": 27.0,
+    "top": 318.0,
+    "right": 46.0,
+    "bottom": 342.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1",
+   "box": {
+    "left": 28.0,
+    "top": 367.0,
+    "right": 43.0,
+    "bottom": 390.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "x",
+   "box": {
+    "left": 453.0,
+    "top": 393.0,
+    "right": 471.0,
+    "bottom": 412.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 29.0,
+    "top": 425.0,
+    "right": 48.0,
+    "bottom": 449.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3",
+   "box": {
+    "left": 85.0,
+    "top": 428.0,
+    "right": 106.0,
+    "bottom": 452.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6",
+   "box": {
+    "left": 132.0,
+    "top": 429.0,
+    "right": 153.0,
+    "bottom": 453.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "9",
+   "box": {
+    "left": 180.33333333333334,
+    "top": 429.3333333333333,
+    "right": 201.66666666666666,
+    "bottom": 453.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "12",
+   "box": {
+    "left": 222.0,
+    "top": 430.0,
+    "right": 253.0,
+    "bottom": 451.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "15",
+   "box": {
+    "left": 271.0,
+    "top": 430.0,
+    "right": 304.0,
+    "bottom": 452.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "18",
+   "box": {
+    "left": 321.0,
+    "top": 430.3333333333333,
+    "right": 351.0,
+    "bottom": 452.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "21",
+   "box": {
+    "left": 366.0,
+    "top": 430.0,
+    "right": 399.0,
+    "bottom": 452.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "24",
+   "box": {
+    "left": 409.0,
+    "top": 429.0,
+    "right": 444.0,
+    "bottom": 452.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Age",
+   "box": {
+    "left": 238.0,
+    "top": 449.0,
+    "right": 286.0,
+    "bottom": 477.0
+   },
+   "polygon": null
+  }
+ ]
+}

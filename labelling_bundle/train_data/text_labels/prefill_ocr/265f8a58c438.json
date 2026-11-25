@@ -1,0 +1,155 @@
+{
+ "image": "train_data/benetech_raw/train/images/265f8a58c438.jpg",
+ "tokens": [
+  {
+   "text": "60%",
+   "box": {
+    "left": 24.0,
+    "top": 16.0,
+    "right": 51.0,
+    "bottom": 32.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "ertn",
+   "box": {
+    "left": 8.0,
+    "top": 29.0,
+    "right": 22.0,
+    "bottom": 333.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "50%",
+   "box": {
+    "left": 24.0,
+    "top": 69.0,
+    "right": 51.0,
+    "bottom": 83.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "40%",
+   "box": {
+    "left": 23.0,
+    "top": 118.0,
+    "right": 49.666666666666664,
+    "bottom": 134.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "30%",
+   "box": {
+    "left": 24.0,
+    "top": 169.0,
+    "right": 50.0,
+    "bottom": 184.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "20%",
+   "box": {
+    "left": 24.0,
+    "top": 220.0,
+    "right": 51.0,
+    "bottom": 236.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10%",
+   "box": {
+    "left": 23.333333333333332,
+    "top": 270.6666666666667,
+    "right": 49.333333333333336,
+    "bottom": 286.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0%",
+   "box": {
+    "left": 28.0,
+    "top": 321.0,
+    "right": 50.0,
+    "bottom": 337.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Wave 1",
+   "box": {
+    "left": 77.0,
+    "top": 335.0,
+    "right": 119.0,
+    "bottom": 350.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Wave 2",
+   "box": {
+    "left": 167.0,
+    "top": 335.0,
+    "right": 208.0,
+    "bottom": 350.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Wave 3",
+   "box": {
+    "left": 254.0,
+    "top": 335.0,
+    "right": 297.0,
+    "bottom": 350.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Wave 4",
+   "box": {
+    "left": 348.0,
+    "top": 335.0,
+    "right": 390.0,
+    "bottom": 350.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Wave 5",
+   "box": {
+    "left": 438.0,
+    "top": 335.0,
+    "right": 479.0,
+    "bottom": 350.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "(pre-election)",
+   "box": {
+    "left": 240.0,
+    "top": 350.0,
+    "right": 311.0,
+    "bottom": 363.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "(post-election)",
+   "box": {
+    "left": 330.0,
+    "top": 350.0,
+    "right": 406.0,
+    "bottom": 363.0
+   },
+   "polygon": null
+  }
+ ]
+}

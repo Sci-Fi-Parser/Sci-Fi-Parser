@@ -1,0 +1,215 @@
+{
+ "image": "train_data/benetech_raw/train/images/bdbb0ea41354.jpg",
+ "tokens": [
+  {
+   "text": "Best performing S&P 500 stocks of the decade",
+   "box": {
+    "left": 155.0,
+    "top": 11.0,
+    "right": 490.0,
+    "bottom": 27.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Netf lix - N FLX",
+   "box": {
+    "left": 93.0,
+    "top": 49.0,
+    "right": 149.0,
+    "bottom": 60.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "MarketAxess Holdings - MKTX",
+   "box": {
+    "left": 36.0,
+    "top": 71.0,
+    "right": 150.0,
+    "bottom": 84.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "ABIOMED",
+   "box": {
+    "left": 80.33333333333333,
+    "top": 97.33333333333333,
+    "right": 116.33333333333333,
+    "bottom": 106.66666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "-ABMD",
+   "box": {
+    "left": 120.0,
+    "top": 97.33333333333333,
+    "right": 146.33333333333334,
+    "bottom": 106.66666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Broadcom - AVGO",
+   "box": {
+    "left": 78.0,
+    "top": 117.0,
+    "right": 149.0,
+    "bottom": 132.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Regeneron Pharmaceuticals - REGN",
+   "box": {
+    "left": 11.0,
+    "top": 143.0,
+    "right": 150.0,
+    "bottom": 155.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "United Rentals - URI",
+   "box": {
+    "left": 69.0,
+    "top": 168.0,
+    "right": 149.0,
+    "bottom": 178.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Take-Two Interactiv e Sof tware - TTWO",
+   "box": {
+    "left": 5.0,
+    "top": 190.0,
+    "right": 150.0,
+    "bottom": 203.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "TransD ign Group - TDG",
+   "box": {
+    "left": 57.0,
+    "top": 213.0,
+    "right": 151.0,
+    "bottom": 226.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Align Technology - ALGN",
+   "box": {
+    "left": 54.0,
+    "top": 238.0,
+    "right": 150.0,
+    "bottom": 250.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "NVDIA - NVDA",
+   "box": {
+    "left": 89.0,
+    "top": 262.0,
+    "right": 152.0,
+    "bottom": 272.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 152.0,
+    "top": 289.0,
+    "right": 160.0,
+    "bottom": 298.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "500",
+   "box": {
+    "left": 189.66666666666666,
+    "top": 286.6666666666667,
+    "right": 209.0,
+    "bottom": 299.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "1.000",
+   "box": {
+    "left": 229.33333333333334,
+    "top": 286.3333333333333,
+    "right": 254.0,
+    "bottom": 299.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1,500",
+   "box": {
+    "left": 270.3333333333333,
+    "top": 286.6666666666667,
+    "right": 296.6666666666667,
+    "bottom": 299.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2.000",
+   "box": {
+    "left": 312.3333333333333,
+    "top": 286.3333333333333,
+    "right": 338.0,
+    "bottom": 299.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2,500",
+   "box": {
+    "left": 354.0,
+    "top": 285.0,
+    "right": 380.0,
+    "bottom": 300.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3,000",
+   "box": {
+    "left": 398.0,
+    "top": 286.3333333333333,
+    "right": 423.3333333333333,
+    "bottom": 299.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3,500",
+   "box": {
+    "left": 440.0,
+    "top": 286.6666666666667,
+    "right": 465.3333333333333,
+    "bottom": 299.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4.000",
+   "box": {
+    "left": 480.0,
+    "top": 286.6666666666667,
+    "right": 506.0,
+    "bottom": 299.0
+   },
+   "polygon": null
+  }
+ ]
+}

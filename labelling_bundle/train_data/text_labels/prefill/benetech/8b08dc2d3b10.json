@@ -1,0 +1,461 @@
+{
+ "chart_id": "benetech/8b08dc2d3b10",
+ "boxes": [
+  {
+   "points": [
+    [
+     102.0,
+     1.0
+    ],
+    [
+     492.0,
+     1.0
+    ],
+    [
+     492.0,
+     35.0
+    ],
+    [
+     102.0,
+     35.0
+    ]
+   ],
+   "text": "Unemployment rates of persons 25 years old and over, by highest level of education: 2004",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     5.0,
+     131.0
+    ],
+    [
+     22.0,
+     131.0
+    ],
+    [
+     22.0,
+     309.0
+    ],
+    [
+     5.0,
+     309.0
+    ]
+   ],
+   "text": "Highest level of education",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     244.0,
+     364.0
+    ],
+    [
+     348.0,
+     364.0
+    ],
+    [
+     348.0,
+     381.0
+    ],
+    [
+     244.0,
+     381.0
+    ]
+   ],
+   "text": "% unemployed",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     27.0,
+     68.0
+    ],
+    [
+     252.0,
+     68.0
+    ],
+    [
+     252.0,
+     85.0
+    ],
+    [
+     27.0,
+     85.0
+    ]
+   ],
+   "text": "Less than high school completion",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     173.0,
+     125.0
+    ],
+    [
+     252.0,
+     125.0
+    ],
+    [
+     252.0,
+     141.0
+    ],
+    [
+     173.0,
+     141.0
+    ]
+   ],
+   "text": "High school",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     153.0,
+     181.0
+    ],
+    [
+     252.0,
+     181.0
+    ],
+    [
+     252.0,
+     198.0
+    ],
+    [
+     153.0,
+     198.0
+    ]
+   ],
+   "text": "Some college",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     169.0,
+     238.0
+    ],
+    [
+     253.0,
+     238.0
+    ],
+    [
+     253.0,
+     253.0
+    ],
+    [
+     169.0,
+     253.0
+    ]
+   ],
+   "text": "Associate's",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     158.0,
+     294.0
+    ],
+    [
+     254.0,
+     294.0
+    ],
+    [
+     254.0,
+     308.0
+    ],
+    [
+     158.0,
+     308.0
+    ]
+   ],
+   "text": "Bachelor's or",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     252.0,
+     338.0
+    ],
+    [
+     263.0,
+     338.0
+    ],
+    [
+     263.0,
+     351.0
+    ],
+    [
+     252.0,
+     351.0
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     295.0,
+     338.0
+    ],
+    [
+     317.0,
+     338.0
+    ],
+    [
+     317.0,
+     353.0
+    ],
+    [
+     295.0,
+     353.0
+    ]
+   ],
+   "text": "2.5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     349.0,
+     338.0
+    ],
+    [
+     360.0,
+     338.0
+    ],
+    [
+     360.0,
+     353.0
+    ],
+    [
+     349.0,
+     353.0
+    ]
+   ],
+   "text": "5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     393.0,
+     338.0
+    ],
+    [
+     414.0,
+     338.0
+    ],
+    [
+     414.0,
+     353.0
+    ],
+    [
+     393.0,
+     353.0
+    ]
+   ],
+   "text": "7.5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     444.0,
+     338.0
+    ],
+    [
+     460.0,
+     338.0
+    ],
+    [
+     460.0,
+     352.0
+    ],
+    [
+     444.0,
+     352.0
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     187.0,
+     17.0
+    ],
+    [
+     405.0,
+     17.0
+    ],
+    [
+     405.0,
+     34.0
+    ],
+    [
+     187.0,
+     34.0
+    ]
+   ],
+   "text": "highest level of education: 2004",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     422.0,
+     66.0
+    ],
+    [
+     450.0,
+     66.0
+    ],
+    [
+     450.0,
+     86.0
+    ],
+    [
+     422.0,
+     86.0
+    ]
+   ],
+   "text": "8.5",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     356.0,
+     124.0
+    ],
+    [
+     369.0,
+     124.0
+    ],
+    [
+     369.0,
+     141.0
+    ],
+    [
+     356.0,
+     141.0
+    ]
+   ],
+   "text": "5",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     345.0,
+     179.0
+    ],
+    [
+     373.0,
+     179.0
+    ],
+    [
+     373.0,
+     199.0
+    ],
+    [
+     345.0,
+     199.0
+    ]
+   ],
+   "text": "4.5",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     329.0,
+     236.0
+    ],
+    [
+     356.0,
+     236.0
+    ],
+    [
+     356.0,
+     257.0
+    ],
+    [
+     329.0,
+     257.0
+    ]
+   ],
+   "text": "3.7",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     309.0,
+     291.0
+    ],
+    [
+     337.0,
+     291.0
+    ],
+    [
+     337.0,
+     312.0
+    ],
+    [
+     309.0,
+     312.0
+    ]
+   ],
+   "text": "2.7",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

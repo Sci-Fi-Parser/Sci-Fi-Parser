@@ -1,0 +1,95 @@
+{
+ "image": "train_data/benetech_raw/train/images/59bb4fea9c9b.jpg",
+ "tokens": [
+  {
+   "text": "Percentage ofMaterials Feasibility",
+   "box": {
+    "left": 139.33333333333334,
+    "top": 11.0,
+    "right": 372.0,
+    "bottom": 28.666666666666668
+   },
+   "polygon": null
+  },
+  {
+   "text": "95,00%",
+   "box": {
+    "left": 2.0,
+    "top": 37.0,
+    "right": 54.0,
+    "bottom": 56.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "90.00%",
+   "box": {
+    "left": 4.333333333333333,
+    "top": 57.333333333333336,
+    "right": 52.333333333333336,
+    "bottom": 72.33333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "85,00%",
+   "box": {
+    "left": 2.0,
+    "top": 71.0,
+    "right": 54.0,
+    "bottom": 90.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "80,00%",
+   "box": {
+    "left": 1.0,
+    "top": 89.0,
+    "right": 55.0,
+    "bottom": 108.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Content/Material",
+   "box": {
+    "left": 67.0,
+    "top": 108.66666666666667,
+    "right": 165.33333333333334,
+    "bottom": 124.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Services",
+   "box": {
+    "left": 199.0,
+    "top": 108.33333333333333,
+    "right": 251.66666666666666,
+    "bottom": 124.66666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Language",
+   "box": {
+    "left": 303.6666666666667,
+    "top": 108.66666666666667,
+    "right": 365.0,
+    "bottom": 126.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Contextual",
+   "box": {
+    "left": 412.3333333333333,
+    "top": 108.33333333333333,
+    "right": 477.3333333333333,
+    "bottom": 124.33333333333333
+   },
+   "polygon": null
+  }
+ ]
+}

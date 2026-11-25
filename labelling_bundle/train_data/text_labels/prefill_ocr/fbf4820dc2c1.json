@@ -1,0 +1,155 @@
+{
+ "image": "train_data/benetech_raw/train/images/fbf4820dc2c1.jpg",
+ "tokens": [
+  {
+   "text": "Number of generations",
+   "box": {
+    "left": 25.0,
+    "top": 6.0,
+    "right": 157.0,
+    "bottom": 24.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "20",
+   "box": {
+    "left": 4.666666666666667,
+    "top": 19.666666666666668,
+    "right": 26.333333333333332,
+    "bottom": 36.666666666666664
+   },
+   "polygon": null
+  },
+  {
+   "text": "15",
+   "box": {
+    "left": 5.0,
+    "top": 89.66666666666667,
+    "right": 26.666666666666668,
+    "bottom": 108.33333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 5.0,
+    "top": 160.0,
+    "right": 26.0,
+    "bottom": 177.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5",
+   "box": {
+    "left": 13.0,
+    "top": 231.0,
+    "right": 26.0,
+    "bottom": 248.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 13.0,
+    "top": 302.0,
+    "right": 26.0,
+    "bottom": 317.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 19.0,
+    "top": 315.0,
+    "right": 36.0,
+    "bottom": 334.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2",
+   "box": {
+    "left": 89.0,
+    "top": 318.0,
+    "right": 104.0,
+    "bottom": 333.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4",
+   "box": {
+    "left": 157.0,
+    "top": 318.0,
+    "right": 169.0,
+    "bottom": 332.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6",
+   "box": {
+    "left": 223.0,
+    "top": 318.0,
+    "right": 238.0,
+    "bottom": 333.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "8",
+   "box": {
+    "left": 292.0,
+    "top": 318.0,
+    "right": 305.0,
+    "bottom": 333.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 357.0,
+    "top": 317.0,
+    "right": 377.0,
+    "bottom": 334.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "12",
+   "box": {
+    "left": 424.0,
+    "top": 317.0,
+    "right": 445.0,
+    "bottom": 335.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "14",
+   "box": {
+    "left": 492.0,
+    "top": 317.0,
+    "right": 512.0,
+    "bottom": 335.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Completed family size",
+   "box": {
+    "left": 201.0,
+    "top": 341.0,
+    "right": 328.0,
+    "bottom": 359.0
+   },
+   "polygon": null
+  }
+ ]
+}

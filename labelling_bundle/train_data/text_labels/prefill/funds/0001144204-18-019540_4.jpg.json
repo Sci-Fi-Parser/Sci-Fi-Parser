@@ -1,0 +1,173 @@
+{
+ "chart_id": "funds/0001144204-18-019540_4.jpg",
+ "boxes": [
+  {
+   "points": [
+    [
+     44.0,
+     1.0
+    ],
+    [
+     434.0,
+     1.0
+    ],
+    [
+     434.0,
+     11.0
+    ],
+    [
+     44.0,
+     11.0
+    ]
+   ],
+   "text": "Investment Strategy as a Percentage of Investments in Portfolio Funds",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     166.5,
+     19.875
+    ],
+    [
+     310.125,
+     19.875
+    ],
+    [
+     310.125,
+     33.75
+    ],
+    [
+     166.5,
+     33.75
+    ]
+   ],
+   "text": "Distressed - Short Biased",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     198.75,
+     35.625
+    ],
+    [
+     278.25,
+     35.625
+    ],
+    [
+     278.25,
+     49.875
+    ],
+    [
+     198.75,
+     49.875
+    ]
+   ],
+   "text": "Credit,4.87%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     431.0,
+     145.0
+    ],
+    [
+     575.0,
+     145.0
+    ],
+    [
+     575.0,
+     160.0
+    ],
+    [
+     431.0,
+     160.0
+    ]
+   ],
+   "text": "Distressed - Long Biased,",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     481.0,
+     161.0
+    ],
+    [
+     528.0,
+     161.0
+    ],
+    [
+     528.0,
+     176.0
+    ],
+    [
+     481.0,
+     176.0
+    ]
+   ],
+   "text": "44.97%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0.0,
+     231.75
+    ],
+    [
+     162.75,
+     231.75
+    ],
+    [
+     162.75,
+     246.75
+    ],
+    [
+     0.0,
+     246.75
+    ]
+   ],
+   "text": "Distressed - Variable Biased,",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     57.0,
+     247.0
+    ],
+    [
+     104.0,
+     247.0
+    ],
+    [
+     104.0,
+     262.0
+    ],
+    [
+     57.0,
+     262.0
+    ]
+   ],
+   "text": "50.16%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

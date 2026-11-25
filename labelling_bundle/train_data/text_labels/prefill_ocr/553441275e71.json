@@ -1,0 +1,145 @@
+{
+ "image": "train_data/benetech_raw/train/images/553441275e71.jpg",
+ "tokens": [
+  {
+   "text": "250",
+   "box": {
+    "left": 5.0,
+    "top": 33.0,
+    "right": 44.0,
+    "bottom": 57.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "250",
+   "box": {
+    "left": 467.0,
+    "top": 32.0,
+    "right": 505.0,
+    "bottom": 56.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Eritrea",
+   "box": {
+    "left": 72.33333333333333,
+    "top": 62.333333333333336,
+    "right": 132.33333333333334,
+    "bottom": 88.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "200",
+   "box": {
+    "left": 5.0,
+    "top": 123.0,
+    "right": 44.0,
+    "bottom": 146.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "200",
+   "box": {
+    "left": 468.0,
+    "top": 121.0,
+    "right": 505.0,
+    "bottom": 145.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "150",
+   "box": {
+    "left": 6.0,
+    "top": 213.0,
+    "right": 44.0,
+    "bottom": 236.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "150",
+   "box": {
+    "left": 469.0,
+    "top": 211.0,
+    "right": 505.0,
+    "bottom": 235.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "100",
+   "box": {
+    "left": 7.0,
+    "top": 300.0,
+    "right": 43.666666666666664,
+    "bottom": 326.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "100",
+   "box": {
+    "left": 469.0,
+    "top": 301.0,
+    "right": 505.0,
+    "bottom": 324.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "50",
+   "box": {
+    "left": 17.0,
+    "top": 392.0,
+    "right": 43.0,
+    "bottom": 413.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "50",
+   "box": {
+    "left": 468.0,
+    "top": 391.0,
+    "right": 494.0,
+    "bottom": 413.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1990",
+   "box": {
+    "left": 31.333333333333332,
+    "top": 407.6666666666667,
+    "right": 78.66666666666667,
+    "bottom": 433.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1995",
+   "box": {
+    "left": 210.0,
+    "top": 409.0,
+    "right": 255.0,
+    "bottom": 431.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2000",
+   "box": {
+    "left": 385.3333333333333,
+    "top": 408.0,
+    "right": 432.6666666666667,
+    "bottom": 433.0
+   },
+   "polygon": null
+  }
+ ]
+}

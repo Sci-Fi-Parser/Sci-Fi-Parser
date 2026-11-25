@@ -1,0 +1,149 @@
+{
+ "chart_id": "funds/0001193125-16-783626_2.jpg",
+ "boxes": [
+  {
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     258.0,
+     0.0
+    ],
+    [
+     258.0,
+     12.0
+    ],
+    [
+     0.0,
+     12.0
+    ]
+   ],
+   "text": "UNDERLYING PORTFOLIO STRATEGY BREAKDOWN*",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12.0,
+     13.0
+    ],
+    [
+     139.0,
+     13.0
+    ],
+    [
+     139.0,
+     26.0
+    ],
+    [
+     12.0,
+     26.0
+    ]
+   ],
+   "text": "44.6% Long/Short Equity",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12.0,
+     26.0
+    ],
+    [
+     114.0,
+     26.0
+    ],
+    [
+     114.0,
+     39.0
+    ],
+    [
+     12.0,
+     39.0
+    ]
+   ],
+   "text": "35.3% Event Driven",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     14.0,
+     39.666666666666664
+    ],
+    [
+     134.66666666666666,
+     39.666666666666664
+    ],
+    [
+     134.66666666666666,
+     51.0
+    ],
+    [
+     14.0,
+     51.0
+    ]
+   ],
+   "text": "14.1%Credit/Distressed",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     19.0,
+     53.333333333333336
+    ],
+    [
+     139.0,
+     53.333333333333336
+    ],
+    [
+     139.0,
+     65.33333333333333
+    ],
+    [
+     19.0,
+     65.33333333333333
+    ]
+   ],
+   "text": "4.8%EmergingMarkets",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     20.0,
+     66.0
+    ],
+    [
+     115.66666666666667,
+     66.0
+    ],
+    [
+     115.66666666666667,
+     78.33333333333333
+    ],
+    [
+     20.0,
+     78.33333333333333
+    ]
+   ],
+   "text": "1.2%GlobalMacro",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

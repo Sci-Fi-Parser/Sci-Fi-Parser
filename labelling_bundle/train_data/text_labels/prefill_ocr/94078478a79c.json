@@ -1,0 +1,155 @@
+{
+ "image": "train_data/benetech_raw/train/images/94078478a79c.jpg",
+ "tokens": [
+  {
+   "text": "Rainy days per week, Auckland, 2006",
+   "box": {
+    "left": 65.0,
+    "top": 0.0,
+    "right": 324.0,
+    "bottom": 19.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "20",
+   "box": {
+    "left": 28.0,
+    "top": 29.0,
+    "right": 46.0,
+    "bottom": 49.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Numof   weks",
+   "box": {
+    "left": 1.0,
+    "top": 83.66666666666667,
+    "right": 14.333333333333334,
+    "bottom": 183.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "15",
+   "box": {
+    "left": 28.666666666666668,
+    "top": 77.66666666666667,
+    "right": 43.666666666666664,
+    "bottom": 94.33333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 28.0,
+    "top": 125.0,
+    "right": 46.0,
+    "bottom": 144.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5",
+   "box": {
+    "left": 29.0,
+    "top": 178.0,
+    "right": 45.0,
+    "bottom": 190.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 74.33333333333333,
+    "top": 248.66666666666666,
+    "right": 87.66666666666667,
+    "bottom": 263.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2",
+   "box": {
+    "left": 140.0,
+    "top": 248.0,
+    "right": 153.0,
+    "bottom": 264.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3",
+   "box": {
+    "left": 174.0,
+    "top": 248.0,
+    "right": 187.0,
+    "bottom": 263.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4",
+   "box": {
+    "left": 208.0,
+    "top": 250.0,
+    "right": 218.0,
+    "bottom": 262.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5",
+   "box": {
+    "left": 242.0,
+    "top": 250.0,
+    "right": 251.0,
+    "bottom": 262.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6",
+   "box": {
+    "left": 274.0,
+    "top": 250.0,
+    "right": 284.0,
+    "bottom": 262.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "7",
+   "box": {
+    "left": 309.0,
+    "top": 249.0,
+    "right": 318.0,
+    "bottom": 262.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Number of days with rain",
+   "box": {
+    "left": 126.0,
+    "top": 278.0,
+    "right": 265.0,
+    "bottom": 293.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1",
+   "box": {
+    "left": 108.66666666666667,
+    "top": 250.0,
+    "right": 118.33333333333333,
+    "bottom": 262.0
+   },
+   "polygon": null
+  }
+ ]
+}

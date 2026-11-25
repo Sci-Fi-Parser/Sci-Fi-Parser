@@ -1,0 +1,389 @@
+{
+ "chart_id": "benetech/6f36d53ecec8",
+ "boxes": [
+  {
+   "points": [
+    [
+     118.0,
+     19.0
+    ],
+    [
+     482.0,
+     19.0
+    ],
+    [
+     482.0,
+     37.0
+    ],
+    [
+     118.0,
+     37.0
+    ]
+   ],
+   "text": "Percent of Households with TV Sets",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     8.0,
+     202.0
+    ],
+    [
+     23.0,
+     202.0
+    ],
+    [
+     23.0,
+     242.0
+    ],
+    [
+     8.0,
+     242.0
+    ]
+   ],
+   "text": "Year",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     127.0,
+     402.0
+    ],
+    [
+     311.0,
+     402.0
+    ],
+    [
+     311.0,
+     419.0
+    ],
+    [
+     127.0,
+     419.0
+    ]
+   ],
+   "text": "Percent of Households",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     26.0,
+     48.0
+    ],
+    [
+     44.0,
+     48.0
+    ],
+    [
+     44.0,
+     59.0
+    ],
+    [
+     26.0,
+     59.0
+    ]
+   ],
+   "text": "100",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     31.0,
+     111.0
+    ],
+    [
+     44.0,
+     111.0
+    ],
+    [
+     44.0,
+     122.0
+    ],
+    [
+     31.0,
+     122.0
+    ]
+   ],
+   "text": "80",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     31.0,
+     172.0
+    ],
+    [
+     42.0,
+     172.0
+    ],
+    [
+     42.0,
+     183.0
+    ],
+    [
+     31.0,
+     183.0
+    ]
+   ],
+   "text": "60",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     31.0,
+     235.0
+    ],
+    [
+     44.0,
+     235.0
+    ],
+    [
+     44.0,
+     245.0
+    ],
+    [
+     31.0,
+     245.0
+    ]
+   ],
+   "text": "40",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     31.0,
+     297.0
+    ],
+    [
+     44.0,
+     297.0
+    ],
+    [
+     44.0,
+     308.0
+    ],
+    [
+     31.0,
+     308.0
+    ]
+   ],
+   "text": "20",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     37.0,
+     360.0
+    ],
+    [
+     45.0,
+     360.0
+    ],
+    [
+     45.0,
+     370.0
+    ],
+    [
+     37.0,
+     370.0
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     57.0,
+     384.0
+    ],
+    [
+     72.0,
+     363.0
+    ],
+    [
+     82.0,
+     370.0
+    ],
+    [
+     67.0,
+     391.0
+    ]
+   ],
+   "text": "1940",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     111.0,
+     383.0
+    ],
+    [
+     128.0,
+     366.0
+    ],
+    [
+     135.0,
+     374.0
+    ],
+    [
+     118.0,
+     390.0
+    ]
+   ],
+   "text": "1950",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     164.0,
+     383.0
+    ],
+    [
+     181.0,
+     366.0
+    ],
+    [
+     188.0,
+     374.0
+    ],
+    [
+     172.0,
+     390.0
+    ]
+   ],
+   "text": "1980",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     219.0,
+     383.0
+    ],
+    [
+     235.0,
+     366.0
+    ],
+    [
+     242.0,
+     374.0
+    ],
+    [
+     226.0,
+     390.0
+    ]
+   ],
+   "text": "1970",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     274.0,
+     383.0
+    ],
+    [
+     290.0,
+     366.0
+    ],
+    [
+     298.0,
+     373.0
+    ],
+    [
+     282.0,
+     390.0
+    ]
+   ],
+   "text": "1980",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     329.0,
+     383.0
+    ],
+    [
+     345.0,
+     366.0
+    ],
+    [
+     352.0,
+     374.0
+    ],
+    [
+     336.0,
+     390.0
+    ]
+   ],
+   "text": "1990",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     382.0,
+     384.0
+    ],
+    [
+     399.0,
+     366.0
+    ],
+    [
+     407.0,
+     374.0
+    ],
+    [
+     390.0,
+     391.0
+    ]
+   ],
+   "text": "2000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

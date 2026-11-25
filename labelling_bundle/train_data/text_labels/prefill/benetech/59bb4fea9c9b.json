@@ -1,0 +1,221 @@
+{
+ "chart_id": "benetech/59bb4fea9c9b",
+ "boxes": [
+  {
+   "points": [
+    [
+     140.0,
+     13.0
+    ],
+    [
+     371.0,
+     13.0
+    ],
+    [
+     371.0,
+     29.0
+    ],
+    [
+     140.0,
+     29.0
+    ]
+   ],
+   "text": "Percentage of Materials Feasibility",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     6.0,
+     41.0
+    ],
+    [
+     51.0,
+     41.0
+    ],
+    [
+     51.0,
+     54.0
+    ],
+    [
+     6.0,
+     54.0
+    ]
+   ],
+   "text": "95,00%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     6.0,
+     59.0
+    ],
+    [
+     51.0,
+     59.0
+    ],
+    [
+     51.0,
+     72.0
+    ],
+    [
+     6.0,
+     72.0
+    ]
+   ],
+   "text": "90,00%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     5.0,
+     76.0
+    ],
+    [
+     50.0,
+     76.0
+    ],
+    [
+     50.0,
+     89.0
+    ],
+    [
+     5.0,
+     89.0
+    ]
+   ],
+   "text": "85,00%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     6.0,
+     94.0
+    ],
+    [
+     51.0,
+     94.0
+    ],
+    [
+     51.0,
+     107.0
+    ],
+    [
+     6.0,
+     107.0
+    ]
+   ],
+   "text": "80,00%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     68.0,
+     110.0
+    ],
+    [
+     164.0,
+     110.0
+    ],
+    [
+     164.0,
+     123.0
+    ],
+    [
+     68.0,
+     123.0
+    ]
+   ],
+   "text": "Content/Material",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     201.0,
+     111.0
+    ],
+    [
+     250.0,
+     111.0
+    ],
+    [
+     250.0,
+     123.0
+    ],
+    [
+     201.0,
+     123.0
+    ]
+   ],
+   "text": "Services",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     306.0,
+     110.0
+    ],
+    [
+     365.0,
+     110.0
+    ],
+    [
+     365.0,
+     125.0
+    ],
+    [
+     306.0,
+     125.0
+    ]
+   ],
+   "text": "Language",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     413.0,
+     110.0
+    ],
+    [
+     476.0,
+     110.0
+    ],
+    [
+     476.0,
+     123.0
+    ],
+    [
+     413.0,
+     123.0
+    ]
+   ],
+   "text": "Contextual",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

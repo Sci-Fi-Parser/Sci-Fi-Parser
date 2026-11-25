@@ -1,0 +1,475 @@
+{
+ "image": "train_data/benetech_raw/train/images/2e7492322558.jpg",
+ "tokens": [
+  {
+   "text": "18",
+   "box": {
+    "left": 26.0,
+    "top": 11.0,
+    "right": 41.0,
+    "bottom": 24.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "85410",
+   "box": {
+    "left": 455.0,
+    "top": 11.0,
+    "right": 495.0,
+    "bottom": 29.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "17",
+   "box": {
+    "left": 27.0,
+    "top": 26.0,
+    "right": 41.0,
+    "bottom": 39.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4556",
+   "box": {
+    "left": 70.66666666666667,
+    "top": 29.333333333333332,
+    "right": 97.33333333333333,
+    "bottom": 41.333333333333336
+   },
+   "polygon": null
+  },
+  {
+   "text": "16",
+   "box": {
+    "left": 26.0,
+    "top": 41.0,
+    "right": 41.0,
+    "bottom": 56.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6718",
+   "box": {
+    "left": 80.0,
+    "top": 43.0,
+    "right": 109.0,
+    "bottom": 57.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "15",
+   "box": {
+    "left": 27.0,
+    "top": 57.0,
+    "right": 41.0,
+    "bottom": 71.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1653",
+   "box": {
+    "left": 57.0,
+    "top": 60.333333333333336,
+    "right": 83.33333333333333,
+    "bottom": 72.66666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "14",
+   "box": {
+    "left": 27.0,
+    "top": 74.0,
+    "right": 41.0,
+    "bottom": 87.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6877",
+   "box": {
+    "left": 82.33333333333333,
+    "top": 76.33333333333333,
+    "right": 109.0,
+    "bottom": 88.66666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "13",
+   "box": {
+    "left": 27.0,
+    "top": 89.0,
+    "right": 42.0,
+    "bottom": 102.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4812",
+   "box": {
+    "left": 72.33333333333333,
+    "top": 91.0,
+    "right": 99.0,
+    "bottom": 103.66666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "12",
+   "box": {
+    "left": 27.0,
+    "top": 105.0,
+    "right": 42.0,
+    "bottom": 119.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3936",
+   "box": {
+    "left": 66.0,
+    "top": 106.0,
+    "right": 95.0,
+    "bottom": 121.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "ates",
+   "box": {
+    "left": 14.0,
+    "top": 117.0,
+    "right": 27.0,
+    "bottom": 192.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "11",
+   "box": {
+    "left": 28.0,
+    "top": 121.0,
+    "right": 41.0,
+    "bottom": 134.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4723",
+   "box": {
+    "left": 71.33333333333333,
+    "top": 123.0,
+    "right": 98.0,
+    "bottom": 135.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 28.0,
+    "top": 136.0,
+    "right": 41.0,
+    "bottom": 148.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1440",
+   "box": {
+    "left": 55.0,
+    "top": 137.0,
+    "right": 83.0,
+    "bottom": 151.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5251",
+   "box": {
+    "left": 73.66666666666667,
+    "top": 154.33333333333334,
+    "right": 99.66666666666667,
+    "bottom": 167.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2789",
+   "box": {
+    "left": 62.0,
+    "top": 170.0,
+    "right": 88.66666666666667,
+    "bottom": 182.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "1310",
+   "box": {
+    "left": 55.0,
+    "top": 184.0,
+    "right": 83.0,
+    "bottom": 199.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1811",
+   "box": {
+    "left": 57.0,
+    "top": 200.0,
+    "right": 83.0,
+    "bottom": 214.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4650",
+   "box": {
+    "left": 69.0,
+    "top": 216.0,
+    "right": 98.0,
+    "bottom": 231.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4320",
+   "box": {
+    "left": 69.0,
+    "top": 231.0,
+    "right": 97.0,
+    "bottom": 246.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4719",
+   "box": {
+    "left": 70.0,
+    "top": 247.0,
+    "right": 99.0,
+    "bottom": 261.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1631",
+   "box": {
+    "left": 56.666666666666664,
+    "top": 264.3333333333333,
+    "right": 82.0,
+    "bottom": 276.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "6414",
+   "box": {
+    "left": 79.0,
+    "top": 279.0,
+    "right": 108.0,
+    "bottom": 293.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10000",
+   "box": {
+    "left": 81.66666666666667,
+    "top": 298.3333333333333,
+    "right": 114.0,
+    "bottom": 310.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "20000",
+   "box": {
+    "left": 128.33333333333334,
+    "top": 298.0,
+    "right": 162.66666666666666,
+    "bottom": 311.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "30000",
+   "box": {
+    "left": 176.66666666666666,
+    "top": 298.0,
+    "right": 211.0,
+    "bottom": 311.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "40000",
+   "box": {
+    "left": 224.0,
+    "top": 298.0,
+    "right": 259.0,
+    "bottom": 311.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "50000",
+   "box": {
+    "left": 274.0,
+    "top": 298.3333333333333,
+    "right": 307.0,
+    "bottom": 310.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "60000",
+   "box": {
+    "left": 321.0,
+    "top": 297.0,
+    "right": 356.0,
+    "bottom": 311.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "70000",
+   "box": {
+    "left": 369.0,
+    "top": 297.0,
+    "right": 404.0,
+    "bottom": 311.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "80000",
+   "box": {
+    "left": 419.0,
+    "top": 298.0,
+    "right": 453.0,
+    "bottom": 311.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "90000",
+   "box": {
+    "left": 467.3333333333333,
+    "top": 298.0,
+    "right": 501.6666666666667,
+    "bottom": 310.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Meters",
+   "box": {
+    "left": 269.6666666666667,
+    "top": 312.3333333333333,
+    "right": 305.0,
+    "bottom": 325.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "9",
+   "box": {
+    "left": 31.666666666666668,
+    "top": 152.33333333333334,
+    "right": 41.0,
+    "bottom": 164.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "8",
+   "box": {
+    "left": 32.333333333333336,
+    "top": 168.66666666666666,
+    "right": 40.666666666666664,
+    "bottom": 180.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "7",
+   "box": {
+    "left": 32.0,
+    "top": 184.0,
+    "right": 40.666666666666664,
+    "bottom": 195.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6",
+   "box": {
+    "left": 32.0,
+    "top": 199.33333333333334,
+    "right": 41.333333333333336,
+    "bottom": 211.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "5",
+   "box": {
+    "left": 31.666666666666668,
+    "top": 215.33333333333334,
+    "right": 41.0,
+    "bottom": 228.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4",
+   "box": {
+    "left": 31.666666666666668,
+    "top": 230.33333333333334,
+    "right": 41.0,
+    "bottom": 243.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3",
+   "box": {
+    "left": 32.0,
+    "top": 246.66666666666666,
+    "right": 40.666666666666664,
+    "bottom": 258.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2",
+   "box": {
+    "left": 31.666666666666668,
+    "top": 262.3333333333333,
+    "right": 41.333333333333336,
+    "bottom": 274.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "1",
+   "box": {
+    "left": 31.666666666666668,
+    "top": 277.6666666666667,
+    "right": 40.0,
+    "bottom": 288.6666666666667
+   },
+   "polygon": null
+  }
+ ]
+}

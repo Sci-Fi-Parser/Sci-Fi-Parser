@@ -1,0 +1,485 @@
+{
+ "chart_id": "benetech/6e11ee43f6a9",
+ "boxes": [
+  {
+   "points": [
+    [
+     131.0,
+     2.0
+    ],
+    [
+     413.0,
+     2.0
+    ],
+    [
+     413.0,
+     23.0
+    ],
+    [
+     131.0,
+     23.0
+    ]
+   ],
+   "text": "Reasons for using substances",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     435.0,
+     164.0
+    ],
+    [
+     529.0,
+     164.0
+    ],
+    [
+     529.0,
+     193.0
+    ],
+    [
+     435.0,
+     193.0
+    ]
+   ],
+   "text": "Reasons for using substances",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     88.0,
+     290.0
+    ],
+    [
+     106.0,
+     290.0
+    ],
+    [
+     106.0,
+     301.0
+    ],
+    [
+     88.0,
+     301.0
+    ]
+   ],
+   "text": "0%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     137.0,
+     290.0
+    ],
+    [
+     179.0,
+     290.0
+    ],
+    [
+     179.0,
+     303.0
+    ],
+    [
+     137.0,
+     303.0
+    ]
+   ],
+   "text": "20%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     198.0,
+     290.0
+    ],
+    [
+     240.0,
+     290.0
+    ],
+    [
+     240.0,
+     302.0
+    ],
+    [
+     198.0,
+     302.0
+    ]
+   ],
+   "text": "40%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     267.0,
+     290.0
+    ],
+    [
+     292.0,
+     290.0
+    ],
+    [
+     292.0,
+     301.0
+    ],
+    [
+     267.0,
+     301.0
+    ]
+   ],
+   "text": "60%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     327.0,
+     290.0
+    ],
+    [
+     352.0,
+     290.0
+    ],
+    [
+     352.0,
+     301.0
+    ],
+    [
+     327.0,
+     301.0
+    ]
+   ],
+   "text": "80%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     385.0,
+     290.0
+    ],
+    [
+     416.0,
+     290.0
+    ],
+    [
+     416.0,
+     300.0
+    ],
+    [
+     385.0,
+     300.0
+    ]
+   ],
+   "text": "100%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     18.0,
+     53.0
+    ],
+    [
+     87.0,
+     53.0
+    ],
+    [
+     87.0,
+     67.0
+    ],
+    [
+     18.0,
+     67.0
+    ]
+   ],
+   "text": "Affordability",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     20.0,
+     93.0
+    ],
+    [
+     87.0,
+     93.0
+    ],
+    [
+     87.0,
+     107.0
+    ],
+    [
+     20.0,
+     107.0
+    ]
+   ],
+   "text": "Accessibility",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     26.0,
+     133.0
+    ],
+    [
+     87.0,
+     133.0
+    ],
+    [
+     87.0,
+     147.0
+    ],
+    [
+     26.0,
+     147.0
+    ]
+   ],
+   "text": "Availability",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0.0,
+     168.0
+    ],
+    [
+     86.0,
+     168.0
+    ],
+    [
+     86.0,
+     190.0
+    ],
+    [
+     0.0,
+     190.0
+    ]
+   ],
+   "text": "Fear of isolation",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     38.0,
+     213.0
+    ],
+    [
+     87.0,
+     213.0
+    ],
+    [
+     87.0,
+     227.0
+    ],
+    [
+     38.0,
+     227.0
+    ]
+   ],
+   "text": "Curiosity",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     17.0,
+     253.0
+    ],
+    [
+     86.0,
+     253.0
+    ],
+    [
+     86.0,
+     267.0
+    ],
+    [
+     17.0,
+     267.0
+    ]
+   ],
+   "text": "Peer presure",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     159.0,
+     51.0
+    ],
+    [
+     197.0,
+     51.0
+    ],
+    [
+     197.0,
+     68.0
+    ],
+    [
+     159.0,
+     68.0
+    ]
+   ],
+   "text": "18.8%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     169.0,
+     93.0
+    ],
+    [
+     206.0,
+     93.0
+    ],
+    [
+     206.0,
+     107.0
+    ],
+    [
+     169.0,
+     107.0
+    ]
+   ],
+   "text": "21.9%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     165.0,
+     133.0
+    ],
+    [
+     202.0,
+     133.0
+    ],
+    [
+     202.0,
+     147.0
+    ],
+    [
+     165.0,
+     147.0
+    ]
+   ],
+   "text": "20.8%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     177.0,
+     173.0
+    ],
+    [
+     215.0,
+     173.0
+    ],
+    [
+     215.0,
+     187.0
+    ],
+    [
+     177.0,
+     187.0
+    ]
+   ],
+   "text": "25.0%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     220.0,
+     213.0
+    ],
+    [
+     256.0,
+     213.0
+    ],
+    [
+     256.0,
+     227.0
+    ],
+    [
+     220.0,
+     227.0
+    ]
+   ],
+   "text": "38.5%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     365.0,
+     253.0
+    ],
+    [
+     401.0,
+     253.0
+    ],
+    [
+     401.0,
+     267.0
+    ],
+    [
+     365.0,
+     267.0
+    ]
+   ],
+   "text": "86.5%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

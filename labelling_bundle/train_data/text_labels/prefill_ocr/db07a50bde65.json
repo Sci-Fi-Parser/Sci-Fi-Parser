@@ -1,0 +1,165 @@
+{
+ "image": "train_data/benetech_raw/train/images/db07a50bde65.jpg",
+ "tokens": [
+  {
+   "text": "Ice Cream Sold (Scoops)",
+   "box": {
+    "left": 161.0,
+    "top": 1.0,
+    "right": 287.0,
+    "bottom": 19.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "400",
+   "box": {
+    "left": 0.0,
+    "top": 34.0,
+    "right": 24.0,
+    "bottom": 50.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "350",
+   "box": {
+    "left": 0.0,
+    "top": 58.0,
+    "right": 23.0,
+    "bottom": 74.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "300",
+   "box": {
+    "left": 0.0,
+    "top": 79.66666666666667,
+    "right": 23.666666666666668,
+    "bottom": 95.33333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "250",
+   "box": {
+    "left": 0.0,
+    "top": 102.33333333333333,
+    "right": 24.0,
+    "bottom": 119.33333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "200",
+   "box": {
+    "left": 0.0,
+    "top": 124.66666666666667,
+    "right": 24.0,
+    "bottom": 141.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "ice Cream",
+   "box": {
+    "left": 396.0,
+    "top": 126.0,
+    "right": 451.0,
+    "bottom": 140.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "150",
+   "box": {
+    "left": 0.0,
+    "top": 149.33333333333334,
+    "right": 23.666666666666668,
+    "bottom": 165.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "100",
+   "box": {
+    "left": 0.0,
+    "top": 171.66666666666666,
+    "right": 23.666666666666668,
+    "bottom": 187.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "50",
+   "box": {
+    "left": 6.0,
+    "top": 196.0,
+    "right": 22.0,
+    "bottom": 210.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 11.666666666666666,
+    "top": 218.0,
+    "right": 23.333333333333332,
+    "bottom": 231.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "May",
+   "box": {
+    "left": 48.0,
+    "top": 230.0,
+    "right": 76.0,
+    "bottom": 248.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Jure",
+   "box": {
+    "left": 120.33333333333333,
+    "top": 230.66666666666666,
+    "right": 148.0,
+    "bottom": 248.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "Juty",
+   "box": {
+    "left": 194.66666666666666,
+    "top": 230.66666666666666,
+    "right": 218.66666666666666,
+    "bottom": 249.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "August",
+   "box": {
+    "left": 258.0,
+    "top": 230.0,
+    "right": 297.0,
+    "bottom": 248.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "September",
+   "box": {
+    "left": 322.0,
+    "top": 232.0,
+    "right": 373.0,
+    "bottom": 246.0
+   },
+   "polygon": null
+  }
+ ]
+}

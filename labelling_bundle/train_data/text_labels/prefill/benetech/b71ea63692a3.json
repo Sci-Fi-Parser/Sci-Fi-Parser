@@ -1,0 +1,533 @@
+{
+ "chart_id": "benetech/b71ea63692a3",
+ "boxes": [
+  {
+   "points": [
+    [
+     156.0,
+     9.0
+    ],
+    [
+     411.0,
+     9.0
+    ],
+    [
+     411.0,
+     27.0
+    ],
+    [
+     156.0,
+     27.0
+    ]
+   ],
+   "text": "Alaska Crude Oil Production",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     5.0,
+     56.0
+    ],
+    [
+     28.0,
+     56.0
+    ],
+    [
+     28.0,
+     277.0
+    ],
+    [
+     5.0,
+     277.0
+    ]
+   ],
+   "text": "Thousands barrels per day",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     37.0,
+     33.0
+    ],
+    [
+     78.0,
+     33.0
+    ],
+    [
+     78.0,
+     50.0
+    ],
+    [
+     37.0,
+     50.0
+    ]
+   ],
+   "text": "2200",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     37.0,
+     56.0
+    ],
+    [
+     78.0,
+     56.0
+    ],
+    [
+     78.0,
+     72.0
+    ],
+    [
+     37.0,
+     72.0
+    ]
+   ],
+   "text": "2000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     39.0,
+     79.0
+    ],
+    [
+     78.0,
+     79.0
+    ],
+    [
+     78.0,
+     95.0
+    ],
+    [
+     39.0,
+     95.0
+    ]
+   ],
+   "text": "1800",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     39.0,
+     102.0
+    ],
+    [
+     78.0,
+     102.0
+    ],
+    [
+     78.0,
+     118.0
+    ],
+    [
+     39.0,
+     118.0
+    ]
+   ],
+   "text": "1600",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     39.0,
+     124.0
+    ],
+    [
+     78.0,
+     124.0
+    ],
+    [
+     78.0,
+     140.0
+    ],
+    [
+     39.0,
+     140.0
+    ]
+   ],
+   "text": "1400",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     39.0,
+     147.0
+    ],
+    [
+     78.0,
+     147.0
+    ],
+    [
+     78.0,
+     163.0
+    ],
+    [
+     39.0,
+     163.0
+    ]
+   ],
+   "text": "1200",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     39.0,
+     170.0
+    ],
+    [
+     78.0,
+     170.0
+    ],
+    [
+     78.0,
+     185.0
+    ],
+    [
+     39.0,
+     185.0
+    ]
+   ],
+   "text": "10000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     48.0,
+     192.0
+    ],
+    [
+     78.0,
+     192.0
+    ],
+    [
+     78.0,
+     208.0
+    ],
+    [
+     48.0,
+     208.0
+    ]
+   ],
+   "text": "800",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     47.0,
+     215.0
+    ],
+    [
+     77.0,
+     215.0
+    ],
+    [
+     77.0,
+     232.0
+    ],
+    [
+     47.0,
+     232.0
+    ]
+   ],
+   "text": "600",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     47.0,
+     237.0
+    ],
+    [
+     78.0,
+     237.0
+    ],
+    [
+     78.0,
+     254.0
+    ],
+    [
+     47.0,
+     254.0
+    ]
+   ],
+   "text": "400",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     47.0,
+     260.0
+    ],
+    [
+     77.0,
+     260.0
+    ],
+    [
+     77.0,
+     277.0
+    ],
+    [
+     47.0,
+     277.0
+    ]
+   ],
+   "text": "200",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     66.0,
+     283.0
+    ],
+    [
+     78.0,
+     283.0
+    ],
+    [
+     78.0,
+     299.0
+    ],
+    [
+     66.0,
+     299.0
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     94.0,
+     308.0
+    ],
+    [
+     134.0,
+     308.0
+    ],
+    [
+     134.0,
+     325.0
+    ],
+    [
+     94.0,
+     325.0
+    ]
+   ],
+   "text": "1975",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     147.0,
+     308.0
+    ],
+    [
+     186.0,
+     308.0
+    ],
+    [
+     186.0,
+     325.0
+    ],
+    [
+     147.0,
+     325.0
+    ]
+   ],
+   "text": "1980",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     199.0,
+     308.0
+    ],
+    [
+     239.0,
+     308.0
+    ],
+    [
+     239.0,
+     325.0
+    ],
+    [
+     199.0,
+     325.0
+    ]
+   ],
+   "text": "1985",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     252.0,
+     308.0
+    ],
+    [
+     291.0,
+     308.0
+    ],
+    [
+     291.0,
+     325.0
+    ],
+    [
+     252.0,
+     325.0
+    ]
+   ],
+   "text": "1990",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     305.0,
+     308.0
+    ],
+    [
+     344.0,
+     308.0
+    ],
+    [
+     344.0,
+     325.0
+    ],
+    [
+     305.0,
+     325.0
+    ]
+   ],
+   "text": "1995",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     355.0,
+     308.0
+    ],
+    [
+     395.0,
+     308.0
+    ],
+    [
+     395.0,
+     325.0
+    ],
+    [
+     355.0,
+     325.0
+    ]
+   ],
+   "text": "2000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     409.0,
+     308.0
+    ],
+    [
+     448.0,
+     308.0
+    ],
+    [
+     448.0,
+     325.0
+    ],
+    [
+     409.0,
+     325.0
+    ]
+   ],
+   "text": "2005",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     9.666666666666666,
+     123.33333333333333
+    ],
+    [
+     23.666666666666668,
+     123.33333333333333
+    ],
+    [
+     23.666666666666668,
+     137.33333333333334
+    ],
+    [
+     9.666666666666666,
+     137.33333333333334
+    ]
+   ],
+   "text": "S",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "image": "train_data/benetech_raw/train/images/d3953f6dc2b6.jpg",
+ "tokens": [
+  {
+   "text": "Favorite Graphs",
+   "box": {
+    "left": 192.0,
+    "top": 4.0,
+    "right": 297.0,
+    "bottom": 21.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Bar Charts",
+   "box": {
+    "left": 29.0,
+    "top": 224.0,
+    "right": 79.0,
+    "bottom": 234.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Pie Graphs",
+   "box": {
+    "left": 86.66666666666667,
+    "top": 222.66666666666666,
+    "right": 134.0,
+    "bottom": 235.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "HistogramsPictograms",
+   "box": {
+    "left": 142.66666666666666,
+    "top": 222.66666666666666,
+    "right": 248.33333333333334,
+    "bottom": 235.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Comp. Pie",
+   "box": {
+    "left": 260.6666666666667,
+    "top": 222.33333333333334,
+    "right": 304.3333333333333,
+    "bottom": 234.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "Line Graphs",
+   "box": {
+    "left": 313.6666666666667,
+    "top": 222.33333333333334,
+    "right": 365.3333333333333,
+    "bottom": 234.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "Frequency",
+   "box": {
+    "left": 371.0,
+    "top": 224.0,
+    "right": 420.0,
+    "bottom": 235.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Scatter",
+   "box": {
+    "left": 437.0,
+    "top": 222.33333333333334,
+    "right": 471.0,
+    "bottom": 235.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "Graphs",
+   "box": {
+    "left": 263.3333333333333,
+    "top": 235.0,
+    "right": 299.0,
+    "bottom": 248.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "Polygon",
+   "box": {
+    "left": 375.0,
+    "top": 236.0,
+    "right": 415.0,
+    "bottom": 247.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Graphs",
+   "box": {
+    "left": 433.0,
+    "top": 235.0,
+    "right": 471.0,
+    "bottom": 249.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 5.0,
+    "top": 27.666666666666668,
+    "right": 20.333333333333332,
+    "bottom": 40.666666666666664
+   },
+   "polygon": null
+  },
+  {
+   "text": "9",
+   "box": {
+    "left": 10.0,
+    "top": 46.0,
+    "right": 20.666666666666668,
+    "bottom": 57.666666666666664
+   },
+   "polygon": null
+  },
+  {
+   "text": "8",
+   "box": {
+    "left": 10.333333333333334,
+    "top": 64.66666666666667,
+    "right": 20.0,
+    "bottom": 77.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "7",
+   "box": {
+    "left": 10.666666666666666,
+    "top": 82.66666666666667,
+    "right": 19.333333333333332,
+    "bottom": 94.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6",
+   "box": {
+    "left": 10.333333333333334,
+    "top": 100.0,
+    "right": 20.0,
+    "bottom": 111.66666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "5",
+   "box": {
+    "left": 10.333333333333334,
+    "top": 118.66666666666667,
+    "right": 20.0,
+    "bottom": 131.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4",
+   "box": {
+    "left": 11.666666666666666,
+    "top": 137.66666666666666,
+    "right": 18.666666666666668,
+    "bottom": 148.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3",
+   "box": {
+    "left": 10.666666666666666,
+    "top": 153.66666666666666,
+    "right": 20.0,
+    "bottom": 166.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "2",
+   "box": {
+    "left": 10.333333333333334,
+    "top": 171.66666666666666,
+    "right": 20.0,
+    "bottom": 184.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1",
+   "box": {
+    "left": 6.333333333333333,
+    "top": 189.33333333333334,
+    "right": 20.666666666666668,
+    "bottom": 203.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 10.0,
+    "top": 208.33333333333334,
+    "right": 20.0,
+    "bottom": 219.66666666666666
+   },
+   "polygon": null
+  }
+ ]
+}

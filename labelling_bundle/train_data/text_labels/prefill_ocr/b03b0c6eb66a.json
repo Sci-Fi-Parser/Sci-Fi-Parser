@@ -1,0 +1,135 @@
+{
+ "image": "train_data/benetech_raw/train/images/b03b0c6eb66a.jpg",
+ "tokens": [
+  {
+   "text": "World Population",
+   "box": {
+    "left": 142.0,
+    "top": 3.0,
+    "right": 269.0,
+    "bottom": 23.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "8000",
+   "box": {
+    "left": 22.0,
+    "top": 37.0,
+    "right": 54.0,
+    "bottom": 54.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6000",
+   "box": {
+    "left": 21.333333333333332,
+    "top": 86.66666666666667,
+    "right": 53.666666666666664,
+    "bottom": 104.66666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Milion",
+   "box": {
+    "left": 6.0,
+    "top": 125.0,
+    "right": 26.0,
+    "bottom": 171.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "4000",
+   "box": {
+    "left": 22.0,
+    "top": 140.0,
+    "right": 53.0,
+    "bottom": 155.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2000",
+   "box": {
+    "left": 22.0,
+    "top": 190.0,
+    "right": 54.0,
+    "bottom": 207.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 39.0,
+    "top": 240.0,
+    "right": 56.0,
+    "bottom": 258.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1750",
+   "box": {
+    "left": 76.66666666666667,
+    "top": 251.33333333333334,
+    "right": 106.66666666666667,
+    "bottom": 266.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "1800",
+   "box": {
+    "left": 141.0,
+    "top": 252.0,
+    "right": 173.0,
+    "bottom": 266.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1850",
+   "box": {
+    "left": 205.0,
+    "top": 250.0,
+    "right": 239.0,
+    "bottom": 267.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1900",
+   "box": {
+    "left": 275.0,
+    "top": 251.0,
+    "right": 306.0,
+    "bottom": 266.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1950",
+   "box": {
+    "left": 340.0,
+    "top": 250.0,
+    "right": 375.0,
+    "bottom": 267.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2000",
+   "box": {
+    "left": 406.0,
+    "top": 250.0,
+    "right": 440.0,
+    "bottom": 267.0
+   },
+   "polygon": null
+  }
+ ]
+}

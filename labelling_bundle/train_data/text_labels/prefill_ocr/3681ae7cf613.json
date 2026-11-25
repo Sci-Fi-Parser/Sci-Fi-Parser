@@ -1,0 +1,135 @@
+{
+ "image": "train_data/benetech_raw/train/images/3681ae7cf613.jpg",
+ "tokens": [
+  {
+   "text": "250",
+   "box": {
+    "left": 6.333333333333333,
+    "top": 0.6666666666666666,
+    "right": 45.0,
+    "bottom": 25.333333333333332
+   },
+   "polygon": null
+  },
+  {
+   "text": "200",
+   "box": {
+    "left": 6.333333333333333,
+    "top": 40.0,
+    "right": 45.0,
+    "bottom": 65.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "150",
+   "box": {
+    "left": 7.0,
+    "top": 78.0,
+    "right": 45.0,
+    "bottom": 101.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "100",
+   "box": {
+    "left": 7.0,
+    "top": 117.0,
+    "right": 45.0,
+    "bottom": 140.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "50",
+   "box": {
+    "left": 14.0,
+    "top": 155.0,
+    "right": 46.0,
+    "bottom": 179.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 28.0,
+    "top": 194.0,
+    "right": 45.0,
+    "bottom": 215.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "band1",
+   "box": {
+    "left": 59.333333333333336,
+    "top": 214.0,
+    "right": 106.0,
+    "bottom": 233.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "band2",
+   "box": {
+    "left": 121.33333333333333,
+    "top": 214.0,
+    "right": 171.0,
+    "bottom": 233.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "band3",
+   "box": {
+    "left": 183.0,
+    "top": 214.0,
+    "right": 233.0,
+    "bottom": 233.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "band4",
+   "box": {
+    "left": 247.0,
+    "top": 214.0,
+    "right": 296.6666666666667,
+    "bottom": 233.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "band5",
+   "box": {
+    "left": 309.0,
+    "top": 214.0,
+    "right": 358.6666666666667,
+    "bottom": 233.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "band7",
+   "box": {
+    "left": 370.6666666666667,
+    "top": 214.0,
+    "right": 420.6666666666667,
+    "bottom": 233.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "band6",
+   "box": {
+    "left": 432.6666666666667,
+    "top": 214.0,
+    "right": 482.3333333333333,
+    "bottom": 233.66666666666666
+   },
+   "polygon": null
+  }
+ ]
+}

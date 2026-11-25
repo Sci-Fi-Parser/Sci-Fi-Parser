@@ -1,0 +1,317 @@
+{
+ "chart_id": "benetech/5e894a8e6d41",
+ "boxes": [
+  {
+   "points": [
+    [
+     10.0,
+     5.0
+    ],
+    [
+     29.0,
+     5.0
+    ],
+    [
+     29.0,
+     241.0
+    ],
+    [
+     10.0,
+     241.0
+    ]
+   ],
+   "text": "Mean no. of key points included",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     33.0,
+     11.0
+    ],
+    [
+     53.0,
+     11.0
+    ],
+    [
+     53.0,
+     27.0
+    ],
+    [
+     33.0,
+     27.0
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     42.0,
+     55.0
+    ],
+    [
+     53.0,
+     55.0
+    ],
+    [
+     53.0,
+     70.0
+    ],
+    [
+     42.0,
+     70.0
+    ]
+   ],
+   "text": "8",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     42.0,
+     98.0
+    ],
+    [
+     52.0,
+     98.0
+    ],
+    [
+     52.0,
+     113.0
+    ],
+    [
+     42.0,
+     113.0
+    ]
+   ],
+   "text": "6",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     42.0,
+     142.0
+    ],
+    [
+     53.0,
+     142.0
+    ],
+    [
+     53.0,
+     157.0
+    ],
+    [
+     42.0,
+     157.0
+    ]
+   ],
+   "text": "4",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     42.0,
+     186.0
+    ],
+    [
+     52.0,
+     186.0
+    ],
+    [
+     52.0,
+     200.0
+    ],
+    [
+     42.0,
+     200.0
+    ]
+   ],
+   "text": "2",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     41.0,
+     229.0
+    ],
+    [
+     52.0,
+     229.0
+    ],
+    [
+     52.0,
+     244.0
+    ],
+    [
+     41.0,
+     244.0
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     92.0,
+     245.0
+    ],
+    [
+     178.0,
+     245.0
+    ],
+    [
+     178.0,
+     281.0
+    ],
+    [
+     92.0,
+     281.0
+    ]
+   ],
+   "text": "Phase 1 (no instruction)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     208.0,
+     244.0
+    ],
+    [
+     354.0,
+     244.0
+    ],
+    [
+     354.0,
+     284.0
+    ],
+    [
+     208.0,
+     284.0
+    ]
+   ],
+   "text": "Phase 2 (instruction to use a diagram)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     375.0,
+     244.0
+    ],
+    [
+     478.0,
+     244.0
+    ],
+    [
+     478.0,
+     303.0
+    ],
+    [
+     375.0,
+     303.0
+    ]
+   ],
+   "text": "Phase 3 (after diagram use training)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     271.0,
+     3.0
+    ],
+    [
+     286.0,
+     3.0
+    ],
+    [
+     286.0,
+     17.0
+    ],
+    [
+     271.0,
+     17.0
+    ]
+   ],
+   "text": "*",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     202.0,
+     27.0
+    ],
+    [
+     217.0,
+     27.0
+    ],
+    [
+     217.0,
+     41.0
+    ],
+    [
+     202.0,
+     41.0
+    ]
+   ],
+   "text": "*",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     392.3333333333333,
+     285.6666666666667
+    ],
+    [
+     459.0,
+     285.6666666666667
+    ],
+    [
+     459.0,
+     305.3333333333333
+    ],
+    [
+     392.3333333333333,
+     305.3333333333333
+    ]
+   ],
+   "text": "training)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

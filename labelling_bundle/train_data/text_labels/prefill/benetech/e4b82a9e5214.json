@@ -1,0 +1,437 @@
+{
+ "chart_id": "benetech/e4b82a9e5214",
+ "boxes": [
+  {
+   "points": [
+    [
+     1.0,
+     15.0
+    ],
+    [
+     126.0,
+     15.0
+    ],
+    [
+     126.0,
+     27.0
+    ],
+    [
+     1.0,
+     27.0
+    ]
+   ],
+   "text": "Others Teleconference",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     89.0,
+     33.0
+    ],
+    [
+     125.0,
+     33.0
+    ],
+    [
+     125.0,
+     48.0
+    ],
+    [
+     89.0,
+     48.0
+    ]
+   ],
+   "text": "Skype",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     78.0,
+     52.0
+    ],
+    [
+     127.0,
+     52.0
+    ],
+    [
+     127.0,
+     65.0
+    ],
+    [
+     78.0,
+     65.0
+    ]
+   ],
+   "text": "Youtube",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     51.0,
+     71.0
+    ],
+    [
+     124.0,
+     71.0
+    ],
+    [
+     124.0,
+     85.0
+    ],
+    [
+     51.0,
+     85.0
+    ]
+   ],
+   "text": "Google Meet",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     30.0,
+     89.0
+    ],
+    [
+     123.0,
+     89.0
+    ],
+    [
+     123.0,
+     101.0
+    ],
+    [
+     30.0,
+     101.0
+    ]
+   ],
+   "text": "Microsoft Teams",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     87.0,
+     108.0
+    ],
+    [
+     127.0,
+     108.0
+    ],
+    [
+     127.0,
+     121.0
+    ],
+    [
+     87.0,
+     121.0
+    ]
+   ],
+   "text": "Others",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     54.0,
+     126.0
+    ],
+    [
+     127.0,
+     126.0
+    ],
+    [
+     127.0,
+     141.0
+    ],
+    [
+     54.0,
+     141.0
+    ]
+   ],
+   "text": "Google Drive",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     92.0,
+     145.0
+    ],
+    [
+     124.0,
+     145.0
+    ],
+    [
+     124.0,
+     158.0
+    ],
+    [
+     92.0,
+     158.0
+    ]
+   ],
+   "text": "Email",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     101.0,
+     165.0
+    ],
+    [
+     126.0,
+     165.0
+    ],
+    [
+     126.0,
+     177.0
+    ],
+    [
+     101.0,
+     177.0
+    ]
+   ],
+   "text": "LMS",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     89.0,
+     183.0
+    ],
+    [
+     122.0,
+     183.0
+    ],
+    [
+     122.0,
+     196.0
+    ],
+    [
+     89.0,
+     196.0
+    ]
+   ],
+   "text": "Zoom",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     26.0,
+     202.0
+    ],
+    [
+     126.0,
+     202.0
+    ],
+    [
+     126.0,
+     217.0
+    ],
+    [
+     26.0,
+     217.0
+    ]
+   ],
+   "text": "Instant Messaging",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     23.0,
+     220.0
+    ],
+    [
+     122.0,
+     220.0
+    ],
+    [
+     122.0,
+     235.0
+    ],
+    [
+     23.0,
+     235.0
+    ]
+   ],
+   "text": "Google Classroom",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     132.0,
+     247.0
+    ],
+    [
+     142.0,
+     247.0
+    ],
+    [
+     142.0,
+     259.0
+    ],
+    [
+     132.0,
+     259.0
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     203.0,
+     247.0
+    ],
+    [
+     216.0,
+     247.0
+    ],
+    [
+     216.0,
+     259.0
+    ],
+    [
+     203.0,
+     259.0
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     275.0,
+     247.0
+    ],
+    [
+     289.0,
+     247.0
+    ],
+    [
+     289.0,
+     259.0
+    ],
+    [
+     275.0,
+     259.0
+    ]
+   ],
+   "text": "20",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     347.0,
+     247.0
+    ],
+    [
+     361.0,
+     247.0
+    ],
+    [
+     361.0,
+     259.0
+    ],
+    [
+     347.0,
+     259.0
+    ]
+   ],
+   "text": "30",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     421.0,
+     247.0
+    ],
+    [
+     435.0,
+     247.0
+    ],
+    [
+     435.0,
+     259.0
+    ],
+    [
+     421.0,
+     259.0
+    ]
+   ],
+   "text": "40",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     493.0,
+     247.0
+    ],
+    [
+     507.0,
+     247.0
+    ],
+    [
+     507.0,
+     259.0
+    ],
+    [
+     493.0,
+     259.0
+    ]
+   ],
+   "text": "50",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

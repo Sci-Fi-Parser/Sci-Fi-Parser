@@ -1,0 +1,255 @@
+{
+ "image": "train_data/benetech_raw/train/images/1ba0ef1ae0ca.jpg",
+ "tokens": [
+  {
+   "text": "300",
+   "box": {
+    "left": 21.0,
+    "top": 8.0,
+    "right": 47.0,
+    "bottom": 23.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "286",
+   "box": {
+    "left": 230.33333333333334,
+    "top": 30.0,
+    "right": 257.6666666666667,
+    "bottom": 47.333333333333336
+   },
+   "polygon": null
+  },
+  {
+   "text": "250",
+   "box": {
+    "left": 21.0,
+    "top": 57.0,
+    "right": 46.0,
+    "bottom": 74.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "ver nt",
+   "box": {
+    "left": 3.0,
+    "top": 78.0,
+    "right": 20.0,
+    "bottom": 256.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "200",
+   "box": {
+    "left": 22.0,
+    "top": 109.0,
+    "right": 46.0,
+    "bottom": 125.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "average",
+   "box": {
+    "left": 51.0,
+    "top": 122.33333333333333,
+    "right": 98.0,
+    "bottom": 136.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "172",
+   "box": {
+    "left": 62.0,
+    "top": 145.0,
+    "right": 88.0,
+    "bottom": 161.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "188",
+   "box": {
+    "left": 175.0,
+    "top": 137.0,
+    "right": 201.0,
+    "bottom": 153.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "183",
+   "box": {
+    "left": 287.0,
+    "top": 138.0,
+    "right": 314.0,
+    "bottom": 153.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "179",
+   "box": {
+    "left": 346.0,
+    "top": 140.0,
+    "right": 370.0,
+    "bottom": 156.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "150",
+   "box": {
+    "left": 22.0,
+    "top": 159.0,
+    "right": 47.0,
+    "bottom": 175.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "164",
+   "box": {
+    "left": 402.0,
+    "top": 157.0,
+    "right": 428.0,
+    "bottom": 172.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "152",
+   "box": {
+    "left": 118.66666666666667,
+    "top": 167.0,
+    "right": 144.66666666666666,
+    "bottom": 184.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "100",
+   "box": {
+    "left": 22.0,
+    "top": 210.0,
+    "right": 47.0,
+    "bottom": 225.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "108",
+   "box": {
+    "left": 459.0,
+    "top": 213.0,
+    "right": 484.0,
+    "bottom": 228.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "50",
+   "box": {
+    "left": 28.0,
+    "top": 260.6666666666667,
+    "right": 46.666666666666664,
+    "bottom": 276.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 36.0,
+    "top": 312.0,
+    "right": 45.0,
+    "bottom": 324.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2009",
+   "box": {
+    "left": 59.0,
+    "top": 320.0,
+    "right": 90.0,
+    "bottom": 335.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2010",
+   "box": {
+    "left": 115.0,
+    "top": 320.0,
+    "right": 148.0,
+    "bottom": 336.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2011",
+   "box": {
+    "left": 171.0,
+    "top": 318.0,
+    "right": 204.0,
+    "bottom": 336.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2012",
+   "box": {
+    "left": 228.0,
+    "top": 320.0,
+    "right": 261.0,
+    "bottom": 336.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2013",
+   "box": {
+    "left": 285.0,
+    "top": 320.0,
+    "right": 318.0,
+    "bottom": 336.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2014",
+   "box": {
+    "left": 342.0,
+    "top": 320.0,
+    "right": 375.0,
+    "bottom": 336.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2015",
+   "box": {
+    "left": 399.0,
+    "top": 320.0,
+    "right": 432.0,
+    "bottom": 336.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2016",
+   "box": {
+    "left": 454.0,
+    "top": 319.0,
+    "right": 489.0,
+    "bottom": 336.0
+   },
+   "polygon": null
+  }
+ ]
+}

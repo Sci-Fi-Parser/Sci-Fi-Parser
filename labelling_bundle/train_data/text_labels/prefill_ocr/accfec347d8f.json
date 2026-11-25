@@ -1,0 +1,145 @@
+{
+ "image": "train_data/benetech_raw/train/images/accfec347d8f.jpg",
+ "tokens": [
+  {
+   "text": "140",
+   "box": {
+    "left": 1.0,
+    "top": 6.0,
+    "right": 34.0,
+    "bottom": 25.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "120",
+   "box": {
+    "left": 0.0,
+    "top": 34.666666666666664,
+    "right": 34.666666666666664,
+    "bottom": 57.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "100",
+   "box": {
+    "left": 1.0,
+    "top": 67.0,
+    "right": 34.0,
+    "bottom": 86.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "80",
+   "box": {
+    "left": 8.0,
+    "top": 97.0,
+    "right": 35.0,
+    "bottom": 117.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "60",
+   "box": {
+    "left": 8.0,
+    "top": 126.0,
+    "right": 35.0,
+    "bottom": 147.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "40",
+   "box": {
+    "left": 8.0,
+    "top": 157.0,
+    "right": 35.0,
+    "bottom": 177.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "20",
+   "box": {
+    "left": 7.0,
+    "top": 187.0,
+    "right": 34.0,
+    "bottom": 208.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 18.0,
+    "top": 219.0,
+    "right": 32.0,
+    "bottom": 236.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Stock Market",
+   "box": {
+    "left": 40.666666666666664,
+    "top": 237.33333333333334,
+    "right": 138.0,
+    "bottom": 255.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "Corporate",
+   "box": {
+    "left": 157.0,
+    "top": 238.0,
+    "right": 233.0,
+    "bottom": 256.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Sovereign",
+   "box": {
+    "left": 263.0,
+    "top": 237.0,
+    "right": 339.0,
+    "bottom": 258.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Total Bonds",
+   "box": {
+    "left": 364.0,
+    "top": 238.0,
+    "right": 451.0,
+    "bottom": 256.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Bonds",
+   "box": {
+    "left": 168.0,
+    "top": 255.0,
+    "right": 222.0,
+    "bottom": 275.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Bonds",
+   "box": {
+    "left": 277.0,
+    "top": 255.33333333333334,
+    "right": 328.0,
+    "bottom": 274.6666666666667
+   },
+   "polygon": null
+  }
+ ]
+}

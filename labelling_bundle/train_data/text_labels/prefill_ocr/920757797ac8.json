@@ -1,0 +1,125 @@
+{
+ "image": "train_data/benetech_raw/train/images/920757797ac8.jpg",
+ "tokens": [
+  {
+   "text": "op d",
+   "box": {
+    "left": 4.015625,
+    "top": 31.12109375,
+    "right": 20.078125,
+    "bottom": 167.31770833333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "600,000",
+   "box": {
+    "left": 37.0,
+    "top": 23.0,
+    "right": 90.0,
+    "bottom": 40.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "450,000",
+   "box": {
+    "left": 37.0,
+    "top": 67.0,
+    "right": 91.0,
+    "bottom": 84.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "300,000",
+   "box": {
+    "left": 39.0,
+    "top": 114.0,
+    "right": 90.0,
+    "bottom": 128.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "150,000",
+   "box": {
+    "left": 38.483072916666664,
+    "top": 156.94401041666666,
+    "right": 89.68229166666667,
+    "bottom": 172.33723958333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 76.0,
+    "top": 202.0,
+    "right": 90.0,
+    "bottom": 218.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1950",
+   "box": {
+    "left": 134.0,
+    "top": 217.0,
+    "right": 169.0,
+    "bottom": 232.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "1980",
+   "box": {
+    "left": 212.0,
+    "top": 214.0,
+    "right": 249.0,
+    "bottom": 233.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2013",
+   "box": {
+    "left": 291.0,
+    "top": 217.0,
+    "right": 325.0,
+    "bottom": 232.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2050",
+   "box": {
+    "left": 366.0911458333333,
+    "top": 215.83984375,
+    "right": 399.8893229166667,
+    "bottom": 232.23697916666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "2100",
+   "box": {
+    "left": 436.0,
+    "top": 214.0,
+    "right": 472.0,
+    "bottom": 233.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Year",
+   "box": {
+    "left": 285.7786458333333,
+    "top": 239.59895833333334,
+    "right": 316.8997395833333,
+    "bottom": 256.3307291666667
+   },
+   "polygon": null
+  }
+ ]
+}

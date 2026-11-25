@@ -1,0 +1,255 @@
+{
+ "image": "train_data/benetech_raw/train/images/0d90f922e80b.jpg",
+ "tokens": [
+  {
+   "text": "In the process of the registering",
+   "box": {
+    "left": 68.33333333333333,
+    "top": 33.666666666666664,
+    "right": 190.33333333333334,
+    "bottom": 45.666666666666664
+   },
+   "polygon": null
+  },
+  {
+   "text": "1.5",
+   "box": {
+    "left": 211.0,
+    "top": 34.0,
+    "right": 229.0,
+    "bottom": 47.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "No time / never given NHIF registration attention",
+   "box": {
+    "left": 5.0,
+    "top": 65.0,
+    "right": 192.0,
+    "bottom": 76.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "9.3",
+   "box": {
+    "left": 290.0,
+    "top": 64.0,
+    "right": 308.0,
+    "bottom": 77.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "No knowledge about insurance",
+   "box": {
+    "left": 70.0,
+    "top": 95.0,
+    "right": 191.0,
+    "bottom": 108.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "20.5",
+   "box": {
+    "left": 403.3333333333333,
+    "top": 95.0,
+    "right": 425.3333333333333,
+    "bottom": 107.66666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Benefit from spouse insurance",
+   "box": {
+    "left": 72.66666666666667,
+    "top": 126.33333333333333,
+    "right": 190.66666666666666,
+    "bottom": 136.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.5",
+   "box": {
+    "left": 201.0,
+    "top": 126.0,
+    "right": 221.0,
+    "bottom": 138.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Procedures too complicated",
+   "box": {
+    "left": 81.0,
+    "top": 157.0,
+    "right": 190.0,
+    "bottom": 168.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6.3",
+   "box": {
+    "left": 260.0,
+    "top": 156.0,
+    "right": 280.0,
+    "bottom": 169.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Low quality of the social insurance service",
+   "box": {
+    "left": 31.666666666666668,
+    "top": 188.66666666666666,
+    "right": 190.66666666666666,
+    "bottom": 198.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "11.7",
+   "box": {
+    "left": 314.0,
+    "top": 187.0,
+    "right": 337.0,
+    "bottom": 199.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "I am healthy/have no specific health problems",
+   "box": {
+    "left": 16.0,
+    "top": 219.0,
+    "right": 191.0,
+    "bottom": 229.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "3.4",
+   "box": {
+    "left": 230.0,
+    "top": 218.0,
+    "right": 249.0,
+    "bottom": 231.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "I prefer to save up myself",
+   "box": {
+    "left": 91.66666666666667,
+    "top": 249.33333333333334,
+    "right": 190.33333333333334,
+    "bottom": 260.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "2.9",
+   "box": {
+    "left": 226.0,
+    "top": 248.0,
+    "right": 244.0,
+    "bottom": 262.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "It is too expensive",
+   "box": {
+    "left": 118.0,
+    "top": 280.0,
+    "right": 189.0,
+    "bottom": 291.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "25.4",
+   "box": {
+    "left": 451.0,
+    "top": 278.0,
+    "right": 475.0,
+    "bottom": 293.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.0",
+   "box": {
+    "left": 184.0,
+    "top": 305.0,
+    "right": 204.0,
+    "bottom": 321.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5.0",
+   "box": {
+    "left": 237.0,
+    "top": 306.0,
+    "right": 254.0,
+    "bottom": 319.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10.0",
+   "box": {
+    "left": 285.6666666666667,
+    "top": 306.6666666666667,
+    "right": 305.6666666666667,
+    "bottom": 318.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "15.0",
+   "box": {
+    "left": 333.0,
+    "top": 305.0,
+    "right": 357.0,
+    "bottom": 320.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "20.0",
+   "box": {
+    "left": 383.0,
+    "top": 305.0,
+    "right": 408.0,
+    "bottom": 320.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "25.0",
+   "box": {
+    "left": 434.0,
+    "top": 305.0,
+    "right": 458.0,
+    "bottom": 320.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "30.0",
+   "box": {
+    "left": 485.6666666666667,
+    "top": 306.3333333333333,
+    "right": 507.3333333333333,
+    "bottom": 318.6666666666667
+   },
+   "polygon": null
+  }
+ ]
+}

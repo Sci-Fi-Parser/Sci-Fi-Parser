@@ -1,0 +1,893 @@
+{
+ "chart_id": "funds/0000737520-08-000008_5.jpg",
+ "boxes": [
+  {
+   "points": [
+    [
+     46.40625,
+     53.96875
+    ],
+    [
+     79.40625,
+     53.96875
+    ],
+    [
+     79.40625,
+     66.6875
+    ],
+    [
+     46.40625,
+     66.6875
+    ]
+   ],
+   "text": "26,500",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     110.6875,
+     61.1875
+    ],
+    [
+     228.25,
+     61.1875
+    ],
+    [
+     228.25,
+     71.84375
+    ],
+    [
+     110.6875,
+     71.84375
+    ]
+   ],
+   "text": "Dreyfus Premier New Leaders",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     397.0,
+     62.0
+    ],
+    [
+     437.0,
+     62.0
+    ],
+    [
+     437.0,
+     76.0
+    ],
+    [
+     397.0,
+     76.0
+    ]
+   ],
+   "text": "$25,732",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     116.0,
+     72.0
+    ],
+    [
+     203.0,
+     72.0
+    ],
+    [
+     203.0,
+     82.0
+    ],
+    [
+     116.0,
+     82.0
+    ]
+   ],
+   "text": "Fund (Class A shares)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     110.34375,
+     85.25
+    ],
+    [
+     197.65625,
+     85.25
+    ],
+    [
+     197.65625,
+     97.625
+    ],
+    [
+     110.34375,
+     97.625
+    ]
+   ],
+   "text": "Russell Midcap Index\u2020",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46.40625,
+     100.03125
+    ],
+    [
+     79.40625,
+     100.03125
+    ],
+    [
+     79.40625,
+     112.75
+    ],
+    [
+     46.40625,
+     112.75
+    ]
+   ],
+   "text": "23,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     397.0,
+     134.0
+    ],
+    [
+     434.0,
+     134.0
+    ],
+    [
+     434.0,
+     150.0
+    ],
+    [
+     397.0,
+     150.0
+    ]
+   ],
+   "text": "$20.303",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46.40625,
+     145.40625
+    ],
+    [
+     79.40625,
+     145.40625
+    ],
+    [
+     79.40625,
+     159.5
+    ],
+    [
+     46.40625,
+     159.5
+    ]
+   ],
+   "text": "19,500",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46.0625,
+     191.125
+    ],
+    [
+     79.40625,
+     191.125
+    ],
+    [
+     79.40625,
+     205.5625
+    ],
+    [
+     46.0625,
+     205.5625
+    ]
+   ],
+   "text": "16,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46.0625,
+     237.875
+    ],
+    [
+     79.40625,
+     237.875
+    ],
+    [
+     79.40625,
+     250.59375
+    ],
+    [
+     46.0625,
+     250.59375
+    ]
+   ],
+   "text": "12,500",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     50.53125,
+     283.9375
+    ],
+    [
+     79.0625,
+     283.9375
+    ],
+    [
+     79.0625,
+     296.65625
+    ],
+    [
+     50.53125,
+     296.65625
+    ]
+   ],
+   "text": "9.000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     71.84375,
+     301.8125
+    ],
+    [
+     90.40625,
+     301.8125
+    ],
+    [
+     90.40625,
+     312.8125
+    ],
+    [
+     71.84375,
+     312.8125
+    ]
+   ],
+   "text": "97",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     99.6875,
+     301.46875
+    ],
+    [
+     122.375,
+     301.46875
+    ],
+    [
+     122.375,
+     313.15625
+    ],
+    [
+     99.6875,
+     313.15625
+    ]
+   ],
+   "text": "98",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     133.375,
+     301.46875
+    ],
+    [
+     156.75,
+     301.46875
+    ],
+    [
+     156.75,
+     313.15625
+    ],
+    [
+     133.375,
+     313.15625
+    ]
+   ],
+   "text": "99",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     163.625,
+     301.46875
+    ],
+    [
+     184.25,
+     301.46875
+    ],
+    [
+     184.25,
+     313.15625
+    ],
+    [
+     163.625,
+     313.15625
+    ]
+   ],
+   "text": "00",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     356.0,
+     300.0
+    ],
+    [
+     364.0,
+     300.0
+    ],
+    [
+     364.0,
+     315.0
+    ],
+    [
+     356.0,
+     315.0
+    ]
+   ],
+   "text": "06",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     389.0,
+     300.0
+    ],
+    [
+     396.0,
+     300.0
+    ],
+    [
+     396.0,
+     315.0
+    ],
+    [
+     389.0,
+     315.0
+    ]
+   ],
+   "text": "07",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     198.0,
+     321.0625
+    ],
+    [
+     274.65625,
+     321.0625
+    ],
+    [
+     274.65625,
+     333.4375
+    ],
+    [
+     198.0,
+     333.4375
+    ]
+   ],
+   "text": "Years Ended 12/31",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1.0,
+     346.0
+    ],
+    [
+     437.0,
+     346.0
+    ],
+    [
+     437.0,
+     357.0
+    ],
+    [
+     1.0,
+     357.0
+    ]
+   ],
+   "text": "Comparison of change in value of $10,000 investment in Dreyfus Premier New Leaders Fund",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1.0,
+     360.0
+    ],
+    [
+     210.0,
+     360.0
+    ],
+    [
+     210.0,
+     370.0
+    ],
+    [
+     1.0,
+     370.0
+    ]
+   ],
+   "text": "Class A shares and the Russell Midcap Index",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3.4375,
+     379.15625
+    ],
+    [
+     6.1875,
+     379.15625
+    ],
+    [
+     6.1875,
+     390.84375
+    ],
+    [
+     3.4375,
+     390.84375
+    ]
+   ],
+   "text": "\u2191",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12.71875,
+     379.15625
+    ],
+    [
+     82.84375,
+     379.15625
+    ],
+    [
+     82.84375,
+     390.84375
+    ],
+    [
+     12.71875,
+     390.84375
+    ]
+   ],
+   "text": "Source: Lipper In",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0.34375,
+     392.90625
+    ],
+    [
+     212.09375,
+     392.90625
+    ],
+    [
+     212.09375,
+     405.28125
+    ],
+    [
+     0.34375,
+     405.28125
+    ]
+   ],
+   "text": "Past performane is not predittive of future performance.",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0.0,
+     405.0
+    ],
+    [
+     454.0,
+     405.0
+    ],
+    [
+     454.0,
+     419.0
+    ],
+    [
+     0.0,
+     419.0
+    ]
+   ],
+   "text": "The above gaph compares a $10,000 investment made in Class A shaes of Dmyfus Premier New Leaders Fund on",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0.34375,
+     418.6875
+    ],
+    [
+     458.90625,
+     418.6875
+    ],
+    [
+     458.90625,
+     430.71875
+    ],
+    [
+     0.34375,
+     430.71875
+    ]
+   ],
+   "text": "12/31/97 to a $10,000 investment made in the Russell Midcap Index (the \"Index\")on that date All dividends and",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0.0,
+     433.8125
+    ],
+    [
+     150.90625,
+     433.8125
+    ],
+    [
+     150.90625,
+     444.46875
+    ],
+    [
+     0.0,
+     444.46875
+    ]
+   ],
+   "text": "capital gain distributions are reinvested.",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0.6875,
+     447.21875
+    ],
+    [
+     440.6875,
+     447.21875
+    ],
+    [
+     440.6875,
+     457.53125
+    ],
+    [
+     0.6875,
+     457.53125
+    ]
+   ],
+   "text": "The performance of the fund's Class A shores shown in the line gaph takes into account the maximum initial sales",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1.0,
+     460.0
+    ],
+    [
+     460.0,
+     460.0
+    ],
+    [
+     460.0,
+     470.0
+    ],
+    [
+     1.0,
+     470.0
+    ]
+   ],
+   "text": "charge and all other applicable fees and expenses. The Index is a widely accepted, unmanaged index of medium-cap stock",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0.6875,
+     474.375
+    ],
+    [
+     455.125,
+     474.375
+    ],
+    [
+     455.125,
+     483.65625
+    ],
+    [
+     0.6875,
+     483.65625
+    ]
+   ],
+   "text": "market performance. Unlike a mutual fund, the Index is not subject to charges, fees and other expenses. Investoss cannot",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0.0,
+     486.0
+    ],
+    [
+     439.0,
+     486.0
+    ],
+    [
+     439.0,
+     499.0
+    ],
+    [
+     0.0,
+     499.0
+    ]
+   ],
+   "text": "invest diretly in any index. Further information selating to fund performance, including expense reimbursements, if",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0.6875,
+     500.15625
+    ],
+    [
+     394.625,
+     500.15625
+    ],
+    [
+     394.625,
+     510.46875
+    ],
+    [
+     0.6875,
+     510.46875
+    ]
+   ],
+   "text": "applicable, is contained in the Financial Highlights sedtion of the prospectus and elsewhere in this report.",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     315.90625,
+     301.46875
+    ],
+    [
+     340.65625,
+     301.46875
+    ],
+    [
+     340.65625,
+     313.15625
+    ],
+    [
+     315.90625,
+     313.15625
+    ]
+   ],
+   "text": "05",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     28.875,
+     188.71875
+    ],
+    [
+     28.875,
+     158.46875
+    ],
+    [
+     41.25,
+     158.46875
+    ],
+    [
+     41.25,
+     188.71875
+    ]
+   ],
+   "text": "Dollars",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     202.8125,
+     315.21875
+    ],
+    [
+     202.8125,
+     301.125
+    ],
+    [
+     212.09375,
+     301.125
+    ],
+    [
+     212.09375,
+     315.21875
+    ]
+   ],
+   "text": "01",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     233.40625,
+     315.21875
+    ],
+    [
+     233.40625,
+     301.125
+    ],
+    [
+     240.28125,
+     301.125
+    ],
+    [
+     240.28125,
+     315.21875
+    ]
+   ],
+   "text": "02",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     264.0,
+     315.21875
+    ],
+    [
+     264.0,
+     301.125
+    ],
+    [
+     270.875,
+     301.125
+    ],
+    [
+     270.875,
+     315.21875
+    ]
+   ],
+   "text": "03",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     294.59375,
+     315.21875
+    ],
+    [
+     294.59375,
+     301.125
+    ],
+    [
+     303.875,
+     301.125
+    ],
+    [
+     303.875,
+     315.21875
+    ]
+   ],
+   "text": "04",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

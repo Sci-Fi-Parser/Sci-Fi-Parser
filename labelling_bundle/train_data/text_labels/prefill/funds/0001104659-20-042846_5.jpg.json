@@ -1,0 +1,173 @@
+{
+ "chart_id": "funds/0001104659-20-042846_5.jpg",
+ "boxes": [
+  {
+   "points": [
+    [
+     132.630859375,
+     4.055989583333334
+    ],
+    [
+     511.0546875,
+     4.055989583333334
+    ],
+    [
+     511.0546875,
+     17.440755208333336
+    ],
+    [
+     132.630859375,
+     17.440755208333336
+    ]
+   ],
+   "text": "Investment Strategy as a Percentage of Investments in Portfolio Funds",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     150.0,
+     38.0
+    ],
+    [
+     278.0,
+     38.0
+    ],
+    [
+     278.0,
+     51.0
+    ],
+    [
+     150.0,
+     51.0
+    ]
+   ],
+   "text": "Equity Hedged - Sector",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     160.0,
+     52.0
+    ],
+    [
+     267.0,
+     52.0
+    ],
+    [
+     267.0,
+     68.0
+    ],
+    [
+     160.0,
+     68.0
+    ]
+   ],
+   "text": "Specialist, 26.20%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     432.7740885416667,
+     81.525390625
+    ],
+    [
+     587.712890625,
+     81.525390625
+    ],
+    [
+     587.712890625,
+     95.31575520833334
+    ],
+    [
+     432.7740885416667,
+     95.31575520833334
+    ]
+   ],
+   "text": "Short-Biased Equity,3.68%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     462.0,
+     194.0
+    ],
+    [
+     615.0,
+     194.0
+    ],
+    [
+     615.0,
+     208.0
+    ],
+    [
+     462.0,
+     208.0
+    ]
+   ],
+   "text": "Directional Equity, 16.42%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     45.0,
+     252.0
+    ],
+    [
+     199.0,
+     252.0
+    ],
+    [
+     199.0,
+     266.0
+    ],
+    [
+     45.0,
+     266.0
+    ]
+   ],
+   "text": "Equity Hedged - Generalist,",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     97.0,
+     267.0
+    ],
+    [
+     143.0,
+     267.0
+    ],
+    [
+     143.0,
+     281.0
+    ],
+    [
+     97.0,
+     281.0
+    ]
+   ],
+   "text": "53.70%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

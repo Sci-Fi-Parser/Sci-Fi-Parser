@@ -1,0 +1,145 @@
+{
+ "image": "train_data/benetech_raw/train/images/9d7688ae52b6.jpg",
+ "tokens": [
+  {
+   "text": "Community-level outcomes",
+   "box": {
+    "left": 83.0,
+    "top": 29.0,
+    "right": 223.33333333333334,
+    "bottom": 44.666666666666664
+   },
+   "polygon": null
+  },
+  {
+   "text": "(n=640)",
+   "box": {
+    "left": 81.0,
+    "top": 41.0,
+    "right": 128.0,
+    "bottom": 59.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Sttaes",
+   "box": {
+    "left": 11.0,
+    "top": 64.0,
+    "right": 33.333333333333336,
+    "bottom": 428.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "Evaluative well-being",
+   "box": {
+    "left": 94.0,
+    "top": 60.0,
+    "right": 209.0,
+    "bottom": 79.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Positive well-being",
+   "box": {
+    "left": 240.0,
+    "top": 63.0,
+    "right": 336.6666666666667,
+    "bottom": 78.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Site quality",
+   "box": {
+    "left": 391.0,
+    "top": 60.0,
+    "right": 459.0,
+    "bottom": 88.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "(life satisfaction)",
+   "box": {
+    "left": 109.33333333333333,
+    "top": 77.66666666666667,
+    "right": 194.0,
+    "bottom": 91.33333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "(WGO-5 wellbeingindex)",
+   "box": {
+    "left": 224.0,
+    "top": 77.33333333333333,
+    "right": 352.6666666666667,
+    "bottom": 91.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.12",
+   "box": {
+    "left": 45.333333333333336,
+    "top": 89.0,
+    "right": 79.33333333333333,
+    "bottom": 107.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.09",
+   "box": {
+    "left": 44.666666666666664,
+    "top": 171.66666666666666,
+    "right": 79.66666666666667,
+    "bottom": 191.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.06",
+   "box": {
+    "left": 45.0,
+    "top": 254.66666666666666,
+    "right": 79.33333333333333,
+    "bottom": 272.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.03",
+   "box": {
+    "left": 45.0,
+    "top": 338.3333333333333,
+    "right": 79.33333333333333,
+    "bottom": 356.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.00",
+   "box": {
+    "left": 45.666666666666664,
+    "top": 422.0,
+    "right": 80.0,
+    "bottom": 439.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "001",
+   "box": {
+    "left": 143.0,
+    "top": 445.0,
+    "right": 157.0,
+    "bottom": 458.0
+   },
+   "polygon": null
+  }
+ ]
+}

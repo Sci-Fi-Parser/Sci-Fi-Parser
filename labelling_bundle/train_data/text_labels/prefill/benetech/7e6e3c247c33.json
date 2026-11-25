@@ -1,0 +1,581 @@
+{
+ "chart_id": "benetech/7e6e3c247c33",
+ "boxes": [
+  {
+   "points": [
+    [
+     11.0,
+     6.0
+    ],
+    [
+     34.0,
+     6.0
+    ],
+    [
+     34.0,
+     221.0
+    ],
+    [
+     11.0,
+     221.0
+    ]
+   ],
+   "text": "Increase in Weight (%)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     59.0,
+     12.0
+    ],
+    [
+     70.0,
+     12.0
+    ],
+    [
+     70.0,
+     28.0
+    ],
+    [
+     59.0,
+     28.0
+    ]
+   ],
+   "text": "5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     44.0,
+     29.0
+    ],
+    [
+     71.0,
+     29.0
+    ],
+    [
+     71.0,
+     46.0
+    ],
+    [
+     44.0,
+     46.0
+    ]
+   ],
+   "text": "4.5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     58.0,
+     50.0
+    ],
+    [
+     70.0,
+     50.0
+    ],
+    [
+     70.0,
+     63.0
+    ],
+    [
+     58.0,
+     63.0
+    ]
+   ],
+   "text": "4",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     44.0,
+     66.0
+    ],
+    [
+     71.0,
+     66.0
+    ],
+    [
+     71.0,
+     83.0
+    ],
+    [
+     44.0,
+     83.0
+    ]
+   ],
+   "text": "3.5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     58.0,
+     85.0
+    ],
+    [
+     70.0,
+     85.0
+    ],
+    [
+     70.0,
+     99.0
+    ],
+    [
+     58.0,
+     99.0
+    ]
+   ],
+   "text": "3",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     45.0,
+     103.0
+    ],
+    [
+     71.0,
+     103.0
+    ],
+    [
+     71.0,
+     117.0
+    ],
+    [
+     45.0,
+     117.0
+    ]
+   ],
+   "text": "2.5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     59.0,
+     122.0
+    ],
+    [
+     70.0,
+     122.0
+    ],
+    [
+     70.0,
+     136.0
+    ],
+    [
+     59.0,
+     136.0
+    ]
+   ],
+   "text": "2",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46.0,
+     139.0
+    ],
+    [
+     71.0,
+     139.0
+    ],
+    [
+     71.0,
+     154.0
+    ],
+    [
+     46.0,
+     154.0
+    ]
+   ],
+   "text": "1.5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     60.0,
+     157.0
+    ],
+    [
+     69.0,
+     157.0
+    ],
+    [
+     69.0,
+     172.0
+    ],
+    [
+     60.0,
+     172.0
+    ]
+   ],
+   "text": "1",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     45.0,
+     175.0
+    ],
+    [
+     71.0,
+     175.0
+    ],
+    [
+     71.0,
+     190.0
+    ],
+    [
+     45.0,
+     190.0
+    ]
+   ],
+   "text": "0.5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     59.0,
+     194.0
+    ],
+    [
+     70.0,
+     194.0
+    ],
+    [
+     70.0,
+     208.0
+    ],
+    [
+     59.0,
+     208.0
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     91.0,
+     212.0
+    ],
+    [
+     108.0,
+     212.0
+    ],
+    [
+     108.0,
+     252.0
+    ],
+    [
+     91.0,
+     252.0
+    ]
+   ],
+   "text": "PLA",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     119.0,
+     211.0
+    ],
+    [
+     139.0,
+     211.0
+    ],
+    [
+     139.0,
+     481.0
+    ],
+    [
+     119.0,
+     481.0
+    ]
+   ],
+   "text": "PLA/ut-CPBF with 1 fiber layer",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     146.0,
+     212.0
+    ],
+    [
+     165.0,
+     212.0
+    ],
+    [
+     165.0,
+     488.0
+    ],
+    [
+     146.0,
+     488.0
+    ]
+   ],
+   "text": "PLA/ut-CPBF with 2 fiber layers",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     174.0,
+     212.0
+    ],
+    [
+     193.0,
+     212.0
+    ],
+    [
+     193.0,
+     486.0
+    ],
+    [
+     174.0,
+     486.0
+    ]
+   ],
+   "text": "PLA/ut-CPBF with 3 fiber layers",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     201.0,
+     212.0
+    ],
+    [
+     219.0,
+     212.0
+    ],
+    [
+     219.0,
+     480.0
+    ],
+    [
+     201.0,
+     480.0
+    ]
+   ],
+   "text": "PLA/al-CPBF with 1 fiber layer",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     229.0,
+     212.0
+    ],
+    [
+     247.0,
+     212.0
+    ],
+    [
+     247.0,
+     484.0
+    ],
+    [
+     229.0,
+     484.0
+    ]
+   ],
+   "text": "PLA/al-CPBF with 2 fiber layers",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     257.0,
+     212.0
+    ],
+    [
+     276.0,
+     212.0
+    ],
+    [
+     276.0,
+     484.0
+    ],
+    [
+     257.0,
+     484.0
+    ]
+   ],
+   "text": "PLA/al-CPBF with 3 fiber layers",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     284.0,
+     211.0
+    ],
+    [
+     304.0,
+     211.0
+    ],
+    [
+     304.0,
+     494.0
+    ],
+    [
+     284.0,
+     494.0
+    ]
+   ],
+   "text": "PLA/mw-CPBF with 1 fiber layer",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     311.0,
+     212.0
+    ],
+    [
+     332.0,
+     212.0
+    ],
+    [
+     332.0,
+     502.0
+    ],
+    [
+     311.0,
+     502.0
+    ]
+   ],
+   "text": "PLA/mw-CPBF with 2 fiber layers",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     340.0,
+     212.0
+    ],
+    [
+     360.0,
+     212.0
+    ],
+    [
+     360.0,
+     502.0
+    ],
+    [
+     340.0,
+     502.0
+    ]
+   ],
+   "text": "PLA/mw-CPBF with 3 fiber layers",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     53.0,
+     8.0
+    ],
+    [
+     74.0,
+     8.0
+    ],
+    [
+     74.0,
+     209.0
+    ],
+    [
+     53.0,
+     209.0
+    ]
+   ],
+   "text": "55453525150",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     173.0,
+     31.0
+    ],
+    [
+     190.0,
+     31.0
+    ],
+    [
+     190.0,
+     115.0
+    ],
+    [
+     173.0,
+     115.0
+    ]
+   ],
+   "text": "",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

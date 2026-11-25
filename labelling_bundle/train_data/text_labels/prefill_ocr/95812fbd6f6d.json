@@ -1,0 +1,185 @@
+{
+ "image": "train_data/benetech_raw/train/images/95812fbd6f6d.jpg",
+ "tokens": [
+  {
+   "text": "FTSE",
+   "box": {
+    "left": 235.0,
+    "top": 8.333333333333334,
+    "right": 281.3333333333333,
+    "bottom": 25.666666666666668
+   },
+   "polygon": null
+  },
+  {
+   "text": "100",
+   "box": {
+    "left": 290.3333333333333,
+    "top": 8.333333333333334,
+    "right": 316.0,
+    "bottom": 25.666666666666668
+   },
+   "polygon": null
+  },
+  {
+   "text": "7,200",
+   "box": {
+    "left": 12.0,
+    "top": 28.666666666666668,
+    "right": 59.0,
+    "bottom": 47.333333333333336
+   },
+   "polygon": null
+  },
+  {
+   "text": "6,800",
+   "box": {
+    "left": 13.0,
+    "top": 69.0,
+    "right": 59.0,
+    "bottom": 84.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "6,400",
+   "box": {
+    "left": 12.0,
+    "top": 108.0,
+    "right": 58.666666666666664,
+    "bottom": 124.66666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "6,000",
+   "box": {
+    "left": 12.0,
+    "top": 146.0,
+    "right": 59.0,
+    "bottom": 164.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "5,600",
+   "box": {
+    "left": 12.333333333333334,
+    "top": 185.66666666666666,
+    "right": 61.333333333333336,
+    "bottom": 202.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "5,200",
+   "box": {
+    "left": 12.333333333333334,
+    "top": 223.33333333333334,
+    "right": 59.333333333333336,
+    "bottom": 242.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "IV",
+   "box": {
+    "left": 169.0,
+    "top": 242.0,
+    "right": 189.0,
+    "bottom": 258.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "IV",
+   "box": {
+    "left": 297.0,
+    "top": 242.0,
+    "right": 317.0,
+    "bottom": 258.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "IV",
+   "box": {
+    "left": 424.0,
+    "top": 242.0,
+    "right": 445.0,
+    "bottom": 258.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2013",
+   "box": {
+    "left": 110.0,
+    "top": 262.6666666666667,
+    "right": 152.0,
+    "bottom": 279.6666666666667
+   },
+   "polygon": null
+  },
+  {
+   "text": "2014",
+   "box": {
+    "left": 237.0,
+    "top": 262.0,
+    "right": 280.0,
+    "bottom": 280.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2015",
+   "box": {
+    "left": 365.0,
+    "top": 262.0,
+    "right": 408.0,
+    "bottom": 280.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "2016",
+   "box": {
+    "left": 446.0,
+    "top": 262.0,
+    "right": 489.0,
+    "bottom": 280.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "_",
+   "box": {
+    "left": 81.33333333333333,
+    "top": 246.33333333333334,
+    "right": 86.33333333333333,
+    "bottom": 256.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "III",
+   "box": {
+    "left": 140.66666666666666,
+    "top": 244.33333333333334,
+    "right": 153.0,
+    "bottom": 256.3333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "I",
+   "box": {
+    "left": 462.3333333333333,
+    "top": 245.66666666666666,
+    "right": 469.3333333333333,
+    "bottom": 255.66666666666666
+   },
+   "polygon": null
+  }
+ ]
+}

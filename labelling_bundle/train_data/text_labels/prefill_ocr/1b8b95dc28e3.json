@@ -1,0 +1,155 @@
+{
+ "image": "train_data/benetech_raw/train/images/1b8b95dc28e3.jpg",
+ "tokens": [
+  {
+   "text": "0.35",
+   "box": {
+    "left": 10.333333333333334,
+    "top": 23.666666666666668,
+    "right": 40.333333333333336,
+    "bottom": 41.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.32",
+   "box": {
+    "left": 96.0,
+    "top": 28.0,
+    "right": 131.0,
+    "bottom": 46.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.30",
+   "box": {
+    "left": 8.0,
+    "top": 41.0,
+    "right": 42.0,
+    "bottom": 61.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.25",
+   "box": {
+    "left": 9.0,
+    "top": 61.0,
+    "right": 42.0,
+    "bottom": 80.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.24",
+   "box": {
+    "left": 396.0,
+    "top": 54.0,
+    "right": 430.0,
+    "bottom": 73.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.20",
+   "box": {
+    "left": 249.0,
+    "top": 71.33333333333333,
+    "right": 280.3333333333333,
+    "bottom": 89.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.20",
+   "box": {
+    "left": 9.666666666666666,
+    "top": 81.33333333333333,
+    "right": 41.0,
+    "bottom": 99.33333333333333
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.15",
+   "box": {
+    "left": 8.0,
+    "top": 100.0,
+    "right": 42.0,
+    "bottom": 119.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.10",
+   "box": {
+    "left": 8.0,
+    "top": 119.0,
+    "right": 42.0,
+    "bottom": 138.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.05",
+   "box": {
+    "left": 8.0,
+    "top": 139.0,
+    "right": 42.0,
+    "bottom": 158.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "0.00",
+   "box": {
+    "left": 9.0,
+    "top": 158.0,
+    "right": 42.0,
+    "bottom": 177.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Equity participation",
+   "box": {
+    "left": 59.0,
+    "top": 171.0,
+    "right": 174.0,
+    "bottom": 188.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "Equity and management",
+   "box": {
+    "left": 193.0,
+    "top": 171.0,
+    "right": 335.0,
+    "bottom": 187.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Total average",
+   "box": {
+    "left": 371.0,
+    "top": 168.0,
+    "right": 455.0,
+    "bottom": 190.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "participation",
+   "box": {
+    "left": 226.66666666666666,
+    "top": 187.33333333333334,
+    "right": 302.0,
+    "bottom": 204.0
+   },
+   "polygon": null
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "image": "train_data/benetech_raw/train/images/b45dd0a1bbb1.jpg",
+ "tokens": [
+  {
+   "text": "40",
+   "box": {
+    "left": 26.0,
+    "top": 31.0,
+    "right": 41.0,
+    "bottom": 45.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Numerof Stents",
+   "box": {
+    "left": 8.0,
+    "top": 49.0,
+    "right": 24.0,
+    "bottom": 156.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "30",
+   "box": {
+    "left": 25.0,
+    "top": 70.0,
+    "right": 43.0,
+    "bottom": 88.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "20",
+   "box": {
+    "left": 26.0,
+    "top": 112.0,
+    "right": 43.0,
+    "bottom": 126.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "10",
+   "box": {
+    "left": 26.0,
+    "top": 151.33333333333334,
+    "right": 41.666666666666664,
+    "bottom": 166.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "0",
+   "box": {
+    "left": 30.0,
+    "top": 190.0,
+    "right": 42.0,
+    "bottom": 207.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Probability",
+   "box": {
+    "left": 82.33333333333333,
+    "top": 201.0,
+    "right": 131.33333333333334,
+    "bottom": 215.66666666666666
+   },
+   "polygon": null
+  },
+  {
+   "text": "Electronic",
+   "box": {
+    "left": 147.33333333333334,
+    "top": 201.66666666666666,
+    "right": 190.0,
+    "bottom": 215.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "sElectromechanics",
+   "box": {
+    "left": 196.0,
+    "top": 201.66666666666666,
+    "right": 263.6666666666667,
+    "bottom": 215.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Logic",
+   "box": {
+    "left": 274.0,
+    "top": 199.0,
+    "right": 305.0,
+    "bottom": 218.0
+   },
+   "polygon": null
+  },
+  {
+   "text": "Emag",
+   "box": {
+    "left": 336.3333333333333,
+    "top": 201.0,
+    "right": 366.3333333333333,
+    "bottom": 216.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "Design",
+   "box": {
+    "left": 273.3333333333333,
+    "top": 212.0,
+    "right": 306.6666666666667,
+    "bottom": 227.33333333333334
+   },
+   "polygon": null
+  },
+  {
+   "text": "Signals",
+   "box": {
+    "left": 395.6666666666667,
+    "top": 200.66666666666666,
+    "right": 430.6666666666667,
+    "bottom": 216.66666666666666
+   },
+   "polygon": null
+  }
+ ]
+}
