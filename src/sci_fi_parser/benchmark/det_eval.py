@@ -47,6 +47,7 @@ import cv2
 import numpy as np
 from paddleocr import PaddleOCR  # type: ignore[import-untyped]
 
+from sci_fi_parser.benchmark.funds import load_image
 from sci_fi_parser.object_detection.ocr import (
     _MAX_UPSCALE,
     _MIN_UPSCALE,
@@ -497,7 +498,25 @@ def main(argv: list[str] | None = None) -> None:
     def predict(view: np.ndarray) -> list[Polygon]:
         return detect_polygons(engine, view)
 
-    report = run_eval(args.queue, predict, labels_root=args.labels, out=args.out, limit=args.limit)
+    report = run_eval(
+        args.queue,
+        predict,
+        labels_root=args.labels,
+        out=args.out,
+        limit=args.limit,
+        image_reader=read_chart_image,
+    )
     print(format_table(report))
     if "out" in report:
         print(f"wrote {report['out']}")
+
+
+def read_chart_image(path: str) -> np.ndarray | None:
+    """Chart image via the funds reader (GIF goes through PIL); None if unreadable.
+
+    ``evaluate_chart`` records a None return as ``"image not readable"``.
+    """
+    try:
+        return load_image(Path(path))
+    except (ValueError, OSError):  # pragma: no cover - unreadable-file edge
+        return None

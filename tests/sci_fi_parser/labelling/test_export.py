@@ -482,5 +482,46 @@ def test_export_module_reuses_ocr_geometry_not_a_reimplementation():
     assert "cv2.invertAffineTransform(inverse)" in source
 
 
+def test_build_dataset_reads_gif_chart_images(tmp_path):
+    """Fund charts can be GIFs; OpenCV cannot read those, production goes via PIL."""
+    from PIL import Image
+
+    image_path = tmp_path / "images" / "g0.gif"
+    image_path.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(np.full((160, 240, 3), 255, np.uint8)).save(image_path, format="GIF")
+    label_path = tmp_path / "labels" / "funds" / "g0.json"
+    label_path.parent.mkdir(parents=True, exist_ok=True)
+    label_path.write_text(
+        json.dumps(
+            {
+                "chart_id": "funds/g0",
+                "image": str(image_path),
+                "width": 240,
+                "height": 160,
+                "status": "done",
+                "guideline_version": 1,
+                "seconds_spent": 0.0,
+                "updated": "2026-11-19T00:00:00+00:00",
+                "boxes": [_box([[5, 5], [20, 5], [20, 12], [5, 12]], "Jan")],
+            }
+        ),
+        encoding="utf-8",
+    )
+    queue = _write_queue(
+        tmp_path,
+        [{"chart_id": "funds/g0", "source": "funds", "name": "g0", "image": str(image_path)}],
+    )
+    stats = build_dataset(
+        queue_path=queue,
+        labels_root=tmp_path / "labels",
+        export_root=tmp_path / "export",
+        run_name="run1",
+        val_share=0.0,
+    )
+    assert stats["charts"] == 1
+    lines = _read_lines(tmp_path / "export" / "run1" / "train.txt")
+    assert any(image.endswith("funds_g0_native.png") for image, _ in lines)
+
+
 if __name__ == "__main__":
     pytest.main([__file__])

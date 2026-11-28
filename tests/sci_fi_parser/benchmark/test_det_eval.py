@@ -423,3 +423,64 @@ def test_main_end_to_end_with_fake_engine(tmp_path, monkeypatch, capsys):
     report = json.loads((out / "det_eval.json").read_text(encoding="utf-8"))
     assert report["sources"]["funds"]["matched"] == 1
     assert report["sources"]["benetech"]["small_text"]["recall"] == 1.0
+
+
+def test_main_reads_gif_chart_images(tmp_path, monkeypatch, capsys):
+    """Fund charts can be GIFs; main must read them, not record them unreadable."""
+    from PIL import Image
+
+    gif = tmp_path / "g.gif"
+    Image.fromarray(np.full((1300, 100, 3), 255, np.uint8)).save(gif, format="GIF")
+    queue_dir = tmp_path / "text_labels"
+    (queue_dir / "charts" / "funds").mkdir(parents=True)
+    (queue_dir / "charts" / "funds" / "g.json").write_text(
+        json.dumps(
+            {
+                "chart_id": "funds/g",
+                "image": str(gif),
+                "width": 100,
+                "height": 1300,
+                "status": "done",
+                "guideline_version": 1,
+                "seconds_spent": 0.0,
+                "updated": "2026-11-19T00:00:00+00:00",
+                "boxes": [
+                    {
+                        "points": [[10, 10], [20, 10], [20, 20], [10, 20]],
+                        "text": "x",
+                        "ignore": False,
+                        "origin": "manual",
+                        "edited": False,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    (queue_dir / "queue_eval.json").write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "charts": [
+                    {"chart_id": "funds/g", "source": "funds", "name": "g", "image": str(gif)}
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    class FakeDetModel:
+        def __call__(self, images, **kwargs):
+            yield {"dt_polys": [np.array([[10, 10], [20, 10], [20, 20], [10, 20]], dtype=np.float32)], "dt_scores": [0.9]}
+
+    class FakeEngine:
+        class paddlex_pipeline:  # noqa: N801
+            text_det_model = FakeDetModel()
+
+    monkeypatch.setattr(det_eval, "build_engine", lambda det_model_dir=None: FakeEngine())
+    out = tmp_path / "out"
+    det_eval.main(["--queue", str(queue_dir / "queue_eval.json"), "--out", str(out)])
+    report = json.loads((out / "det_eval.json").read_text(encoding="utf-8"))
+    records = report.get("records") or []
+    assert all(r.get("error") != "image not readable" for r in records)
+    assert report["sources"]["funds"]["matched"] == 1

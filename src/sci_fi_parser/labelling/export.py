@@ -25,6 +25,7 @@ from typing import Any
 import cv2
 import numpy as np
 
+from sci_fi_parser.benchmark.funds import load_image
 from sci_fi_parser.object_detection import ocr
 from sci_fi_parser.object_detection.models import OcrOutput, OcrToken
 from sci_fi_parser.object_detection.ocr import (
@@ -348,9 +349,7 @@ def scatter_label_boxes(
     ignore. Every production OCR token overlapping no annotated polygon (IoU < 0.3)
     becomes an ignore region.
     """
-    image = cv2.imread(str(image_path))
-    if image is None:
-        raise FileNotFoundError(f"cannot read image {image_path}")
+    image = load_image(Path(image_path))
     shape = image.shape
     annotated = [(_polygon_points(entry["polygon"]), entry) for entry in record.get("text", [])]
     tick_shorts = [_short_side(points) for points, entry in annotated if entry.get("role") == "tick_label"]
@@ -437,9 +436,7 @@ def build_dataset(
     train_lines: list[str] = []
     val_lines: list[str] = []
     for index, chart in enumerate(charts):
-        image = cv2.imread(str(chart.image))
-        if image is None:
-            raise FileNotFoundError(f"chart {chart.chart_id}: cannot read image {chart.image}")
+        image = load_image(Path(chart.image))
         safe_id = chart.chart_id.replace("/", "_").replace("\\", "_")
         lines = val_lines if index in val else train_lines
         for view in chart_views(image, chart.boxes):
