@@ -1,0 +1,228 @@
+{
+ "chart_id": "funds/0001144204-18-019540_5.jpg",
+ "image": "train_data/mf_filings/dev2/images/0001144204-18-019540_5.jpg",
+ "width": 462,
+ "height": 301,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 11,
+ "updated": "2026-11-25T14:52:04.098Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     22,
+     1
+    ],
+    [
+     412,
+     1
+    ],
+    [
+     412,
+     11
+    ],
+    [
+     22,
+     11
+    ]
+   ],
+   "text": "Investment Strategy as a Percentage of Investments in Portfolio Funds",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     39,
+     27
+    ],
+    [
+     173,
+     27
+    ],
+    [
+     173,
+     42
+    ],
+    [
+     39,
+     42
+    ]
+   ],
+   "text": "Equity Hedged - Sector",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     52.333333333333336,
+     42.333333333333336
+    ],
+    [
+     160.33333333333334,
+     42.333333333333336
+    ],
+    [
+     160.33333333333334,
+     59.666666666666664
+    ],
+    [
+     52.333333333333336,
+     59.666666666666664
+    ]
+   ],
+   "text": "Specialist, 26.87%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     318,
+     65
+    ],
+    [
+     435,
+     65
+    ],
+    [
+     435,
+     79
+    ],
+    [
+     318,
+     79
+    ]
+   ],
+   "text": "Short-Biased Equity,",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     356.6666666666667,
+     79.66666666666667
+    ],
+    [
+     397.3333333333333,
+     79.66666666666667
+    ],
+    [
+     397.3333333333333,
+     95.66666666666667
+    ],
+    [
+     356.6666666666667,
+     95.66666666666667
+    ]
+   ],
+   "text": "3.99%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     354.6666666666667,
+     177.33333333333334
+    ],
+    [
+     461.6666666666667,
+     177.33333333333334
+    ],
+    [
+     461.6666666666667,
+     193.66666666666666
+    ],
+    [
+     354.6666666666667,
+     193.66666666666666
+    ]
+   ],
+   "text": "Directional Equity,",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     384,
+     189
+    ],
+    [
+     434,
+     189
+    ],
+    [
+     434,
+     210
+    ],
+    [
+     384,
+     210
+    ]
+   ],
+   "text": "15.73%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3,
+     252
+    ],
+    [
+     99,
+     252
+    ],
+    [
+     99,
+     267
+    ],
+    [
+     3,
+     267
+    ]
+   ],
+   "text": "Equity Hedged -",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     268
+    ],
+    [
+     107,
+     268
+    ],
+    [
+     107,
+     282
+    ],
+    [
+     0,
+     282
+    ]
+   ],
+   "text": "Generalist, 53.41%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

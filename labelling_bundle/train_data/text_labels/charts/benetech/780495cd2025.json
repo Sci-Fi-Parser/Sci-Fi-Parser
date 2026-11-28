@@ -1,0 +1,516 @@
+{
+ "chart_id": "benetech/780495cd2025",
+ "image": "train_data/benetech_raw/train/images/780495cd2025.jpg",
+ "width": 512,
+ "height": 281,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 22,
+ "updated": "2026-11-25T14:06:01.730Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     3,
+     18
+    ],
+    [
+     51,
+     18
+    ],
+    [
+     51,
+     30
+    ],
+    [
+     3,
+     30
+    ]
+   ],
+   "text": "1800000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3,
+     39
+    ],
+    [
+     51,
+     39
+    ],
+    [
+     51,
+     51
+    ],
+    [
+     3,
+     51
+    ]
+   ],
+   "text": "1600000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3,
+     61
+    ],
+    [
+     51,
+     61
+    ],
+    [
+     51,
+     72
+    ],
+    [
+     3,
+     72
+    ]
+   ],
+   "text": "1400000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3,
+     83
+    ],
+    [
+     51,
+     83
+    ],
+    [
+     51,
+     94
+    ],
+    [
+     3,
+     94
+    ]
+   ],
+   "text": "1200000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3,
+     104
+    ],
+    [
+     51,
+     104
+    ],
+    [
+     51,
+     115
+    ],
+    [
+     3,
+     115
+    ]
+   ],
+   "text": "1000000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     9,
+     125
+    ],
+    [
+     51,
+     125
+    ],
+    [
+     51,
+     136
+    ],
+    [
+     9,
+     136
+    ]
+   ],
+   "text": "800000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     9,
+     147
+    ],
+    [
+     50,
+     147
+    ],
+    [
+     50,
+     158
+    ],
+    [
+     9,
+     158
+    ]
+   ],
+   "text": "600000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     9,
+     168
+    ],
+    [
+     51,
+     168
+    ],
+    [
+     51,
+     179
+    ],
+    [
+     9,
+     179
+    ]
+   ],
+   "text": "400000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     9,
+     189
+    ],
+    [
+     50,
+     189
+    ],
+    [
+     50,
+     200
+    ],
+    [
+     9,
+     200
+    ]
+   ],
+   "text": "200000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     42,
+     211
+    ],
+    [
+     51,
+     211
+    ],
+    [
+     51,
+     221
+    ],
+    [
+     42,
+     221
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     39,
+     268
+    ],
+    [
+     83,
+     225
+    ],
+    [
+     93,
+     235
+    ],
+    [
+     50,
+     278
+    ]
+   ],
+   "text": "2010/2011",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     88,
+     268
+    ],
+    [
+     130,
+     224
+    ],
+    [
+     140,
+     234
+    ],
+    [
+     99,
+     278
+    ]
+   ],
+   "text": "2011/2012",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     137,
+     268
+    ],
+    [
+     179,
+     224
+    ],
+    [
+     189,
+     234
+    ],
+    [
+     148,
+     278
+    ]
+   ],
+   "text": "2012/2013",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     185,
+     268
+    ],
+    [
+     227,
+     224
+    ],
+    [
+     238,
+     235
+    ],
+    [
+     196,
+     279
+    ]
+   ],
+   "text": "2013/2014",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     234,
+     268
+    ],
+    [
+     276,
+     224
+    ],
+    [
+     286,
+     234
+    ],
+    [
+     245,
+     278
+    ]
+   ],
+   "text": "2014/2015",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     283,
+     268
+    ],
+    [
+     324,
+     224
+    ],
+    [
+     335,
+     234
+    ],
+    [
+     294,
+     278
+    ]
+   ],
+   "text": "2015/2016",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     331,
+     268
+    ],
+    [
+     373,
+     224
+    ],
+    [
+     384,
+     234
+    ],
+    [
+     342,
+     278
+    ]
+   ],
+   "text": "2016/2017",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     380,
+     268
+    ],
+    [
+     422,
+     224
+    ],
+    [
+     433,
+     234
+    ],
+    [
+     391,
+     278
+    ]
+   ],
+   "text": "2017/2018",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     429,
+     268
+    ],
+    [
+     472,
+     225
+    ],
+    [
+     482,
+     235
+    ],
+    [
+     439,
+     278
+    ]
+   ],
+   "text": "2018/2019",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     473,
+     219
+    ],
+    [
+     502,
+     219
+    ],
+    [
+     502,
+     227
+    ],
+    [
+     473,
+     227
+    ]
+   ],
+   "text": "Season",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     54,
+     23
+    ],
+    [
+     63,
+     23
+    ],
+    [
+     63,
+     104
+    ],
+    [
+     54,
+     104
+    ]
+   ],
+   "text": "Accumulated clothes",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

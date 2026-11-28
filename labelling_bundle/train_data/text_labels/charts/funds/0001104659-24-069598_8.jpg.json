@@ -1,0 +1,324 @@
+{
+ "chart_id": "funds/0001104659-24-069598_8.jpg",
+ "image": "train_data/mf_filings/dev2/images/0001104659-24-069598_8.jpg",
+ "width": 1692,
+ "height": 1019,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 12,
+ "updated": "2026-11-25T09:50:26.391Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     106,
+     0
+    ],
+    [
+     106,
+     38
+    ],
+    [
+     0,
+     38
+    ]
+   ],
+   "text": "12,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     374
+    ],
+    [
+     107,
+     374
+    ],
+    [
+     107,
+     417
+    ],
+    [
+     0,
+     417
+    ]
+   ],
+   "text": "10,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     13,
+     739
+    ],
+    [
+     107,
+     739
+    ],
+    [
+     107,
+     780
+    ],
+    [
+     13,
+     780
+    ]
+   ],
+   "text": "8,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     96,
+     796
+    ],
+    [
+     171,
+     796
+    ],
+    [
+     171,
+     834
+    ],
+    [
+     96,
+     834
+    ]
+   ],
+   "text": "6/22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     313,
+     796
+    ],
+    [
+     388,
+     796
+    ],
+    [
+     388,
+     834
+    ],
+    [
+     313,
+     834
+    ]
+   ],
+   "text": "9/22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     525,
+     796
+    ],
+    [
+     614,
+     796
+    ],
+    [
+     614,
+     833
+    ],
+    [
+     525,
+     833
+    ]
+   ],
+   "text": "12/22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     750,
+     796
+    ],
+    [
+     824,
+     796
+    ],
+    [
+     824,
+     833
+    ],
+    [
+     750,
+     833
+    ]
+   ],
+   "text": "3/23",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     968,
+     796
+    ],
+    [
+     1043,
+     796
+    ],
+    [
+     1043,
+     834
+    ],
+    [
+     968,
+     834
+    ]
+   ],
+   "text": "6/23",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1186,
+     796
+    ],
+    [
+     1260,
+     796
+    ],
+    [
+     1260,
+     834
+    ],
+    [
+     1186,
+     834
+    ]
+   ],
+   "text": "9/23",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1397,
+     796
+    ],
+    [
+     1485,
+     796
+    ],
+    [
+     1485,
+     833
+    ],
+    [
+     1397,
+     833
+    ]
+   ],
+   "text": "12/23",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1621,
+     796
+    ],
+    [
+     1692,
+     796
+    ],
+    [
+     1692,
+     834
+    ],
+    [
+     1621,
+     834
+    ]
+   ],
+   "text": "3/24",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     232,
+     915
+    ],
+    [
+     794,
+     915
+    ],
+    [
+     794,
+     957
+    ],
+    [
+     232,
+     957
+    ]
+   ],
+   "text": "First Trust Real Assets Fund (Class I)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     234,
+     973
+    ],
+    [
+     978,
+     973
+    ],
+    [
+     978,
+     1010
+    ],
+    [
+     234,
+     1010
+    ]
+   ],
+   "text": "Bloomberg Investment Grade: REITs (USD) Index",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

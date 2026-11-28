@@ -1,0 +1,228 @@
+{
+ "chart_id": "benetech/59bb4fea9c9b",
+ "image": "train_data/benetech_raw/train/images/59bb4fea9c9b.jpg",
+ "width": 512,
+ "height": 136,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 2,
+ "updated": "2026-11-27T13:15:57.657Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     140,
+     13
+    ],
+    [
+     371,
+     13
+    ],
+    [
+     371,
+     29
+    ],
+    [
+     140,
+     29
+    ]
+   ],
+   "text": "Percentage of Materials Feasibility",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     6,
+     41
+    ],
+    [
+     51,
+     41
+    ],
+    [
+     51,
+     54
+    ],
+    [
+     6,
+     54
+    ]
+   ],
+   "text": "95,00%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     6,
+     59
+    ],
+    [
+     51,
+     59
+    ],
+    [
+     51,
+     72
+    ],
+    [
+     6,
+     72
+    ]
+   ],
+   "text": "90,00%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     5,
+     76
+    ],
+    [
+     50,
+     76
+    ],
+    [
+     50,
+     89
+    ],
+    [
+     5,
+     89
+    ]
+   ],
+   "text": "85,00%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     6,
+     94
+    ],
+    [
+     51,
+     94
+    ],
+    [
+     51,
+     107
+    ],
+    [
+     6,
+     107
+    ]
+   ],
+   "text": "80,00%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     68,
+     110
+    ],
+    [
+     164,
+     110
+    ],
+    [
+     164,
+     123
+    ],
+    [
+     68,
+     123
+    ]
+   ],
+   "text": "Content/Material",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     201,
+     111
+    ],
+    [
+     250,
+     111
+    ],
+    [
+     250,
+     123
+    ],
+    [
+     201,
+     123
+    ]
+   ],
+   "text": "Services",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     306,
+     110
+    ],
+    [
+     365,
+     110
+    ],
+    [
+     365,
+     125
+    ],
+    [
+     306,
+     125
+    ]
+   ],
+   "text": "Language",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     413,
+     110
+    ],
+    [
+     476,
+     110
+    ],
+    [
+     476,
+     123
+    ],
+    [
+     413,
+     123
+    ]
+   ],
+   "text": "Contextual",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

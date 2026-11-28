@@ -1,0 +1,300 @@
+{
+ "chart_id": "benetech/5e894a8e6d41",
+ "image": "train_data/benetech_raw/train/images/5e894a8e6d41.jpg",
+ "width": 512,
+ "height": 306,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 7,
+ "updated": "2026-11-27T13:22:40.942Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     10,
+     5
+    ],
+    [
+     29,
+     5
+    ],
+    [
+     29,
+     241
+    ],
+    [
+     10,
+     241
+    ]
+   ],
+   "text": "Mean no. of key points included",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     33,
+     11
+    ],
+    [
+     53,
+     11
+    ],
+    [
+     53,
+     27
+    ],
+    [
+     33,
+     27
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     42,
+     55
+    ],
+    [
+     53,
+     55
+    ],
+    [
+     53,
+     70
+    ],
+    [
+     42,
+     70
+    ]
+   ],
+   "text": "8",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     42,
+     98
+    ],
+    [
+     52,
+     98
+    ],
+    [
+     52,
+     113
+    ],
+    [
+     42,
+     113
+    ]
+   ],
+   "text": "6",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     42,
+     142
+    ],
+    [
+     53,
+     142
+    ],
+    [
+     53,
+     157
+    ],
+    [
+     42,
+     157
+    ]
+   ],
+   "text": "4",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     42,
+     186
+    ],
+    [
+     52,
+     186
+    ],
+    [
+     52,
+     200
+    ],
+    [
+     42,
+     200
+    ]
+   ],
+   "text": "2",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     41,
+     229
+    ],
+    [
+     52,
+     229
+    ],
+    [
+     52,
+     244
+    ],
+    [
+     41,
+     244
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     92,
+     245
+    ],
+    [
+     178,
+     245
+    ],
+    [
+     178,
+     281
+    ],
+    [
+     92,
+     281
+    ]
+   ],
+   "text": "Phase 1 (no instruction)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     208,
+     244
+    ],
+    [
+     354,
+     244
+    ],
+    [
+     354,
+     284
+    ],
+    [
+     208,
+     284
+    ]
+   ],
+   "text": "Phase 2 (instruction to use a diagram)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     375,
+     244
+    ],
+    [
+     478,
+     244
+    ],
+    [
+     478,
+     303
+    ],
+    [
+     375,
+     303
+    ]
+   ],
+   "text": "Phase 3 (after diagram use training)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     271,
+     3
+    ],
+    [
+     286,
+     3
+    ],
+    [
+     286,
+     17
+    ],
+    [
+     271,
+     17
+    ]
+   ],
+   "text": "*",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     202,
+     27
+    ],
+    [
+     217,
+     27
+    ],
+    [
+     217,
+     41
+    ],
+    [
+     202,
+     41
+    ]
+   ],
+   "text": "*",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

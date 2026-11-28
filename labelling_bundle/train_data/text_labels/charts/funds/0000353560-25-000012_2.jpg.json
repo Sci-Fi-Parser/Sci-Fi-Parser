@@ -1,0 +1,252 @@
+{
+ "chart_id": "funds/0000353560-25-000012_2.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0000353560-25-000012_2.jpg",
+ "width": 910,
+ "height": 675,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 1,
+ "updated": "2026-11-28T12:20:04.487Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     98,
+     42
+    ],
+    [
+     272,
+     42
+    ],
+    [
+     272,
+     62
+    ],
+    [
+     98,
+     62
+    ]
+   ],
+   "text": "Repurchase Agreements",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     858,
+     40
+    ],
+    [
+     910,
+     40
+    ],
+    [
+     910,
+     66
+    ],
+    [
+     858,
+     66
+    ]
+   ],
+   "text": "47.8%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     140,
+     183
+    ],
+    [
+     272,
+     183
+    ],
+    [
+     272,
+     204
+    ],
+    [
+     140,
+     204
+    ]
+   ],
+   "text": "Commercial Paper",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     698.49609375,
+     181.88151041666666
+    ],
+    [
+     751.81640625,
+     181.88151041666666
+    ],
+    [
+     751.81640625,
+     207.94921875
+    ],
+    [
+     698.49609375,
+     207.94921875
+    ]
+   ],
+   "text": "32.7%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0.5924479166666666,
+     324.6614583333333
+    ],
+    [
+     271.93359375,
+     324.6614583333333
+    ],
+    [
+     271.93359375,
+     344.2122395833333
+    ],
+    [
+     0.5924479166666666,
+     344.2122395833333
+    ]
+   ],
+   "text": "Negotiable Bank Certificates of Deposit",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     546.8294270833334,
+     322.2916666666667
+    ],
+    [
+     599.5572916666666,
+     322.2916666666667
+    ],
+    [
+     599.5572916666666,
+     348.9518229166667
+    ],
+    [
+     546.8294270833334,
+     348.9518229166667
+    ]
+   ],
+   "text": "18.3%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     169,
+     463
+    ],
+    [
+     273,
+     463
+    ],
+    [
+     273,
+     487
+    ],
+    [
+     169,
+     487
+    ]
+   ],
+   "text": "Time Deposits",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     364.9479166666667,
+     463.2942708333333
+    ],
+    [
+     409.9739583333333,
+     463.2942708333333
+    ],
+    [
+     409.9739583333333,
+     490.546875
+    ],
+    [
+     364.9479166666667,
+     490.546875
+    ]
+   ],
+   "text": "1.2%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     48,
+     606
+    ],
+    [
+     271,
+     606
+    ],
+    [
+     271,
+     626
+    ],
+    [
+     48,
+     626
+    ]
+   ],
+   "text": "Net Other Assets and Liabilities*",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     352,
+     606
+    ],
+    [
+     396,
+     606
+    ],
+    [
+     396,
+     630
+    ],
+    [
+     352,
+     630
+    ]
+   ],
+   "text": "0.0%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

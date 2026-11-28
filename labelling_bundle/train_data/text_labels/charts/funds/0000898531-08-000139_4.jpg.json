@@ -1,0 +1,492 @@
+{
+ "chart_id": "funds/0000898531-08-000139_4.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0000898531-08-000139_4.jpg",
+ "width": 427,
+ "height": 268,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 6,
+ "updated": "2026-11-25T15:13:31.574Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     69,
+     0
+    ],
+    [
+     88,
+     0
+    ],
+    [
+     88,
+     13
+    ],
+    [
+     69,
+     13
+    ]
+   ],
+   "text": "3%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     87,
+     1
+    ],
+    [
+     107,
+     1
+    ],
+    [
+     107,
+     9
+    ],
+    [
+     87,
+     9
+    ]
+   ],
+   "text": "3%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     112,
+     0
+    ],
+    [
+     129,
+     0
+    ],
+    [
+     129,
+     12
+    ],
+    [
+     112,
+     12
+    ]
+   ],
+   "text": "4%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     26.333333333333332,
+     15.666666666666666
+    ],
+    [
+     48,
+     15.666666666666666
+    ],
+    [
+     48,
+     27
+    ],
+    [
+     26.333333333333332,
+     27
+    ]
+   ],
+   "text": "10%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     162,
+     14
+    ],
+    [
+     185,
+     14
+    ],
+    [
+     185,
+     25
+    ],
+    [
+     162,
+     25
+    ]
+   ],
+   "text": "13%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     269,
+     7
+    ],
+    [
+     394,
+     7
+    ],
+    [
+     394,
+     18
+    ],
+    [
+     269,
+     18
+    ]
+   ],
+   "text": "Consumer Discretionary - 4%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     270,
+     36
+    ],
+    [
+     373,
+     36
+    ],
+    [
+     373,
+     46
+    ],
+    [
+     270,
+     46
+    ]
+   ],
+   "text": "Consumer Staples - 13%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     50
+    ],
+    [
+     15,
+     50
+    ],
+    [
+     15,
+     63
+    ],
+    [
+     0,
+     63
+    ]
+   ],
+   "text": "7%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     268.3333333333333,
+     60.666666666666664
+    ],
+    [
+     328,
+     60.666666666666664
+    ],
+    [
+     328,
+     74
+    ],
+    [
+     268.3333333333333,
+     74
+    ]
+   ],
+   "text": "Energy - 15%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     205.33333333333334,
+     82
+    ],
+    [
+     227,
+     82
+    ],
+    [
+     227,
+     93.66666666666667
+    ],
+    [
+     205.33333333333334,
+     93.66666666666667
+    ]
+   ],
+   "text": "15%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     268,
+     87
+    ],
+    [
+     340,
+     87
+    ],
+    [
+     340,
+     100
+    ],
+    [
+     268,
+     100
+    ]
+   ],
+   "text": "Financials - 11%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     269,
+     115
+    ],
+    [
+     338,
+     115
+    ],
+    [
+     338,
+     126
+    ],
+    [
+     269,
+     126
+    ]
+   ],
+   "text": "Industrials - 9%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     268,
+     140
+    ],
+    [
+     399,
+     140
+    ],
+    [
+     399,
+     153
+    ],
+    [
+     268,
+     153
+    ]
+   ],
+   "text": "Information Technology - 25%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     10,
+     154
+    ],
+    [
+     33,
+     154
+    ],
+    [
+     33,
+     166
+    ],
+    [
+     10,
+     166
+    ]
+   ],
+   "text": "25%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     174.33333333333334,
+     159.33333333333334
+    ],
+    [
+     197,
+     159.33333333333334
+    ],
+    [
+     197,
+     172.33333333333334
+    ],
+    [
+     174.33333333333334,
+     172.33333333333334
+    ]
+   ],
+   "text": "11%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     269,
+     169
+    ],
+    [
+     331,
+     169
+    ],
+    [
+     331,
+     179
+    ],
+    [
+     269,
+     179
+    ]
+   ],
+   "text": "Materials - 7%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     112,
+     181
+    ],
+    [
+     129,
+     181
+    ],
+    [
+     129,
+     194
+    ],
+    [
+     112,
+     194
+    ]
+   ],
+   "text": "9%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     269,
+     196
+    ],
+    [
+     400,
+     196
+    ],
+    [
+     400,
+     206
+    ],
+    [
+     269,
+     206
+    ]
+   ],
+   "text": "Short-Term Investments - 10%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     269,
+     222
+    ],
+    [
+     415,
+     222
+    ],
+    [
+     415,
+     232
+    ],
+    [
+     269,
+     232
+    ]
+   ],
+   "text": "Telecommunication Servlces - 3%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     269,
+     248
+    ],
+    [
+     325,
+     248
+    ],
+    [
+     325,
+     260
+    ],
+    [
+     269,
+     260
+    ]
+   ],
+   "text": "Utilities - 3%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

@@ -1,0 +1,756 @@
+{
+ "chart_id": "benetech/a36dd45a2c82",
+ "image": "train_data/benetech_raw/train/images/a36dd45a2c82.jpg",
+ "width": 341,
+ "height": 512,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 7,
+ "updated": "2026-11-27T13:11:24.767Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     29,
+     207
+    ],
+    [
+     39,
+     207
+    ],
+    [
+     39,
+     246
+    ],
+    [
+     29,
+     246
+    ]
+   ],
+   "text": "US$ billions",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     39,
+     14
+    ],
+    [
+     53,
+     14
+    ],
+    [
+     53,
+     22
+    ],
+    [
+     39,
+     22
+    ]
+   ],
+   "text": "450",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     39,
+     60
+    ],
+    [
+     53,
+     60
+    ],
+    [
+     53,
+     68
+    ],
+    [
+     39,
+     68
+    ]
+   ],
+   "text": "400",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     39,
+     107
+    ],
+    [
+     53,
+     107
+    ],
+    [
+     53,
+     115
+    ],
+    [
+     39,
+     115
+    ]
+   ],
+   "text": "350",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     39,
+     153
+    ],
+    [
+     53,
+     153
+    ],
+    [
+     53,
+     161
+    ],
+    [
+     39,
+     161
+    ]
+   ],
+   "text": "300",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     39,
+     199
+    ],
+    [
+     53,
+     199
+    ],
+    [
+     53,
+     207
+    ],
+    [
+     39,
+     207
+    ]
+   ],
+   "text": "250",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     40,
+     245
+    ],
+    [
+     53,
+     245
+    ],
+    [
+     53,
+     253
+    ],
+    [
+     40,
+     253
+    ]
+   ],
+   "text": "200",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     40,
+     292
+    ],
+    [
+     53,
+     292
+    ],
+    [
+     53,
+     300
+    ],
+    [
+     40,
+     300
+    ]
+   ],
+   "text": "150",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     40,
+     338
+    ],
+    [
+     53,
+     338
+    ],
+    [
+     53,
+     346
+    ],
+    [
+     40,
+     346
+    ]
+   ],
+   "text": "100",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     43,
+     384
+    ],
+    [
+     53,
+     384
+    ],
+    [
+     53,
+     392
+    ],
+    [
+     43,
+     392
+    ]
+   ],
+   "text": "50",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46,
+     431
+    ],
+    [
+     53,
+     431
+    ],
+    [
+     53,
+     439
+    ],
+    [
+     46,
+     439
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     21,
+     485
+    ],
+    [
+     70,
+     438
+    ],
+    [
+     77,
+     445
+    ],
+    [
+     28,
+     492
+    ]
+   ],
+   "text": "Electronic equipment",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     88,
+     446
+    ],
+    [
+     96,
+     438
+    ],
+    [
+     101,
+     444
+    ],
+    [
+     94,
+     451
+    ]
+   ],
+   "text": "Oil",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     81,
+     477
+    ],
+    [
+     122,
+     438
+    ],
+    [
+     128,
+     445
+    ],
+    [
+     87,
+     483
+    ]
+   ],
+   "text": "Machines, pumps",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     112,
+     473
+    ],
+    [
+     147,
+     439
+    ],
+    [
+     153,
+     446
+    ],
+    [
+     119,
+     480
+    ]
+   ],
+   "text": "Ores, slag, ashs",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     108,
+     504
+    ],
+    [
+     174,
+     438
+    ],
+    [
+     180,
+     445
+    ],
+    [
+     115,
+     510
+    ]
+   ],
+   "text": "Medical, technical equipment",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     180,
+     457
+    ],
+    [
+     200,
+     437
+    ],
+    [
+     206,
+     444
+    ],
+    [
+     187,
+     463
+    ]
+   ],
+   "text": "Vehicles",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     208,
+     455
+    ],
+    [
+     226,
+     437
+    ],
+    [
+     232,
+     444
+    ],
+    [
+     215,
+     461
+    ]
+   ],
+   "text": "Plastics",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     211,
+     479
+    ],
+    [
+     252,
+     437
+    ],
+    [
+     259,
+     444
+    ],
+    [
+     218,
+     486
+    ]
+   ],
+   "text": "Organic chemicals",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     261,
+     455
+    ],
+    [
+     280,
+     439
+    ],
+    [
+     285,
+     445
+    ],
+    [
+     266,
+     462
+    ]
+   ],
+   "text": "Copper",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     285,
+     457
+    ],
+    [
+     304,
+     438
+    ],
+    [
+     310,
+     444
+    ],
+    [
+     291,
+     463
+    ]
+   ],
+   "text": "Oil seed",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     63,
+     29
+    ],
+    [
+     80,
+     29
+    ],
+    [
+     80,
+     40
+    ],
+    [
+     63,
+     40
+    ]
+   ],
+   "text": "425",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     88,
+     128
+    ],
+    [
+     106,
+     128
+    ],
+    [
+     106,
+     140
+    ],
+    [
+     88,
+     140
+    ]
+   ],
+   "text": "317",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     115,
+     255
+    ],
+    [
+     132,
+     255
+    ],
+    [
+     132,
+     266
+    ],
+    [
+     115,
+     266
+    ]
+   ],
+   "text": "180",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     141,
+     295
+    ],
+    [
+     159,
+     295
+    ],
+    [
+     159,
+     308
+    ],
+    [
+     141,
+     308
+    ]
+   ],
+   "text": "136",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     168,
+     323
+    ],
+    [
+     184,
+     323
+    ],
+    [
+     184,
+     335
+    ],
+    [
+     168,
+     335
+    ]
+   ],
+   "text": "106",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     195,
+     339
+    ],
+    [
+     209,
+     339
+    ],
+    [
+     209,
+     351
+    ],
+    [
+     195,
+     351
+    ]
+   ],
+   "text": "89",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     222.66666666666666,
+     352
+    ],
+    [
+     234.66666666666666,
+     352
+    ],
+    [
+     234.66666666666666,
+     361.6666666666667
+    ],
+    [
+     222.66666666666666,
+     361.6666666666667
+    ]
+   ],
+   "text": "75",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     248,
+     367
+    ],
+    [
+     263,
+     367
+    ],
+    [
+     263,
+     377
+    ],
+    [
+     248,
+     377
+    ]
+   ],
+   "text": "61",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     275,
+     378
+    ],
+    [
+     288,
+     378
+    ],
+    [
+     288,
+     387
+    ],
+    [
+     275,
+     387
+    ]
+   ],
+   "text": "48",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     302,
+     381
+    ],
+    [
+     312,
+     381
+    ],
+    [
+     312,
+     389
+    ],
+    [
+     302,
+     389
+    ]
+   ],
+   "text": "46",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

@@ -1,0 +1,684 @@
+{
+ "chart_id": "funds/0001213900-25-119127_8.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001213900-25-119127_8.jpg",
+ "width": 2152,
+ "height": 510,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 7,
+ "updated": "2026-11-27T13:13:45.299Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     87,
+     0
+    ],
+    [
+     87,
+     28
+    ],
+    [
+     0,
+     28
+    ]
+   ],
+   "text": "$15,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     58
+    ],
+    [
+     88,
+     58
+    ],
+    [
+     88,
+     95
+    ],
+    [
+     0,
+     95
+    ]
+   ],
+   "text": "$14,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     261,
+     57
+    ],
+    [
+     624,
+     57
+    ],
+    [
+     624,
+     90
+    ],
+    [
+     261,
+     90
+    ]
+   ],
+   "text": "Tax-Exempt Private Credit Fund",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     2053,
+     87
+    ],
+    [
+     2152,
+     87
+    ],
+    [
+     2152,
+     127
+    ],
+    [
+     2053,
+     127
+    ]
+   ],
+   "text": "$13,369",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     260,
+     101
+    ],
+    [
+     726,
+     101
+    ],
+    [
+     726,
+     136
+    ],
+    [
+     260,
+     136
+    ]
+   ],
+   "text": "Bloomberg High Yield Muni Bond Index\u00b2)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     121
+    ],
+    [
+     90,
+     121
+    ],
+    [
+     90,
+     160
+    ],
+    [
+     0,
+     160
+    ]
+   ],
+   "text": "$13,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     184
+    ],
+    [
+     90,
+     184
+    ],
+    [
+     90,
+     224
+    ],
+    [
+     0,
+     224
+    ]
+   ],
+   "text": "$12,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     2052,
+     225
+    ],
+    [
+     2152,
+     225
+    ],
+    [
+     2152,
+     264
+    ],
+    [
+     2052,
+     264
+    ]
+   ],
+   "text": "$11,282",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     250
+    ],
+    [
+     88,
+     250
+    ],
+    [
+     88,
+     287
+    ],
+    [
+     0,
+     287
+    ]
+   ],
+   "text": "$11,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     313
+    ],
+    [
+     89,
+     313
+    ],
+    [
+     89,
+     353
+    ],
+    [
+     0,
+     353
+    ]
+   ],
+   "text": "$10,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     4,
+     376
+    ],
+    [
+     90,
+     376
+    ],
+    [
+     90,
+     417
+    ],
+    [
+     4,
+     417
+    ]
+   ],
+   "text": "$9,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     6,
+     440
+    ],
+    [
+     91,
+     440
+    ],
+    [
+     91,
+     481
+    ],
+    [
+     6,
+     481
+    ]
+   ],
+   "text": "$8,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     68,
+     476
+    ],
+    [
+     160,
+     476
+    ],
+    [
+     160,
+     509
+    ],
+    [
+     68,
+     509
+    ]
+   ],
+   "text": "3/26/18",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     198,
+     476
+    ],
+    [
+     289,
+     476
+    ],
+    [
+     289,
+     509
+    ],
+    [
+     198,
+     509
+    ]
+   ],
+   "text": "9/30/18",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     325,
+     474
+    ],
+    [
+     419,
+     474
+    ],
+    [
+     419,
+     510
+    ],
+    [
+     325,
+     510
+    ]
+   ],
+   "text": "3/31/19",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     455,
+     474
+    ],
+    [
+     547,
+     474
+    ],
+    [
+     547,
+     510
+    ],
+    [
+     455,
+     510
+    ]
+   ],
+   "text": "9/30/19",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     583,
+     474
+    ],
+    [
+     677,
+     474
+    ],
+    [
+     677,
+     510
+    ],
+    [
+     583,
+     510
+    ]
+   ],
+   "text": "3/31/20",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     713,
+     474
+    ],
+    [
+     806,
+     474
+    ],
+    [
+     806,
+     510
+    ],
+    [
+     713,
+     510
+    ]
+   ],
+   "text": "9/30/20",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     842,
+     474
+    ],
+    [
+     932,
+     474
+    ],
+    [
+     932,
+     510
+    ],
+    [
+     842,
+     510
+    ]
+   ],
+   "text": "3/31/21",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     970,
+     474
+    ],
+    [
+     1061,
+     474
+    ],
+    [
+     1061,
+     510
+    ],
+    [
+     970,
+     510
+    ]
+   ],
+   "text": "9/30/21",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1099,
+     474
+    ],
+    [
+     1192,
+     474
+    ],
+    [
+     1192,
+     510
+    ],
+    [
+     1099,
+     510
+    ]
+   ],
+   "text": "3/31/22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1228,
+     474
+    ],
+    [
+     1321,
+     474
+    ],
+    [
+     1321,
+     510
+    ],
+    [
+     1228,
+     510
+    ]
+   ],
+   "text": "9/30/22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1357,
+     474
+    ],
+    [
+     1449,
+     474
+    ],
+    [
+     1449,
+     510
+    ],
+    [
+     1357,
+     510
+    ]
+   ],
+   "text": "3/31/23",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1486,
+     474
+    ],
+    [
+     1579,
+     474
+    ],
+    [
+     1579,
+     510
+    ],
+    [
+     1486,
+     510
+    ]
+   ],
+   "text": "9/30/23",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1615,
+     474
+    ],
+    [
+     1708,
+     474
+    ],
+    [
+     1708,
+     510
+    ],
+    [
+     1615,
+     510
+    ]
+   ],
+   "text": "3/31/24",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1743,
+     474
+    ],
+    [
+     1838,
+     474
+    ],
+    [
+     1838,
+     510
+    ],
+    [
+     1743,
+     510
+    ]
+   ],
+   "text": "9/30/24",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1873,
+     474
+    ],
+    [
+     1966,
+     474
+    ],
+    [
+     1966,
+     510
+    ],
+    [
+     1873,
+     510
+    ]
+   ],
+   "text": "3/31/25",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     2001,
+     474
+    ],
+    [
+     2095,
+     474
+    ],
+    [
+     2095,
+     510
+    ],
+    [
+     2001,
+     510
+    ]
+   ],
+   "text": "9/30/25",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

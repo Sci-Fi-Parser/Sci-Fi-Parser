@@ -1,0 +1,324 @@
+{
+ "chart_id": "benetech/3681ae7cf613",
+ "image": "train_data/benetech_raw/train/images/3681ae7cf613.jpg",
+ "width": 512,
+ "height": 254,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 1,
+ "updated": "2026-11-28T12:17:32.960Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     58,
+     215
+    ],
+    [
+     107,
+     215
+    ],
+    [
+     107,
+     232
+    ],
+    [
+     58,
+     232
+    ]
+   ],
+   "text": "band1",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     120,
+     215
+    ],
+    [
+     172,
+     215
+    ],
+    [
+     172,
+     232
+    ],
+    [
+     120,
+     232
+    ]
+   ],
+   "text": "band2",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     181,
+     215
+    ],
+    [
+     234,
+     215
+    ],
+    [
+     234,
+     232
+    ],
+    [
+     181,
+     232
+    ]
+   ],
+   "text": "band3",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     245,
+     215
+    ],
+    [
+     298,
+     215
+    ],
+    [
+     298,
+     232
+    ],
+    [
+     245,
+     232
+    ]
+   ],
+   "text": "band4",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     307,
+     215
+    ],
+    [
+     359,
+     215
+    ],
+    [
+     359,
+     232
+    ],
+    [
+     307,
+     232
+    ]
+   ],
+   "text": "band5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     369,
+     215
+    ],
+    [
+     422,
+     215
+    ],
+    [
+     422,
+     232
+    ],
+    [
+     369,
+     232
+    ]
+   ],
+   "text": "band7",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     431,
+     215
+    ],
+    [
+     483,
+     215
+    ],
+    [
+     483,
+     232
+    ],
+    [
+     431,
+     232
+    ]
+   ],
+   "text": "band6",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     10,
+     5
+    ],
+    [
+     42,
+     5
+    ],
+    [
+     42,
+     20
+    ],
+    [
+     10,
+     20
+    ]
+   ],
+   "text": "250",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     9,
+     45
+    ],
+    [
+     42,
+     45
+    ],
+    [
+     42,
+     61
+    ],
+    [
+     9,
+     61
+    ]
+   ],
+   "text": "200",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     82
+    ],
+    [
+     42,
+     82
+    ],
+    [
+     42,
+     98
+    ],
+    [
+     11,
+     98
+    ]
+   ],
+   "text": "150",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     121
+    ],
+    [
+     42,
+     121
+    ],
+    [
+     42,
+     137
+    ],
+    [
+     11,
+     137
+    ]
+   ],
+   "text": "100",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     20,
+     158
+    ],
+    [
+     42,
+     158
+    ],
+    [
+     42,
+     174
+    ],
+    [
+     20,
+     174
+    ]
+   ],
+   "text": "50",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     30,
+     197
+    ],
+    [
+     42,
+     197
+    ],
+    [
+     42,
+     213
+    ],
+    [
+     30,
+     213
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

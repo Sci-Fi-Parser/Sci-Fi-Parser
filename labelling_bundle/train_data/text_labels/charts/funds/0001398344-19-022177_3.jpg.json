@@ -1,0 +1,372 @@
+{
+ "chart_id": "funds/0001398344-19-022177_3.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001398344-19-022177_3.jpg",
+ "width": 360,
+ "height": 162,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 1,
+ "updated": "2026-11-28T12:21:00.611Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     158,
+     0
+    ],
+    [
+     261,
+     0
+    ],
+    [
+     261,
+     13
+    ],
+    [
+     158,
+     13
+    ]
+   ],
+   "text": "Asset Allocation",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     158.33333333333334,
+     15
+    ],
+    [
+     313.6666666666667,
+     15
+    ],
+    [
+     313.6666666666667,
+     28.666666666666668
+    ],
+    [
+     158.33333333333334,
+     28.666666666666668
+    ]
+   ],
+   "text": "(as a% of Managed Assets)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     158,
+     31
+    ],
+    [
+     245,
+     31
+    ],
+    [
+     245,
+     45
+    ],
+    [
+     158,
+     45
+    ]
+   ],
+   "text": "1st Lien Loans.",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     322,
+     30.666666666666668
+    ],
+    [
+     360,
+     30.666666666666668
+    ],
+    [
+     360,
+     45.333333333333336
+    ],
+    [
+     322,
+     45.333333333333336
+    ]
+   ],
+   "text": "83.4%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     157.66666666666666,
+     48.333333333333336
+    ],
+    [
+     246.66666666666666,
+     48.333333333333336
+    ],
+    [
+     246.66666666666666,
+     61.666666666666664
+    ],
+    [
+     157.66666666666666,
+     61.666666666666664
+    ]
+   ],
+   "text": "2nd Lien Loans.",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     329,
+     47.333333333333336
+    ],
+    [
+     360,
+     47.333333333333336
+    ],
+    [
+     360,
+     62
+    ],
+    [
+     329,
+     62
+    ]
+   ],
+   "text": "5.9%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     158,
+     65
+    ],
+    [
+     268,
+     65
+    ],
+    [
+     268,
+     78
+    ],
+    [
+     158,
+     78
+    ]
+   ],
+   "text": "Collateralized Loan",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     175,
+     82
+    ],
+    [
+     306,
+     82
+    ],
+    [
+     306,
+     95
+    ],
+    [
+     175,
+     95
+    ]
+   ],
+   "text": "Obligation Securities....",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     328.6666666666667,
+     81.33333333333333
+    ],
+    [
+     360,
+     81.33333333333333
+    ],
+    [
+     360,
+     96.33333333333333
+    ],
+    [
+     328.6666666666667,
+     96.33333333333333
+    ]
+   ],
+   "text": "5.1%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     158,
+     98
+    ],
+    [
+     260,
+     98
+    ],
+    [
+     260,
+     112
+    ],
+    [
+     158,
+     112
+    ]
+   ],
+   "text": "Corporate Bonds",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     328,
+     98
+    ],
+    [
+     360,
+     98
+    ],
+    [
+     360,
+     113
+    ],
+    [
+     328,
+     113
+    ]
+   ],
+   "text": "3.9%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     157.66666666666666,
+     115.33333333333333
+    ],
+    [
+     298,
+     115.33333333333333
+    ],
+    [
+     298,
+     130
+    ],
+    [
+     157.66666666666666,
+     130
+    ]
+   ],
+   "text": "Exchange Traded Funds.",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     328.3333333333333,
+     115.33333333333333
+    ],
+    [
+     360,
+     115.33333333333333
+    ],
+    [
+     360,
+     129.33333333333334
+    ],
+    [
+     328.3333333333333,
+     129.33333333333334
+    ]
+   ],
+   "text": "2.4%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     158,
+     132
+    ],
+    [
+     248,
+     132
+    ],
+    [
+     248,
+     146
+    ],
+    [
+     158,
+     146
+    ]
+   ],
+   "text": "Cash and Other",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     175,
+     148
+    ],
+    [
+     360,
+     148
+    ],
+    [
+     360,
+     162
+    ],
+    [
+     175,
+     162
+    ]
+   ],
+   "text": "Assets less Liabilities........ -0.7%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

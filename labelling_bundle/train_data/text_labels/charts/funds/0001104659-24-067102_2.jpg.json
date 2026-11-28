@@ -1,0 +1,564 @@
+{
+ "chart_id": "funds/0001104659-24-067102_2.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001104659-24-067102_2.jpg",
+ "width": 950,
+ "height": 400,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 5,
+ "updated": "2026-11-27T13:07:01.089Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     28,
+     4
+    ],
+    [
+     66,
+     4
+    ],
+    [
+     66,
+     20
+    ],
+    [
+     28,
+     20
+    ]
+   ],
+   "text": "$70,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     27,
+     70
+    ],
+    [
+     69,
+     70
+    ],
+    [
+     69,
+     89
+    ],
+    [
+     27,
+     89
+    ]
+   ],
+   "text": "$65,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11.1328125,
+     108.23567708333334
+    ],
+    [
+     29.6875,
+     108.23567708333334
+    ],
+    [
+     29.6875,
+     256.0546875
+    ],
+    [
+     11.1328125,
+     256.0546875
+    ]
+   ],
+   "text": " yp0",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     27.213541666666668,
+     139.16015625
+    ],
+    [
+     66.17838541666667,
+     139.16015625
+    ],
+    [
+     66.17838541666667,
+     155.859375
+    ],
+    [
+     27.213541666666668,
+     155.859375
+    ]
+   ],
+   "text": "$60,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     28,
+     207
+    ],
+    [
+     66,
+     207
+    ],
+    [
+     66,
+     223
+    ],
+    [
+     28,
+     223
+    ]
+   ],
+   "text": "$55,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     28,
+     274
+    ],
+    [
+     68,
+     274
+    ],
+    [
+     68,
+     293
+    ],
+    [
+     28,
+     293
+    ]
+   ],
+   "text": "$50,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     28,
+     344
+    ],
+    [
+     65,
+     344
+    ],
+    [
+     65,
+     359
+    ],
+    [
+     28,
+     359
+    ]
+   ],
+   "text": "$45,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     64,
+     353
+    ],
+    [
+     99,
+     353
+    ],
+    [
+     99,
+     372
+    ],
+    [
+     64,
+     372
+    ]
+   ],
+   "text": "Dec-20",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     128,
+     355
+    ],
+    [
+     162,
+     355
+    ],
+    [
+     162,
+     370
+    ],
+    [
+     128,
+     370
+    ]
+   ],
+   "text": "Mar-21",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     194,
+     355
+    ],
+    [
+     227,
+     355
+    ],
+    [
+     227,
+     370
+    ],
+    [
+     194,
+     370
+    ]
+   ],
+   "text": "Jun-21",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     258,
+     355
+    ],
+    [
+     292,
+     355
+    ],
+    [
+     292,
+     371
+    ],
+    [
+     258,
+     371
+    ]
+   ],
+   "text": "Sep-21",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     324,
+     355
+    ],
+    [
+     357,
+     355
+    ],
+    [
+     357,
+     371
+    ],
+    [
+     324,
+     371
+    ]
+   ],
+   "text": "Dec-21",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     388,
+     355
+    ],
+    [
+     423,
+     355
+    ],
+    [
+     423,
+     370
+    ],
+    [
+     388,
+     370
+    ]
+   ],
+   "text": "Mar-22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     453,
+     355
+    ],
+    [
+     487,
+     355
+    ],
+    [
+     487,
+     370
+    ],
+    [
+     453,
+     370
+    ]
+   ],
+   "text": "Jun-22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     519,
+     355
+    ],
+    [
+     552,
+     355
+    ],
+    [
+     552,
+     371
+    ],
+    [
+     519,
+     371
+    ]
+   ],
+   "text": "Sep-22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     583,
+     354
+    ],
+    [
+     618,
+     354
+    ],
+    [
+     618,
+     370
+    ],
+    [
+     583,
+     370
+    ]
+   ],
+   "text": "Dec-22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     647,
+     355
+    ],
+    [
+     683,
+     355
+    ],
+    [
+     683,
+     370
+    ],
+    [
+     647,
+     370
+    ]
+   ],
+   "text": "Mar-23",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     713,
+     355
+    ],
+    [
+     747,
+     355
+    ],
+    [
+     747,
+     370
+    ],
+    [
+     713,
+     370
+    ]
+   ],
+   "text": "Jun-23",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     779,
+     355
+    ],
+    [
+     812,
+     355
+    ],
+    [
+     812,
+     371
+    ],
+    [
+     779,
+     371
+    ]
+   ],
+   "text": "Sep-23",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     843,
+     355
+    ],
+    [
+     878,
+     355
+    ],
+    [
+     878,
+     370
+    ],
+    [
+     843,
+     370
+    ]
+   ],
+   "text": "Dec-23",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     907,
+     354
+    ],
+    [
+     943,
+     354
+    ],
+    [
+     943,
+     370
+    ],
+    [
+     907,
+     370
+    ]
+   ],
+   "text": "Mar-24",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     338.9322916666667,
+     375.4231770833333
+    ],
+    [
+     500.3580729166667,
+     375.4231770833333
+    ],
+    [
+     500.3580729166667,
+     389.6484375
+    ],
+    [
+     338.9322916666667,
+     389.6484375
+    ]
+   ],
+   "text": "NB Access Fund Institutional Share Class",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     534,
+     375
+    ],
+    [
+     633,
+     375
+    ],
+    [
+     633,
+     390
+    ],
+    [
+     534,
+     390
+    ]
+   ],
+   "text": "-MSCI World Index (Net)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

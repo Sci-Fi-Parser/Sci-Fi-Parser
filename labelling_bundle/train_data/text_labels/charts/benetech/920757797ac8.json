@@ -1,0 +1,300 @@
+{
+ "chart_id": "benetech/920757797ac8",
+ "image": "train_data/benetech_raw/train/images/920757797ac8.jpg",
+ "width": 514,
+ "height": 259,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 1,
+ "updated": "2026-11-27T13:15:39.758Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     287,
+     242
+    ],
+    [
+     315,
+     242
+    ],
+    [
+     315,
+     254
+    ],
+    [
+     287,
+     254
+    ]
+   ],
+   "text": "Year",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     5,
+     30
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     20,
+     166
+    ],
+    [
+     5,
+     166
+    ]
+   ],
+   "text": "Population (Thousands)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     40,
+     27
+    ],
+    [
+     87,
+     27
+    ],
+    [
+     87,
+     40
+    ],
+    [
+     40,
+     40
+    ]
+   ],
+   "text": "600,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     39,
+     70
+    ],
+    [
+     88,
+     70
+    ],
+    [
+     88,
+     83
+    ],
+    [
+     39,
+     83
+    ]
+   ],
+   "text": "450,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     40,
+     116
+    ],
+    [
+     88,
+     116
+    ],
+    [
+     88,
+     129
+    ],
+    [
+     40,
+     129
+    ]
+   ],
+   "text": "300,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     40,
+     159
+    ],
+    [
+     87,
+     159
+    ],
+    [
+     87,
+     172
+    ],
+    [
+     40,
+     172
+    ]
+   ],
+   "text": "150,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     79,
+     205
+    ],
+    [
+     88,
+     205
+    ],
+    [
+     88,
+     217
+    ],
+    [
+     79,
+     217
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     136,
+     219
+    ],
+    [
+     167,
+     219
+    ],
+    [
+     167,
+     230
+    ],
+    [
+     136,
+     230
+    ]
+   ],
+   "text": "1950",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     216,
+     219
+    ],
+    [
+     246,
+     219
+    ],
+    [
+     246,
+     230
+    ],
+    [
+     216,
+     230
+    ]
+   ],
+   "text": "1980",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     293,
+     219
+    ],
+    [
+     323,
+     219
+    ],
+    [
+     323,
+     230
+    ],
+    [
+     293,
+     230
+    ]
+   ],
+   "text": "2013",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     367,
+     219
+    ],
+    [
+     398,
+     219
+    ],
+    [
+     398,
+     230
+    ],
+    [
+     367,
+     230
+    ]
+   ],
+   "text": "2050",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     438,
+     219
+    ],
+    [
+     468,
+     219
+    ],
+    [
+     468,
+     230
+    ],
+    [
+     438,
+     230
+    ]
+   ],
+   "text": "2100",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

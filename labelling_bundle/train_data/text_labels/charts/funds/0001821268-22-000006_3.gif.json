@@ -1,0 +1,828 @@
+{
+ "chart_id": "funds/0001821268-22-000006_3.gif",
+ "image": "train_data/mf_filings/label_pool/images/0001821268-22-000006_3.gif",
+ "width": 429,
+ "height": 519,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 6,
+ "updated": "2026-11-28T12:17:48.945Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     2,
+     5
+    ],
+    [
+     164,
+     5
+    ],
+    [
+     164,
+     18
+    ],
+    [
+     2,
+     18
+    ]
+   ],
+   "text": "Portfolio Diversification",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3,
+     25
+    ],
+    [
+     163,
+     25
+    ],
+    [
+     163,
+     35
+    ],
+    [
+     3,
+     35
+    ]
+   ],
+   "text": "(As a percentage of total investments)\"",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     222,
+     37
+    ],
+    [
+     353,
+     37
+    ],
+    [
+     353,
+     52
+    ],
+    [
+     222,
+     52
+    ]
+   ],
+   "text": "Reinsurance Sidecars 55.6%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     62,
+     140
+    ],
+    [
+     126,
+     140
+    ],
+    [
+     126,
+     151
+    ],
+    [
+     62,
+     151
+    ]
+   ],
+   "text": "Industry Loss",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     51.697265625,
+     150.69921875
+    ],
+    [
+     127.72265625,
+     150.69921875
+    ],
+    [
+     127.72265625,
+     160.8359375
+    ],
+    [
+     51.697265625,
+     160.8359375
+    ]
+   ],
+   "text": "Warranties 4.5%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     83.796875,
+     172.32421875
+    ],
+    [
+     147.99609375,
+     172.32421875
+    ],
+    [
+     147.99609375,
+     182.798828125
+    ],
+    [
+     83.796875,
+     182.798828125
+    ]
+   ],
+   "text": "Collateralized",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     65,
+     182
+    ],
+    [
+     151,
+     182
+    ],
+    [
+     151,
+     193
+    ],
+    [
+     65,
+     193
+    ]
+   ],
+   "text": "Reinsurance 15.2%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     271.6640625,
+     188.54296875
+    ],
+    [
+     423.376953125,
+     188.54296875
+    ],
+    [
+     423.376953125,
+     199.017578125
+    ],
+    [
+     271.6640625,
+     199.017578125
+    ]
+   ],
+   "text": "Catastrophe Linked Bonds 24.7%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3,
+     225
+    ],
+    [
+     201,
+     225
+    ],
+    [
+     201,
+     238
+    ],
+    [
+     3,
+     238
+    ]
+   ],
+   "text": "Sector Diversification by Risk",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     2,
+     245
+    ],
+    [
+     165,
+     245
+    ],
+    [
+     165,
+     258
+    ],
+    [
+     2,
+     258
+    ]
+   ],
+   "text": "(As a percentage of total investments)*",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     67.240234375,
+     259.162109375
+    ],
+    [
+     184.826171875,
+     259.162109375
+    ],
+    [
+     184.826171875,
+     269.298828125
+    ],
+    [
+     67.240234375,
+     269.298828125
+    ]
+   ],
+   "text": "Earthquakes \u2013 Mexico 0.0%\u2020",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     53,
+     268
+    ],
+    [
+     182,
+     268
+    ],
+    [
+     182,
+     281
+    ],
+    [
+     53,
+     281
+    ]
+   ],
+   "text": "Earthquakes - California 0.0%\u2020",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     31,
+     288
+    ],
+    [
+     175,
+     288
+    ],
+    [
+     175,
+     301
+    ],
+    [
+     31,
+     301
+    ]
+   ],
+   "text": "Windstorm - North California 0.1%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     82.107421875,
+     281.462890625
+    ],
+    [
+     181.447265625,
+     281.462890625
+    ],
+    [
+     181.447265625,
+     291.599609375
+    ],
+    [
+     82.107421875,
+     291.599609375
+    ]
+   ],
+   "text": "Multiperil \u2013 Florida 0.1%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     239.90234375,
+     288.55859375
+    ],
+    [
+     364.24609375,
+     288.55859375
+    ],
+    [
+     364.24609375,
+     299.033203125
+    ],
+    [
+     239.90234375,
+     299.033203125
+    ]
+   ],
+   "text": "Multiperil \u2013 Worldwide 61.6%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     59,
+     300
+    ],
+    [
+     174,
+     300
+    ],
+    [
+     174,
+     313
+    ],
+    [
+     59,
+     313
+    ]
+   ],
+   "text": "Earthquakes - Japan 0.2%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     20,
+     310
+    ],
+    [
+     169,
+     310
+    ],
+    [
+     169,
+     323
+    ],
+    [
+     20,
+     323
+    ]
+   ],
+   "text": "Earthquakes - U.S. Multistate 0.2%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     47.642578125,
+     323.69921875
+    ],
+    [
+     160.8359375,
+     323.69921875
+    ],
+    [
+     160.8359375,
+     333.8359375
+    ],
+    [
+     47.642578125,
+     333.8359375
+    ]
+   ],
+   "text": "Windstorm \u2013 Jamaica 0.3%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     53.38671875,
+     333.8359375
+    ],
+    [
+     155.4296875,
+     333.8359375
+    ],
+    [
+     155.4296875,
+     344.310546875
+    ],
+    [
+     53.38671875,
+     344.310546875
+    ]
+   ],
+   "text": "Multiperil \u2013 Europe 0.3%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     10.474609375,
+     344.6484375
+    ],
+    [
+     149.685546875,
+     344.6484375
+    ],
+    [
+     149.685546875,
+     354.78515625
+    ],
+    [
+     10.474609375,
+     354.78515625
+    ]
+   ],
+   "text": "Windstorm \u2013 U.S. Multistate 0.4%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     41.8984375,
+     356.13671875
+    ],
+    [
+     150.0234375,
+     356.13671875
+    ],
+    [
+     150.0234375,
+     365.259765625
+    ],
+    [
+     41.8984375,
+     365.259765625
+    ]
+   ],
+   "text": "Windstorm \u2013 Mexico 0.4%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     51.697265625,
+     365.935546875
+    ],
+    [
+     149.685546875,
+     365.935546875
+    ],
+    [
+     149.685546875,
+     376.41015625
+    ],
+    [
+     51.697265625,
+     376.41015625
+    ]
+   ],
+   "text": "Multiperil \u2013 Japan 0.4%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3.37890625,
+     377.76171875
+    ],
+    [
+     150.0234375,
+     377.76171875
+    ],
+    [
+     150.0234375,
+     388.236328125
+    ],
+    [
+     3.37890625,
+     388.236328125
+    ]
+   ],
+   "text": "Earthquakes \u2013 U.S. & Canada 0.6%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     48.65625,
+     387.560546875
+    ],
+    [
+     153.740234375,
+     387.560546875
+    ],
+    [
+     153.740234375,
+     397.697265625
+    ],
+    [
+     48.65625,
+     397.697265625
+    ]
+   ],
+   "text": "Windstorm \u2013 Japan 0.6%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     56,
+     395
+    ],
+    [
+     160,
+     395
+    ],
+    [
+     160,
+     409
+    ],
+    [
+     56,
+     409
+    ]
+   ],
+   "text": "Earthquakes - U.S. 0.8%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     30.748046875,
+     406.8203125
+    ],
+    [
+     161.51171875,
+     406.8203125
+    ],
+    [
+     161.51171875,
+     417.294921875
+    ],
+    [
+     30.748046875,
+     417.294921875
+    ]
+   ],
+   "text": "Multiperil \u2013 U.S. Regional 0.9%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     70.619140625,
+     417.6328125
+    ],
+    [
+     167.59375,
+     417.6328125
+    ],
+    [
+     167.59375,
+     427.76953125
+    ],
+    [
+     70.619140625,
+     427.76953125
+    ]
+   ],
+   "text": "Inland Flood - U.S 1.2%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     73.66015625,
+     429.458984375
+    ],
+    [
+     177.0546875,
+     429.458984375
+    ],
+    [
+     177.0546875,
+     439.595703125
+    ],
+    [
+     73.66015625,
+     439.595703125
+    ]
+   ],
+   "text": "Windstorm \u2013 Texas 1.3%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     294,
+     421
+    ],
+    [
+     390,
+     421
+    ],
+    [
+     390,
+     434
+    ],
+    [
+     294,
+     434
+    ]
+   ],
+   "text": "Multiperil \u2013 U.S. 15.3%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     85.486328125,
+     441.623046875
+    ],
+    [
+     181.78515625,
+     441.623046875
+    ],
+    [
+     181.78515625,
+     451.759765625
+    ],
+    [
+     85.486328125,
+     451.759765625
+    ]
+   ],
+   "text": "Windstorm \u2013 U.S. 1.4%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     80.41796875,
+     456.490234375
+    ],
+    [
+     188.880859375,
+     456.490234375
+    ],
+    [
+     188.880859375,
+     466.626953125
+    ],
+    [
+     80.41796875,
+     466.626953125
+    ]
+   ],
+   "text": "Windstorm \u2013 Florida 1.7%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     251,
+     449
+    ],
+    [
+     390,
+     449
+    ],
+    [
+     390,
+     462
+    ],
+    [
+     251,
+     462
+    ]
+   ],
+   "text": "Windstorm \u2013 U.S. Regional 6.2%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     69.943359375,
+     469.66796875
+    ],
+    [
+     204.0859375,
+     469.66796875
+    ],
+    [
+     204.0859375,
+     481.83203125
+    ],
+    [
+     69.943359375,
+     481.83203125
+    ]
+   ],
+   "text": "Multiperil \u2013 U.S. & Canada 6.0%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     2.703125,
+     491.630859375
+    ],
+    [
+     144.279296875,
+     491.630859375
+    ],
+    [
+     144.279296875,
+     501.767578125
+    ],
+    [
+     2.703125,
+     501.767578125
+    ]
+   ],
+   "text": "\u2020 Amount rounds to less than 0.1%.",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

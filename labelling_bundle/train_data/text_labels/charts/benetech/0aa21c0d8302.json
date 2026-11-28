@@ -1,0 +1,444 @@
+{
+ "chart_id": "benetech/0aa21c0d8302",
+ "image": "train_data/benetech_raw/train/images/0aa21c0d8302.jpg",
+ "width": 512,
+ "height": 234,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 26,
+ "updated": "2026-11-25T14:53:19.119Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     154,
+     20
+    ],
+    [
+     358,
+     20
+    ],
+    [
+     358,
+     34
+    ],
+    [
+     154,
+     34
+    ]
+   ],
+   "text": "ACCESS TO BIOLOGY LMS SITE",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     7,
+     48
+    ],
+    [
+     26,
+     48
+    ],
+    [
+     26,
+     59
+    ],
+    [
+     7,
+     59
+    ]
+   ],
+   "text": "200",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     7,
+     79
+    ],
+    [
+     28,
+     79
+    ],
+    [
+     28,
+     90
+    ],
+    [
+     7,
+     90
+    ]
+   ],
+   "text": "150",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     7,
+     110
+    ],
+    [
+     27,
+     110
+    ],
+    [
+     27,
+     121
+    ],
+    [
+     7,
+     121
+    ]
+   ],
+   "text": "100",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     13,
+     141
+    ],
+    [
+     28,
+     141
+    ],
+    [
+     28,
+     152
+    ],
+    [
+     13,
+     152
+    ]
+   ],
+   "text": "50",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     19,
+     172
+    ],
+    [
+     28,
+     172
+    ],
+    [
+     28,
+     183
+    ],
+    [
+     19,
+     183
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     42,
+     187
+    ],
+    [
+     74,
+     187
+    ],
+    [
+     74,
+     214
+    ],
+    [
+     42,
+     214
+    ]
+   ],
+   "text": "Week\n\n1",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     80,
+     187
+    ],
+    [
+     112,
+     187
+    ],
+    [
+     112,
+     214
+    ],
+    [
+     80,
+     214
+    ]
+   ],
+   "text": "Week\n\n2",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     119,
+     187
+    ],
+    [
+     151,
+     187
+    ],
+    [
+     151,
+     214
+    ],
+    [
+     119,
+     214
+    ]
+   ],
+   "text": "Week\n\n3",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     157,
+     187
+    ],
+    [
+     187,
+     187
+    ],
+    [
+     187,
+     214
+    ],
+    [
+     157,
+     214
+    ]
+   ],
+   "text": "Week\n\n4",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     195,
+     187
+    ],
+    [
+     227,
+     187
+    ],
+    [
+     227,
+     214
+    ],
+    [
+     195,
+     214
+    ]
+   ],
+   "text": "Week\n\n5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     234,
+     187
+    ],
+    [
+     266,
+     187
+    ],
+    [
+     266,
+     214
+    ],
+    [
+     234,
+     214
+    ]
+   ],
+   "text": "Week\n\n6",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     273,
+     187
+    ],
+    [
+     304,
+     187
+    ],
+    [
+     304,
+     214
+    ],
+    [
+     273,
+     214
+    ]
+   ],
+   "text": "Week\n\n7",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     310,
+     187
+    ],
+    [
+     342,
+     187
+    ],
+    [
+     342,
+     214
+    ],
+    [
+     310,
+     214
+    ]
+   ],
+   "text": "Week\n\n8",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     350,
+     187
+    ],
+    [
+     379,
+     187
+    ],
+    [
+     379,
+     214
+    ],
+    [
+     350,
+     214
+    ]
+   ],
+   "text": "Week\n\n9",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     387,
+     187
+    ],
+    [
+     418,
+     187
+    ],
+    [
+     418,
+     213
+    ],
+    [
+     387,
+     213
+    ]
+   ],
+   "text": "Week\n\n10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     425,
+     187
+    ],
+    [
+     457,
+     187
+    ],
+    [
+     457,
+     214
+    ],
+    [
+     425,
+     214
+    ]
+   ],
+   "text": "Week\n\n11",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     465,
+     187
+    ],
+    [
+     496,
+     187
+    ],
+    [
+     496,
+     214
+    ],
+    [
+     465,
+     214
+    ]
+   ],
+   "text": "Week\n\n12",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

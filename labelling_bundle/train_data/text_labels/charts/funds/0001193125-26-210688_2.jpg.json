@@ -1,0 +1,564 @@
+{
+ "chart_id": "funds/0001193125-26-210688_2.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001193125-26-210688_2.jpg",
+ "width": 732,
+ "height": 237,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 5,
+ "updated": "2026-11-27T13:13:17.244Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     34,
+     0
+    ],
+    [
+     34,
+     12
+    ],
+    [
+     0,
+     12
+    ]
+   ],
+   "text": "$24,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     2,
+     39
+    ],
+    [
+     35,
+     39
+    ],
+    [
+     35,
+     54
+    ],
+    [
+     2,
+     54
+    ]
+   ],
+   "text": "21,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     389.3515625,
+     40.984375
+    ],
+    [
+     437.0078125,
+     40.984375
+    ],
+    [
+     437.0078125,
+     55.7578125
+    ],
+    [
+     389.3515625,
+     55.7578125
+    ]
+   ],
+   "text": "- $21,069",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     447.96875,
+     40.984375
+    ],
+    [
+     730.5703125,
+     40.984375
+    ],
+    [
+     730.5703125,
+     55.7578125
+    ],
+    [
+     447.96875,
+     55.7578125
+    ]
+   ],
+   "text": "Invesco Dynamic Credit Opportunity Fund Class AX Shares*",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     389.828125,
+     57.1875
+    ],
+    [
+     437.0078125,
+     57.1875
+    ],
+    [
+     437.0078125,
+     73.390625
+    ],
+    [
+     389.828125,
+     73.390625
+    ]
+   ],
+   "text": "-S19,879",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     447.96875,
+     57.1875
+    ],
+    [
+     723.421875,
+     57.1875
+    ],
+    [
+     723.421875,
+     73.390625
+    ],
+    [
+     447.96875,
+     73.390625
+    ]
+   ],
+   "text": "Invesco Dynamic Credit Opportunity Fund Class A Shares*",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3,
+     81
+    ],
+    [
+     35,
+     81
+    ],
+    [
+     35,
+     96
+    ],
+    [
+     3,
+     96
+    ]
+   ],
+   "text": "18,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     393,
+     92
+    ],
+    [
+     448,
+     92
+    ],
+    [
+     448,
+     104
+    ],
+    [
+     393,
+     104
+    ]
+   ],
+   "text": "$17,577",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     444,
+     91
+    ],
+    [
+     603,
+     91
+    ],
+    [
+     603,
+     105
+    ],
+    [
+     444,
+     105
+    ]
+   ],
+   "text": "S&P UBS Leveraged Loan Index\u00b3",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3,
+     124
+    ],
+    [
+     35,
+     124
+    ],
+    [
+     35,
+     139
+    ],
+    [
+     3,
+     139
+    ]
+   ],
+   "text": "15,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3,
+     166
+    ],
+    [
+     35,
+     166
+    ],
+    [
+     35,
+     181
+    ],
+    [
+     3,
+     181
+    ]
+   ],
+   "text": "12,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     8,
+     209
+    ],
+    [
+     34,
+     209
+    ],
+    [
+     34,
+     222
+    ],
+    [
+     8,
+     222
+    ]
+   ],
+   "text": "9,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     22.875,
+     224.4609375
+    ],
+    [
+     54.328125,
+     224.4609375
+    ],
+    [
+     54.328125,
+     236.8515625
+    ],
+    [
+     22.875,
+     236.8515625
+    ]
+   ],
+   "text": "2/29/16",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     63.859375,
+     224.4609375
+    ],
+    [
+     81.4921875,
+     224.4609375
+    ],
+    [
+     81.4921875,
+     236.8515625
+    ],
+    [
+     63.859375,
+     236.8515625
+    ]
+   ],
+   "text": "2/17",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     93,
+     224
+    ],
+    [
+     117,
+     224
+    ],
+    [
+     117,
+     237
+    ],
+    [
+     93,
+     237
+    ]
+   ],
+   "text": "2/18",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     126,
+     224
+    ],
+    [
+     149,
+     224
+    ],
+    [
+     149,
+     237
+    ],
+    [
+     126,
+     237
+    ]
+   ],
+   "text": "2/19",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     160.125,
+     224.9375
+    ],
+    [
+     183.953125,
+     224.9375
+    ],
+    [
+     183.953125,
+     236.8515625
+    ],
+    [
+     160.125,
+     236.8515625
+    ]
+   ],
+   "text": "2/20",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     194,
+     224
+    ],
+    [
+     216,
+     224
+    ],
+    [
+     216,
+     237
+    ],
+    [
+     194,
+     237
+    ]
+   ],
+   "text": "2/21",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     227,
+     224
+    ],
+    [
+     250,
+     224
+    ],
+    [
+     250,
+     237
+    ],
+    [
+     227,
+     237
+    ]
+   ],
+   "text": "2/22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     260,
+     224
+    ],
+    [
+     283,
+     224
+    ],
+    [
+     283,
+     237
+    ],
+    [
+     260,
+     237
+    ]
+   ],
+   "text": "2/23",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     293,
+     224
+    ],
+    [
+     316,
+     224
+    ],
+    [
+     316,
+     237
+    ],
+    [
+     293,
+     237
+    ]
+   ],
+   "text": "2/24",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     325,
+     224
+    ],
+    [
+     350,
+     224
+    ],
+    [
+     350,
+     237
+    ],
+    [
+     325,
+     237
+    ]
+   ],
+   "text": "2/25",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     359,
+     224
+    ],
+    [
+     383,
+     224
+    ],
+    [
+     383,
+     237
+    ],
+    [
+     359,
+     237
+    ]
+   ],
+   "text": "2/26",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

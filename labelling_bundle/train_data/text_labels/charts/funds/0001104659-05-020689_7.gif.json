@@ -1,0 +1,396 @@
+{
+ "chart_id": "funds/0001104659-05-020689_7.gif",
+ "image": "train_data/mf_filings/label_pool/images/0001104659-05-020689_7.gif",
+ "width": 263,
+ "height": 296,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 1,
+ "updated": "2026-11-28T12:20:17.913Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     70,
+     0
+    ],
+    [
+     159,
+     0
+    ],
+    [
+     159,
+     13
+    ],
+    [
+     70,
+     13
+    ]
+   ],
+   "text": "Investment Types",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     53,
+     14
+    ],
+    [
+     175,
+     14
+    ],
+    [
+     175,
+     28
+    ],
+    [
+     53,
+     28
+    ]
+   ],
+   "text": "as of February 28, 2005",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     27,
+     30
+    ],
+    [
+     202,
+     30
+    ],
+    [
+     202,
+     43
+    ],
+    [
+     27,
+     43
+    ]
+   ],
+   "text": "(as a percent of total investments)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     93,
+     50
+    ],
+    [
+     132,
+     50
+    ],
+    [
+     132,
+     60.333333333333336
+    ],
+    [
+     93,
+     60.333333333333336
+    ]
+   ],
+   "text": "Short-Term",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     4,
+     67
+    ],
+    [
+     27,
+     67
+    ],
+    [
+     27,
+     78
+    ],
+    [
+     4,
+     78
+    ]
+   ],
+   "text": "Other",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     91,
+     61
+    ],
+    [
+     134,
+     61
+    ],
+    [
+     134,
+     72
+    ],
+    [
+     91,
+     72
+    ]
+   ],
+   "text": "Investments",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     78
+    ],
+    [
+     34,
+     78
+    ],
+    [
+     34,
+     89
+    ],
+    [
+     0,
+     89
+    ]
+   ],
+   "text": "Corporate",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     102,
+     70.66666666666667
+    ],
+    [
+     123.33333333333333,
+     70.66666666666667
+    ],
+    [
+     123.33333333333333,
+     82
+    ],
+    [
+     102,
+     82
+    ]
+   ],
+   "text": "1.0%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     186,
+     70
+    ],
+    [
+     229,
+     70
+    ],
+    [
+     229,
+     81
+    ],
+    [
+     186,
+     81
+    ]
+   ],
+   "text": "Equities and",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     5,
+     88
+    ],
+    [
+     26,
+     88
+    ],
+    [
+     26,
+     100
+    ],
+    [
+     5,
+     100
+    ]
+   ],
+   "text": "Debt",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     185,
+     80
+    ],
+    [
+     229,
+     80
+    ],
+    [
+     229,
+     91
+    ],
+    [
+     185,
+     91
+    ]
+   ],
+   "text": "Other Assets",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     4.666666666666667,
+     98.66666666666667
+    ],
+    [
+     26.666666666666668,
+     98.66666666666667
+    ],
+    [
+     26.666666666666668,
+     110
+    ],
+    [
+     4.666666666666667,
+     110
+    ]
+   ],
+   "text": "0.1%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     196,
+     90.66666666666667
+    ],
+    [
+     219,
+     90.66666666666667
+    ],
+    [
+     219,
+     102.66666666666667
+    ],
+    [
+     196,
+     102.66666666666667
+    ]
+   ],
+   "text": "0.1%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     221.33333333333334,
+     139.33333333333334
+    ],
+    [
+     263,
+     139.33333333333334
+    ],
+    [
+     263,
+     151
+    ],
+    [
+     221.33333333333334,
+     151
+    ]
+   ],
+   "text": "Senior Loan!",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     230,
+     150
+    ],
+    [
+     257,
+     150
+    ],
+    [
+     257,
+     161
+    ],
+    [
+     230,
+     161
+    ]
+   ],
+   "text": "98.8%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     16,
+     285
+    ],
+    [
+     213,
+     285
+    ],
+    [
+     213,
+     295
+    ],
+    [
+     16,
+     295
+    ]
+   ],
+   "text": "Portfolio holdings are subject to change daily.",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

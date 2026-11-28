@@ -1,0 +1,636 @@
+{
+ "chart_id": "funds/0001398344-17-007408_10.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001398344-17-007408_10.jpg",
+ "width": 500,
+ "height": 173,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 7,
+ "updated": "2026-11-27T13:14:13.821Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     86.66666666666667,
+     0.3333333333333333
+    ],
+    [
+     158.33333333333334,
+     0.3333333333333333
+    ],
+    [
+     158.33333333333334,
+     8.333333333333334
+    ],
+    [
+     86.66666666666667,
+     8.333333333333334
+    ]
+   ],
+   "text": "Prudential PRISA",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     164.33333333333334,
+     0.3333333333333333
+    ],
+    [
+     200,
+     0.3333333333333333
+    ],
+    [
+     200,
+     8.333333333333334
+    ],
+    [
+     164.33333333333334,
+     8.333333333333334
+    ]
+   ],
+   "text": "15.29%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     296,
+     1
+    ],
+    [
+     457,
+     1
+    ],
+    [
+     457,
+     9
+    ],
+    [
+     296,
+     9
+    ]
+   ],
+   "text": "Clarion Lion Properties Fund 15.99%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     25,
+     24
+    ],
+    [
+     153,
+     24
+    ],
+    [
+     153,
+     38
+    ],
+    [
+     25,
+     38
+    ]
+   ],
+   "text": "Morgan Stanley Prime Property",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     314,
+     17
+    ],
+    [
+     440,
+     17
+    ],
+    [
+     440,
+     32
+    ],
+    [
+     314,
+     32
+    ]
+   ],
+   "text": "MetLife Commercial Mortgage",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     56,
+     38.333333333333336
+    ],
+    [
+     117.33333333333333,
+     38.333333333333336
+    ],
+    [
+     117.33333333333333,
+     48.666666666666664
+    ],
+    [
+     56,
+     48.666666666666664
+    ]
+   ],
+   "text": "Fund13.83%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     333,
+     30
+    ],
+    [
+     423,
+     30
+    ],
+    [
+     423,
+     41
+    ],
+    [
+     333,
+     41
+    ]
+   ],
+   "text": "Income Fund 0.34%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     329.6666666666667,
+     44
+    ],
+    [
+     425.3333333333333,
+     44
+    ],
+    [
+     425.3333333333333,
+     53
+    ],
+    [
+     329.6666666666667,
+     53
+    ]
+   ],
+   "text": "RREEF America REIT II",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     429.6666666666667,
+     44
+    ],
+    [
+     460,
+     44
+    ],
+    [
+     460,
+     53
+    ],
+    [
+     429.6666666666667,
+     53
+    ]
+   ],
+   "text": "0.94%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     323,
+     58
+    ],
+    [
+     479,
+     58
+    ],
+    [
+     479,
+     69
+    ],
+    [
+     323,
+     69
+    ]
+   ],
+   "text": "Barings Core Property Fund3 1.48%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     68
+    ],
+    [
+     153,
+     68
+    ],
+    [
+     153,
+     82
+    ],
+    [
+     0,
+     82
+    ]
+   ],
+   "text": "UBS Trumbull Property Fund 7.67%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     321,
+     71
+    ],
+    [
+     499,
+     71
+    ],
+    [
+     499,
+     84
+    ],
+    [
+     321,
+     84
+    ]
+   ],
+   "text": "Heitman America Real Estate Trust 2.83%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     5,
+     98
+    ],
+    [
+     158.33333333333334,
+     98
+    ],
+    [
+     158.33333333333334,
+     108.66666666666667
+    ],
+    [
+     5,
+     108.66666666666667
+    ]
+   ],
+   "text": "ClarionLion Industrial Trust 5.61%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     323.3333333333333,
+     89
+    ],
+    [
+     418,
+     89
+    ],
+    [
+     418,
+     99
+    ],
+    [
+     323.3333333333333,
+     99
+    ]
+   ],
+   "text": "CBRE USCore Partners",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     423.3333333333333,
+     89
+    ],
+    [
+     453,
+     89
+    ],
+    [
+     453,
+     99
+    ],
+    [
+     423.3333333333333,
+     99
+    ]
+   ],
+   "text": "3.15%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     322.6666666666667,
+     103.33333333333333
+    ],
+    [
+     457.6666666666667,
+     103.33333333333333
+    ],
+    [
+     457.6666666666667,
+     113.66666666666667
+    ],
+    [
+     322.6666666666667,
+     113.66666666666667
+    ]
+   ],
+   "text": "BlackRock Granite PropertyFund3.15",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     463,
+     103.33333333333333
+    ],
+    [
+     492.3333333333333,
+     103.33333333333333
+    ],
+    [
+     492.3333333333333,
+     113.66666666666667
+    ],
+    [
+     463,
+     113.66666666666667
+    ]
+   ],
+   "text": "%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     64,
+     119
+    ],
+    [
+     173,
+     119
+    ],
+    [
+     173,
+     133
+    ],
+    [
+     64,
+     133
+    ]
+   ],
+   "text": "MEPT Edgemoor 5.45%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     307.3333333333333,
+     119.66666666666667
+    ],
+    [
+     412.3333333333333,
+     119.66666666666667
+    ],
+    [
+     412.3333333333333,
+     129.66666666666666
+    ],
+    [
+     307.3333333333333,
+     129.66666666666666
+    ]
+   ],
+   "text": "AEW CoreProperty Trust",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     418.6666666666667,
+     119.66666666666667
+    ],
+    [
+     448,
+     119.66666666666667
+    ],
+    [
+     448,
+     129.66666666666666
+    ],
+    [
+     418.6666666666667,
+     129.66666666666666
+    ]
+   ],
+   "text": "3.64%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     294,
+     132
+    ],
+    [
+     488,
+     132
+    ],
+    [
+     488,
+     146
+    ],
+    [
+     294,
+     146
+    ]
+   ],
+   "text": "USAA US Government Building Fund 3.65%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     15,
+     142
+    ],
+    [
+     188,
+     142
+    ],
+    [
+     188,
+     156
+    ],
+    [
+     15,
+     156
+    ]
+   ],
+   "text": "Guggenheim US Property Fund 4.68%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     288,
+     147.66666666666666
+    ],
+    [
+     397.6666666666667,
+     147.66666666666666
+    ],
+    [
+     397.6666666666667,
+     158.33333333333334
+    ],
+    [
+     288,
+     158.33333333333334
+    ]
+   ],
+   "text": "American Core Realty Fund3.71",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     403,
+     147.66666666666666
+    ],
+    [
+     431.6666666666667,
+     147.66666666666666
+    ],
+    [
+     431.6666666666667,
+     158.33333333333334
+    ],
+    [
+     403,
+     158.33333333333334
+    ]
+   ],
+   "text": "%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     52,
+     159
+    ],
+    [
+     196,
+     159
+    ],
+    [
+     196,
+     173
+    ],
+    [
+     52,
+     173
+    ]
+   ],
+   "text": "Sentinel Real Estate Fund 4.45%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     271,
+     159
+    ],
+    [
+     449,
+     159
+    ],
+    [
+     449,
+     173
+    ],
+    [
+     271,
+     173
+    ]
+   ],
+   "text": "Stockbridge Smart Markets Fund 4.14%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

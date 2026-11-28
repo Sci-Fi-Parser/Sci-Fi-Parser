@@ -1,0 +1,36 @@
+{
+ "chart_id": "funds/0001398344-21-023700_4.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001398344-21-023700_4.jpg",
+ "width": 404,
+ "height": 370,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 6,
+ "updated": "2026-11-27T13:15:46.286Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     404,
+     0
+    ],
+    [
+     404,
+     370
+    ],
+    [
+     0,
+     370
+    ]
+   ],
+   "text": "O",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

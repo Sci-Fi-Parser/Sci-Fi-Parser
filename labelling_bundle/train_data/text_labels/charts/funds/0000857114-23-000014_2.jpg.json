@@ -1,0 +1,660 @@
+{
+ "chart_id": "funds/0000857114-23-000014_2.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0000857114-23-000014_2.jpg",
+ "width": 480,
+ "height": 332,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 4,
+ "updated": "2026-11-25T15:11:37.285Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     28,
+     5
+    ],
+    [
+     62,
+     5
+    ],
+    [
+     62,
+     20
+    ],
+    [
+     28,
+     20
+    ]
+   ],
+   "text": "17,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     91,
+     13
+    ],
+    [
+     237,
+     13
+    ],
+    [
+     237,
+     27
+    ],
+    [
+     91,
+     27
+    ]
+   ],
+   "text": "BNY Mellon International Stock",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     99,
+     28
+    ],
+    [
+     232,
+     28
+    ],
+    [
+     232,
+     38
+    ],
+    [
+     99,
+     38
+    ]
+   ],
+   "text": "Index Fund (Investor shares)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     91,
+     45
+    ],
+    [
+     236,
+     45
+    ],
+    [
+     236,
+     58
+    ],
+    [
+     91,
+     58
+    ]
+   ],
+   "text": "BNY Mellon International Stock",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     98,
+     57
+    ],
+    [
+     231,
+     57
+    ],
+    [
+     231,
+     71
+    ],
+    [
+     98,
+     71
+    ]
+   ],
+   "text": "Index Fund (Class I shares)*\u2020",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     30,
+     71
+    ],
+    [
+     62,
+     71
+    ],
+    [
+     62,
+     90
+    ],
+    [
+     30,
+     90
+    ]
+   ],
+   "text": "15,125",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     92,
+     81
+    ],
+    [
+     179,
+     81
+    ],
+    [
+     179,
+     91
+    ],
+    [
+     92,
+     91
+    ]
+   ],
+   "text": "MSCI EAFE\u00ae Index\u2020",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     4,
+     122
+    ],
+    [
+     18,
+     122
+    ],
+    [
+     18,
+     157
+    ],
+    [
+     4,
+     157
+    ]
+   ],
+   "text": "Dolars",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     434,
+     123.66666666666667
+    ],
+    [
+     468.6666666666667,
+     123.66666666666667
+    ],
+    [
+     468.6666666666667,
+     138.33333333333334
+    ],
+    [
+     434,
+     138.33333333333334
+    ]
+   ],
+   "text": "$13,511",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     28,
+     141
+    ],
+    [
+     62,
+     141
+    ],
+    [
+     62,
+     156
+    ],
+    [
+     28,
+     156
+    ]
+   ],
+   "text": "13,250",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     434,
+     138
+    ],
+    [
+     471,
+     138
+    ],
+    [
+     471,
+     153
+    ],
+    [
+     434,
+     153
+    ]
+   ],
+   "text": "$13,291",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     433,
+     148
+    ],
+    [
+     474,
+     148
+    ],
+    [
+     474,
+     166
+    ],
+    [
+     433,
+     166
+    ]
+   ],
+   "text": "$13,049",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     31,
+     210
+    ],
+    [
+     62,
+     210
+    ],
+    [
+     62,
+     224
+    ],
+    [
+     31,
+     224
+    ]
+   ],
+   "text": "11,375",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     26,
+     259
+    ],
+    [
+     62,
+     259
+    ],
+    [
+     62,
+     274
+    ],
+    [
+     26,
+     274
+    ]
+   ],
+   "text": "10,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     30.666666666666668,
+     277.6666666666667
+    ],
+    [
+     62.333333333333336,
+     277.6666666666667
+    ],
+    [
+     62.333333333333336,
+     291.3333333333333
+    ],
+    [
+     30.666666666666668,
+     291.3333333333333
+    ]
+   ],
+   "text": "9,500",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     59,
+     292
+    ],
+    [
+     72,
+     292
+    ],
+    [
+     72,
+     305
+    ],
+    [
+     59,
+     305
+    ]
+   ],
+   "text": "13",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     96,
+     292
+    ],
+    [
+     110,
+     292
+    ],
+    [
+     110,
+     305
+    ],
+    [
+     96,
+     305
+    ]
+   ],
+   "text": "14",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     132,
+     292
+    ],
+    [
+     146,
+     292
+    ],
+    [
+     146,
+     305
+    ],
+    [
+     132,
+     305
+    ]
+   ],
+   "text": "15",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     167,
+     292
+    ],
+    [
+     181,
+     292
+    ],
+    [
+     181,
+     305
+    ],
+    [
+     167,
+     305
+    ]
+   ],
+   "text": "16",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     206,
+     292
+    ],
+    [
+     219,
+     292
+    ],
+    [
+     219,
+     305
+    ],
+    [
+     206,
+     305
+    ]
+   ],
+   "text": "17",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     240,
+     293
+    ],
+    [
+     255,
+     293
+    ],
+    [
+     255,
+     305
+    ],
+    [
+     240,
+     305
+    ]
+   ],
+   "text": "18",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     277,
+     292.3333333333333
+    ],
+    [
+     290.3333333333333,
+     292.3333333333333
+    ],
+    [
+     290.3333333333333,
+     304.6666666666667
+    ],
+    [
+     277,
+     304.6666666666667
+    ]
+   ],
+   "text": "19",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     312,
+     293
+    ],
+    [
+     329,
+     293
+    ],
+    [
+     329,
+     305
+    ],
+    [
+     312,
+     305
+    ]
+   ],
+   "text": "20",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     348,
+     293
+    ],
+    [
+     362,
+     293
+    ],
+    [
+     362,
+     305
+    ],
+    [
+     348,
+     305
+    ]
+   ],
+   "text": "21",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     383,
+     292
+    ],
+    [
+     399,
+     292
+    ],
+    [
+     399,
+     305
+    ],
+    [
+     383,
+     305
+    ]
+   ],
+   "text": "22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     421,
+     292
+    ],
+    [
+     437,
+     292
+    ],
+    [
+     437,
+     305
+    ],
+    [
+     421,
+     305
+    ]
+   ],
+   "text": "23",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     210,
+     316
+    ],
+    [
+     285,
+     316
+    ],
+    [
+     285,
+     328
+    ],
+    [
+     210,
+     328
+    ]
+   ],
+   "text": "Years Ended 10/31",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

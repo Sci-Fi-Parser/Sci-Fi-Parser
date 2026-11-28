@@ -1,0 +1,348 @@
+{
+ "chart_id": "funds/0000894189-21-008515_2.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0000894189-21-008515_2.jpg",
+ "width": 420,
+ "height": 810,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 1,
+ "updated": "2026-11-28T12:20:05.786Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     17,
+     47
+    ],
+    [
+     132,
+     47
+    ],
+    [
+     132,
+     68
+    ],
+    [
+     17,
+     68
+    ]
+   ],
+   "text": "Long/Short Equity",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     372.83203125,
+     51.6796875
+    ],
+    [
+     419.765625,
+     51.6796875
+    ],
+    [
+     419.765625,
+     66.97265625
+    ],
+    [
+     372.83203125,
+     66.97265625
+    ]
+   ],
+   "text": "38.68%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     39,
+     167
+    ],
+    [
+     133,
+     167
+    ],
+    [
+     133,
+     186
+    ],
+    [
+     39,
+     186
+    ]
+   ],
+   "text": "Multi-Strategy",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     221.484375,
+     168.75
+    ],
+    [
+     271.58203125,
+     168.75
+    ],
+    [
+     271.58203125,
+     185.625
+    ],
+    [
+     221.484375,
+     185.625
+    ]
+   ],
+   "text": "12.17%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     51,
+     288
+    ],
+    [
+     133,
+     288
+    ],
+    [
+     133,
+     302
+    ],
+    [
+     51,
+     302
+    ]
+   ],
+   "text": "Event Driven",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     221.484375,
+     286.875
+    ],
+    [
+     271.0546875,
+     286.875
+    ],
+    [
+     271.0546875,
+     303.75
+    ],
+    [
+     221.484375,
+     303.75
+    ]
+   ],
+   "text": "12.03%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     7,
+     406
+    ],
+    [
+     131,
+     406
+    ],
+    [
+     131,
+     420
+    ],
+    [
+     7,
+     420
+    ]
+   ],
+   "text": "Long Equity - Global",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     214.62890625,
+     405
+    ],
+    [
+     263.671875,
+     405
+    ],
+    [
+     263.671875,
+     421.875
+    ],
+    [
+     214.62890625,
+     421.875
+    ]
+   ],
+   "text": "10.78%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46,
+     522
+    ],
+    [
+     134,
+     522
+    ],
+    [
+     134,
+     540
+    ],
+    [
+     46,
+     540
+    ]
+   ],
+   "text": "Global Macro",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     193,
+     522
+    ],
+    [
+     237,
+     522
+    ],
+    [
+     237,
+     541
+    ],
+    [
+     193,
+     541
+    ]
+   ],
+   "text": "7.35%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     21,
+     642
+    ],
+    [
+     132,
+     642
+    ],
+    [
+     132,
+     656
+    ],
+    [
+     21,
+     656
+    ]
+   ],
+   "text": "Managed Futures",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     181,
+     641
+    ],
+    [
+     224,
+     641
+    ],
+    [
+     224,
+     659
+    ],
+    [
+     181,
+     659
+    ]
+   ],
+   "text": "5.04%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     759
+    ],
+    [
+     133,
+     759
+    ],
+    [
+     133,
+     777
+    ],
+    [
+     0,
+     777
+    ]
+   ],
+   "text": "Long Equity Domestic",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     172.44140625,
+     758.84765625
+    ],
+    [
+     215.68359375,
+     758.84765625
+    ],
+    [
+     215.68359375,
+     776.25
+    ],
+    [
+     172.44140625,
+     776.25
+    ]
+   ],
+   "text": "3.67%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

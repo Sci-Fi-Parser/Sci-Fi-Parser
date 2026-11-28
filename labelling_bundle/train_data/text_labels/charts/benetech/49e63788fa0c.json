@@ -1,0 +1,420 @@
+{
+ "chart_id": "benetech/49e63788fa0c",
+ "image": "train_data/benetech_raw/train/images/49e63788fa0c.jpg",
+ "width": 530,
+ "height": 361,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 27,
+ "updated": "2026-11-25T15:13:25.334Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     141,
+     1
+    ],
+    [
+     411,
+     1
+    ],
+    [
+     411,
+     14
+    ],
+    [
+     141,
+     14
+    ]
+   ],
+   "text": "1998 US government spending (in billions)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     220,
+     344
+    ],
+    [
+     329,
+     344
+    ],
+    [
+     329,
+     356
+    ],
+    [
+     220,
+     356
+    ]
+   ],
+   "text": "Area of Spending",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3,
+     40
+    ],
+    [
+     14,
+     40
+    ],
+    [
+     14,
+     322
+    ],
+    [
+     3,
+     322
+    ]
+   ],
+   "text": "Billions of Dollars",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     41
+    ],
+    [
+     53,
+     41
+    ],
+    [
+     53,
+     52
+    ],
+    [
+     34,
+     52
+    ]
+   ],
+   "text": "700",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     77
+    ],
+    [
+     52,
+     77
+    ],
+    [
+     52,
+     88
+    ],
+    [
+     34,
+     88
+    ]
+   ],
+   "text": "600",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     113
+    ],
+    [
+     53,
+     113
+    ],
+    [
+     53,
+     124
+    ],
+    [
+     34,
+     124
+    ]
+   ],
+   "text": "500",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     33,
+     149
+    ],
+    [
+     53,
+     149
+    ],
+    [
+     53,
+     160
+    ],
+    [
+     33,
+     160
+    ]
+   ],
+   "text": "400",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     186
+    ],
+    [
+     53,
+     186
+    ],
+    [
+     53,
+     197
+    ],
+    [
+     34,
+     197
+    ]
+   ],
+   "text": "300",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     222
+    ],
+    [
+     53,
+     222
+    ],
+    [
+     53,
+     233
+    ],
+    [
+     34,
+     233
+    ]
+   ],
+   "text": "200",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     258
+    ],
+    [
+     53,
+     258
+    ],
+    [
+     53,
+     269
+    ],
+    [
+     34,
+     269
+    ]
+   ],
+   "text": "100",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46,
+     294
+    ],
+    [
+     53,
+     294
+    ],
+    [
+     53,
+     305
+    ],
+    [
+     46,
+     305
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     58,
+     309
+    ],
+    [
+     128,
+     309
+    ],
+    [
+     128,
+     322
+    ],
+    [
+     58,
+     322
+    ]
+   ],
+   "text": "Soc. programs",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     111,
+     324
+    ],
+    [
+     231,
+     324
+    ],
+    [
+     231,
+     337
+    ],
+    [
+     111,
+     337
+    ]
+   ],
+   "text": "Soc. Security & Medicare",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     187,
+     309
+    ],
+    [
+     313,
+     309
+    ],
+    [
+     313,
+     322
+    ],
+    [
+     187,
+     322
+    ]
+   ],
+   "text": "Defense & Foreign Affairs",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     252,
+     324
+    ],
+    [
+     403,
+     324
+    ],
+    [
+     403,
+     337
+    ],
+    [
+     252,
+     337
+    ]
+   ],
+   "text": "Community & State Developm't",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     332,
+     306
+    ],
+    [
+     480,
+     306
+    ],
+    [
+     480,
+     320
+    ],
+    [
+     332,
+     320
+    ]
+   ],
+   "text": "Law Enforcem't & Gov't Admin.",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     451,
+     324
+    ],
+    [
+     516,
+     324
+    ],
+    [
+     516,
+     335
+    ],
+    [
+     451,
+     335
+    ]
+   ],
+   "text": "Debt interest",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

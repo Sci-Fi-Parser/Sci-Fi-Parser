@@ -1,0 +1,732 @@
+{
+ "chart_id": "benetech/3b2884e7a6fe",
+ "image": "train_data/benetech_raw/train/images/3b2884e7a6fe.jpg",
+ "width": 472,
+ "height": 378,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 23,
+ "updated": "2026-11-25T15:12:00.476Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     82,
+     6
+    ],
+    [
+     429,
+     6
+    ],
+    [
+     429,
+     21
+    ],
+    [
+     82,
+     21
+    ]
+   ],
+   "text": "Entropies of 4-level DwT Sub images for Ostep50,100,200",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3,
+     109
+    ],
+    [
+     22,
+     109
+    ],
+    [
+     22,
+     266
+    ],
+    [
+     3,
+     266
+    ]
+   ],
+   "text": "Entropy PLG (blvpel)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     28,
+     21
+    ],
+    [
+     45,
+     21
+    ],
+    [
+     45,
+     33
+    ],
+    [
+     28,
+     33
+    ]
+   ],
+   "text": "0.5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     22,
+     53
+    ],
+    [
+     46,
+     53
+    ],
+    [
+     46,
+     65
+    ],
+    [
+     22,
+     65
+    ]
+   ],
+   "text": "0.45",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     28,
+     87
+    ],
+    [
+     46,
+     87
+    ],
+    [
+     46,
+     98
+    ],
+    [
+     28,
+     98
+    ]
+   ],
+   "text": "0.4",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     22,
+     120
+    ],
+    [
+     46,
+     120
+    ],
+    [
+     46,
+     131
+    ],
+    [
+     22,
+     131
+    ]
+   ],
+   "text": "0.35",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     28,
+     152
+    ],
+    [
+     46,
+     152
+    ],
+    [
+     46,
+     164
+    ],
+    [
+     28,
+     164
+    ]
+   ],
+   "text": "0.3",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     24,
+     185
+    ],
+    [
+     45,
+     185
+    ],
+    [
+     45,
+     197
+    ],
+    [
+     24,
+     197
+    ]
+   ],
+   "text": "0.25",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     28,
+     217
+    ],
+    [
+     45,
+     217
+    ],
+    [
+     45,
+     229
+    ],
+    [
+     28,
+     229
+    ]
+   ],
+   "text": "0.2",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     22,
+     251
+    ],
+    [
+     44,
+     251
+    ],
+    [
+     44,
+     262
+    ],
+    [
+     22,
+     262
+    ]
+   ],
+   "text": "0.15",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     28,
+     284
+    ],
+    [
+     44,
+     284
+    ],
+    [
+     44,
+     295
+    ],
+    [
+     28,
+     295
+    ]
+   ],
+   "text": "0.1",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     22,
+     316
+    ],
+    [
+     44,
+     316
+    ],
+    [
+     44,
+     327
+    ],
+    [
+     22,
+     327
+    ]
+   ],
+   "text": "0.05",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     38,
+     349
+    ],
+    [
+     46,
+     349
+    ],
+    [
+     46,
+     359
+    ],
+    [
+     38,
+     359
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     43,
+     359
+    ],
+    [
+     52,
+     359
+    ],
+    [
+     52,
+     369
+    ],
+    [
+     43,
+     369
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     104,
+     357
+    ],
+    [
+     110,
+     357
+    ],
+    [
+     110,
+     367
+    ],
+    [
+     104,
+     367
+    ]
+   ],
+   "text": "1",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     162,
+     357
+    ],
+    [
+     170,
+     357
+    ],
+    [
+     170,
+     367
+    ],
+    [
+     162,
+     367
+    ]
+   ],
+   "text": "2",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     221,
+     357
+    ],
+    [
+     230,
+     357
+    ],
+    [
+     230,
+     367
+    ],
+    [
+     221,
+     367
+    ]
+   ],
+   "text": "3",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     280,
+     357
+    ],
+    [
+     288,
+     357
+    ],
+    [
+     288,
+     366
+    ],
+    [
+     280,
+     366
+    ]
+   ],
+   "text": "4",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     340,
+     357
+    ],
+    [
+     349,
+     357
+    ],
+    [
+     349,
+     367
+    ],
+    [
+     340,
+     367
+    ]
+   ],
+   "text": "5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     400,
+     357
+    ],
+    [
+     408,
+     357
+    ],
+    [
+     408,
+     367
+    ],
+    [
+     400,
+     367
+    ]
+   ],
+   "text": "6",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     459,
+     357
+    ],
+    [
+     466,
+     357
+    ],
+    [
+     466,
+     367
+    ],
+    [
+     459,
+     367
+    ]
+   ],
+   "text": "7",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     86,
+     79
+    ],
+    [
+     124,
+     79
+    ],
+    [
+     124,
+     101
+    ],
+    [
+     86,
+     101
+    ]
+   ],
+   "text": "Haar",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     144,
+     85
+    ],
+    [
+     189,
+     85
+    ],
+    [
+     189,
+     102
+    ],
+    [
+     144,
+     102
+    ]
+   ],
+   "text": "LeGall",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     194,
+     107
+    ],
+    [
+     258,
+     107
+    ],
+    [
+     258,
+     124
+    ],
+    [
+     194,
+     124
+    ]
+   ],
+   "text": "Inv-LeGall",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     261,
+     120.33333333333333
+    ],
+    [
+     308.3333333333333,
+     120.33333333333333
+    ],
+    [
+     308.3333333333333,
+     138.66666666666666
+    ],
+    [
+     261,
+     138.66666666666666
+    ]
+   ],
+   "text": "5,7-tap",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     313,
+     130
+    ],
+    [
+     376,
+     130
+    ],
+    [
+     376,
+     151
+    ],
+    [
+     313,
+     151
+    ]
+   ],
+   "text": "13,19-tap",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     379.3333333333333,
+     165.33333333333334
+    ],
+    [
+     428.3333333333333,
+     165.33333333333334
+    ],
+    [
+     428.3333333333333,
+     182.33333333333334
+    ],
+    [
+     379.3333333333333,
+     182.33333333333334
+    ]
+   ],
+   "text": "Level 4",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     379.3333333333333,
+     216.66666666666666
+    ],
+    [
+     428.3333333333333,
+     216.66666666666666
+    ],
+    [
+     428.3333333333333,
+     232.66666666666666
+    ],
+    [
+     379.3333333333333,
+     232.66666666666666
+    ]
+   ],
+   "text": "Level 3",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     379,
+     286
+    ],
+    [
+     431,
+     286
+    ],
+    [
+     431,
+     303
+    ],
+    [
+     379,
+     303
+    ]
+   ],
+   "text": "Level2",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     379,
+     336
+    ],
+    [
+     428,
+     336
+    ],
+    [
+     428,
+     353
+    ],
+    [
+     379,
+     353
+    ]
+   ],
+   "text": "Level 1",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

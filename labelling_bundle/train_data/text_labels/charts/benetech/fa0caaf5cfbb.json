@@ -1,0 +1,900 @@
+{
+ "chart_id": "benetech/fa0caaf5cfbb",
+ "image": "train_data/benetech_raw/train/images/fa0caaf5cfbb.jpg",
+ "width": 512,
+ "height": 354,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 39,
+ "updated": "2026-11-28T12:16:23.555Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     96,
+     8
+    ],
+    [
+     418,
+     8
+    ],
+    [
+     418,
+     19
+    ],
+    [
+     96,
+     19
+    ]
+   ],
+   "text": "'I FALL IN AND OUT OF LOVE WITH TWITTER'",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     17,
+     36
+    ],
+    [
+     32,
+     36
+    ],
+    [
+     32,
+     46
+    ],
+    [
+     17,
+     46
+    ]
+   ],
+   "text": "40",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     18,
+     66
+    ],
+    [
+     31,
+     66
+    ],
+    [
+     31,
+     76
+    ],
+    [
+     18,
+     76
+    ]
+   ],
+   "text": "35",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     18,
+     97
+    ],
+    [
+     31,
+     97
+    ],
+    [
+     31,
+     107
+    ],
+    [
+     18,
+     107
+    ]
+   ],
+   "text": "30",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     18,
+     127
+    ],
+    [
+     31,
+     127
+    ],
+    [
+     31,
+     137
+    ],
+    [
+     18,
+     137
+    ]
+   ],
+   "text": "25",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     18,
+     157
+    ],
+    [
+     32,
+     157
+    ],
+    [
+     32,
+     167
+    ],
+    [
+     18,
+     167
+    ]
+   ],
+   "text": "20",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     18,
+     188
+    ],
+    [
+     31,
+     188
+    ],
+    [
+     31,
+     198
+    ],
+    [
+     18,
+     198
+    ]
+   ],
+   "text": "15",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     18,
+     218
+    ],
+    [
+     31,
+     218
+    ],
+    [
+     31,
+     228
+    ],
+    [
+     18,
+     228
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     23,
+     248
+    ],
+    [
+     32,
+     248
+    ],
+    [
+     32,
+     258
+    ],
+    [
+     23,
+     258
+    ]
+   ],
+   "text": "5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     23,
+     279
+    ],
+    [
+     32,
+     279
+    ],
+    [
+     32,
+     289
+    ],
+    [
+     23,
+     289
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     26,
+     312
+    ],
+    [
+     44,
+     294
+    ],
+    [
+     51,
+     302
+    ],
+    [
+     34,
+     319
+    ]
+   ],
+   "text": "radio",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     38,
+     317
+    ],
+    [
+     61,
+     293
+    ],
+    [
+     69,
+     301
+    ],
+    [
+     46,
+     324
+    ]
+   ],
+   "text": "Twitter",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     33,
+     338
+    ],
+    [
+     77,
+     294
+    ],
+    [
+     85,
+     302
+    ],
+    [
+     41,
+     346
+    ]
+   ],
+   "text": "cricket media",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     82,
+     304
+    ],
+    [
+     95,
+     294
+    ],
+    [
+     102,
+     302
+    ],
+    [
+     90,
+     313
+    ]
+   ],
+   "text": "TV",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     72,
+     336
+    ],
+    [
+     113,
+     295
+    ],
+    [
+     120,
+     303
+    ],
+    [
+     80,
+     343
+    ]
+   ],
+   "text": "newspapers",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     104,
+     317
+    ],
+    [
+     130,
+     295
+    ],
+    [
+     137,
+     303
+    ],
+    [
+     111,
+     326
+    ]
+   ],
+   "text": "iPhone",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     120,
+     320
+    ],
+    [
+     144,
+     293
+    ],
+    [
+     153,
+     301
+    ],
+    [
+     129,
+     328
+    ]
+   ],
+   "text": "phones",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     121,
+     336
+    ],
+    [
+     162,
+     293
+    ],
+    [
+     170,
+     301
+    ],
+    [
+     128,
+     344
+    ]
+   ],
+   "text": "photography",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     129,
+     346
+    ],
+    [
+     180,
+     295
+    ],
+    [
+     188,
+     302
+    ],
+    [
+     135,
+     351
+    ]
+   ],
+   "text": "text messages",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     184,
+     307
+    ],
+    [
+     194,
+     293
+    ],
+    [
+     204,
+     300
+    ],
+    [
+     193,
+     314
+    ]
+   ],
+   "text": "3G",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     169,
+     336
+    ],
+    [
+     213,
+     294
+    ],
+    [
+     221,
+     302
+    ],
+    [
+     177,
+     344
+    ]
+   ],
+   "text": "BBC website",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     204,
+     319
+    ],
+    [
+     230,
+     294
+    ],
+    [
+     238,
+     302
+    ],
+    [
+     211,
+     327
+    ]
+   ],
+   "text": "internet",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     227,
+     313
+    ],
+    [
+     247,
+     294
+    ],
+    [
+     254,
+     301
+    ],
+    [
+     235,
+     320
+    ]
+   ],
+   "text": "video",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     234,
+     322
+    ],
+    [
+     264,
+     294
+    ],
+    [
+     272,
+     302
+    ],
+    [
+     242,
+     330
+    ]
+   ],
+   "text": "YouTube",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     261,
+     312
+    ],
+    [
+     282,
+     294
+    ],
+    [
+     290,
+     304
+    ],
+    [
+     269,
+     321
+    ]
+   ],
+   "text": "blogs",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     280,
+     312
+    ],
+    [
+     297,
+     293
+    ],
+    [
+     305,
+     301
+    ],
+    [
+     288,
+     320
+    ]
+   ],
+   "text": "book",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     270,
+     336
+    ],
+    [
+     315,
+     294
+    ],
+    [
+     323,
+     303
+    ],
+    [
+     278,
+     344
+    ]
+   ],
+   "text": "broadcasting",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     315,
+     310
+    ],
+    [
+     331,
+     293
+    ],
+    [
+     339,
+     301
+    ],
+    [
+     323,
+     317
+    ]
+   ],
+   "text": "CDS",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     330,
+     315
+    ],
+    [
+     347,
+     293
+    ],
+    [
+     356,
+     300
+    ],
+    [
+     338,
+     321
+    ]
+   ],
+   "text": "email",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     340,
+     321
+    ],
+    [
+     365,
+     293
+    ],
+    [
+     373,
+     301
+    ],
+    [
+     348,
+     329
+    ]
+   ],
+   "text": "general",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     361,
+     316
+    ],
+    [
+     382,
+     294
+    ],
+    [
+     391,
+     303
+    ],
+    [
+     370,
+     324
+    ]
+   ],
+   "text": "laptop",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     354,
+     339
+    ],
+    [
+     399,
+     294
+    ],
+    [
+     407,
+     303
+    ],
+    [
+     363,
+     347
+    ]
+   ],
+   "text": "mobile phone",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     388,
+     320
+    ],
+    [
+     416,
+     293
+    ],
+    [
+     425,
+     303
+    ],
+    [
+     397,
+     329
+    ]
+   ],
+   "text": "Napster",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     393,
+     328
+    ],
+    [
+     430,
+     292
+    ],
+    [
+     440,
+     302
+    ],
+    [
+     403,
+     338
+    ]
+   ],
+   "text": "new media",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     403,
+     337
+    ],
+    [
+     450,
+     294
+    ],
+    [
+     459,
+     303
+    ],
+    [
+     411,
+     346
+    ]
+   ],
+   "text": "online betting",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     436,
+     322
+    ],
+    [
+     464,
+     291
+    ],
+    [
+     474,
+     301
+    ],
+    [
+     446,
+     331
+    ]
+   ],
+   "text": "webcam",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     457,
+     313
+    ],
+    [
+     482,
+     292
+    ],
+    [
+     492,
+     304
+    ],
+    [
+     466,
+     325
+    ]
+   ],
+   "text": "writing",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

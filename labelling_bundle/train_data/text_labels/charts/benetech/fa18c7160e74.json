@@ -1,0 +1,708 @@
+{
+ "chart_id": "benetech/fa18c7160e74",
+ "image": "train_data/benetech_raw/train/images/fa18c7160e74.jpg",
+ "width": 512,
+ "height": 325,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 4,
+ "updated": "2026-11-27T13:15:34.582Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     7,
+     25
+    ],
+    [
+     24,
+     25
+    ],
+    [
+     24,
+     257
+    ],
+    [
+     7,
+     257
+    ]
+   ],
+   "text": "Mortality at 42 days (% of patients)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     205,
+     306
+    ],
+    [
+     376,
+     306
+    ],
+    [
+     376,
+     321
+    ],
+    [
+     205,
+     321
+    ]
+   ],
+   "text": "Cardiac troponin I (ng/mL)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     10
+    ],
+    [
+     44,
+     10
+    ],
+    [
+     44,
+     23
+    ],
+    [
+     34,
+     23
+    ]
+   ],
+   "text": "8",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     41
+    ],
+    [
+     43,
+     41
+    ],
+    [
+     43,
+     54
+    ],
+    [
+     34,
+     54
+    ]
+   ],
+   "text": "7",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     72
+    ],
+    [
+     44,
+     72
+    ],
+    [
+     44,
+     85
+    ],
+    [
+     34,
+     85
+    ]
+   ],
+   "text": "6",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     35,
+     103
+    ],
+    [
+     43,
+     103
+    ],
+    [
+     43,
+     116
+    ],
+    [
+     35,
+     116
+    ]
+   ],
+   "text": "5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     33,
+     134
+    ],
+    [
+     44,
+     134
+    ],
+    [
+     44,
+     147
+    ],
+    [
+     33,
+     147
+    ]
+   ],
+   "text": "4",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     165
+    ],
+    [
+     43,
+     165
+    ],
+    [
+     43,
+     178
+    ],
+    [
+     34,
+     178
+    ]
+   ],
+   "text": "3",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     196
+    ],
+    [
+     43,
+     196
+    ],
+    [
+     43,
+     209
+    ],
+    [
+     34,
+     209
+    ]
+   ],
+   "text": "2",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     35,
+     227
+    ],
+    [
+     42,
+     227
+    ],
+    [
+     42,
+     240
+    ],
+    [
+     35,
+     240
+    ]
+   ],
+   "text": "1",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     258
+    ],
+    [
+     43,
+     258
+    ],
+    [
+     43,
+     271
+    ],
+    [
+     34,
+     271
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     55,
+     277
+    ],
+    [
+     117,
+     277
+    ],
+    [
+     117,
+     290
+    ],
+    [
+     55,
+     290
+    ]
+   ],
+   "text": "0 to <0.4",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     124,
+     277
+    ],
+    [
+     198,
+     277
+    ],
+    [
+     198,
+     290
+    ],
+    [
+     124,
+     290
+    ]
+   ],
+   "text": "0.4 to <1.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     206,
+     277
+    ],
+    [
+     278,
+     277
+    ],
+    [
+     278,
+     290
+    ],
+    [
+     206,
+     290
+    ]
+   ],
+   "text": "1.0 to <2.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     285,
+     277
+    ],
+    [
+     357,
+     277
+    ],
+    [
+     357,
+     290
+    ],
+    [
+     285,
+     290
+    ]
+   ],
+   "text": "2.0 to <5.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     364,
+     277
+    ],
+    [
+     436,
+     277
+    ],
+    [
+     436,
+     290
+    ],
+    [
+     364,
+     290
+    ]
+   ],
+   "text": "5.0 to <9.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     456,
+     277
+    ],
+    [
+     489,
+     277
+    ],
+    [
+     489,
+     290
+    ],
+    [
+     456,
+     290
+    ]
+   ],
+   "text": ">9.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     456,
+     9
+    ],
+    [
+     481,
+     9
+    ],
+    [
+     481,
+     26
+    ],
+    [
+     456,
+     26
+    ]
+   ],
+   "text": "7.5",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     381,
+     53
+    ],
+    [
+     408,
+     53
+    ],
+    [
+     408,
+     73
+    ],
+    [
+     381,
+     73
+    ]
+   ],
+   "text": "6.0",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     305,
+     126
+    ],
+    [
+     331,
+     126
+    ],
+    [
+     331,
+     146
+    ],
+    [
+     305,
+     146
+    ]
+   ],
+   "text": "3.7",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     231,
+     136
+    ],
+    [
+     256,
+     136
+    ],
+    [
+     256,
+     153
+    ],
+    [
+     231,
+     153
+    ]
+   ],
+   "text": "3.4",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     153,
+     188
+    ],
+    [
+     179,
+     188
+    ],
+    [
+     179,
+     208
+    ],
+    [
+     153,
+     208
+    ]
+   ],
+   "text": "1.7",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     80,
+     211
+    ],
+    [
+     105,
+     211
+    ],
+    [
+     105,
+     229
+    ],
+    [
+     80,
+     229
+    ]
+   ],
+   "text": "1.0",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     78,
+     241
+    ],
+    [
+     107,
+     241
+    ],
+    [
+     107,
+     260
+    ],
+    [
+     78,
+     260
+    ]
+   ],
+   "text": "831",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     153,
+     241.66666666666666
+    ],
+    [
+     180,
+     241.66666666666666
+    ],
+    [
+     180,
+     258.6666666666667
+    ],
+    [
+     153,
+     258.6666666666667
+    ]
+   ],
+   "text": "174",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     229,
+     240
+    ],
+    [
+     258,
+     240
+    ],
+    [
+     258,
+     259
+    ],
+    [
+     229,
+     259
+    ]
+   ],
+   "text": "148",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     304.3333333333333,
+     242
+    ],
+    [
+     330,
+     242
+    ],
+    [
+     330,
+     258.3333333333333
+    ],
+    [
+     304.3333333333333,
+     258.3333333333333
+    ]
+   ],
+   "text": "134",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     383,
+     241
+    ],
+    [
+     404,
+     241
+    ],
+    [
+     404,
+     259
+    ],
+    [
+     383,
+     259
+    ]
+   ],
+   "text": "50",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     461.3333333333333,
+     241.33333333333334
+    ],
+    [
+     480.6666666666667,
+     241.33333333333334
+    ],
+    [
+     480.6666666666667,
+     259
+    ],
+    [
+     461.3333333333333,
+     259
+    ]
+   ],
+   "text": "67",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

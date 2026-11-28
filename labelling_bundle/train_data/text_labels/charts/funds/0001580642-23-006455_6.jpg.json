@@ -1,0 +1,156 @@
+{
+ "chart_id": "funds/0001580642-23-006455_6.jpg",
+ "image": "train_data/mf_filings/dev2/images/0001580642-23-006455_6.jpg",
+ "width": 460,
+ "height": 213,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 3,
+ "updated": "2026-11-25T15:00:54.777Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     278,
+     32.333333333333336
+    ],
+    [
+     426.6666666666667,
+     32.333333333333336
+    ],
+    [
+     426.6666666666667,
+     48.333333333333336
+    ],
+    [
+     278,
+     48.333333333333336
+    ]
+   ],
+   "text": "Closed-End Funds - 3.0%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     274,
+     62
+    ],
+    [
+     417,
+     62
+    ],
+    [
+     417,
+     79
+    ],
+    [
+     274,
+     79
+    ]
+   ],
+   "text": "Common Stocks - 8.9%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     277,
+     95
+    ],
+    [
+     449,
+     95
+    ],
+    [
+     449,
+     108
+    ],
+    [
+     277,
+     108
+    ]
+   ],
+   "text": "Portfolio Companies - 61.0%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     276,
+     124
+    ],
+    [
+     415,
+     124
+    ],
+    [
+     415,
+     140
+    ],
+    [
+     276,
+     140
+    ]
+   ],
+   "text": "Portfolio Funds - 18.7%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     278,
+     158
+    ],
+    [
+     425,
+     158
+    ],
+    [
+     425,
+     171
+    ],
+    [
+     278,
+     171
+    ]
+   ],
+   "text": "Money Market Securities",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     278.3333333333333,
+     172.66666666666666
+    ],
+    [
+     459.6666666666667,
+     172.66666666666666
+    ],
+    [
+     459.6666666666667,
+     188.33333333333334
+    ],
+    [
+     278.3333333333333,
+     188.33333333333334
+    ]
+   ],
+   "text": "and other Liabilities, net -8.4%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

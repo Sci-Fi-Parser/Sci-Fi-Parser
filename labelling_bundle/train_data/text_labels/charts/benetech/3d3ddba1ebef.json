@@ -1,0 +1,420 @@
+{
+ "chart_id": "benetech/3d3ddba1ebef",
+ "image": "train_data/benetech_raw/train/images/3d3ddba1ebef.jpg",
+ "width": 481,
+ "height": 357,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 7,
+ "updated": "2026-11-25T15:12:15.348Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     198,
+     28
+    ],
+    [
+     327,
+     28
+    ],
+    [
+     327,
+     40
+    ],
+    [
+     198,
+     40
+    ]
+   ],
+   "text": "Bar chart showing Diameter",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     250,
+     342
+    ],
+    [
+     276,
+     342
+    ],
+    [
+     276,
+     350
+    ],
+    [
+     250,
+     350
+    ]
+   ],
+   "text": "Planet",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     19,
+     41
+    ],
+    [
+     81,
+     41
+    ],
+    [
+     81,
+     50
+    ],
+    [
+     19,
+     50
+    ]
+   ],
+   "text": "Diameter (miles)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     19,
+     78
+    ],
+    [
+     45,
+     78
+    ],
+    [
+     45,
+     87
+    ],
+    [
+     19,
+     87
+    ]
+   ],
+   "text": "80,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     19,
+     137
+    ],
+    [
+     45,
+     137
+    ],
+    [
+     45,
+     147
+    ],
+    [
+     19,
+     147
+    ]
+   ],
+   "text": "60,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     19,
+     198
+    ],
+    [
+     45,
+     198
+    ],
+    [
+     45,
+     207
+    ],
+    [
+     19,
+     207
+    ]
+   ],
+   "text": "40,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     19,
+     257
+    ],
+    [
+     45,
+     257
+    ],
+    [
+     45,
+     267
+    ],
+    [
+     19,
+     267
+    ]
+   ],
+   "text": "20,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     38,
+     317
+    ],
+    [
+     45,
+     317
+    ],
+    [
+     45,
+     326
+    ],
+    [
+     38,
+     326
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     57,
+     327
+    ],
+    [
+     87,
+     327
+    ],
+    [
+     87,
+     337
+    ],
+    [
+     57,
+     337
+    ]
+   ],
+   "text": "Mercury",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     108,
+     327
+    ],
+    [
+     131,
+     327
+    ],
+    [
+     131,
+     336
+    ],
+    [
+     108,
+     336
+    ]
+   ],
+   "text": "Verus",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     156,
+     327
+    ],
+    [
+     177,
+     327
+    ],
+    [
+     177,
+     336
+    ],
+    [
+     156,
+     336
+    ]
+   ],
+   "text": "Earth",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     205,
+     327
+    ],
+    [
+     224,
+     327
+    ],
+    [
+     224,
+     336
+    ],
+    [
+     205,
+     336
+    ]
+   ],
+   "text": "Mars",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     250,
+     327
+    ],
+    [
+     275,
+     327
+    ],
+    [
+     275,
+     336
+    ],
+    [
+     250,
+     336
+    ]
+   ],
+   "text": "Jupiter",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     298,
+     327
+    ],
+    [
+     322,
+     327
+    ],
+    [
+     322,
+     335
+    ],
+    [
+     298,
+     335
+    ]
+   ],
+   "text": "Saturn",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     345,
+     327
+    ],
+    [
+     371,
+     327
+    ],
+    [
+     371,
+     336
+    ],
+    [
+     345,
+     336
+    ]
+   ],
+   "text": "Uranus",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     391,
+     327
+    ],
+    [
+     421,
+     327
+    ],
+    [
+     421,
+     336
+    ],
+    [
+     391,
+     336
+    ]
+   ],
+   "text": "Neptune",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     444,
+     327
+    ],
+    [
+     463,
+     327
+    ],
+    [
+     463,
+     336
+    ],
+    [
+     444,
+     336
+    ]
+   ],
+   "text": "Pluto",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

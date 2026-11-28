@@ -1,0 +1,84 @@
+{
+ "chart_id": "funds/0001387131-23-010158_10.jpg",
+ "image": "train_data/mf_filings/dev2/images/0001387131-23-010158_10.jpg",
+ "width": 461,
+ "height": 194,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 22,
+ "updated": "2026-11-25T14:51:37.436Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     0,
+     61
+    ],
+    [
+     69,
+     61
+    ],
+    [
+     69,
+     78
+    ],
+    [
+     0,
+     78
+    ]
+   ],
+   "text": "Cash 6.7%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     343,
+     99
+    ],
+    [
+     461,
+     99
+    ],
+    [
+     461,
+     121
+    ],
+    [
+     343,
+     121
+    ]
+   ],
+   "text": "CLO Equity 84.6%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1,
+     116
+    ],
+    [
+     103,
+     116
+    ],
+    [
+     103,
+     133
+    ],
+    [
+     1,
+     133
+    ]
+   ],
+   "text": "CLO Debt 8.7%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

@@ -1,0 +1,348 @@
+{
+ "chart_id": "benetech/3a1ce45d4044",
+ "image": "train_data/benetech_raw/train/images/3a1ce45d4044.jpg",
+ "width": 492,
+ "height": 271,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 28,
+ "updated": "2026-11-25T15:07:19.130Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     6,
+     10
+    ],
+    [
+     136,
+     10
+    ],
+    [
+     136,
+     26
+    ],
+    [
+     6,
+     26
+    ]
+   ],
+   "text": "Temperature (in Fahrenheit)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     235,
+     253
+    ],
+    [
+     262,
+     253
+    ],
+    [
+     262,
+     266
+    ],
+    [
+     235,
+     266
+    ]
+   ],
+   "text": "Day",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     59,
+     230
+    ],
+    [
+     109,
+     230
+    ],
+    [
+     109,
+     246
+    ],
+    [
+     59,
+     246
+    ]
+   ],
+   "text": "Sunday",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     144,
+     230
+    ],
+    [
+     196,
+     230
+    ],
+    [
+     196,
+     246
+    ],
+    [
+     144,
+     246
+    ]
+   ],
+   "text": "Monday",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     229,
+     230
+    ],
+    [
+     285,
+     230
+    ],
+    [
+     285,
+     245
+    ],
+    [
+     229,
+     245
+    ]
+   ],
+   "text": "Tuesday",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     307,
+     230
+    ],
+    [
+     384,
+     230
+    ],
+    [
+     384,
+     245
+    ],
+    [
+     307,
+     245
+    ]
+   ],
+   "text": "Wednesday",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     401,
+     230
+    ],
+    [
+     464,
+     230
+    ],
+    [
+     464,
+     245
+    ],
+    [
+     401,
+     245
+    ]
+   ],
+   "text": "Thursday",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     54
+    ],
+    [
+     29,
+     54
+    ],
+    [
+     29,
+     68
+    ],
+    [
+     11,
+     68
+    ]
+   ],
+   "text": "88",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": true
+  },
+  {
+   "points": [
+    [
+     11,
+     80
+    ],
+    [
+     28,
+     80
+    ],
+    [
+     28,
+     94
+    ],
+    [
+     11,
+     94
+    ]
+   ],
+   "text": "86",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     107
+    ],
+    [
+     29,
+     107
+    ],
+    [
+     29,
+     121
+    ],
+    [
+     11,
+     121
+    ]
+   ],
+   "text": "84",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     133
+    ],
+    [
+     31,
+     133
+    ],
+    [
+     31,
+     147
+    ],
+    [
+     11,
+     147
+    ]
+   ],
+   "text": "82",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     158
+    ],
+    [
+     29,
+     158
+    ],
+    [
+     29,
+     172
+    ],
+    [
+     11,
+     172
+    ]
+   ],
+   "text": "80",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12,
+     185
+    ],
+    [
+     29,
+     185
+    ],
+    [
+     29,
+     200
+    ],
+    [
+     12,
+     200
+    ]
+   ],
+   "text": "78",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12,
+     211
+    ],
+    [
+     29,
+     211
+    ],
+    [
+     29,
+     226
+    ],
+    [
+     12,
+     226
+    ]
+   ],
+   "text": "76",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

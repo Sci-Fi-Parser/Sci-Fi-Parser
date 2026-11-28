@@ -1,0 +1,636 @@
+{
+ "chart_id": "benetech/94a6c42b3adf",
+ "image": "train_data/benetech_raw/train/images/94a6c42b3adf.jpg",
+ "width": 512,
+ "height": 347,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 2,
+ "updated": "2026-11-27T13:09:43.517Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     18,
+     2
+    ],
+    [
+     45,
+     2
+    ],
+    [
+     45,
+     15
+    ],
+    [
+     18,
+     15
+    ]
+   ],
+   "text": "600",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     18,
+     43
+    ],
+    [
+     43,
+     43
+    ],
+    [
+     43,
+     57
+    ],
+    [
+     18,
+     57
+    ]
+   ],
+   "text": "500",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     17,
+     85
+    ],
+    [
+     44,
+     85
+    ],
+    [
+     44,
+     99
+    ],
+    [
+     17,
+     99
+    ]
+   ],
+   "text": "400",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     17,
+     127
+    ],
+    [
+     45,
+     127
+    ],
+    [
+     45,
+     141
+    ],
+    [
+     17,
+     141
+    ]
+   ],
+   "text": "300",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     17,
+     168
+    ],
+    [
+     44,
+     168
+    ],
+    [
+     44,
+     182
+    ],
+    [
+     17,
+     182
+    ]
+   ],
+   "text": "200",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     19,
+     210
+    ],
+    [
+     45,
+     210
+    ],
+    [
+     45,
+     224
+    ],
+    [
+     19,
+     224
+    ]
+   ],
+   "text": "100",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     33,
+     252
+    ],
+    [
+     44,
+     252
+    ],
+    [
+     44,
+     263
+    ],
+    [
+     33,
+     263
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     35,
+     264
+    ],
+    [
+     52,
+     264
+    ],
+    [
+     52,
+     335
+    ],
+    [
+     35,
+     335
+    ]
+   ],
+   "text": "Dec. 1995",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     61,
+     265
+    ],
+    [
+     76,
+     265
+    ],
+    [
+     76,
+     337
+    ],
+    [
+     61,
+     337
+    ]
+   ],
+   "text": "June. 1996",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     86,
+     264
+    ],
+    [
+     101,
+     264
+    ],
+    [
+     101,
+     335
+    ],
+    [
+     86,
+     335
+    ]
+   ],
+   "text": "Dec. 1996",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     111,
+     265
+    ],
+    [
+     125,
+     265
+    ],
+    [
+     125,
+     337
+    ],
+    [
+     111,
+     337
+    ]
+   ],
+   "text": "June 1997",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     136,
+     264
+    ],
+    [
+     150,
+     264
+    ],
+    [
+     150,
+     335
+    ],
+    [
+     136,
+     335
+    ]
+   ],
+   "text": "Dec. 1997",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     160,
+     266
+    ],
+    [
+     175,
+     266
+    ],
+    [
+     175,
+     337
+    ],
+    [
+     160,
+     337
+    ]
+   ],
+   "text": "June 1998",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     185,
+     264
+    ],
+    [
+     200,
+     264
+    ],
+    [
+     200,
+     335
+    ],
+    [
+     185,
+     335
+    ]
+   ],
+   "text": "Dec. 1998",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     209,
+     265
+    ],
+    [
+     224,
+     265
+    ],
+    [
+     224,
+     337
+    ],
+    [
+     209,
+     337
+    ]
+   ],
+   "text": "June 1999",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     234,
+     264
+    ],
+    [
+     249,
+     264
+    ],
+    [
+     249,
+     335
+    ],
+    [
+     234,
+     335
+    ]
+   ],
+   "text": "Dec. 1999",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     258,
+     264
+    ],
+    [
+     272,
+     264
+    ],
+    [
+     272,
+     336
+    ],
+    [
+     258,
+     336
+    ]
+   ],
+   "text": "June 2000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     284,
+     264
+    ],
+    [
+     298,
+     264
+    ],
+    [
+     298,
+     335
+    ],
+    [
+     284,
+     335
+    ]
+   ],
+   "text": "Dec. 2000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     308,
+     267
+    ],
+    [
+     322,
+     267
+    ],
+    [
+     322,
+     335
+    ],
+    [
+     308,
+     335
+    ]
+   ],
+   "text": "June 2001",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     333,
+     267
+    ],
+    [
+     347,
+     267
+    ],
+    [
+     347,
+     335
+    ],
+    [
+     333,
+     335
+    ]
+   ],
+   "text": "Dec. 2001",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     357,
+     264
+    ],
+    [
+     371,
+     264
+    ],
+    [
+     371,
+     336
+    ],
+    [
+     357,
+     336
+    ]
+   ],
+   "text": "June 2002",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     383,
+     264
+    ],
+    [
+     397,
+     264
+    ],
+    [
+     397,
+     335
+    ],
+    [
+     383,
+     335
+    ]
+   ],
+   "text": "Dec. 2002",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     407,
+     264
+    ],
+    [
+     421,
+     264
+    ],
+    [
+     421,
+     335
+    ],
+    [
+     407,
+     335
+    ]
+   ],
+   "text": "June 2003",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     432,
+     264
+    ],
+    [
+     446,
+     264
+    ],
+    [
+     446,
+     335
+    ],
+    [
+     432,
+     335
+    ]
+   ],
+   "text": "Dec. 2003",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     456,
+     264
+    ],
+    [
+     470,
+     264
+    ],
+    [
+     470,
+     335
+    ],
+    [
+     456,
+     335
+    ]
+   ],
+   "text": "June 2004",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     482,
+     265
+    ],
+    [
+     496,
+     265
+    ],
+    [
+     496,
+     335
+    ],
+    [
+     482,
+     335
+    ]
+   ],
+   "text": "Dec. 2004",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "chart_id": "funds/0001104659-20-042846_4.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001104659-20-042846_4.jpg",
+ "width": 658,
+ "height": 352,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 1,
+ "updated": "2026-11-28T12:20:11.845Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     67.68489583333334,
+     11.138020833333334
+    ],
+    [
+     500.3541666666667,
+     11.138020833333334
+    ],
+    [
+     500.3541666666667,
+     26.559895833333336
+    ],
+    [
+     67.68489583333334,
+     26.559895833333336
+    ]
+   ],
+   "text": "Investment Strategy as a Percentage of Investments in Portfolio Funds",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     189,
+     40
+    ],
+    [
+     347,
+     40
+    ],
+    [
+     347,
+     54
+    ],
+    [
+     189,
+     54
+    ]
+   ],
+   "text": "Distressed - Short Biased",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     224,
+     58
+    ],
+    [
+     311,
+     58
+    ],
+    [
+     311,
+     72
+    ],
+    [
+     224,
+     72
+    ]
+   ],
+   "text": "Credit, 6.60%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     496,
+     173
+    ],
+    [
+     656,
+     173
+    ],
+    [
+     656,
+     187
+    ],
+    [
+     496,
+     187
+    ]
+   ],
+   "text": "Distressed - Long Biased,",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     550.9036458333334,
+     189.34635416666669
+    ],
+    [
+     602.3098958333334,
+     189.34635416666669
+    ],
+    [
+     602.3098958333334,
+     205.625
+    ],
+    [
+     550.9036458333334,
+     205.625
+    ]
+   ],
+   "text": "45.51%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     27.416666666666668,
+     266.4557291666667
+    ],
+    [
+     209.90885416666669,
+     266.4557291666667
+    ],
+    [
+     209.90885416666669,
+     282.30598958333337
+    ],
+    [
+     27.416666666666668,
+     282.30598958333337
+    ]
+   ],
+   "text": "Distressed - Variable Biased,",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     93,
+     284
+    ],
+    [
+     146,
+     284
+    ],
+    [
+     146,
+     301
+    ],
+    [
+     93,
+     301
+    ]
+   ],
+   "text": "47.89%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

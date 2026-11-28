@@ -1,0 +1,540 @@
+{
+ "chart_id": "funds/0001104659-22-055676_9.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001104659-22-055676_9.jpg",
+ "width": 756,
+ "height": 270,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 11,
+ "updated": "2026-11-25T15:18:02.159Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     22,
+     27
+    ],
+    [
+     62,
+     27
+    ],
+    [
+     62,
+     43
+    ],
+    [
+     22,
+     43
+    ]
+   ],
+   "text": "16,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     623,
+     18
+    ],
+    [
+     683,
+     18
+    ],
+    [
+     683,
+     39
+    ],
+    [
+     623,
+     39
+    ]
+   ],
+   "text": "$15,339(c)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     111,
+     38
+    ],
+    [
+     339,
+     38
+    ],
+    [
+     339,
+     54
+    ],
+    [
+     111,
+     54
+    ]
+   ],
+   "text": "Voya Senior Income Fund Class A with Sales Charge(a)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     105,
+     50
+    ],
+    [
+     350,
+     50
+    ],
+    [
+     350,
+     68
+    ],
+    [
+     105,
+     68
+    ]
+   ],
+   "text": "Voya Senior Income Fund Class A without Sales Charge(b)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     22.1484375,
+     73.828125
+    ],
+    [
+     63,
+     73.828125
+    ],
+    [
+     63,
+     90.0703125
+    ],
+    [
+     22.1484375,
+     90.0703125
+    ]
+   ],
+   "text": "14,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     104,
+     62
+    ],
+    [
+     147,
+     62
+    ],
+    [
+     147,
+     79
+    ],
+    [
+     104,
+     79
+    ]
+   ],
+   "text": "Index(c)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     623.109375,
+     91.0546875
+    ],
+    [
+     684.6328125,
+     91.0546875
+    ],
+    [
+     684.6328125,
+     111.7265625
+    ],
+    [
+     623.109375,
+     111.7265625
+    ]
+   ],
+   "text": "$14,522(b)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     23,
+     120
+    ],
+    [
+     62,
+     120
+    ],
+    [
+     62,
+     135
+    ],
+    [
+     23,
+     135
+    ]
+   ],
+   "text": "12,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     623,
+     123
+    ],
+    [
+     684,
+     123
+    ],
+    [
+     684,
+     144
+    ],
+    [
+     623,
+     144
+    ]
+   ],
+   "text": "$14,159(a)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     23,
+     167
+    ],
+    [
+     62,
+     167
+    ],
+    [
+     62,
+     181
+    ],
+    [
+     23,
+     181
+    ]
+   ],
+   "text": "10,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     28.0546875,
+     213.1171875
+    ],
+    [
+     63,
+     213.1171875
+    ],
+    [
+     63,
+     227.8828125
+    ],
+    [
+     28.0546875,
+     227.8828125
+    ]
+   ],
+   "text": "8,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     43,
+     230
+    ],
+    [
+     86,
+     230
+    ],
+    [
+     86,
+     245
+    ],
+    [
+     43,
+     245
+    ]
+   ],
+   "text": "2/29/12",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     109,
+     230
+    ],
+    [
+     152,
+     230
+    ],
+    [
+     152,
+     245
+    ],
+    [
+     109,
+     245
+    ]
+   ],
+   "text": "2/28/13",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     174,
+     230
+    ],
+    [
+     218,
+     230
+    ],
+    [
+     218,
+     246
+    ],
+    [
+     174,
+     246
+    ]
+   ],
+   "text": "2/28/14",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     240,
+     230
+    ],
+    [
+     284,
+     230
+    ],
+    [
+     284,
+     245
+    ],
+    [
+     240,
+     245
+    ]
+   ],
+   "text": "2/28/15",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     306,
+     230
+    ],
+    [
+     348,
+     230
+    ],
+    [
+     348,
+     245
+    ],
+    [
+     306,
+     245
+    ]
+   ],
+   "text": "2/29/16",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     371,
+     230
+    ],
+    [
+     414,
+     230
+    ],
+    [
+     414,
+     246
+    ],
+    [
+     371,
+     246
+    ]
+   ],
+   "text": "2/28/17",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     437,
+     230
+    ],
+    [
+     480,
+     230
+    ],
+    [
+     480,
+     245
+    ],
+    [
+     437,
+     245
+    ]
+   ],
+   "text": "2/28/18",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     503,
+     230
+    ],
+    [
+     545,
+     230
+    ],
+    [
+     545,
+     245
+    ],
+    [
+     503,
+     245
+    ]
+   ],
+   "text": "2/28/19",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     569,
+     230
+    ],
+    [
+     611,
+     230
+    ],
+    [
+     611,
+     246
+    ],
+    [
+     569,
+     246
+    ]
+   ],
+   "text": "2/29/20",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     634,
+     230
+    ],
+    [
+     676,
+     230
+    ],
+    [
+     676,
+     245
+    ],
+    [
+     634,
+     245
+    ]
+   ],
+   "text": "2/28/21",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     700,
+     230
+    ],
+    [
+     742,
+     230
+    ],
+    [
+     742,
+     246
+    ],
+    [
+     700,
+     246
+    ]
+   ],
+   "text": "2/28/22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

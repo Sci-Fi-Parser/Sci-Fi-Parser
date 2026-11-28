@@ -1,0 +1,300 @@
+{
+ "chart_id": "funds/0001398344-25-022226_2.jpg",
+ "image": "train_data/mf_filings/dev2/images/0001398344-25-022226_2.jpg",
+ "width": 488,
+ "height": 198,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 12,
+ "updated": "2026-11-25T14:57:59.367Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     204,
+     5
+    ],
+    [
+     273,
+     5
+    ],
+    [
+     273,
+     16
+    ],
+    [
+     204,
+     16
+    ]
+   ],
+   "text": "Other Assets in",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     194,
+     16
+    ],
+    [
+     285,
+     16
+    ],
+    [
+     285,
+     30
+    ],
+    [
+     194,
+     30
+    ]
+   ],
+   "text": "Excess of Liabilities",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     223,
+     29
+    ],
+    [
+     254.33333333333334,
+     29
+    ],
+    [
+     254.33333333333334,
+     39.333333333333336
+    ],
+    [
+     223,
+     39.333333333333336
+    ]
+   ],
+   "text": "0.44%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     287,
+     24
+    ],
+    [
+     373,
+     24
+    ],
+    [
+     373,
+     34
+    ],
+    [
+     287,
+     34
+    ]
+   ],
+   "text": "Direct Investments",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     95.33333333333333,
+     41.666666666666664
+    ],
+    [
+     173,
+     41.666666666666664
+    ],
+    [
+     173,
+     52.666666666666664
+    ],
+    [
+     95.33333333333333,
+     52.666666666666664
+    ]
+   ],
+   "text": "CashEquivalents",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     286,
+     35
+    ],
+    [
+     323,
+     35
+    ],
+    [
+     323,
+     46
+    ],
+    [
+     286,
+     46
+    ]
+   ],
+   "text": "22.40%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     139,
+     54
+    ],
+    [
+     176,
+     54
+    ],
+    [
+     176,
+     65
+    ],
+    [
+     139,
+     65
+    ]
+   ],
+   "text": "13.37%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     54.666666666666664,
+     97.33333333333333
+    ],
+    [
+     148,
+     97.33333333333333
+    ],
+    [
+     148,
+     107.33333333333333
+    ],
+    [
+     54.666666666666664,
+     107.33333333333333
+    ]
+   ],
+   "text": "PrimaryInvestments",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     116,
+     107
+    ],
+    [
+     147,
+     107
+    ],
+    [
+     147,
+     119
+    ],
+    [
+     116,
+     119
+    ]
+   ],
+   "text": "3.52%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     113,
+     148.66666666666666
+    ],
+    [
+     161.66666666666666,
+     148.66666666666666
+    ],
+    [
+     161.66666666666666,
+     160.33333333333334
+    ],
+    [
+     113,
+     160.33333333333334
+    ]
+   ],
+   "text": "Secondary",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     105,
+     161
+    ],
+    [
+     163,
+     161
+    ],
+    [
+     163,
+     171
+    ],
+    [
+     105,
+     171
+    ]
+   ],
+   "text": "Investments",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     127,
+     172
+    ],
+    [
+     164,
+     172
+    ],
+    [
+     164,
+     184
+    ],
+    [
+     127,
+     184
+    ]
+   ],
+   "text": "60.27%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

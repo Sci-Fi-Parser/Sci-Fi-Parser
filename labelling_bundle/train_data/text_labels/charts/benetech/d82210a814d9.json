@@ -1,0 +1,396 @@
+{
+ "chart_id": "benetech/d82210a814d9",
+ "image": "train_data/benetech_raw/train/images/d82210a814d9.jpg",
+ "width": 512,
+ "height": 255,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 76,
+ "updated": "2026-11-25T14:38:02.028Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     305,
+     235
+    ],
+    [
+     316,
+     235
+    ],
+    [
+     316,
+     244
+    ],
+    [
+     305,
+     244
+    ]
+   ],
+   "text": "%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     123,
+     217
+    ],
+    [
+     131,
+     217
+    ],
+    [
+     131,
+     227
+    ],
+    [
+     123,
+     227
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     184,
+     217
+    ],
+    [
+     192,
+     217
+    ],
+    [
+     192,
+     227
+    ],
+    [
+     184,
+     227
+    ]
+   ],
+   "text": "5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     243,
+     217
+    ],
+    [
+     256,
+     217
+    ],
+    [
+     256,
+     227
+    ],
+    [
+     243,
+     227
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     305,
+     217
+    ],
+    [
+     317,
+     217
+    ],
+    [
+     317,
+     227
+    ],
+    [
+     305,
+     227
+    ]
+   ],
+   "text": "15",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     365,
+     217
+    ],
+    [
+     378,
+     217
+    ],
+    [
+     378,
+     227
+    ],
+    [
+     365,
+     227
+    ]
+   ],
+   "text": "20",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     426,
+     217
+    ],
+    [
+     439,
+     217
+    ],
+    [
+     439,
+     227
+    ],
+    [
+     426,
+     227
+    ]
+   ],
+   "text": "25",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     487,
+     217
+    ],
+    [
+     500,
+     217
+    ],
+    [
+     500,
+     227
+    ],
+    [
+     487,
+     227
+    ]
+   ],
+   "text": "30",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     69,
+     16
+    ],
+    [
+     123,
+     16
+    ],
+    [
+     123,
+     29
+    ],
+    [
+     69,
+     29
+    ]
+   ],
+   "text": "Both Latin/a",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     76,
+     42
+    ],
+    [
+     124,
+     42
+    ],
+    [
+     124,
+     52
+    ],
+    [
+     76,
+     52
+    ]
+   ],
+   "text": "Both Asian",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     76,
+     67
+    ],
+    [
+     124,
+     67
+    ],
+    [
+     124,
+     77
+    ],
+    [
+     76,
+     77
+    ]
+   ],
+   "text": "Both Black",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     8,
+     90
+    ],
+    [
+     124,
+     90
+    ],
+    [
+     124,
+     102
+    ],
+    [
+     8,
+     102
+    ]
+   ],
+   "text": "Black man/White woman",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     3,
+     115
+    ],
+    [
+     124,
+     115
+    ],
+    [
+     124,
+     128
+    ],
+    [
+     3,
+     128
+    ]
+   ],
+   "text": "White man/Latin woman",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     6,
+     140
+    ],
+    [
+     124,
+     140
+    ],
+    [
+     124,
+     152
+    ],
+    [
+     6,
+     152
+    ]
+   ],
+   "text": "White man/Asian woman",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     7,
+     165
+    ],
+    [
+     124,
+     165
+    ],
+    [
+     124,
+     177
+    ],
+    [
+     7,
+     177
+    ]
+   ],
+   "text": "White man/Black woman",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     75,
+     191
+    ],
+    [
+     124,
+     191
+    ],
+    [
+     124,
+     201
+    ],
+    [
+     75,
+     201
+    ]
+   ],
+   "text": "Both white",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

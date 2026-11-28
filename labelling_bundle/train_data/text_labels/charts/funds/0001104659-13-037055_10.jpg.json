@@ -1,0 +1,492 @@
+{
+ "chart_id": "funds/0001104659-13-037055_10.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001104659-13-037055_10.jpg",
+ "width": 699,
+ "height": 151,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 6,
+ "updated": "2026-11-25T15:15:51.481Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     0,
+     1
+    ],
+    [
+     37,
+     1
+    ],
+    [
+     37,
+     15
+    ],
+    [
+     0,
+     15
+    ]
+   ],
+   "text": "20,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     87,
+     9
+    ],
+    [
+     346,
+     9
+    ],
+    [
+     346,
+     23
+    ],
+    [
+     87,
+     23
+    ]
+   ],
+   "text": "ING Senior Income Fund Class B With Early Withdrawal Charge(a)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     578,
+     1
+    ],
+    [
+     632,
+     1
+    ],
+    [
+     632,
+     17
+    ],
+    [
+     578,
+     17
+    ]
+   ],
+   "text": "$17,375}",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     81,
+     19
+    ],
+    [
+     362,
+     19
+    ],
+    [
+     362,
+     37
+    ],
+    [
+     81,
+     37
+    ]
+   ],
+   "text": "ING Senior Income Fund Class B Without Early Withdrawal Charge",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     78,
+     32
+    ],
+    [
+     224,
+     32
+    ],
+    [
+     224,
+     47
+    ],
+    [
+     78,
+     47
+    ]
+   ],
+   "text": "-S&P/LSTA Leveraged Loan Index(c)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     61
+    ],
+    [
+     36,
+     61
+    ],
+    [
+     36,
+     76
+    ],
+    [
+     0,
+     76
+    ]
+   ],
+   "text": "10,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     562,
+     51
+    ],
+    [
+     619,
+     51
+    ],
+    [
+     619,
+     70
+    ],
+    [
+     562,
+     70
+    ]
+   ],
+   "text": "$15,081(a)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     570,
+     72
+    ],
+    [
+     628,
+     72
+    ],
+    [
+     628,
+     92
+    ],
+    [
+     570,
+     92
+    ]
+   ],
+   "text": "$15,081b)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     20,
+     137
+    ],
+    [
+     62,
+     137
+    ],
+    [
+     62,
+     151
+    ],
+    [
+     20,
+     151
+    ]
+   ],
+   "text": "2/28/03",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     84.64453125,
+     137.43359375
+    ],
+    [
+     125.146484375,
+     137.43359375
+    ],
+    [
+     125.146484375,
+     150.630859375
+    ],
+    [
+     84.64453125,
+     150.630859375
+    ]
+   ],
+   "text": "2/29/04",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     147,
+     137
+    ],
+    [
+     189,
+     137
+    ],
+    [
+     189,
+     151
+    ],
+    [
+     147,
+     151
+    ]
+   ],
+   "text": "2/28/05",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     212.06640625,
+     137.43359375
+    ],
+    [
+     252.568359375,
+     137.43359375
+    ],
+    [
+     252.568359375,
+     151.0859375
+    ],
+    [
+     212.06640625,
+     151.0859375
+    ]
+   ],
+   "text": "2/28/06",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     275.77734375,
+     137.43359375
+    ],
+    [
+     315.82421875,
+     137.43359375
+    ],
+    [
+     315.82421875,
+     151.0859375
+    ],
+    [
+     275.77734375,
+     151.0859375
+    ]
+   ],
+   "text": "2/28/07",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     339,
+     137
+    ],
+    [
+     380,
+     137
+    ],
+    [
+     380,
+     151
+    ],
+    [
+     339,
+     151
+    ]
+   ],
+   "text": "2/29/08",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     403,
+     137
+    ],
+    [
+     444,
+     137
+    ],
+    [
+     444,
+     151
+    ],
+    [
+     403,
+     151
+    ]
+   ],
+   "text": "2/28/09",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     467,
+     137
+    ],
+    [
+     508,
+     137
+    ],
+    [
+     508,
+     151
+    ],
+    [
+     467,
+     151
+    ]
+   ],
+   "text": "2/28/10",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     530,
+     137
+    ],
+    [
+     571,
+     137
+    ],
+    [
+     571,
+     151
+    ],
+    [
+     530,
+     151
+    ]
+   ],
+   "text": "2/28/11",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     595.2421875,
+     137.43359375
+    ],
+    [
+     635.744140625,
+     137.43359375
+    ],
+    [
+     635.744140625,
+     150.630859375
+    ],
+    [
+     595.2421875,
+     150.630859375
+    ]
+   ],
+   "text": "2/29/12",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     657,
+     137
+    ],
+    [
+     699,
+     137
+    ],
+    [
+     699,
+     151
+    ],
+    [
+     657,
+     151
+    ]
+   ],
+   "text": "2/28/13",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     26.849609375,
+     122.87109375
+    ],
+    [
+     36.40625,
+     122.87109375
+    ],
+    [
+     36.40625,
+     135.158203125
+    ],
+    [
+     26.849609375,
+     135.158203125
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

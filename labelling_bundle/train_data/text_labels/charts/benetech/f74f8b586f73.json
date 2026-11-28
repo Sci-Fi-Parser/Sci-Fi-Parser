@@ -1,0 +1,468 @@
+{
+ "chart_id": "benetech/f74f8b586f73",
+ "image": "train_data/benetech_raw/train/images/f74f8b586f73.jpg",
+ "width": 454,
+ "height": 288,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 15,
+ "updated": "2026-11-25T15:09:57.365Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     3,
+     1
+    ],
+    [
+     443,
+     1
+    ],
+    [
+     443,
+     32
+    ],
+    [
+     3,
+     32
+    ]
+   ],
+   "text": "Figure 3. Number of studenrts at Diversity College who are Immigrants, by last country of permant residence",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     37,
+     45
+    ],
+    [
+     82,
+     45
+    ],
+    [
+     82,
+     56
+    ],
+    [
+     37,
+     56
+    ]
+   ],
+   "text": "Austraia",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     52,
+     77
+    ],
+    [
+     82,
+     77
+    ],
+    [
+     82,
+     89
+    ],
+    [
+     52,
+     89
+    ]
+   ],
+   "text": "Orael",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     50,
+     111
+    ],
+    [
+     81,
+     111
+    ],
+    [
+     81,
+     122
+    ],
+    [
+     50,
+     122
+    ]
+   ],
+   "text": "China",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46,
+     143
+    ],
+    [
+     80,
+     143
+    ],
+    [
+     80,
+     154
+    ],
+    [
+     46,
+     154
+    ]
+   ],
+   "text": "France",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     50,
+     177
+    ],
+    [
+     82,
+     177
+    ],
+    [
+     82,
+     188
+    ],
+    [
+     50,
+     188
+    ]
+   ],
+   "text": "Korea",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     14,
+     209
+    ],
+    [
+     81,
+     209
+    ],
+    [
+     81,
+     221
+    ],
+    [
+     14,
+     221
+    ]
+   ],
+   "text": "United States",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     84,
+     240
+    ],
+    [
+     93,
+     240
+    ],
+    [
+     93,
+     251
+    ],
+    [
+     84,
+     251
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     116,
+     240
+    ],
+    [
+     130,
+     240
+    ],
+    [
+     130,
+     250
+    ],
+    [
+     116,
+     250
+    ]
+   ],
+   "text": "40",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     149,
+     240
+    ],
+    [
+     163,
+     240
+    ],
+    [
+     163,
+     250
+    ],
+    [
+     149,
+     250
+    ]
+   ],
+   "text": "80",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     182,
+     240
+    ],
+    [
+     200,
+     240
+    ],
+    [
+     200,
+     251
+    ],
+    [
+     182,
+     251
+    ]
+   ],
+   "text": "120",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     216,
+     240
+    ],
+    [
+     235,
+     240
+    ],
+    [
+     235,
+     251
+    ],
+    [
+     216,
+     251
+    ]
+   ],
+   "text": "160",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     250,
+     240
+    ],
+    [
+     269,
+     240
+    ],
+    [
+     269,
+     251
+    ],
+    [
+     250,
+     251
+    ]
+   ],
+   "text": "200",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     284,
+     240
+    ],
+    [
+     303,
+     240
+    ],
+    [
+     303,
+     251
+    ],
+    [
+     284,
+     251
+    ]
+   ],
+   "text": "240",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     317,
+     240
+    ],
+    [
+     337,
+     240
+    ],
+    [
+     337,
+     251
+    ],
+    [
+     317,
+     251
+    ]
+   ],
+   "text": "280",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     352,
+     240
+    ],
+    [
+     371,
+     240
+    ],
+    [
+     371,
+     251
+    ],
+    [
+     352,
+     251
+    ]
+   ],
+   "text": "320",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     386,
+     240
+    ],
+    [
+     405,
+     240
+    ],
+    [
+     405,
+     251
+    ],
+    [
+     386,
+     251
+    ]
+   ],
+   "text": "360",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     420,
+     240
+    ],
+    [
+     438,
+     240
+    ],
+    [
+     438,
+     251
+    ],
+    [
+     420,
+     251
+    ]
+   ],
+   "text": "400",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     200.66666666666666,
+     257.6666666666667
+    ],
+    [
+     318,
+     257.6666666666667
+    ],
+    [
+     318,
+     272
+    ],
+    [
+     200.66666666666666,
+     272
+    ]
+   ],
+   "text": "Namber ofimmigrants",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

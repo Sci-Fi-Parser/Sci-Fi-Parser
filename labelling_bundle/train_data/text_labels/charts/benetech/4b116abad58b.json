@@ -1,0 +1,708 @@
+{
+ "chart_id": "benetech/4b116abad58b",
+ "image": "train_data/benetech_raw/train/images/4b116abad58b.jpg",
+ "width": 512,
+ "height": 273,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 9,
+ "updated": "2026-11-25T15:13:40.884Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     11,
+     52
+    ],
+    [
+     20,
+     52
+    ],
+    [
+     20,
+     221
+    ],
+    [
+     11,
+     221
+    ]
+   ],
+   "text": "Proportion of youth aged 14 to 30 in population",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     25,
+     33
+    ],
+    [
+     43,
+     33
+    ],
+    [
+     43,
+     43
+    ],
+    [
+     25,
+     43
+    ]
+   ],
+   "text": "25%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     25,
+     58
+    ],
+    [
+     43,
+     58
+    ],
+    [
+     43,
+     67
+    ],
+    [
+     25,
+     67
+    ]
+   ],
+   "text": "20%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     26,
+     82
+    ],
+    [
+     43,
+     82
+    ],
+    [
+     43,
+     91
+    ],
+    [
+     26,
+     91
+    ]
+   ],
+   "text": "15%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     26,
+     106
+    ],
+    [
+     43,
+     106
+    ],
+    [
+     43,
+     116
+    ],
+    [
+     26,
+     116
+    ]
+   ],
+   "text": "10%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     30,
+     131
+    ],
+    [
+     43,
+     131
+    ],
+    [
+     43,
+     140
+    ],
+    [
+     30,
+     140
+    ]
+   ],
+   "text": "5%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     29,
+     155
+    ],
+    [
+     43,
+     155
+    ],
+    [
+     43,
+     164
+    ],
+    [
+     29,
+     164
+    ]
+   ],
+   "text": "0%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     19,
+     213
+    ],
+    [
+     67,
+     165
+    ],
+    [
+     74,
+     172
+    ],
+    [
+     26,
+     220
+    ]
+   ],
+   "text": "Republic of Karelia",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     70,
+     202
+    ],
+    [
+     107,
+     164
+    ],
+    [
+     114,
+     172
+    ],
+    [
+     77,
+     209
+    ]
+   ],
+   "text": "Komi Republic",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     76,
+     237
+    ],
+    [
+     148,
+     165
+    ],
+    [
+     154,
+     171
+    ],
+    [
+     82,
+     243
+    ]
+   ],
+   "text": "Nenets Autonomous District",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     137,
+     215
+    ],
+    [
+     188,
+     165
+    ],
+    [
+     195,
+     173
+    ],
+    [
+     145,
+     223
+    ]
+   ],
+   "text": "Arkhangeisk Region",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     182,
+     212
+    ],
+    [
+     229,
+     165
+    ],
+    [
+     236,
+     172
+    ],
+    [
+     189,
+     219
+    ]
+   ],
+   "text": "Murmansk Region",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     176,
+     256
+    ],
+    [
+     268,
+     164
+    ],
+    [
+     275,
+     171
+    ],
+    [
+     183,
+     263
+    ]
+   ],
+   "text": "Yamalo-Nenets Autonomous District",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     254,
+     220
+    ],
+    [
+     309,
+     164
+    ],
+    [
+     317,
+     172
+    ],
+    [
+     262,
+     227
+    ]
+   ],
+   "text": "Krasnoyarsk Territory",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     269,
+     244
+    ],
+    [
+     349,
+     164
+    ],
+    [
+     357,
+     172
+    ],
+    [
+     277,
+     252
+    ]
+   ],
+   "text": "The Republic of (yakutia)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     311,
+     242
+    ],
+    [
+     389,
+     164
+    ],
+    [
+     396,
+     171
+    ],
+    [
+     318,
+     249
+    ]
+   ],
+   "text": "Chukotka Autonomous District",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     390,
+     204
+    ],
+    [
+     430,
+     164
+    ],
+    [
+     438,
+     172
+    ],
+    [
+     398,
+     212
+    ]
+   ],
+   "text": "Average: Arctic",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     430,
+     206
+    ],
+    [
+     471,
+     165
+    ],
+    [
+     478,
+     172
+    ],
+    [
+     437,
+     213
+    ]
+   ],
+   "text": "Average: Russia",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     299,
+     46
+    ],
+    [
+     324,
+     46
+    ],
+    [
+     324,
+     58
+    ],
+    [
+     299,
+     58
+    ]
+   ],
+   "text": "20.3%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     339.3333333333333,
+     39
+    ],
+    [
+     365,
+     39
+    ],
+    [
+     365,
+     50
+    ],
+    [
+     339.3333333333333,
+     50
+    ]
+   ],
+   "text": "21.8%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     177.33333333333334,
+     55
+    ],
+    [
+     204,
+     55
+    ],
+    [
+     204,
+     67.33333333333333
+    ],
+    [
+     177.33333333333334,
+     67.33333333333333
+    ]
+   ],
+   "text": "18.4%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     459.6666666666667,
+     51
+    ],
+    [
+     485.6666666666667,
+     51
+    ],
+    [
+     485.6666666666667,
+     62
+    ],
+    [
+     459.6666666666667,
+     62
+    ]
+   ],
+   "text": "19.3%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     97,
+     63
+    ],
+    [
+     123.33333333333333,
+     63
+    ],
+    [
+     123.33333333333333,
+     75
+    ],
+    [
+     97,
+     75
+    ]
+   ],
+   "text": "16.8%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     56,
+     86
+    ],
+    [
+     82,
+     86
+    ],
+    [
+     82,
+     98
+    ],
+    [
+     56,
+     98
+    ]
+   ],
+   "text": "12.0%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     419.6666666666667,
+     78
+    ],
+    [
+     445.6666666666667,
+     78
+    ],
+    [
+     445.6666666666667,
+     89.33333333333333
+    ],
+    [
+     419.6666666666667,
+     89.33333333333333
+    ]
+   ],
+   "text": "13.8%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     139.33333333333334,
+     101
+    ],
+    [
+     161,
+     101
+    ],
+    [
+     161,
+     112.33333333333333
+    ],
+    [
+     139.33333333333334,
+     112.33333333333333
+    ]
+   ],
+   "text": "9.1%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     219.66666666666666,
+     106.66666666666667
+    ],
+    [
+     241.33333333333334,
+     106.66666666666667
+    ],
+    [
+     241.33333333333334,
+     118
+    ],
+    [
+     219.66666666666666,
+     118
+    ]
+   ],
+   "text": "7.9%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     260,
+     102.66666666666667
+    ],
+    [
+     282,
+     102.66666666666667
+    ],
+    [
+     282,
+     114
+    ],
+    [
+     260,
+     114
+    ]
+   ],
+   "text": "8.7%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     381.3333333333333,
+     100.66666666666667
+    ],
+    [
+     403,
+     100.66666666666667
+    ],
+    [
+     403,
+     112
+    ],
+    [
+     381.3333333333333,
+     112
+    ]
+   ],
+   "text": "9.2%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

@@ -1,0 +1,324 @@
+{
+ "chart_id": "benetech/265f8a58c438",
+ "image": "train_data/benetech_raw/train/images/265f8a58c438.jpg",
+ "width": 512,
+ "height": 368,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 4,
+ "updated": "2026-11-28T12:17:52.537Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     9,
+     28
+    ],
+    [
+     23,
+     28
+    ],
+    [
+     23,
+     331
+    ],
+    [
+     9,
+     331
+    ]
+   ],
+   "text": "Percentage of all news items containing political information",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     25,
+     19
+    ],
+    [
+     48,
+     19
+    ],
+    [
+     48,
+     30
+    ],
+    [
+     25,
+     30
+    ]
+   ],
+   "text": "60%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     25,
+     70
+    ],
+    [
+     48,
+     70
+    ],
+    [
+     48,
+     81
+    ],
+    [
+     25,
+     81
+    ]
+   ],
+   "text": "50%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     26,
+     121
+    ],
+    [
+     48,
+     121
+    ],
+    [
+     48,
+     132
+    ],
+    [
+     26,
+     132
+    ]
+   ],
+   "text": "40%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     26,
+     171
+    ],
+    [
+     48,
+     171
+    ],
+    [
+     48,
+     182
+    ],
+    [
+     26,
+     182
+    ]
+   ],
+   "text": "30%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     25,
+     222
+    ],
+    [
+     48,
+     222
+    ],
+    [
+     48,
+     233
+    ],
+    [
+     25,
+     233
+    ]
+   ],
+   "text": "20%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     27,
+     273
+    ],
+    [
+     48,
+     273
+    ],
+    [
+     48,
+     284
+    ],
+    [
+     27,
+     284
+    ]
+   ],
+   "text": "10%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     30,
+     324
+    ],
+    [
+     48,
+     324
+    ],
+    [
+     48,
+     335
+    ],
+    [
+     30,
+     335
+    ]
+   ],
+   "text": "0%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     78,
+     337
+    ],
+    [
+     117,
+     337
+    ],
+    [
+     117,
+     348
+    ],
+    [
+     78,
+     348
+    ]
+   ],
+   "text": "Wave 1",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     168,
+     337
+    ],
+    [
+     207,
+     337
+    ],
+    [
+     207,
+     348
+    ],
+    [
+     168,
+     348
+    ]
+   ],
+   "text": "Wave 2",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     241,
+     337
+    ],
+    [
+     311,
+     337
+    ],
+    [
+     311,
+     362
+    ],
+    [
+     241,
+     362
+    ]
+   ],
+   "text": "Wave 3 (pre-election)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     331,
+     337
+    ],
+    [
+     404,
+     337
+    ],
+    [
+     404,
+     363
+    ],
+    [
+     331,
+     363
+    ]
+   ],
+   "text": "Wave 4 (post-election)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     438,
+     337
+    ],
+    [
+     478,
+     337
+    ],
+    [
+     478,
+     348
+    ],
+    [
+     438,
+     348
+    ]
+   ],
+   "text": "Wave 5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

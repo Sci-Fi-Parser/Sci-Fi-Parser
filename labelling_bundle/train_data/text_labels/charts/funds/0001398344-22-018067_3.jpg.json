@@ -1,0 +1,252 @@
+{
+ "chart_id": "funds/0001398344-22-018067_3.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001398344-22-018067_3.jpg",
+ "width": 401,
+ "height": 190,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 2,
+ "updated": "2026-11-27T13:15:54.932Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     93,
+     8
+    ],
+    [
+     117,
+     8
+    ],
+    [
+     117,
+     24
+    ],
+    [
+     93,
+     24
+    ]
+   ],
+   "text": "3%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     195,
+     0
+    ],
+    [
+     216,
+     0
+    ],
+    [
+     216,
+     11
+    ],
+    [
+     195,
+     11
+    ]
+   ],
+   "text": "4%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     150,
+     11
+    ],
+    [
+     266,
+     11
+    ],
+    [
+     266,
+     24
+    ],
+    [
+     150,
+     24
+    ]
+   ],
+   "text": "Special Situations/Other",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     63.333333333333336,
+     23.333333333333332
+    ],
+    [
+     146,
+     23.333333333333332
+    ],
+    [
+     146,
+     35.333333333333336
+    ],
+    [
+     63.333333333333336,
+     35.333333333333336
+    ]
+   ],
+   "text": "Structured Credit",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     41,
+     38
+    ],
+    [
+     65,
+     38
+    ],
+    [
+     65,
+     52
+    ],
+    [
+     41,
+     52
+    ]
+   ],
+   "text": "8%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     52
+    ],
+    [
+     109,
+     52
+    ],
+    [
+     109,
+     65
+    ],
+    [
+     0,
+     65
+    ]
+   ],
+   "text": "Large Scale Origination",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     322.6666666666667,
+     74
+    ],
+    [
+     354,
+     74
+    ],
+    [
+     354,
+     90
+    ],
+    [
+     322.6666666666667,
+     90
+    ]
+   ],
+   "text": "63%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     277,
+     89
+    ],
+    [
+     401,
+     89
+    ],
+    [
+     401,
+     102
+    ],
+    [
+     277,
+     102
+    ]
+   ],
+   "text": "Levered Performing Credit",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     52,
+     104
+    ],
+    [
+     80,
+     104
+    ],
+    [
+     80,
+     120
+    ],
+    [
+     52,
+     120
+    ]
+   ],
+   "text": "15%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     23,
+     119
+    ],
+    [
+     107,
+     119
+    ],
+    [
+     107,
+     133
+    ],
+    [
+     23,
+     133
+    ]
+   ],
+   "text": "Dislocated Credit",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

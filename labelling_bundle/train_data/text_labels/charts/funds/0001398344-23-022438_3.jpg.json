@@ -1,0 +1,348 @@
+{
+ "chart_id": "funds/0001398344-23-022438_3.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001398344-23-022438_3.jpg",
+ "width": 411,
+ "height": 176,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 1,
+ "updated": "2026-11-28T12:20:54.855Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     185,
+     1
+    ],
+    [
+     295,
+     1
+    ],
+    [
+     295,
+     16
+    ],
+    [
+     185,
+     16
+    ]
+   ],
+   "text": "Asset Allocation",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     184,
+     16
+    ],
+    [
+     349,
+     16
+    ],
+    [
+     349,
+     35
+    ],
+    [
+     184,
+     35
+    ]
+   ],
+   "text": "(as a % of Managed Assets)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     186.33333333333334,
+     44
+    ],
+    [
+     270.3333333333333,
+     44
+    ],
+    [
+     270.3333333333333,
+     57
+    ],
+    [
+     186.33333333333334,
+     57
+    ]
+   ],
+   "text": "1st Lien Loans",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     370.6666666666667,
+     41.333333333333336
+    ],
+    [
+     411,
+     41.333333333333336
+    ],
+    [
+     411,
+     58.666666666666664
+    ],
+    [
+     370.6666666666667,
+     58.666666666666664
+    ]
+   ],
+   "text": "87.1%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     185,
+     60
+    ],
+    [
+     273,
+     60
+    ],
+    [
+     273,
+     76
+    ],
+    [
+     185,
+     76
+    ]
+   ],
+   "text": "CLO Securities",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     375,
+     59
+    ],
+    [
+     411,
+     59
+    ],
+    [
+     411,
+     77
+    ],
+    [
+     375,
+     77
+    ]
+   ],
+   "text": "4.3%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     185,
+     78
+    ],
+    [
+     277,
+     78
+    ],
+    [
+     277,
+     94
+    ],
+    [
+     185,
+     94
+    ]
+   ],
+   "text": "2nd Lien Loans",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     376,
+     77
+    ],
+    [
+     411,
+     77
+    ],
+    [
+     411,
+     95
+    ],
+    [
+     376,
+     95
+    ]
+   ],
+   "text": "4.1%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     184,
+     96
+    ],
+    [
+     287,
+     96
+    ],
+    [
+     287,
+     112
+    ],
+    [
+     184,
+     112
+    ]
+   ],
+   "text": "High Yield Bonds",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     376,
+     94
+    ],
+    [
+     411,
+     94
+    ],
+    [
+     411,
+     113
+    ],
+    [
+     376,
+     113
+    ]
+   ],
+   "text": "2.2%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     185,
+     114.33333333333333
+    ],
+    [
+     225.66666666666666,
+     114.33333333333333
+    ],
+    [
+     225.66666666666666,
+     130.66666666666666
+    ],
+    [
+     185,
+     130.66666666666666
+    ]
+   ],
+   "text": "Equity",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     378.6666666666667,
+     114
+    ],
+    [
+     411,
+     114
+    ],
+    [
+     411,
+     129.66666666666666
+    ],
+    [
+     378.6666666666667,
+     129.66666666666666
+    ]
+   ],
+   "text": "1.6%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     185,
+     132
+    ],
+    [
+     280,
+     132
+    ],
+    [
+     280,
+     148
+    ],
+    [
+     185,
+     148
+    ]
+   ],
+   "text": "Cash and Other",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     376,
+     131
+    ],
+    [
+     411,
+     131
+    ],
+    [
+     411,
+     149
+    ],
+    [
+     376,
+     149
+    ]
+   ],
+   "text": "0.7%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

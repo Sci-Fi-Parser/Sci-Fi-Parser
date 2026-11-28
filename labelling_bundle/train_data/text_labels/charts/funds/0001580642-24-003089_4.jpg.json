@@ -1,0 +1,372 @@
+{
+ "chart_id": "funds/0001580642-24-003089_4.jpg",
+ "image": "train_data/mf_filings/dev2/images/0001580642-24-003089_4.jpg",
+ "width": 450,
+ "height": 238,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 5,
+ "updated": "2026-11-25T14:31:36.755Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     109,
+     1
+    ],
+    [
+     360,
+     1
+    ],
+    [
+     360,
+     12
+    ],
+    [
+     109,
+     12
+    ]
+   ],
+   "text": "Portfolio Companies Sector Diversification",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     111,
+     16.333333333333332
+    ],
+    [
+     359,
+     16.333333333333332
+    ],
+    [
+     359,
+     31
+    ],
+    [
+     111,
+     31
+    ]
+   ],
+   "text": "(%of Portfolio Companies'Market Value)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     175,
+     61
+    ],
+    [
+     209,
+     61
+    ],
+    [
+     209,
+     72
+    ],
+    [
+     175,
+     72
+    ]
+   ],
+   "text": "15.54%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     153.66666666666666,
+     94
+    ],
+    [
+     184.66666666666666,
+     94
+    ],
+    [
+     184.66666666666666,
+     108.33333333333333
+    ],
+    [
+     153.66666666666666,
+     108.33333333333333
+    ]
+   ],
+   "text": "8.00%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     264.3333333333333,
+     94
+    ],
+    [
+     299,
+     94
+    ],
+    [
+     299,
+     107.33333333333333
+    ],
+    [
+     264.3333333333333,
+     107.33333333333333
+    ]
+   ],
+   "text": "46.12%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     154,
+     119
+    ],
+    [
+     186,
+     119
+    ],
+    [
+     186,
+     134
+    ],
+    [
+     154,
+     134
+    ]
+   ],
+   "text": "8.42%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     172,
+     150
+    ],
+    [
+     202,
+     150
+    ],
+    [
+     202,
+     162
+    ],
+    [
+     172,
+     162
+    ]
+   ],
+   "text": "9.03%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     205,
+     168.66666666666666
+    ],
+    [
+     238.33333333333334,
+     168.66666666666666
+    ],
+    [
+     238.33333333333334,
+     181
+    ],
+    [
+     205,
+     181
+    ]
+   ],
+   "text": "10.80%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     79,
+     188.33333333333334
+    ],
+    [
+     164.33333333333334,
+     188.33333333333334
+    ],
+    [
+     164.33333333333334,
+     197.33333333333334
+    ],
+    [
+     79,
+     197.33333333333334
+    ]
+   ],
+   "text": "Software&Services",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     254.66666666666666,
+     188.33333333333334
+    ],
+    [
+     330,
+     188.33333333333334
+    ],
+    [
+     330,
+     198.33333333333334
+    ],
+    [
+     254.66666666666666,
+     198.33333333333334
+    ]
+   ],
+   "text": "Financial Services",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     69,
+     201
+    ],
+    [
+     211,
+     201
+    ],
+    [
+     211,
+     211
+    ],
+    [
+     69,
+     211
+    ]
+   ],
+   "text": "Healthcare Products & Services",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     254.66666666666666,
+     201.33333333333334
+    ],
+    [
+     373.3333333333333,
+     201.33333333333334
+    ],
+    [
+     373.3333333333333,
+     210.66666666666666
+    ],
+    [
+     254.66666666666666,
+     210.66666666666666
+    ]
+   ],
+   "text": "ConsumerGoods&Services",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     77.66666666666667,
+     214
+    ],
+    [
+     170.33333333333334,
+     214
+    ],
+    [
+     170.33333333333334,
+     223
+    ],
+    [
+     77.66666666666667,
+     223
+    ]
+   ],
+   "text": "Aerospace &Defense",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     244,
+     211
+    ],
+    [
+     310,
+     211
+    ],
+    [
+     310,
+     224
+    ],
+    [
+     244,
+     224
+    ]
+   ],
+   "text": "Life Sciences",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     76,
+     225
+    ],
+    [
+     145,
+     225
+    ],
+    [
+     145,
+     236
+    ],
+    [
+     76,
+     236
+    ]
+   ],
+   "text": "Transportation",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

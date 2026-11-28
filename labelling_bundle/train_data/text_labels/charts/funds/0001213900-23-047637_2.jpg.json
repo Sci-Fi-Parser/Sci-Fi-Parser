@@ -1,0 +1,396 @@
+{
+ "chart_id": "funds/0001213900-23-047637_2.jpg",
+ "image": "train_data/mf_filings/dev2/images/0001213900-23-047637_2.jpg",
+ "width": 2258,
+ "height": 1142,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 3,
+ "updated": "2026-11-25T14:55:34.048Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     609,
+     0
+    ],
+    [
+     1698,
+     0
+    ],
+    [
+     1698,
+     55
+    ],
+    [
+     609,
+     55
+    ]
+   ],
+   "text": "Performance of a $500,000 Investment",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     35,
+     81
+    ],
+    [
+     201,
+     81
+    ],
+    [
+     201,
+     127
+    ],
+    [
+     35,
+     127
+    ]
+   ],
+   "text": "$700,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     35,
+     321
+    ],
+    [
+     200,
+     321
+    ],
+    [
+     200,
+     367
+    ],
+    [
+     35,
+     367
+    ]
+   ],
+   "text": "$600,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     2092,
+     368
+    ],
+    [
+     2258,
+     368
+    ],
+    [
+     2258,
+     416
+    ],
+    [
+     2092,
+     416
+    ]
+   ],
+   "text": "$578,771",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     2093,
+     491
+    ],
+    [
+     2258,
+     491
+    ],
+    [
+     2258,
+     539
+    ],
+    [
+     2093,
+     539
+    ]
+   ],
+   "text": "$530,500",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     35,
+     561
+    ],
+    [
+     201,
+     561
+    ],
+    [
+     201,
+     607
+    ],
+    [
+     35,
+     607
+    ]
+   ],
+   "text": "$500,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     35,
+     801
+    ],
+    [
+     199,
+     801
+    ],
+    [
+     199,
+     846
+    ],
+    [
+     35,
+     846
+    ]
+   ],
+   "text": "$400,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     131,
+     863
+    ],
+    [
+     303,
+     863
+    ],
+    [
+     303,
+     902
+    ],
+    [
+     131,
+     902
+    ]
+   ],
+   "text": "10/3/2022",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     431,
+     862
+    ],
+    [
+     626,
+     862
+    ],
+    [
+     626,
+     903
+    ],
+    [
+     431,
+     903
+    ]
+   ],
+   "text": "10/31/2022",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     754,
+     862
+    ],
+    [
+     948,
+     862
+    ],
+    [
+     948,
+     903
+    ],
+    [
+     754,
+     903
+    ]
+   ],
+   "text": "11/30/2022",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1075,
+     862
+    ],
+    [
+     1270,
+     862
+    ],
+    [
+     1270,
+     903
+    ],
+    [
+     1075,
+     903
+    ]
+   ],
+   "text": "12/31/2022",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1399,
+     861
+    ],
+    [
+     1571,
+     861
+    ],
+    [
+     1571,
+     903
+    ],
+    [
+     1399,
+     903
+    ]
+   ],
+   "text": "1/31/2023",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1697,
+     863
+    ],
+    [
+     1871,
+     863
+    ],
+    [
+     1871,
+     902
+    ],
+    [
+     1697,
+     902
+    ]
+   ],
+   "text": "2/28/2023",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1999,
+     861
+    ],
+    [
+     2174,
+     861
+    ],
+    [
+     2174,
+     903
+    ],
+    [
+     1999,
+     903
+    ]
+   ],
+   "text": "3/31/2023",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1035,
+     1024
+    ],
+    [
+     1760,
+     1024
+    ],
+    [
+     1760,
+     1065
+    ],
+    [
+     1035,
+     1065
+    ]
+   ],
+   "text": "Constitution Capital Access Fund - Class I",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1033,
+     1092
+    ],
+    [
+     1368,
+     1092
+    ],
+    [
+     1368,
+     1135
+    ],
+    [
+     1033,
+     1135
+    ]
+   ],
+   "text": "MSCI World Index",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

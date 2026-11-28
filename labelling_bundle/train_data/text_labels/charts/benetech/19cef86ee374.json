@@ -1,0 +1,516 @@
+{
+ "chart_id": "benetech/19cef86ee374",
+ "image": "train_data/benetech_raw/train/images/19cef86ee374.jpg",
+ "width": 512,
+ "height": 264,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 15,
+ "updated": "2026-11-25T15:00:51.426Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     224,
+     10
+    ],
+    [
+     296,
+     10
+    ],
+    [
+     296,
+     24
+    ],
+    [
+     224,
+     24
+    ]
+   ],
+   "text": "Revenue",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     4,
+     24
+    ],
+    [
+     49,
+     24
+    ],
+    [
+     49,
+     38
+    ],
+    [
+     4,
+     38
+    ]
+   ],
+   "text": "$35,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     4,
+     48
+    ],
+    [
+     49,
+     48
+    ],
+    [
+     49,
+     62
+    ],
+    [
+     4,
+     62
+    ]
+   ],
+   "text": "$30,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     4,
+     73
+    ],
+    [
+     49,
+     73
+    ],
+    [
+     49,
+     87
+    ],
+    [
+     4,
+     87
+    ]
+   ],
+   "text": "$25,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     4,
+     98
+    ],
+    [
+     49,
+     98
+    ],
+    [
+     49,
+     110
+    ],
+    [
+     4,
+     110
+    ]
+   ],
+   "text": "$20,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     4,
+     124
+    ],
+    [
+     49,
+     124
+    ],
+    [
+     49,
+     138
+    ],
+    [
+     4,
+     138
+    ]
+   ],
+   "text": "$15,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     4,
+     150
+    ],
+    [
+     49,
+     150
+    ],
+    [
+     49,
+     163
+    ],
+    [
+     4,
+     163
+    ]
+   ],
+   "text": "$10,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     174
+    ],
+    [
+     49,
+     174
+    ],
+    [
+     49,
+     186
+    ],
+    [
+     11,
+     186
+    ]
+   ],
+   "text": "$5,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     199
+    ],
+    [
+     49,
+     199
+    ],
+    [
+     49,
+     213
+    ],
+    [
+     34,
+     213
+    ]
+   ],
+   "text": "$0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     65,
+     217
+    ],
+    [
+     97,
+     217
+    ],
+    [
+     97,
+     254
+    ],
+    [
+     65,
+     254
+    ]
+   ],
+   "text": "North Jan",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     106,
+     217
+    ],
+    [
+     131,
+     217
+    ],
+    [
+     131,
+     254
+    ],
+    [
+     106,
+     254
+    ]
+   ],
+   "text": "East Jan",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     140,
+     218
+    ],
+    [
+     169,
+     218
+    ],
+    [
+     169,
+     254
+    ],
+    [
+     140,
+     254
+    ]
+   ],
+   "text": "West Jan",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     177,
+     217
+    ],
+    [
+     207,
+     217
+    ],
+    [
+     207,
+     254
+    ],
+    [
+     177,
+     254
+    ]
+   ],
+   "text": "South Jan",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     214,
+     217
+    ],
+    [
+     244,
+     217
+    ],
+    [
+     244,
+     254
+    ],
+    [
+     214,
+     254
+    ]
+   ],
+   "text": "North Feb",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     255,
+     217
+    ],
+    [
+     280,
+     217
+    ],
+    [
+     280,
+     254
+    ],
+    [
+     255,
+     254
+    ]
+   ],
+   "text": "East Feb",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     290,
+     218
+    ],
+    [
+     320,
+     218
+    ],
+    [
+     320,
+     254
+    ],
+    [
+     290,
+     254
+    ]
+   ],
+   "text": "West Feb",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     326,
+     217
+    ],
+    [
+     356,
+     217
+    ],
+    [
+     356,
+     254
+    ],
+    [
+     326,
+     254
+    ]
+   ],
+   "text": "South Feb",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     363,
+     217
+    ],
+    [
+     393,
+     217
+    ],
+    [
+     393,
+     254
+    ],
+    [
+     363,
+     254
+    ]
+   ],
+   "text": "North Mar",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     404,
+     217
+    ],
+    [
+     429,
+     217
+    ],
+    [
+     429,
+     254
+    ],
+    [
+     404,
+     254
+    ]
+   ],
+   "text": "East Mar",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     439,
+     218
+    ],
+    [
+     469,
+     218
+    ],
+    [
+     469,
+     254
+    ],
+    [
+     439,
+     254
+    ]
+   ],
+   "text": "West Mar",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     475,
+     217
+    ],
+    [
+     505,
+     217
+    ],
+    [
+     505,
+     254
+    ],
+    [
+     475,
+     254
+    ]
+   ],
+   "text": "South Mar",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

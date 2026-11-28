@@ -1,0 +1,492 @@
+{
+ "chart_id": "benetech/bdbb0ea41354",
+ "image": "train_data/benetech_raw/train/images/bdbb0ea41354.jpg",
+ "width": 506,
+ "height": 309,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 10,
+ "updated": "2026-11-25T15:08:24.430Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     156,
+     12
+    ],
+    [
+     490,
+     12
+    ],
+    [
+     490,
+     29
+    ],
+    [
+     156,
+     29
+    ]
+   ],
+   "text": "Best performing S&P 500 sstoks of the decade",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     94,
+     51
+    ],
+    [
+     148,
+     51
+    ],
+    [
+     148,
+     60
+    ],
+    [
+     94,
+     60
+    ]
+   ],
+   "text": "Netflix - NFLX",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     37,
+     74
+    ],
+    [
+     148,
+     74
+    ],
+    [
+     148,
+     85
+    ],
+    [
+     37,
+     85
+    ]
+   ],
+   "text": "MarketAxes Holdings - MKTX",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     78,
+     98
+    ],
+    [
+     146,
+     98
+    ],
+    [
+     146,
+     107
+    ],
+    [
+     78,
+     107
+    ]
+   ],
+   "text": "ABIOMED -ABMD",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     80,
+     121
+    ],
+    [
+     148,
+     121
+    ],
+    [
+     148,
+     131
+    ],
+    [
+     80,
+     131
+    ]
+   ],
+   "text": "Broadcom - AVGO",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     13,
+     145
+    ],
+    [
+     147,
+     145
+    ],
+    [
+     147,
+     154
+    ],
+    [
+     13,
+     154
+    ]
+   ],
+   "text": "Regeneron Pharmaceuticals - REGN",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     69,
+     168
+    ],
+    [
+     147,
+     168
+    ],
+    [
+     147,
+     178
+    ],
+    [
+     69,
+     178
+    ]
+   ],
+   "text": "United Rentals - URI",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     5,
+     192
+    ],
+    [
+     147,
+     192
+    ],
+    [
+     147,
+     201
+    ],
+    [
+     5,
+     201
+    ]
+   ],
+   "text": "Take- Two Interactive Software - TTWO",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     60,
+     215
+    ],
+    [
+     148,
+     215
+    ],
+    [
+     148,
+     226
+    ],
+    [
+     60,
+     226
+    ]
+   ],
+   "text": "TransDign Group - TDG",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     55,
+     239
+    ],
+    [
+     147,
+     239
+    ],
+    [
+     147,
+     250
+    ],
+    [
+     55,
+     250
+    ]
+   ],
+   "text": "Align Techonology - ALGN",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     90,
+     263
+    ],
+    [
+     149,
+     263
+    ],
+    [
+     149,
+     272
+    ],
+    [
+     90,
+     272
+    ]
+   ],
+   "text": "NVDIA - NVDA",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     154,
+     288
+    ],
+    [
+     160,
+     288
+    ],
+    [
+     160,
+     298
+    ],
+    [
+     154,
+     298
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     192,
+     288
+    ],
+    [
+     207,
+     288
+    ],
+    [
+     207,
+     298
+    ],
+    [
+     192,
+     298
+    ]
+   ],
+   "text": "500",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     231,
+     287
+    ],
+    [
+     253,
+     287
+    ],
+    [
+     253,
+     298
+    ],
+    [
+     231,
+     298
+    ]
+   ],
+   "text": "1,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     273,
+     287
+    ],
+    [
+     294,
+     287
+    ],
+    [
+     294,
+     298
+    ],
+    [
+     273,
+     298
+    ]
+   ],
+   "text": "1,500",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     315,
+     287
+    ],
+    [
+     337,
+     287
+    ],
+    [
+     337,
+     298
+    ],
+    [
+     315,
+     298
+    ]
+   ],
+   "text": "2,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     357,
+     288
+    ],
+    [
+     378,
+     288
+    ],
+    [
+     378,
+     298
+    ],
+    [
+     357,
+     298
+    ]
+   ],
+   "text": "2,500",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     399,
+     288
+    ],
+    [
+     422,
+     288
+    ],
+    [
+     422,
+     298
+    ],
+    [
+     399,
+     298
+    ]
+   ],
+   "text": "3,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     442,
+     288
+    ],
+    [
+     464,
+     288
+    ],
+    [
+     464,
+     298
+    ],
+    [
+     442,
+     298
+    ]
+   ],
+   "text": "3,500",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     484,
+     289
+    ],
+    [
+     506,
+     289
+    ],
+    [
+     506,
+     298
+    ],
+    [
+     484,
+     298
+    ]
+   ],
+   "text": "4,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

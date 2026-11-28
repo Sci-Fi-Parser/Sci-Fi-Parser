@@ -1,0 +1,420 @@
+{
+ "chart_id": "benetech/dd704e59561b",
+ "image": "train_data/benetech_raw/train/images/dd704e59561b.jpg",
+ "width": 512,
+ "height": 359,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 7,
+ "updated": "2026-11-27T13:14:22.870Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     195,
+     6
+    ],
+    [
+     275,
+     6
+    ],
+    [
+     275,
+     18
+    ],
+    [
+     195,
+     18
+    ]
+   ],
+   "text": "2006 - Present",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     38,
+     318
+    ],
+    [
+     91,
+     266
+    ],
+    [
+     99,
+     274
+    ],
+    [
+     47,
+     326
+    ]
+   ],
+   "text": "Arts & Culture",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     88,
+     329
+    ],
+    [
+     152,
+     265
+    ],
+    [
+     162,
+     276
+    ],
+    [
+     99,
+     339
+    ]
+   ],
+   "text": "Capacity Building",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     132,
+     348
+    ],
+    [
+     214,
+     266
+    ],
+    [
+     224,
+     276
+    ],
+    [
+     142,
+     358
+    ]
+   ],
+   "text": "Community Betterment",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     252,
+     290
+    ],
+    [
+     276,
+     266
+    ],
+    [
+     284,
+     274
+    ],
+    [
+     260,
+     298
+    ]
+   ],
+   "text": "Health",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     306,
+     293
+    ],
+    [
+     339,
+     266
+    ],
+    [
+     347,
+     276
+    ],
+    [
+     315,
+     304
+    ]
+   ],
+   "text": "Housing",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     342,
+     323
+    ],
+    [
+     399,
+     265
+    ],
+    [
+     407,
+     274
+    ],
+    [
+     350,
+     331
+    ]
+   ],
+   "text": "Human Services",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     388,
+     334
+    ],
+    [
+     462,
+     267
+    ],
+    [
+     472,
+     277
+    ],
+    [
+     398,
+     344
+    ]
+   ],
+   "text": "Youth Development",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     10,
+     35
+    ],
+    [
+     51,
+     35
+    ],
+    [
+     51,
+     47
+    ],
+    [
+     10,
+     47
+    ]
+   ],
+   "text": "800,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     10,
+     62
+    ],
+    [
+     52,
+     62
+    ],
+    [
+     52,
+     74
+    ],
+    [
+     10,
+     74
+    ]
+   ],
+   "text": "700,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     10,
+     90
+    ],
+    [
+     51,
+     90
+    ],
+    [
+     51,
+     102
+    ],
+    [
+     10,
+     102
+    ]
+   ],
+   "text": "600,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     10,
+     116
+    ],
+    [
+     51,
+     116
+    ],
+    [
+     51,
+     129
+    ],
+    [
+     10,
+     129
+    ]
+   ],
+   "text": "500,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     10,
+     144
+    ],
+    [
+     52,
+     144
+    ],
+    [
+     52,
+     156
+    ],
+    [
+     10,
+     156
+    ]
+   ],
+   "text": "400,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     10,
+     171
+    ],
+    [
+     52,
+     171
+    ],
+    [
+     52,
+     183
+    ],
+    [
+     10,
+     183
+    ]
+   ],
+   "text": "300,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     10,
+     198
+    ],
+    [
+     52,
+     198
+    ],
+    [
+     52,
+     211
+    ],
+    [
+     10,
+     211
+    ]
+   ],
+   "text": "200,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12,
+     226
+    ],
+    [
+     51,
+     226
+    ],
+    [
+     51,
+     238
+    ],
+    [
+     12,
+     238
+    ]
+   ],
+   "text": "100,000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     39,
+     258
+    ],
+    [
+     45,
+     258
+    ],
+    [
+     45,
+     263
+    ],
+    [
+     39,
+     263
+    ]
+   ],
+   "text": "00",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

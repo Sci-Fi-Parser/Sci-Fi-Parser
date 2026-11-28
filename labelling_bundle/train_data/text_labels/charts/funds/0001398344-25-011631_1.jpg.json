@@ -1,0 +1,612 @@
+{
+ "chart_id": "funds/0001398344-25-011631_1.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001398344-25-011631_1.jpg",
+ "width": 700,
+ "height": 278,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 5,
+ "updated": "2026-11-27T13:16:31.086Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     15.950520833333332,
+     0
+    ],
+    [
+     154.94791666666666,
+     0
+    ],
+    [
+     154.94791666666666,
+     13.671875
+    ],
+    [
+     15.950520833333332,
+     13.671875
+    ]
+   ],
+   "text": "Strategy Allocation",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     254,
+     0
+    ],
+    [
+     453,
+     0
+    ],
+    [
+     453,
+     14
+    ],
+    [
+     254,
+     14
+    ]
+   ],
+   "text": "Investment Type Allocation",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     544,
+     0
+    ],
+    [
+     699,
+     0
+    ],
+    [
+     699,
+     14
+    ],
+    [
+     544,
+     14
+    ]
+   ],
+   "text": "Geography Allocation",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     326,
+     51
+    ],
+    [
+     347,
+     51
+    ],
+    [
+     347,
+     67
+    ],
+    [
+     326,
+     67
+    ]
+   ],
+   "text": "5%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     45,
+     62
+    ],
+    [
+     72,
+     62
+    ],
+    [
+     72,
+     77
+    ],
+    [
+     45,
+     77
+    ]
+   ],
+   "text": "13%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     304.8828125,
+     62.43489583333333
+    ],
+    [
+     328.125,
+     62.43489583333333
+    ],
+    [
+     328.125,
+     80.6640625
+    ],
+    [
+     304.8828125,
+     80.6640625
+    ]
+   ],
+   "text": "6%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     569,
+     66
+    ],
+    [
+     596,
+     66
+    ],
+    [
+     596,
+     81
+    ],
+    [
+     569,
+     81
+    ]
+   ],
+   "text": "17%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     390,
+     100
+    ],
+    [
+     417,
+     100
+    ],
+    [
+     417,
+     115
+    ],
+    [
+     390,
+     115
+    ]
+   ],
+   "text": "41%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     539,
+     112
+    ],
+    [
+     566,
+     112
+    ],
+    [
+     566,
+     127
+    ],
+    [
+     539,
+     127
+    ]
+   ],
+   "text": "13%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     10,
+     128
+    ],
+    [
+     37,
+     128
+    ],
+    [
+     37,
+     144
+    ],
+    [
+     10,
+     144
+    ]
+   ],
+   "text": "31%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     124,
+     133
+    ],
+    [
+     151,
+     133
+    ],
+    [
+     151,
+     149
+    ],
+    [
+     124,
+     149
+    ]
+   ],
+   "text": "57%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     656,
+     136
+    ],
+    [
+     683,
+     136
+    ],
+    [
+     683,
+     152
+    ],
+    [
+     656,
+     152
+    ]
+   ],
+   "text": "60%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     283.0078125,
+     151.7578125
+    ],
+    [
+     310.80729166666663,
+     151.7578125
+    ],
+    [
+     310.80729166666663,
+     167.70833333333331
+    ],
+    [
+     283.0078125,
+     167.70833333333331
+    ]
+   ],
+   "text": "48%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     550.9765625,
+     152.66927083333331
+    ],
+    [
+     578.3203125,
+     152.66927083333331
+    ],
+    [
+     578.3203125,
+     168.1640625
+    ],
+    [
+     550.9765625,
+     168.1640625
+    ]
+   ],
+   "text": "10%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     24,
+     218
+    ],
+    [
+     100,
+     218
+    ],
+    [
+     100,
+     235
+    ],
+    [
+     24,
+     235
+    ]
+   ],
+   "text": "Private Equity",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     332,
+     211
+    ],
+    [
+     376,
+     211
+    ],
+    [
+     376,
+     226
+    ],
+    [
+     332,
+     226
+    ]
+   ],
+   "text": "Primary",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     591,
+     211
+    ],
+    [
+     669,
+     211
+    ],
+    [
+     669,
+     226
+    ],
+    [
+     591,
+     226
+    ]
+   ],
+   "text": "North America",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     319,
+     230
+    ],
+    [
+     376,
+     230
+    ],
+    [
+     376,
+     243
+    ],
+    [
+     319,
+     243
+    ]
+   ],
+   "text": "Secondary",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     591,
+     230
+    ],
+    [
+     632,
+     230
+    ],
+    [
+     632,
+     243
+    ],
+    [
+     591,
+     243
+    ]
+   ],
+   "text": "Europe",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     25,
+     240
+    ],
+    [
+     152,
+     240
+    ],
+    [
+     152,
+     253
+    ],
+    [
+     25,
+     253
+    ]
+   ],
+   "text": "Public and Private Credit",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     309.8958333333333,
+     247.00520833333331
+    ],
+    [
+     386.4583333333333,
+     247.00520833333331
+    ],
+    [
+     386.4583333333333,
+     259.3098958333333
+    ],
+    [
+     309.8958333333333,
+     259.3098958333333
+    ]
+   ],
+   "text": "Co-investment",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     592,
+     246
+    ],
+    [
+     652,
+     246
+    ],
+    [
+     652,
+     260
+    ],
+    [
+     592,
+     260
+    ]
+   ],
+   "text": "Asia-Pacific",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     27,
+     264
+    ],
+    [
+     124,
+     264
+    ],
+    [
+     124,
+     273
+    ],
+    [
+     27,
+     273
+    ]
+   ],
+   "text": "Private Real Assets",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     309,
+     263
+    ],
+    [
+     405,
+     263
+    ],
+    [
+     405,
+     277
+    ],
+    [
+     309,
+     277
+    ]
+   ],
+   "text": "Semi-liquid Assets",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     591,
+     263
+    ],
+    [
+     629,
+     263
+    ],
+    [
+     629,
+     277
+    ],
+    [
+     591,
+     277
+    ]
+   ],
+   "text": "Global",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

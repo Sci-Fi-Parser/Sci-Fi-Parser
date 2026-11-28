@@ -1,0 +1,828 @@
+{
+ "chart_id": "funds/0000030167-16-000031_4.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0000030167-16-000031_4.jpg",
+ "width": 477,
+ "height": 333,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 10,
+ "updated": "2026-11-25T15:04:17.835Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     17.333333333333332,
+     3
+    ],
+    [
+     55.666666666666664,
+     3
+    ],
+    [
+     55.666666666666664,
+     16
+    ],
+    [
+     17.333333333333332,
+     16
+    ]
+   ],
+   "text": "22,500",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     81,
+     7
+    ],
+    [
+     207,
+     7
+    ],
+    [
+     207,
+     21
+    ],
+    [
+     81,
+     21
+    ]
+   ],
+   "text": "The Dreyfus Third Century",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     89.66666666666667,
+     21
+    ],
+    [
+     211,
+     21
+    ],
+    [
+     211,
+     31.666666666666668
+    ],
+    [
+     89.66666666666667,
+     31.666666666666668
+    ]
+   ],
+   "text": "Fund, Inc. (Class A shares)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     81,
+     35
+    ],
+    [
+     207,
+     35
+    ],
+    [
+     207,
+     49
+    ],
+    [
+     81,
+     49
+    ]
+   ],
+   "text": "The Dreyfus Third Century",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     433,
+     30
+    ],
+    [
+     476,
+     30
+    ],
+    [
+     476,
+     42
+    ],
+    [
+     433,
+     42
+    ]
+   ],
+   "text": "$20,428",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     86,
+     48
+    ],
+    [
+     210,
+     48
+    ],
+    [
+     210,
+     61
+    ],
+    [
+     86,
+     61
+    ]
+   ],
+   "text": "Fund, Inc. (Class C shares)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     432,
+     41
+    ],
+    [
+     477,
+     41
+    ],
+    [
+     477,
+     55
+    ],
+    [
+     432,
+     55
+    ]
+   ],
+   "text": "$20,260",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     18,
+     57.333333333333336
+    ],
+    [
+     55.666666666666664,
+     57.333333333333336
+    ],
+    [
+     55.666666666666664,
+     70.33333333333333
+    ],
+    [
+     18,
+     70.33333333333333
+    ]
+   ],
+   "text": "19,500",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     81,
+     63
+    ],
+    [
+     207,
+     63
+    ],
+    [
+     207,
+     77
+    ],
+    [
+     81,
+     77
+    ]
+   ],
+   "text": "The Dreyfus Third Century",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     434.3333333333333,
+     54
+    ],
+    [
+     477,
+     54
+    ],
+    [
+     477,
+     66
+    ],
+    [
+     434.3333333333333,
+     66
+    ]
+   ],
+   "text": "$20.029",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     87,
+     76
+    ],
+    [
+     208,
+     76
+    ],
+    [
+     208,
+     89
+    ],
+    [
+     87,
+     89
+    ]
+   ],
+   "text": "Fund, Inc. (Class I shares)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     434,
+     80.66666666666667
+    ],
+    [
+     477,
+     80.66666666666667
+    ],
+    [
+     477,
+     92.33333333333333
+    ],
+    [
+     434,
+     92.33333333333333
+    ]
+   ],
+   "text": "$18,397",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     80,
+     92
+    ],
+    [
+     207,
+     92
+    ],
+    [
+     207,
+     105
+    ],
+    [
+     80,
+     105
+    ]
+   ],
+   "text": "The Dreyfus Third Century",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     433,
+     93
+    ],
+    [
+     476,
+     93
+    ],
+    [
+     476,
+     104
+    ],
+    [
+     433,
+     104
+    ]
+   ],
+   "text": "$18,146",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     17,
+     110
+    ],
+    [
+     56,
+     110
+    ],
+    [
+     56,
+     125
+    ],
+    [
+     17,
+     125
+    ]
+   ],
+   "text": "16,500",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     88,
+     106
+    ],
+    [
+     210,
+     106
+    ],
+    [
+     210,
+     117
+    ],
+    [
+     88,
+     117
+    ]
+   ],
+   "text": "Fund, Inc. (Class Z shares)",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     130
+    ],
+    [
+     11,
+     130
+    ],
+    [
+     11,
+     162
+    ],
+    [
+     0,
+     162
+    ]
+   ],
+   "text": "Dolars",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     81,
+     122
+    ],
+    [
+     189,
+     122
+    ],
+    [
+     189,
+     132
+    ],
+    [
+     81,
+     132
+    ]
+   ],
+   "text": "Standard & Poor's 500",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     89,
+     134
+    ],
+    [
+     226,
+     134
+    ],
+    [
+     226,
+     145
+    ],
+    [
+     89,
+     145
+    ]
+   ],
+   "text": "Composite Stock Price Index",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     17.333333333333332,
+     165.66666666666666
+    ],
+    [
+     55.666666666666664,
+     165.66666666666666
+    ],
+    [
+     55.666666666666664,
+     180
+    ],
+    [
+     17.333333333333332,
+     180
+    ]
+   ],
+   "text": "13,500",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     14,
+     220
+    ],
+    [
+     57,
+     220
+    ],
+    [
+     57,
+     234
+    ],
+    [
+     14,
+     234
+    ]
+   ],
+   "text": "10,500",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     22,
+     276
+    ],
+    [
+     57,
+     276
+    ],
+    [
+     57,
+     290
+    ],
+    [
+     22,
+     290
+    ]
+   ],
+   "text": "7,500",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     55,
+     298
+    ],
+    [
+     72,
+     298
+    ],
+    [
+     72,
+     310
+    ],
+    [
+     55,
+     310
+    ]
+   ],
+   "text": "06",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     89,
+     298
+    ],
+    [
+     105,
+     298
+    ],
+    [
+     105,
+     310
+    ],
+    [
+     89,
+     310
+    ]
+   ],
+   "text": "07",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     127,
+     298
+    ],
+    [
+     144,
+     298
+    ],
+    [
+     144,
+     310
+    ],
+    [
+     127,
+     310
+    ]
+   ],
+   "text": "08",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     162,
+     298
+    ],
+    [
+     179,
+     298
+    ],
+    [
+     179,
+     311
+    ],
+    [
+     162,
+     311
+    ]
+   ],
+   "text": "09",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     200,
+     298
+    ],
+    [
+     217,
+     298
+    ],
+    [
+     217,
+     311
+    ],
+    [
+     200,
+     311
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     237,
+     298
+    ],
+    [
+     251,
+     298
+    ],
+    [
+     251,
+     310
+    ],
+    [
+     237,
+     310
+    ]
+   ],
+   "text": "11",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     271,
+     298
+    ],
+    [
+     288,
+     298
+    ],
+    [
+     288,
+     311
+    ],
+    [
+     271,
+     311
+    ]
+   ],
+   "text": "12",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     311,
+     298
+    ],
+    [
+     330,
+     298
+    ],
+    [
+     330,
+     310
+    ],
+    [
+     311,
+     310
+    ]
+   ],
+   "text": "13",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     342,
+     298
+    ],
+    [
+     362,
+     298
+    ],
+    [
+     362,
+     310
+    ],
+    [
+     342,
+     310
+    ]
+   ],
+   "text": "14",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     382,
+     298
+    ],
+    [
+     398,
+     298
+    ],
+    [
+     398,
+     310
+    ],
+    [
+     382,
+     310
+    ]
+   ],
+   "text": "15",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     417,
+     298
+    ],
+    [
+     433,
+     298
+    ],
+    [
+     433,
+     311
+    ],
+    [
+     417,
+     311
+    ]
+   ],
+   "text": "16",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     199,
+     319
+    ],
+    [
+     286,
+     319
+    ],
+    [
+     286,
+     333
+    ],
+    [
+     199,
+     333
+    ]
+   ],
+   "text": "Years Ended 5/31",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

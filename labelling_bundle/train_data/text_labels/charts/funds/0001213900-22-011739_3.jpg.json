@@ -1,0 +1,132 @@
+{
+ "chart_id": "funds/0001213900-22-011739_3.jpg",
+ "image": "train_data/mf_filings/dev2/images/0001213900-22-011739_3.jpg",
+ "width": 791,
+ "height": 264,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 3,
+ "updated": "2026-11-25T14:53:27.110Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     358.421875,
+     39.65299479166667
+    ],
+    [
+     701.39453125,
+     39.65299479166667
+    ],
+    [
+     701.39453125,
+     59.73697916666667
+    ],
+    [
+     358.421875,
+     59.73697916666667
+    ]
+   ],
+   "text": "First Lien Senior Secured Debt - 54.02%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     358,
+     82
+    ],
+    [
+     755,
+     82
+    ],
+    [
+     755,
+     103
+    ],
+    [
+     358,
+     103
+    ]
+   ],
+   "text": "Collateralized Loan Obligations Debt - 18.37%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     359,
+     127
+    ],
+    [
+     661,
+     127
+    ],
+    [
+     661,
+     144
+    ],
+    [
+     359,
+     144
+    ]
+   ],
+   "text": "Private Fund Investments - 16.84%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     358,
+     169
+    ],
+    [
+     767,
+     169
+    ],
+    [
+     767,
+     190
+    ],
+    [
+     358,
+     190
+    ]
+   ],
+   "text": "Collateralized Loan Obligations Equity - 10.71%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     356,
+     212
+    ],
+    [
+     638,
+     212
+    ],
+    [
+     638,
+     233
+    ],
+    [
+     356,
+     233
+    ]
+   ],
+   "text": "Short Term Investments - 0.06%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

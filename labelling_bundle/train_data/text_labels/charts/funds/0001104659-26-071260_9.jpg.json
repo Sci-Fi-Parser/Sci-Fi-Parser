@@ -1,0 +1,156 @@
+{
+ "chart_id": "funds/0001104659-26-071260_9.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001104659-26-071260_9.jpg",
+ "width": 732,
+ "height": 259,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 1,
+ "updated": "2026-11-28T12:19:59.603Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     157,
+     8
+    ],
+    [
+     267,
+     8
+    ],
+    [
+     267,
+     32
+    ],
+    [
+     157,
+     32
+    ]
+   ],
+   "text": "CLOs 20.6%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     433,
+     3
+    ],
+    [
+     603,
+     3
+    ],
+    [
+     603,
+     23
+    ],
+    [
+     433,
+     23
+    ]
+   ],
+   "text": "Strategic Credit\u2075 and",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     432,
+     24
+    ],
+    [
+     667,
+     24
+    ],
+    [
+     667,
+     45
+    ],
+    [
+     432,
+     45
+    ]
+   ],
+   "text": "Asset-Based Finance 18.6%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     466.5546875,
+     127.2421875
+    ],
+    [
+     727.234375,
+     127.2421875
+    ],
+    [
+     727.234375,
+     144.3984375
+    ],
+    [
+     466.5546875,
+     144.3984375
+    ]
+   ],
+   "text": "Portfolio Debt Securities6 15.4%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1,
+     147
+    ],
+    [
+     223,
+     147
+    ],
+    [
+     223,
+     167
+    ],
+    [
+     1,
+     167
+    ]
+   ],
+   "text": "Infrastructure Credit 20.8%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     382.6796875,
+     234.9453125
+    ],
+    [
+     645.7421875,
+     234.9453125
+    ],
+    [
+     645.7421875,
+     255.4375
+    ],
+    [
+     382.6796875,
+     255.4375
+    ]
+   ],
+   "text": "Regulatory Capital Relief 24.6%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

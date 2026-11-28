@@ -1,0 +1,396 @@
+{
+ "chart_id": "benetech/50e29b32c3cd",
+ "image": "train_data/benetech_raw/train/images/50e29b32c3cd.jpg",
+ "width": 500,
+ "height": 352,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 20,
+ "updated": "2026-11-25T09:54:00.740Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     135,
+     7
+    ],
+    [
+     434,
+     7
+    ],
+    [
+     434,
+     25
+    ],
+    [
+     135,
+     25
+    ]
+   ],
+   "text": "2018 Internet Browser Users (in millions)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     237,
+     336
+    ],
+    [
+     333,
+     336
+    ],
+    [
+     333,
+     349
+    ],
+    [
+     237,
+     349
+    ]
+   ],
+   "text": "Internet Browser",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     4,
+     150
+    ],
+    [
+     16,
+     150
+    ],
+    [
+     16,
+     184
+    ],
+    [
+     4,
+     184
+    ]
+   ],
+   "text": "Users",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     86,
+     305
+    ],
+    [
+     123,
+     305
+    ],
+    [
+     123,
+     320
+    ],
+    [
+     86,
+     320
+    ]
+   ],
+   "text": "Opera",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     144,
+     305
+    ],
+    [
+     185,
+     305
+    ],
+    [
+     185,
+     318
+    ],
+    [
+     144,
+     318
+    ]
+   ],
+   "text": "Others",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     209,
+     305
+    ],
+    [
+     240,
+     305
+    ],
+    [
+     240,
+     319
+    ],
+    [
+     209,
+     319
+    ]
+   ],
+   "text": "Edge",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     278,
+     305
+    ],
+    [
+     291,
+     305
+    ],
+    [
+     291,
+     318
+    ],
+    [
+     278,
+     318
+    ]
+   ],
+   "text": "IE",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     326,
+     305
+    ],
+    [
+     362,
+     305
+    ],
+    [
+     362,
+     318
+    ],
+    [
+     326,
+     318
+    ]
+   ],
+   "text": "Safari",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     384,
+     305
+    ],
+    [
+     425,
+     305
+    ],
+    [
+     425,
+     318
+    ],
+    [
+     384,
+     318
+    ]
+   ],
+   "text": "Firefox",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     441,
+     305
+    ],
+    [
+     488,
+     305
+    ],
+    [
+     488,
+     318
+    ],
+    [
+     441,
+     318
+    ]
+   ],
+   "text": "Chrome",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     31
+    ],
+    [
+     47,
+     31
+    ],
+    [
+     47,
+     61
+    ],
+    [
+     34,
+     61
+    ]
+   ],
+   "text": "2500",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     79
+    ],
+    [
+     46,
+     79
+    ],
+    [
+     46,
+     109
+    ],
+    [
+     34,
+     109
+    ]
+   ],
+   "text": "2000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     127
+    ],
+    [
+     47,
+     127
+    ],
+    [
+     47,
+     156
+    ],
+    [
+     34,
+     156
+    ]
+   ],
+   "text": "1500",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     175
+    ],
+    [
+     47,
+     175
+    ],
+    [
+     47,
+     204
+    ],
+    [
+     34,
+     204
+    ]
+   ],
+   "text": "1000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     226
+    ],
+    [
+     47,
+     226
+    ],
+    [
+     47,
+     250
+    ],
+    [
+     34,
+     250
+    ]
+   ],
+   "text": "500",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     282
+    ],
+    [
+     47,
+     282
+    ],
+    [
+     47,
+     291
+    ],
+    [
+     34,
+     291
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

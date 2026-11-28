@@ -1,0 +1,300 @@
+{
+ "chart_id": "benetech/b45dd0a1bbb1",
+ "image": "train_data/benetech_raw/train/images/b45dd0a1bbb1.jpg",
+ "width": 478,
+ "height": 234,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 2,
+ "updated": "2026-11-27T13:11:49.238Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     11,
+     52
+    ],
+    [
+     22,
+     52
+    ],
+    [
+     22,
+     154
+    ],
+    [
+     11,
+     154
+    ]
+   ],
+   "text": "Number of Students",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     84,
+     203
+    ],
+    [
+     130,
+     203
+    ],
+    [
+     130,
+     215
+    ],
+    [
+     84,
+     215
+    ]
+   ],
+   "text": "Probability",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     145,
+     204
+    ],
+    [
+     190,
+     204
+    ],
+    [
+     190,
+     214
+    ],
+    [
+     145,
+     214
+    ]
+   ],
+   "text": "Electronics",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     194,
+     203
+    ],
+    [
+     265,
+     203
+    ],
+    [
+     265,
+     214
+    ],
+    [
+     194,
+     214
+    ]
+   ],
+   "text": "Electromechanics",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     276,
+     203
+    ],
+    [
+     305,
+     203
+    ],
+    [
+     305,
+     226
+    ],
+    [
+     276,
+     226
+    ]
+   ],
+   "text": "Logic Design",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     339,
+     204
+    ],
+    [
+     364,
+     204
+    ],
+    [
+     364,
+     215
+    ],
+    [
+     339,
+     215
+    ]
+   ],
+   "text": "Emag",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     399,
+     203
+    ],
+    [
+     428,
+     203
+    ],
+    [
+     428,
+     215
+    ],
+    [
+     399,
+     215
+    ]
+   ],
+   "text": "Signals",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     26,
+     33
+    ],
+    [
+     40,
+     33
+    ],
+    [
+     40,
+     44
+    ],
+    [
+     26,
+     44
+    ]
+   ],
+   "text": "40",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     27,
+     73
+    ],
+    [
+     40,
+     73
+    ],
+    [
+     40,
+     85
+    ],
+    [
+     27,
+     85
+    ]
+   ],
+   "text": "30",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     27,
+     113
+    ],
+    [
+     40,
+     113
+    ],
+    [
+     40,
+     124
+    ],
+    [
+     27,
+     124
+    ]
+   ],
+   "text": "20",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     28,
+     153
+    ],
+    [
+     40,
+     153
+    ],
+    [
+     40,
+     164
+    ],
+    [
+     28,
+     164
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     32,
+     194
+    ],
+    [
+     40,
+     194
+    ],
+    [
+     40,
+     205
+    ],
+    [
+     32,
+     205
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

@@ -1,0 +1,372 @@
+{
+ "chart_id": "funds/0001628280-24-036831_1.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001628280-24-036831_1.jpg",
+ "width": 1230,
+ "height": 800,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 2,
+ "updated": "2026-11-28T12:17:31.745Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     21,
+     12
+    ],
+    [
+     118,
+     12
+    ],
+    [
+     118,
+     46
+    ],
+    [
+     21,
+     46
+    ]
+   ],
+   "text": "$12,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     23,
+     123
+    ],
+    [
+     116,
+     123
+    ],
+    [
+     116,
+     152
+    ],
+    [
+     23,
+     152
+    ]
+   ],
+   "text": "$10,500",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     227
+    ],
+    [
+     118,
+     227
+    ],
+    [
+     118,
+     262
+    ],
+    [
+     34,
+     262
+    ]
+   ],
+   "text": "$9,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     333
+    ],
+    [
+     118,
+     333
+    ],
+    [
+     118,
+     368
+    ],
+    [
+     34,
+     368
+    ]
+   ],
+   "text": "$7,500",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     442
+    ],
+    [
+     118,
+     442
+    ],
+    [
+     118,
+     477
+    ],
+    [
+     34,
+     477
+    ]
+   ],
+   "text": "$6,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     115,
+     547
+    ],
+    [
+     170,
+     547
+    ],
+    [
+     170,
+     577
+    ],
+    [
+     115,
+     577
+    ]
+   ],
+   "text": "4/21",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     265,
+     545
+    ],
+    [
+     322,
+     545
+    ],
+    [
+     322,
+     578
+    ],
+    [
+     265,
+     578
+    ]
+   ],
+   "text": "6/21",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     411,
+     548
+    ],
+    [
+     477,
+     548
+    ],
+    [
+     477,
+     577
+    ],
+    [
+     411,
+     577
+    ]
+   ],
+   "text": "12/21",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     564,
+     545
+    ],
+    [
+     622,
+     545
+    ],
+    [
+     622,
+     578
+    ],
+    [
+     564,
+     578
+    ]
+   ],
+   "text": "6/22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     712,
+     548
+    ],
+    [
+     781,
+     548
+    ],
+    [
+     781,
+     577
+    ],
+    [
+     712,
+     577
+    ]
+   ],
+   "text": "12/22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     868,
+     547
+    ],
+    [
+     923,
+     547
+    ],
+    [
+     923,
+     578
+    ],
+    [
+     868,
+     578
+    ]
+   ],
+   "text": "6/23",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1013,
+     548
+    ],
+    [
+     1080,
+     548
+    ],
+    [
+     1080,
+     577
+    ],
+    [
+     1013,
+     577
+    ]
+   ],
+   "text": "12/23",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1170,
+     549
+    ],
+    [
+     1226,
+     549
+    ],
+    [
+     1226,
+     576
+    ],
+    [
+     1170,
+     576
+    ]
+   ],
+   "text": "6/24",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     218,
+     674
+    ],
+    [
+     649,
+     674
+    ],
+    [
+     649,
+     701
+    ],
+    [
+     218,
+     701
+    ]
+   ],
+   "text": "Credit Suisse Leveraged Loan Index",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     894,
+     673
+    ],
+    [
+     1043,
+     673
+    ],
+    [
+     1043,
+     700
+    ],
+    [
+     894,
+     700
+    ]
+   ],
+   "text": "NC SLF Inc.",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

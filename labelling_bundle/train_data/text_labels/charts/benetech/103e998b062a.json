@@ -1,0 +1,540 @@
+{
+ "chart_id": "benetech/103e998b062a",
+ "image": "train_data/benetech_raw/train/images/103e998b062a.jpg",
+ "width": 500,
+ "height": 297,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 61,
+ "updated": "2026-11-25T14:57:47.023Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     117,
+     9
+    ],
+    [
+     351,
+     9
+    ],
+    [
+     351,
+     24
+    ],
+    [
+     117,
+     24
+    ]
+   ],
+   "text": "Dozens of Hot Dogs Sold per Day",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     8,
+     91
+    ],
+    [
+     23,
+     91
+    ],
+    [
+     23,
+     245
+    ],
+    [
+     8,
+     245
+    ]
+   ],
+   "text": "Dozens of Hot Dogs Sold",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     220,
+     281
+    ],
+    [
+     248,
+     281
+    ],
+    [
+     248,
+     293
+    ],
+    [
+     220,
+     293
+    ]
+   ],
+   "text": "Day",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     21,
+     8
+    ],
+    [
+     33,
+     8
+    ],
+    [
+     33,
+     23
+    ],
+    [
+     21,
+     23
+    ]
+   ],
+   "text": "Y",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     476,
+     257
+    ],
+    [
+     487,
+     257
+    ],
+    [
+     487,
+     272
+    ],
+    [
+     476,
+     272
+    ]
+   ],
+   "text": "X",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     24,
+     41
+    ],
+    [
+     35,
+     41
+    ],
+    [
+     35,
+     55
+    ],
+    [
+     24,
+     55
+    ]
+   ],
+   "text": "9",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     24,
+     64
+    ],
+    [
+     35,
+     64
+    ],
+    [
+     35,
+     78
+    ],
+    [
+     24,
+     78
+    ]
+   ],
+   "text": "8",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     24,
+     87
+    ],
+    [
+     35,
+     87
+    ],
+    [
+     35,
+     99
+    ],
+    [
+     24,
+     99
+    ]
+   ],
+   "text": "7",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     24,
+     109
+    ],
+    [
+     35,
+     109
+    ],
+    [
+     35,
+     122
+    ],
+    [
+     24,
+     122
+    ]
+   ],
+   "text": "6",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     24,
+     132
+    ],
+    [
+     35,
+     132
+    ],
+    [
+     35,
+     145
+    ],
+    [
+     24,
+     145
+    ]
+   ],
+   "text": "5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     24,
+     155
+    ],
+    [
+     35,
+     155
+    ],
+    [
+     35,
+     169
+    ],
+    [
+     24,
+     169
+    ]
+   ],
+   "text": "4",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     24,
+     178
+    ],
+    [
+     35,
+     178
+    ],
+    [
+     35,
+     190
+    ],
+    [
+     24,
+     190
+    ]
+   ],
+   "text": "3",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     24,
+     200
+    ],
+    [
+     35,
+     200
+    ],
+    [
+     35,
+     213
+    ],
+    [
+     24,
+     213
+    ]
+   ],
+   "text": "2",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     25,
+     223
+    ],
+    [
+     33,
+     223
+    ],
+    [
+     33,
+     236
+    ],
+    [
+     25,
+     236
+    ]
+   ],
+   "text": "1",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     24,
+     246
+    ],
+    [
+     35,
+     246
+    ],
+    [
+     35,
+     260
+    ],
+    [
+     24,
+     260
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     74,
+     256
+    ],
+    [
+     106,
+     256
+    ],
+    [
+     106,
+     269
+    ],
+    [
+     74,
+     269
+    ]
+   ],
+   "text": "Mon",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     130,
+     256
+    ],
+    [
+     157,
+     256
+    ],
+    [
+     157,
+     269
+    ],
+    [
+     130,
+     269
+    ]
+   ],
+   "text": "Tue",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     182,
+     256
+    ],
+    [
+     214,
+     256
+    ],
+    [
+     214,
+     269
+    ],
+    [
+     182,
+     269
+    ]
+   ],
+   "text": "Wed",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     237,
+     256
+    ],
+    [
+     267,
+     256
+    ],
+    [
+     267,
+     269
+    ],
+    [
+     237,
+     269
+    ]
+   ],
+   "text": "Thu",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     296,
+     256
+    ],
+    [
+     316,
+     256
+    ],
+    [
+     316,
+     269
+    ],
+    [
+     296,
+     269
+    ]
+   ],
+   "text": "Fri",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     348,
+     256
+    ],
+    [
+     373,
+     256
+    ],
+    [
+     373,
+     269
+    ],
+    [
+     348,
+     269
+    ]
+   ],
+   "text": "Sat",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     400,
+     256
+    ],
+    [
+     429,
+     256
+    ],
+    [
+     429,
+     269
+    ],
+    [
+     400,
+     269
+    ]
+   ],
+   "text": "Sun",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

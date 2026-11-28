@@ -1,0 +1,540 @@
+{
+ "chart_id": "benetech/a956ec1b3eb7",
+ "image": "train_data/benetech_raw/train/images/a956ec1b3eb7.jpg",
+ "width": 512,
+ "height": 273,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 13,
+ "updated": "2026-11-25T14:30:26.217Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     8,
+     16
+    ],
+    [
+     24,
+     16
+    ],
+    [
+     24,
+     185
+    ],
+    [
+     8,
+     185
+    ]
+   ],
+   "text": "Percentage of successes (n)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     27,
+     16
+    ],
+    [
+     49,
+     16
+    ],
+    [
+     49,
+     28
+    ],
+    [
+     27,
+     28
+    ]
+   ],
+   "text": "100",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     33,
+     32
+    ],
+    [
+     49,
+     32
+    ],
+    [
+     49,
+     44
+    ],
+    [
+     33,
+     44
+    ]
+   ],
+   "text": "90",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     48
+    ],
+    [
+     50,
+     48
+    ],
+    [
+     50,
+     60
+    ],
+    [
+     34,
+     60
+    ]
+   ],
+   "text": "80",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     65
+    ],
+    [
+     50,
+     65
+    ],
+    [
+     50,
+     77
+    ],
+    [
+     34,
+     77
+    ]
+   ],
+   "text": "70",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     81
+    ],
+    [
+     50,
+     81
+    ],
+    [
+     50,
+     93
+    ],
+    [
+     34,
+     93
+    ]
+   ],
+   "text": "60",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     97
+    ],
+    [
+     50,
+     97
+    ],
+    [
+     50,
+     109
+    ],
+    [
+     34,
+     109
+    ]
+   ],
+   "text": "50",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     33,
+     113
+    ],
+    [
+     50,
+     113
+    ],
+    [
+     50,
+     125
+    ],
+    [
+     33,
+     125
+    ]
+   ],
+   "text": "40",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     129
+    ],
+    [
+     50,
+     129
+    ],
+    [
+     50,
+     141
+    ],
+    [
+     34,
+     141
+    ]
+   ],
+   "text": "30",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     146
+    ],
+    [
+     50,
+     146
+    ],
+    [
+     50,
+     158
+    ],
+    [
+     34,
+     158
+    ]
+   ],
+   "text": "20",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     162
+    ],
+    [
+     50,
+     162
+    ],
+    [
+     50,
+     174
+    ],
+    [
+     34,
+     174
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     40,
+     179
+    ],
+    [
+     50,
+     179
+    ],
+    [
+     50,
+     190
+    ],
+    [
+     40,
+     190
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     31,
+     242
+    ],
+    [
+     79,
+     193
+    ],
+    [
+     89,
+     203
+    ],
+    [
+     41,
+     252
+    ]
+   ],
+   "text": "Buprestidae",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     68,
+     249
+    ],
+    [
+     123,
+     193
+    ],
+    [
+     132,
+     203
+    ],
+    [
+     77,
+     258
+    ]
+   ],
+   "text": "Curculionidae",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     133,
+     228
+    ],
+    [
+     167,
+     193
+    ],
+    [
+     176,
+     203
+    ],
+    [
+     142,
+     237
+    ]
+   ],
+   "text": "Ixodidae",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     165,
+     239
+    ],
+    [
+     212,
+     193
+    ],
+    [
+     221,
+     202
+    ],
+    [
+     175,
+     248
+    ]
+   ],
+   "text": "Glossinidae",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     211,
+     238
+    ],
+    [
+     256,
+     193
+    ],
+    [
+     265,
+     202
+    ],
+    [
+     220,
+     247
+    ]
+   ],
+   "text": "Formicidae",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     263,
+     230
+    ],
+    [
+     300,
+     193
+    ],
+    [
+     309,
+     203
+    ],
+    [
+     273,
+     239
+    ]
+   ],
+   "text": "Culicidae",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     288,
+     251
+    ],
+    [
+     344,
+     193
+    ],
+    [
+     355,
+     204
+    ],
+    [
+     298,
+     261
+    ]
+   ],
+   "text": "Cerambycidae",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     337,
+     246
+    ],
+    [
+     389,
+     193
+    ],
+    [
+     399,
+     204
+    ],
+    [
+     347,
+     256
+    ]
+   ],
+   "text": "Lymantriinae",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     374,
+     253
+    ],
+    [
+     433,
+     193
+    ],
+    [
+     443,
+     204
+    ],
+    [
+     384,
+     263
+    ]
+   ],
+   "text": "Chrysomelidae",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     431,
+     241
+    ],
+    [
+     476,
+     192
+    ],
+    [
+     487,
+     203
+    ],
+    [
+     442,
+     251
+    ]
+   ],
+   "text": "Tephritidae",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

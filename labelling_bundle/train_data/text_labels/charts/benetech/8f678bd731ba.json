@@ -1,0 +1,660 @@
+{
+ "chart_id": "benetech/8f678bd731ba",
+ "image": "train_data/benetech_raw/train/images/8f678bd731ba.jpg",
+ "width": 1218,
+ "height": 512,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 23,
+ "updated": "2026-11-27T13:09:12.225Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     13,
+     50
+    ],
+    [
+     77,
+     50
+    ],
+    [
+     77,
+     71
+    ],
+    [
+     13,
+     71
+    ]
+   ],
+   "text": "6.00%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     13,
+     110
+    ],
+    [
+     77,
+     110
+    ],
+    [
+     77,
+     131
+    ],
+    [
+     13,
+     131
+    ]
+   ],
+   "text": "5.00%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     170
+    ],
+    [
+     77,
+     170
+    ],
+    [
+     77,
+     190
+    ],
+    [
+     11,
+     190
+    ]
+   ],
+   "text": "4.00%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     13,
+     230
+    ],
+    [
+     77,
+     230
+    ],
+    [
+     77,
+     250
+    ],
+    [
+     13,
+     250
+    ]
+   ],
+   "text": "3.00%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     13,
+     290
+    ],
+    [
+     77,
+     290
+    ],
+    [
+     77,
+     310
+    ],
+    [
+     13,
+     310
+    ]
+   ],
+   "text": "2.00%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     14,
+     350
+    ],
+    [
+     77,
+     350
+    ],
+    [
+     77,
+     370
+    ],
+    [
+     14,
+     370
+    ]
+   ],
+   "text": "1.00%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     410
+    ],
+    [
+     77,
+     410
+    ],
+    [
+     77,
+     430
+    ],
+    [
+     11,
+     430
+    ]
+   ],
+   "text": "0.00%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     142,
+     436
+    ],
+    [
+     170,
+     436
+    ],
+    [
+     170,
+     449
+    ],
+    [
+     142,
+     449
+    ]
+   ],
+   "text": "CEO",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     218,
+     435
+    ],
+    [
+     314,
+     435
+    ],
+    [
+     314,
+     451
+    ],
+    [
+     218,
+     451
+    ]
+   ],
+   "text": "President/COO",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     362,
+     436
+    ],
+    [
+     390,
+     436
+    ],
+    [
+     390,
+     449
+    ],
+    [
+     362,
+     449
+    ]
+   ],
+   "text": "CFO",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     433,
+     435
+    ],
+    [
+     538,
+     435
+    ],
+    [
+     538,
+     470
+    ],
+    [
+     433,
+     470
+    ]
+   ],
+   "text": "Head of Technology/CTO",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     559,
+     435
+    ],
+    [
+     633,
+     435
+    ],
+    [
+     633,
+     470
+    ],
+    [
+     559,
+     470
+    ]
+   ],
+   "text": "Head of Engineering",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     665,
+     435
+    ],
+    [
+     750,
+     435
+    ],
+    [
+     750,
+     449
+    ],
+    [
+     665,
+     449
+    ]
+   ],
+   "text": "Head of Sales",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     785,
+     435
+    ],
+    [
+     851,
+     435
+    ],
+    [
+     851,
+     470
+    ],
+    [
+     785,
+     470
+    ]
+   ],
+   "text": "Head of Marketing",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     888,
+     435
+    ],
+    [
+     967,
+     435
+    ],
+    [
+     967,
+     468
+    ],
+    [
+     888,
+     468
+    ]
+   ],
+   "text": "Head of Bus. Dev.",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1002,
+     435
+    ],
+    [
+     1073,
+     435
+    ],
+    [
+     1073,
+     449
+    ],
+    [
+     1002,
+     449
+    ]
+   ],
+   "text": "Head of HR",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1109,
+     435
+    ],
+    [
+     1187,
+     435
+    ],
+    [
+     1187,
+     487
+    ],
+    [
+     1109,
+     487
+    ]
+   ],
+   "text": "Head of Professional Services",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     121.32421875,
+     257.71484375
+    ],
+    [
+     191.10546875,
+     257.71484375
+    ],
+    [
+     191.10546875,
+     280.7109375
+    ],
+    [
+     121.32421875,
+     280.7109375
+    ]
+   ],
+   "text": "5.04%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     229.9609375,
+     321.9453125
+    ],
+    [
+     300.53515625,
+     321.9453125
+    ],
+    [
+     300.53515625,
+     347.3203125
+    ],
+    [
+     229.9609375,
+     347.3203125
+    ]
+   ],
+   "text": "2.88%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     341,
+     373
+    ],
+    [
+     411,
+     373
+    ],
+    [
+     411,
+     398
+    ],
+    [
+     341,
+     398
+    ]
+   ],
+   "text": "1.16%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     451.19921875,
+     369.5234375
+    ],
+    [
+     521.7734375,
+     369.5234375
+    ],
+    [
+     521.7734375,
+     398.0703125
+    ],
+    [
+     451.19921875,
+     398.0703125
+    ]
+   ],
+   "text": "1.19%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     563,
+     372
+    ],
+    [
+     632,
+     372
+    ],
+    [
+     632,
+     397
+    ],
+    [
+     563,
+     397
+    ]
+   ],
+   "text": "1.20%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     673,
+     375
+    ],
+    [
+     742,
+     375
+    ],
+    [
+     742,
+     400
+    ],
+    [
+     673,
+     400
+    ]
+   ],
+   "text": "1.10%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     781.07421875,
+     378.24609375
+    ],
+    [
+     851.6484375,
+     378.24609375
+    ],
+    [
+     851.6484375,
+     404.4140625
+    ],
+    [
+     781.07421875,
+     404.4140625
+    ]
+   ],
+   "text": "0.98%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     892.08984375,
+     381.41796875
+    ],
+    [
+     961.87109375,
+     381.41796875
+    ],
+    [
+     961.87109375,
+     407.5859375
+    ],
+    [
+     892.08984375,
+     407.5859375
+    ]
+   ],
+   "text": "0.85%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1112.53515625,
+     388.5546875
+    ],
+    [
+     1183.109375,
+     388.5546875
+    ],
+    [
+     1183.109375,
+     414.72265625
+    ],
+    [
+     1112.53515625,
+     414.72265625
+    ]
+   ],
+   "text": "0.61%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     994,
+     404
+    ],
+    [
+     1079,
+     404
+    ],
+    [
+     1079,
+     425
+    ],
+    [
+     994,
+     425
+    ]
+   ],
+   "text": "0.18%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

@@ -1,0 +1,420 @@
+{
+ "chart_id": "funds/0001628280-25-039491_1.jpg",
+ "image": "train_data/mf_filings/dev2/images/0001628280-25-039491_1.jpg",
+ "width": 1230,
+ "height": 800,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 15,
+ "updated": "2026-11-25T14:35:24.132Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     22,
+     75
+    ],
+    [
+     116,
+     75
+    ],
+    [
+     116,
+     107
+    ],
+    [
+     22,
+     107
+    ]
+   ],
+   "text": "$12,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     23,
+     171
+    ],
+    [
+     116,
+     171
+    ],
+    [
+     116,
+     200
+    ],
+    [
+     23,
+     200
+    ]
+   ],
+   "text": "$10,500",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     35,
+     265
+    ],
+    [
+     117,
+     265
+    ],
+    [
+     117,
+     297
+    ],
+    [
+     35,
+     297
+    ]
+   ],
+   "text": "$9,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     357
+    ],
+    [
+     118,
+     357
+    ],
+    [
+     118,
+     392
+    ],
+    [
+     34,
+     392
+    ]
+   ],
+   "text": "$7,500",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     34,
+     452
+    ],
+    [
+     118,
+     452
+    ],
+    [
+     118,
+     487
+    ],
+    [
+     34,
+     487
+    ]
+   ],
+   "text": "$6,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     115,
+     547
+    ],
+    [
+     170,
+     547
+    ],
+    [
+     170,
+     577
+    ],
+    [
+     115,
+     577
+    ]
+   ],
+   "text": "4/21",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     230,
+     545
+    ],
+    [
+     287,
+     545
+    ],
+    [
+     287,
+     578
+    ],
+    [
+     230,
+     578
+    ]
+   ],
+   "text": "6/21",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     343,
+     546
+    ],
+    [
+     412,
+     546
+    ],
+    [
+     412,
+     578
+    ],
+    [
+     343,
+     578
+    ]
+   ],
+   "text": "12/21",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     465,
+     547
+    ],
+    [
+     522,
+     547
+    ],
+    [
+     522,
+     577
+    ],
+    [
+     465,
+     577
+    ]
+   ],
+   "text": "6/22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     578,
+     548
+    ],
+    [
+     646,
+     548
+    ],
+    [
+     646,
+     577
+    ],
+    [
+     578,
+     577
+    ]
+   ],
+   "text": "12/22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     699,
+     545
+    ],
+    [
+     755,
+     545
+    ],
+    [
+     755,
+     578
+    ],
+    [
+     699,
+     578
+    ]
+   ],
+   "text": "6/23",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     812,
+     548
+    ],
+    [
+     880,
+     548
+    ],
+    [
+     880,
+     577
+    ],
+    [
+     812,
+     577
+    ]
+   ],
+   "text": "12/23",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     935,
+     549
+    ],
+    [
+     989,
+     549
+    ],
+    [
+     989,
+     576
+    ],
+    [
+     935,
+     576
+    ]
+   ],
+   "text": "6/24",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1046,
+     548
+    ],
+    [
+     1115,
+     548
+    ],
+    [
+     1115,
+     577
+    ],
+    [
+     1046,
+     577
+    ]
+   ],
+   "text": "12/24",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1169,
+     548
+    ],
+    [
+     1226,
+     548
+    ],
+    [
+     1226,
+     578
+    ],
+    [
+     1169,
+     578
+    ]
+   ],
+   "text": "6/25",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     203,
+     672
+    ],
+    [
+     632,
+     672
+    ],
+    [
+     632,
+     704
+    ],
+    [
+     203,
+     704
+    ]
+   ],
+   "text": "S&P UBS Leveraged Loan Index",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     875,
+     671
+    ],
+    [
+     1025,
+     671
+    ],
+    [
+     1025,
+     701
+    ],
+    [
+     875,
+     701
+    ]
+   ],
+   "text": "NC SLF Inc.",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

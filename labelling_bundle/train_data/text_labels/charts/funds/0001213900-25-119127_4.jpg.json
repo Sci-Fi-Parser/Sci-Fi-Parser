@@ -1,0 +1,300 @@
+{
+ "chart_id": "funds/0001213900-25-119127_4.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001213900-25-119127_4.jpg",
+ "width": 1024,
+ "height": 373,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 1,
+ "updated": "2026-11-28T12:20:51.214Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     524,
+     0
+    ],
+    [
+     670,
+     0
+    ],
+    [
+     670,
+     29.333333333333332
+    ],
+    [
+     524,
+     29.333333333333332
+    ]
+   ],
+   "text": "Percentage",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     33,
+     51
+    ],
+    [
+     201,
+     51
+    ],
+    [
+     201,
+     92
+    ],
+    [
+     33,
+     92
+    ]
+   ],
+   "text": "Healthcare",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     580,
+     52
+    ],
+    [
+     656,
+     52
+    ],
+    [
+     656,
+     88
+    ],
+    [
+     580,
+     88
+    ]
+   ],
+   "text": "68%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     38,
+     114
+    ],
+    [
+     193,
+     114
+    ],
+    [
+     193,
+     151
+    ],
+    [
+     38,
+     151
+    ]
+   ],
+   "text": "Education",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     579,
+     115
+    ],
+    [
+     656,
+     115
+    ],
+    [
+     656,
+     151
+    ],
+    [
+     579,
+     151
+    ]
+   ],
+   "text": "25%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     38,
+     176
+    ],
+    [
+     124,
+     176
+    ],
+    [
+     124,
+     212
+    ],
+    [
+     38,
+     212
+    ]
+   ],
+   "text": "Cash",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     596.6666666666666,
+     174.66666666666666
+    ],
+    [
+     658.6666666666666,
+     174.66666666666666
+    ],
+    [
+     658.6666666666666,
+     214.66666666666666
+    ],
+    [
+     596.6666666666666,
+     214.66666666666666
+    ]
+   ],
+   "text": "4%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     38,
+     236
+    ],
+    [
+     289,
+     236
+    ],
+    [
+     289,
+     273
+    ],
+    [
+     38,
+     273
+    ]
+   ],
+   "text": "Waste Transition",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     599,
+     238
+    ],
+    [
+     657,
+     238
+    ],
+    [
+     657,
+     273
+    ],
+    [
+     599,
+     273
+    ]
+   ],
+   "text": "3%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     37,
+     298
+    ],
+    [
+     173,
+     298
+    ],
+    [
+     173,
+     338
+    ],
+    [
+     37,
+     338
+    ]
+   ],
+   "text": "Housing.",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     599,
+     299
+    ],
+    [
+     657,
+     299
+    ],
+    [
+     657,
+     334
+    ],
+    [
+     599,
+     334
+    ]
+   ],
+   "text": "0%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     198,
+     116
+    ],
+    [
+     219.33333333333334,
+     116
+    ],
+    [
+     219.33333333333334,
+     151.33333333333334
+    ],
+    [
+     198,
+     151.33333333333334
+    ]
+   ],
+   "text": "..",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

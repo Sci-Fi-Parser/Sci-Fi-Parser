@@ -1,0 +1,324 @@
+{
+ "chart_id": "benetech/365d8d120764",
+ "image": "train_data/benetech_raw/train/images/365d8d120764.jpg",
+ "width": 511,
+ "height": 344,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 30,
+ "updated": "2026-11-25T15:11:32.976Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     20,
+     31
+    ],
+    [
+     46,
+     31
+    ],
+    [
+     46,
+     279
+    ],
+    [
+     20,
+     279
+    ]
+   ],
+   "text": "Average Temperature (\u00b0F)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     63,
+     49
+    ],
+    [
+     86,
+     49
+    ],
+    [
+     86,
+     69
+    ],
+    [
+     63,
+     69
+    ]
+   ],
+   "text": "80",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     64,
+     77
+    ],
+    [
+     86,
+     77
+    ],
+    [
+     86,
+     97
+    ],
+    [
+     64,
+     97
+    ]
+   ],
+   "text": "70",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     63,
+     104
+    ],
+    [
+     85,
+     104
+    ],
+    [
+     85,
+     123
+    ],
+    [
+     63,
+     123
+    ]
+   ],
+   "text": "60",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     63,
+     133
+    ],
+    [
+     86,
+     133
+    ],
+    [
+     86,
+     153
+    ],
+    [
+     63,
+     153
+    ]
+   ],
+   "text": "50",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     62,
+     161
+    ],
+    [
+     86,
+     161
+    ],
+    [
+     86,
+     181
+    ],
+    [
+     62,
+     181
+    ]
+   ],
+   "text": "40",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     63,
+     191
+    ],
+    [
+     86,
+     191
+    ],
+    [
+     86,
+     211
+    ],
+    [
+     63,
+     211
+    ]
+   ],
+   "text": "30",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     63,
+     217
+    ],
+    [
+     86,
+     217
+    ],
+    [
+     86,
+     237
+    ],
+    [
+     63,
+     237
+    ]
+   ],
+   "text": "20",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     64,
+     245
+    ],
+    [
+     86,
+     245
+    ],
+    [
+     86,
+     265
+    ],
+    [
+     64,
+     265
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     130,
+     294
+    ],
+    [
+     175,
+     294
+    ],
+    [
+     175,
+     314
+    ],
+    [
+     130,
+     314
+    ]
+   ],
+   "text": "2000",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": true
+  },
+  {
+   "points": [
+    [
+     222,
+     294
+    ],
+    [
+     264,
+     294
+    ],
+    [
+     264,
+     313
+    ],
+    [
+     222,
+     313
+    ]
+   ],
+   "text": "2001",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     312,
+     294
+    ],
+    [
+     355,
+     294
+    ],
+    [
+     355,
+     314
+    ],
+    [
+     312,
+     314
+    ]
+   ],
+   "text": "2002",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     400,
+     294
+    ],
+    [
+     443,
+     294
+    ],
+    [
+     443,
+     313
+    ],
+    [
+     400,
+     313
+    ]
+   ],
+   "text": "2003",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

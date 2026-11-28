@@ -1,0 +1,396 @@
+{
+ "chart_id": "benetech/e95671475cf0",
+ "image": "train_data/benetech_raw/train/images/e95671475cf0.jpg",
+ "width": 520,
+ "height": 285,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 28,
+ "updated": "2026-11-28T12:17:18.402Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     193,
+     11
+    ],
+    [
+     342,
+     11
+    ],
+    [
+     342,
+     29
+    ],
+    [
+     193,
+     29
+    ]
+   ],
+   "text": "Average Height of Plant",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     19,
+     97
+    ],
+    [
+     35,
+     97
+    ],
+    [
+     35,
+     209
+    ],
+    [
+     19,
+     209
+    ]
+   ],
+   "text": "Height of Indies",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     40,
+     53
+    ],
+    [
+     63,
+     53
+    ],
+    [
+     63,
+     67
+    ],
+    [
+     40,
+     67
+    ]
+   ],
+   "text": "8.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     40,
+     77
+    ],
+    [
+     63,
+     77
+    ],
+    [
+     63,
+     91
+    ],
+    [
+     40,
+     91
+    ]
+   ],
+   "text": "7.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     41,
+     99
+    ],
+    [
+     63,
+     99
+    ],
+    [
+     63,
+     113
+    ],
+    [
+     41,
+     113
+    ]
+   ],
+   "text": "6.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     40,
+     122
+    ],
+    [
+     63,
+     122
+    ],
+    [
+     63,
+     136
+    ],
+    [
+     40,
+     136
+    ]
+   ],
+   "text": "5.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     40,
+     147
+    ],
+    [
+     63,
+     147
+    ],
+    [
+     63,
+     161
+    ],
+    [
+     40,
+     161
+    ]
+   ],
+   "text": "4.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     41,
+     168
+    ],
+    [
+     63,
+     168
+    ],
+    [
+     63,
+     182
+    ],
+    [
+     41,
+     182
+    ]
+   ],
+   "text": "3.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     41,
+     191
+    ],
+    [
+     63,
+     191
+    ],
+    [
+     63,
+     205
+    ],
+    [
+     41,
+     205
+    ]
+   ],
+   "text": "2.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     41,
+     214
+    ],
+    [
+     63,
+     214
+    ],
+    [
+     63,
+     228
+    ],
+    [
+     41,
+     228
+    ]
+   ],
+   "text": "1.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     40,
+     237
+    ],
+    [
+     63,
+     237
+    ],
+    [
+     63,
+     250
+    ],
+    [
+     40,
+     250
+    ]
+   ],
+   "text": "0.0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     95,
+     258
+    ],
+    [
+     138,
+     258
+    ],
+    [
+     138,
+     273
+    ],
+    [
+     95,
+     273
+    ]
+   ],
+   "text": "Water",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     168,
+     258
+    ],
+    [
+     243,
+     258
+    ],
+    [
+     243,
+     273
+    ],
+    [
+     168,
+     273
+    ]
+   ],
+   "text": "Miracle Gro",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     272,
+     258
+    ],
+    [
+     315,
+     258
+    ],
+    [
+     315,
+     273
+    ],
+    [
+     272,
+     273
+    ]
+   ],
+   "text": "Peters",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     352,
+     258
+    ],
+    [
+     413,
+     258
+    ],
+    [
+     413,
+     275
+    ],
+    [
+     352,
+     275
+    ]
+   ],
+   "text": "Spectrum",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     429,
+     258
+    ],
+    [
+     512,
+     258
+    ],
+    [
+     512,
+     273
+    ],
+    [
+     429,
+     273
+    ]
+   ],
+   "text": "Oscomocote",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

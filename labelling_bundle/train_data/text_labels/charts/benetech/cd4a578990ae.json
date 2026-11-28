@@ -1,0 +1,276 @@
+{
+ "chart_id": "benetech/cd4a578990ae",
+ "image": "train_data/benetech_raw/train/images/cd4a578990ae.jpg",
+ "width": 512,
+ "height": 362,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 33,
+ "updated": "2026-11-27T13:13:12.686Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     12,
+     100
+    ],
+    [
+     25,
+     100
+    ],
+    [
+     25,
+     171
+    ],
+    [
+     12,
+     171
+    ]
+   ],
+   "text": "Average score",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     59,
+     268
+    ],
+    [
+     93,
+     268
+    ],
+    [
+     93,
+     349
+    ],
+    [
+     59,
+     349
+    ]
+   ],
+   "text": "...provides windbreaks and shelter for stock",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     131,
+     265
+    ],
+    [
+     154,
+     265
+    ],
+    [
+     154,
+     352
+    ],
+    [
+     131,
+     352
+    ]
+   ],
+   "text": "... attracts wildlife and birds",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     186,
+     261
+    ],
+    [
+     234,
+     261
+    ],
+    [
+     234,
+     357
+    ],
+    [
+     186,
+     357
+    ]
+   ],
+   "text": "...has environmental benefits beyond my property\n\nprotects land against salinity",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     265,
+     270
+    ],
+    [
+     290,
+     270
+    ],
+    [
+     290,
+     348
+    ],
+    [
+     265,
+     348
+    ]
+   ],
+   "text": "....protects land against salinity",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     331,
+     265
+    ],
+    [
+     354,
+     265
+    ],
+    [
+     354,
+     352
+    ],
+    [
+     331,
+     352
+    ]
+   ],
+   "text": "... diversifies farm business",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     392,
+     270
+    ],
+    [
+     427,
+     270
+    ],
+    [
+     427,
+     348
+    ],
+    [
+     392,
+     348
+    ]
+   ],
+   "text": "... protects land and water from erosion",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     459,
+     263
+    ],
+    [
+     495,
+     263
+    ],
+    [
+     495,
+     351
+    ],
+    [
+     459,
+     351
+    ]
+   ],
+   "text": "...stores carbon to mitigate climate change",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     25,
+     251
+    ],
+    [
+     33,
+     251
+    ],
+    [
+     33,
+     262
+    ],
+    [
+     25,
+     262
+    ]
+   ],
+   "text": "3",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     25,
+     132
+    ],
+    [
+     33,
+     132
+    ],
+    [
+     33,
+     142
+    ],
+    [
+     25,
+     142
+    ]
+   ],
+   "text": "4",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     25,
+     12
+    ],
+    [
+     33,
+     12
+    ],
+    [
+     33,
+     22
+    ],
+    [
+     25,
+     22
+    ]
+   ],
+   "text": "5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

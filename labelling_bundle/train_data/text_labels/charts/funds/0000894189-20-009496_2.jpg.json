@@ -1,0 +1,396 @@
+{
+ "chart_id": "funds/0000894189-20-009496_2.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0000894189-20-009496_2.jpg",
+ "width": 368,
+ "height": 749,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 1,
+ "updated": "2026-11-28T12:20:47.256Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     59.00325520833333,
+     37.05989583333333
+    ],
+    [
+     148.23958333333331,
+     37.05989583333333
+    ],
+    [
+     148.23958333333331,
+     55.102213541666664
+    ],
+    [
+     59.00325520833333,
+     55.102213541666664
+    ]
+   ],
+   "text": "Multi-Strategy",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     279.412109375,
+     37.547526041666664
+    ],
+    [
+     327.19986979166663,
+     37.547526041666664
+    ],
+    [
+     327.19986979166663,
+     55.102213541666664
+    ],
+    [
+     279.412109375,
+     55.102213541666664
+    ]
+   ],
+   "text": "16.49%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     37,
+     131
+    ],
+    [
+     148,
+     131
+    ],
+    [
+     148,
+     149
+    ],
+    [
+     37,
+     149
+    ]
+   ],
+   "text": "Long/Short Equity",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     321,
+     130
+    ],
+    [
+     368,
+     130
+    ],
+    [
+     368,
+     149
+    ],
+    [
+     321,
+     149
+    ]
+   ],
+   "text": "22.78%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     27,
+     226
+    ],
+    [
+     148,
+     226
+    ],
+    [
+     148,
+     240
+    ],
+    [
+     27,
+     240
+    ]
+   ],
+   "text": "Long Equity - Global",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     275,
+     223
+    ],
+    [
+     326,
+     223
+    ],
+    [
+     326,
+     244
+    ],
+    [
+     275,
+     244
+    ]
+   ],
+   "text": "16.09%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     65,
+     320
+    ],
+    [
+     148,
+     320
+    ],
+    [
+     148,
+     334
+    ],
+    [
+     65,
+     334
+    ]
+   ],
+   "text": "Global Macro",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     218,
+     318
+    ],
+    [
+     261,
+     318
+    ],
+    [
+     261,
+     337
+    ],
+    [
+     218,
+     337
+    ]
+   ],
+   "text": "7.61%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     413
+    ],
+    [
+     148,
+     413
+    ],
+    [
+     148,
+     427
+    ],
+    [
+     0,
+     427
+    ]
+   ],
+   "text": "Long/Short Fixed Income",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     220,
+     411
+    ],
+    [
+     263,
+     411
+    ],
+    [
+     263,
+     430
+    ],
+    [
+     220,
+     430
+    ]
+   ],
+   "text": "7.97%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     10,
+     508
+    ],
+    [
+     148,
+     508
+    ],
+    [
+     148,
+     521
+    ],
+    [
+     10,
+     521
+    ]
+   ],
+   "text": "Long Equity - Domestic",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     215,
+     505
+    ],
+    [
+     258,
+     505
+    ],
+    [
+     258,
+     524
+    ],
+    [
+     215,
+     524
+    ]
+   ],
+   "text": "7.26%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     70,
+     600
+    ],
+    [
+     148,
+     600
+    ],
+    [
+     148,
+     615
+    ],
+    [
+     70,
+     615
+    ]
+   ],
+   "text": "Event Driven",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     226,
+     598
+    ],
+    [
+     269,
+     598
+    ],
+    [
+     269,
+     618
+    ],
+    [
+     226,
+     618
+    ]
+   ],
+   "text": "8.92%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     41,
+     695
+    ],
+    [
+     148,
+     695
+    ],
+    [
+     148,
+     709
+    ],
+    [
+     41,
+     709
+    ]
+   ],
+   "text": "Managed Futures",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     200,
+     692
+    ],
+    [
+     242,
+     692
+    ],
+    [
+     242,
+     711
+    ],
+    [
+     200,
+     711
+    ]
+   ],
+   "text": "5.08%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

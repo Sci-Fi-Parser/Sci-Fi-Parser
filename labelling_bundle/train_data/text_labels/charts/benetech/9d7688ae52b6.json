@@ -1,0 +1,324 @@
+{
+ "chart_id": "benetech/9d7688ae52b6",
+ "image": "train_data/benetech_raw/train/images/9d7688ae52b6.jpg",
+ "width": 512,
+ "height": 470,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 16,
+ "updated": "2026-11-27T13:10:51.881Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     13,
+     65
+    ],
+    [
+     32,
+     65
+    ],
+    [
+     32,
+     426
+    ],
+    [
+     13,
+     426
+    ]
+   ],
+   "text": "Standardised mean difference (pretest to posttest)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46,
+     91
+    ],
+    [
+     78,
+     91
+    ],
+    [
+     78,
+     106
+    ],
+    [
+     46,
+     106
+    ]
+   ],
+   "text": "0.12",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46,
+     174
+    ],
+    [
+     78,
+     174
+    ],
+    [
+     78,
+     189
+    ],
+    [
+     46,
+     189
+    ]
+   ],
+   "text": "0.09",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46,
+     257
+    ],
+    [
+     78,
+     257
+    ],
+    [
+     78,
+     271
+    ],
+    [
+     46,
+     271
+    ]
+   ],
+   "text": "0.06",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46,
+     341
+    ],
+    [
+     76,
+     341
+    ],
+    [
+     76,
+     355
+    ],
+    [
+     46,
+     355
+    ]
+   ],
+   "text": "0.03",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46,
+     424
+    ],
+    [
+     76,
+     424
+    ],
+    [
+     76,
+     438
+    ],
+    [
+     46,
+     438
+    ]
+   ],
+   "text": "0.00",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     84,
+     31
+    ],
+    [
+     222,
+     31
+    ],
+    [
+     222,
+     57
+    ],
+    [
+     84,
+     57
+    ]
+   ],
+   "text": "Community-level outcomes (n=640)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     98,
+     64
+    ],
+    [
+     205,
+     64
+    ],
+    [
+     205,
+     92
+    ],
+    [
+     98,
+     92
+    ]
+   ],
+   "text": "Evaluative well-being (life satisfaction)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     224,
+     64
+    ],
+    [
+     352,
+     64
+    ],
+    [
+     352,
+     92
+    ],
+    [
+     224,
+     92
+    ]
+   ],
+   "text": "Positive well-being (WGO-5 wellbeing index)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     397,
+     68
+    ],
+    [
+     455,
+     68
+    ],
+    [
+     455,
+     84
+    ],
+    [
+     397,
+     84
+    ]
+   ],
+   "text": "Site quality",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     149,
+     447
+    ],
+    [
+     153,
+     447
+    ],
+    [
+     153,
+     456
+    ],
+    [
+     149,
+     456
+    ]
+   ],
+   "text": "1",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     286,
+     446
+    ],
+    [
+     291,
+     446
+    ],
+    [
+     291,
+     456
+    ],
+    [
+     286,
+     456
+    ]
+   ],
+   "text": "1",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     423,
+     447
+    ],
+    [
+     428,
+     447
+    ],
+    [
+     428,
+     456
+    ],
+    [
+     423,
+     456
+    ]
+   ],
+   "text": "1",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

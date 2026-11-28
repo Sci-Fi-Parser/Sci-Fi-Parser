@@ -1,0 +1,156 @@
+{
+ "chart_id": "funds/0001193125-16-783626_2.jpg",
+ "image": "train_data/mf_filings/dev2/images/0001193125-16-783626_2.jpg",
+ "width": 383,
+ "height": 151,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 5,
+ "updated": "2026-11-25T14:53:23.886Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     258,
+     0
+    ],
+    [
+     258,
+     12
+    ],
+    [
+     0,
+     12
+    ]
+   ],
+   "text": "UNDERLYING PORTFOLIO STRATEGY BREAKDOWN*",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12,
+     13
+    ],
+    [
+     139,
+     13
+    ],
+    [
+     139,
+     26
+    ],
+    [
+     12,
+     26
+    ]
+   ],
+   "text": "44.6% Long/Short Equity",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12,
+     26
+    ],
+    [
+     114,
+     26
+    ],
+    [
+     114,
+     39
+    ],
+    [
+     12,
+     39
+    ]
+   ],
+   "text": "35.3% Event Driven",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     14,
+     39.666666666666664
+    ],
+    [
+     134.66666666666666,
+     39.666666666666664
+    ],
+    [
+     134.66666666666666,
+     51
+    ],
+    [
+     14,
+     51
+    ]
+   ],
+   "text": "14.1%Credit/Distressed",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     19,
+     53.333333333333336
+    ],
+    [
+     139,
+     53.333333333333336
+    ],
+    [
+     139,
+     65.33333333333333
+    ],
+    [
+     19,
+     65.33333333333333
+    ]
+   ],
+   "text": "4.8%EmergingMarkets",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     20,
+     66
+    ],
+    [
+     115.66666666666667,
+     66
+    ],
+    [
+     115.66666666666667,
+     78.33333333333333
+    ],
+    [
+     20,
+     78.33333333333333
+    ]
+   ],
+   "text": "1.2%GlobalMacro",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

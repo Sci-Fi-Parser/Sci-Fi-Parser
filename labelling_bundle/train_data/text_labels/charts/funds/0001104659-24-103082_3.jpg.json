@@ -1,0 +1,132 @@
+{
+ "chart_id": "funds/0001104659-24-103082_3.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001104659-24-103082_3.jpg",
+ "width": 642,
+ "height": 309,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 0,
+ "updated": "2026-11-28T12:20:58.246Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     112.01562500000001,
+     4.1796875
+    ],
+    [
+     255.37890625000003,
+     4.1796875
+    ],
+    [
+     255.37890625000003,
+     20.0625
+    ],
+    [
+     112.01562500000001,
+     20.0625
+    ]
+   ],
+   "text": "Equity Hedged - Sector",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     125,
+     20
+    ],
+    [
+     240,
+     20
+    ],
+    [
+     240,
+     37
+    ],
+    [
+     125,
+     37
+    ]
+   ],
+   "text": "Specialist, 29.07%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     462,
+     125
+    ],
+    [
+     631,
+     125
+    ],
+    [
+     631,
+     142
+    ],
+    [
+     462,
+     142
+    ]
+   ],
+   "text": "Directional Equity, 15.86%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     10.8671875,
+     226.95703125000003
+    ],
+    [
+     179.30859375,
+     226.95703125000003
+    ],
+    [
+     179.30859375,
+     242.42187500000003
+    ],
+    [
+     10.8671875,
+     242.42187500000003
+    ]
+   ],
+   "text": "Equity Hedged - Generalist,",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     71.0546875,
+     242.83984375000003
+    ],
+    [
+     121.62890625000001,
+     242.83984375000003
+    ],
+    [
+     121.62890625000001,
+     259.55859375
+    ],
+    [
+     71.0546875,
+     259.55859375
+    ]
+   ],
+   "text": "55.07%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

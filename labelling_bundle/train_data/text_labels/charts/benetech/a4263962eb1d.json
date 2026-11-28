@@ -1,0 +1,372 @@
+{
+ "chart_id": "benetech/a4263962eb1d",
+ "image": "train_data/benetech_raw/train/images/a4263962eb1d.jpg",
+ "width": 506,
+ "height": 338,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 3,
+ "updated": "2026-11-27T13:11:32.366Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     225,
+     13
+    ],
+    [
+     285,
+     13
+    ],
+    [
+     285,
+     25
+    ],
+    [
+     225,
+     25
+    ]
+   ],
+   "text": "Product Sales",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     97,
+     317
+    ],
+    [
+     123,
+     317
+    ],
+    [
+     123,
+     327
+    ],
+    [
+     97,
+     327
+    ]
+   ],
+   "text": "Bread",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     131,
+     303
+    ],
+    [
+     217,
+     303
+    ],
+    [
+     217,
+     315
+    ],
+    [
+     131,
+     315
+    ]
+   ],
+   "text": "Strawberry Shortcake",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     219,
+     317
+    ],
+    [
+     258,
+     317
+    ],
+    [
+     258,
+     329
+    ],
+    [
+     219,
+     329
+    ]
+   ],
+   "text": "Apple Pie",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     281,
+     303
+    ],
+    [
+     323,
+     303
+    ],
+    [
+     323,
+     314
+    ],
+    [
+     281,
+     314
+    ]
+   ],
+   "text": "Pecan Pie",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     343,
+     317
+    ],
+    [
+     388,
+     317
+    ],
+    [
+     388,
+     327
+    ],
+    [
+     343,
+     327
+    ]
+   ],
+   "text": "Lemon Pie",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     408,
+     303
+    ],
+    [
+     450,
+     303
+    ],
+    [
+     450,
+     315
+    ],
+    [
+     408,
+     315
+    ]
+   ],
+   "text": "Cupcakes",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     27,
+     38
+    ],
+    [
+     40,
+     38
+    ],
+    [
+     40,
+     49
+    ],
+    [
+     27,
+     49
+    ]
+   ],
+   "text": "14",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     27,
+     73
+    ],
+    [
+     41,
+     73
+    ],
+    [
+     41,
+     85
+    ],
+    [
+     27,
+     85
+    ]
+   ],
+   "text": "12",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     27,
+     109
+    ],
+    [
+     41,
+     109
+    ],
+    [
+     41,
+     121
+    ],
+    [
+     27,
+     121
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     32,
+     145
+    ],
+    [
+     41,
+     145
+    ],
+    [
+     41,
+     157
+    ],
+    [
+     32,
+     157
+    ]
+   ],
+   "text": "8",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     32,
+     181
+    ],
+    [
+     41,
+     181
+    ],
+    [
+     41,
+     193
+    ],
+    [
+     32,
+     193
+    ]
+   ],
+   "text": "6",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     32,
+     217
+    ],
+    [
+     39,
+     217
+    ],
+    [
+     39,
+     229
+    ],
+    [
+     32,
+     229
+    ]
+   ],
+   "text": "4",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     32,
+     253
+    ],
+    [
+     41,
+     253
+    ],
+    [
+     41,
+     265
+    ],
+    [
+     32,
+     265
+    ]
+   ],
+   "text": "2",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     32,
+     289
+    ],
+    [
+     41,
+     289
+    ],
+    [
+     41,
+     301
+    ],
+    [
+     32,
+     301
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

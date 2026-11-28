@@ -1,0 +1,492 @@
+{
+ "chart_id": "benetech/b87c8473600d",
+ "image": "train_data/benetech_raw/train/images/b87c8473600d.jpg",
+ "width": 495,
+ "height": 360,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 4,
+ "updated": "2026-11-28T12:16:46.684Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     126,
+     10
+    ],
+    [
+     403,
+     10
+    ],
+    [
+     403,
+     33
+    ],
+    [
+     126,
+     33
+    ]
+   ],
+   "text": "U.S. Olympic Gold Medals",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     191,
+     331
+    ],
+    [
+     316,
+     331
+    ],
+    [
+     316,
+     350
+    ],
+    [
+     191,
+     350
+    ]
+   ],
+   "text": "Olympic Event",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     14,
+     37
+    ],
+    [
+     30,
+     37
+    ],
+    [
+     30,
+     239
+    ],
+    [
+     14,
+     239
+    ]
+   ],
+   "text": "Number of Gold Medals",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     37,
+     41
+    ],
+    [
+     57,
+     41
+    ],
+    [
+     57,
+     56
+    ],
+    [
+     37,
+     56
+    ]
+   ],
+   "text": "60",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     38,
+     71
+    ],
+    [
+     57,
+     71
+    ],
+    [
+     57,
+     85
+    ],
+    [
+     38,
+     85
+    ]
+   ],
+   "text": "50",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     37,
+     101
+    ],
+    [
+     57,
+     101
+    ],
+    [
+     57,
+     116
+    ],
+    [
+     37,
+     116
+    ]
+   ],
+   "text": "40",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     38,
+     130
+    ],
+    [
+     57,
+     130
+    ],
+    [
+     57,
+     145
+    ],
+    [
+     38,
+     145
+    ]
+   ],
+   "text": "30",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     38,
+     159
+    ],
+    [
+     57,
+     159
+    ],
+    [
+     57,
+     175
+    ],
+    [
+     38,
+     175
+    ]
+   ],
+   "text": "20",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     38,
+     188
+    ],
+    [
+     57,
+     188
+    ],
+    [
+     57,
+     204
+    ],
+    [
+     38,
+     204
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     47,
+     219
+    ],
+    [
+     58,
+     219
+    ],
+    [
+     58,
+     234
+    ],
+    [
+     47,
+     234
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     45,
+     274
+    ],
+    [
+     87,
+     237
+    ],
+    [
+     97,
+     248
+    ],
+    [
+     55,
+     286
+    ]
+   ],
+   "text": "Archery",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     75,
+     288
+    ],
+    [
+     128,
+     236
+    ],
+    [
+     138,
+     246
+    ],
+    [
+     86,
+     298
+    ]
+   ],
+   "text": "Basketball",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     134,
+     270
+    ],
+    [
+     171,
+     237
+    ],
+    [
+     181,
+     249
+    ],
+    [
+     144,
+     282
+    ]
+   ],
+   "text": "Boxing",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     172,
+     273
+    ],
+    [
+     211,
+     236
+    ],
+    [
+     223,
+     249
+    ],
+    [
+     184,
+     285
+    ]
+   ],
+   "text": "Cycling",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     218,
+     268
+    ],
+    [
+     254,
+     237
+    ],
+    [
+     264,
+     249
+    ],
+    [
+     228,
+     279
+    ]
+   ],
+   "text": "Diving",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     220,
+     309
+    ],
+    [
+     293,
+     235
+    ],
+    [
+     306,
+     248
+    ],
+    [
+     233,
+     321
+    ]
+   ],
+   "text": "Figure Skating",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     275,
+     294
+    ],
+    [
+     335,
+     236
+    ],
+    [
+     347,
+     248
+    ],
+    [
+     287,
+     306
+    ]
+   ],
+   "text": "Gymnastics",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     327,
+     285
+    ],
+    [
+     376,
+     236
+    ],
+    [
+     387,
+     248
+    ],
+    [
+     339,
+     296
+    ]
+   ],
+   "text": "Volleyball",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     353,
+     300
+    ],
+    [
+     417,
+     236
+    ],
+    [
+     429,
+     249
+    ],
+    [
+     366,
+     312
+    ]
+   ],
+   "text": "Weightlifting",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     409,
+     281
+    ],
+    [
+     460,
+     236
+    ],
+    [
+     471,
+     249
+    ],
+    [
+     420,
+     294
+    ]
+   ],
+   "text": "Wrestling",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

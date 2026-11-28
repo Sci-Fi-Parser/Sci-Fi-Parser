@@ -1,0 +1,372 @@
+{
+ "chart_id": "benetech/dc171789e1bf",
+ "image": "train_data/benetech_raw/train/images/dc171789e1bf.jpg",
+ "width": 512,
+ "height": 224,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 3,
+ "updated": "2026-11-25T15:09:23.988Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     52,
+     28
+    ],
+    [
+     96,
+     28
+    ],
+    [
+     96,
+     41
+    ],
+    [
+     52,
+     41
+    ]
+   ],
+   "text": "Drought",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     20,
+     73
+    ],
+    [
+     95,
+     73
+    ],
+    [
+     95,
+     84
+    ],
+    [
+     20,
+     84
+    ]
+   ],
+   "text": "Erratic rain fall",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     48,
+     117
+    ],
+    [
+     95,
+     117
+    ],
+    [
+     95,
+     129
+    ],
+    [
+     48,
+     129
+    ]
+   ],
+   "text": "Snow fall",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     5,
+     163
+    ],
+    [
+     96,
+     163
+    ],
+    [
+     96,
+     176
+    ],
+    [
+     5,
+     176
+    ]
+   ],
+   "text": "Temperature rise",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     95,
+     196
+    ],
+    [
+     104,
+     196
+    ],
+    [
+     104,
+     207
+    ],
+    [
+     95,
+     207
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     133,
+     196
+    ],
+    [
+     147,
+     196
+    ],
+    [
+     147,
+     207
+    ],
+    [
+     133,
+     207
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     173,
+     196
+    ],
+    [
+     187,
+     196
+    ],
+    [
+     187,
+     207
+    ],
+    [
+     173,
+     207
+    ]
+   ],
+   "text": "20",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     212,
+     196
+    ],
+    [
+     226,
+     196
+    ],
+    [
+     226,
+     207
+    ],
+    [
+     212,
+     207
+    ]
+   ],
+   "text": "30",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     251,
+     196
+    ],
+    [
+     266,
+     196
+    ],
+    [
+     266,
+     207
+    ],
+    [
+     251,
+     207
+    ]
+   ],
+   "text": "40",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     292,
+     196
+    ],
+    [
+     306,
+     196
+    ],
+    [
+     306,
+     207
+    ],
+    [
+     292,
+     207
+    ]
+   ],
+   "text": "50",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     331,
+     196
+    ],
+    [
+     346,
+     196
+    ],
+    [
+     346,
+     207
+    ],
+    [
+     331,
+     207
+    ]
+   ],
+   "text": "60",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     371,
+     196
+    ],
+    [
+     385,
+     196
+    ],
+    [
+     385,
+     207
+    ],
+    [
+     371,
+     207
+    ]
+   ],
+   "text": "70",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     410,
+     196
+    ],
+    [
+     425,
+     196
+    ],
+    [
+     425,
+     207
+    ],
+    [
+     410,
+     207
+    ]
+   ],
+   "text": "80",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     449,
+     196
+    ],
+    [
+     465,
+     196
+    ],
+    [
+     465,
+     207
+    ],
+    [
+     449,
+     207
+    ]
+   ],
+   "text": "90",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     490,
+     196
+    ],
+    [
+     503,
+     196
+    ],
+    [
+     503,
+     207
+    ],
+    [
+     490,
+     207
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

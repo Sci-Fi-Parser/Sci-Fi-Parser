@@ -1,0 +1,372 @@
+{
+ "chart_id": "benetech/9f7a11c8e776",
+ "image": "train_data/benetech_raw/train/images/9f7a11c8e776.jpg",
+ "width": 509,
+ "height": 390,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 8,
+ "updated": "2026-11-27T13:11:04.383Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     23,
+     77
+    ],
+    [
+     44,
+     77
+    ],
+    [
+     44,
+     252
+    ],
+    [
+     23,
+     252
+    ]
+   ],
+   "text": "Vapor pressure (torr)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     224,
+     359
+    ],
+    [
+     370,
+     359
+    ],
+    [
+     370,
+     380
+    ],
+    [
+     224,
+     380
+    ]
+   ],
+   "text": "Temperature (degree C)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     58,
+     8
+    ],
+    [
+     91,
+     8
+    ],
+    [
+     91,
+     24
+    ],
+    [
+     58,
+     24
+    ]
+   ],
+   "text": "800",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     58,
+     80
+    ],
+    [
+     91,
+     80
+    ],
+    [
+     91,
+     97
+    ],
+    [
+     58,
+     97
+    ]
+   ],
+   "text": "600",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     57,
+     153
+    ],
+    [
+     91,
+     153
+    ],
+    [
+     91,
+     169
+    ],
+    [
+     57,
+     169
+    ]
+   ],
+   "text": "400",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     58,
+     225
+    ],
+    [
+     91,
+     225
+    ],
+    [
+     91,
+     242
+    ],
+    [
+     58,
+     242
+    ]
+   ],
+   "text": "200",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     78,
+     299
+    ],
+    [
+     91,
+     299
+    ],
+    [
+     91,
+     315
+    ],
+    [
+     78,
+     315
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     107,
+     328
+    ],
+    [
+     120,
+     328
+    ],
+    [
+     120,
+     345
+    ],
+    [
+     107,
+     345
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     176,
+     328
+    ],
+    [
+     199,
+     328
+    ],
+    [
+     199,
+     345
+    ],
+    [
+     176,
+     345
+    ]
+   ],
+   "text": "20",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     249,
+     328
+    ],
+    [
+     272,
+     328
+    ],
+    [
+     272,
+     345
+    ],
+    [
+     249,
+     345
+    ]
+   ],
+   "text": "40",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     324,
+     328
+    ],
+    [
+     347,
+     328
+    ],
+    [
+     347,
+     345
+    ],
+    [
+     324,
+     345
+    ]
+   ],
+   "text": "60",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     397,
+     328
+    ],
+    [
+     420,
+     328
+    ],
+    [
+     420,
+     345
+    ],
+    [
+     397,
+     345
+    ]
+   ],
+   "text": "80",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     467,
+     328
+    ],
+    [
+     499,
+     328
+    ],
+    [
+     499,
+     345
+    ],
+    [
+     467,
+     345
+    ]
+   ],
+   "text": "100",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     45,
+     28
+    ],
+    [
+     90,
+     28
+    ],
+    [
+     90,
+     47
+    ],
+    [
+     45,
+     47
+    ]
+   ],
+   "text": "(760)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     148,
+     26
+    ],
+    [
+     374,
+     26
+    ],
+    [
+     374,
+     49
+    ],
+    [
+     148,
+     49
+    ]
+   ],
+   "text": "Vapor pressure at (100 degree C)",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

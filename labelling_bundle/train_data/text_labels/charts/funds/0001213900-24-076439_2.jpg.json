@@ -1,0 +1,540 @@
+{
+ "chart_id": "funds/0001213900-24-076439_2.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001213900-24-076439_2.jpg",
+ "width": 1950,
+ "height": 991,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 1,
+ "updated": "2026-11-28T12:20:14.687Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     117,
+     0
+    ],
+    [
+     117,
+     36
+    ],
+    [
+     0,
+     36
+    ]
+   ],
+   "text": "300,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     104
+    ],
+    [
+     116,
+     104
+    ],
+    [
+     116,
+     144
+    ],
+    [
+     0,
+     144
+    ]
+   ],
+   "text": "290,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     212
+    ],
+    [
+     115,
+     212
+    ],
+    [
+     115,
+     251
+    ],
+    [
+     0,
+     251
+    ]
+   ],
+   "text": "280,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1839,
+     226
+    ],
+    [
+     1950,
+     226
+    ],
+    [
+     1950,
+     262
+    ],
+    [
+     1839,
+     262
+    ]
+   ],
+   "text": "277,974",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     318
+    ],
+    [
+     115,
+     318
+    ],
+    [
+     115,
+     357
+    ],
+    [
+     0,
+     357
+    ]
+   ],
+   "text": "270,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1839,
+     338
+    ],
+    [
+     1950,
+     338
+    ],
+    [
+     1950,
+     378
+    ],
+    [
+     1839,
+     378
+    ]
+   ],
+   "text": "268,383",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     427
+    ],
+    [
+     116,
+     427
+    ],
+    [
+     116,
+     467
+    ],
+    [
+     0,
+     467
+    ]
+   ],
+   "text": "260,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1837,
+     442
+    ],
+    [
+     1950,
+     442
+    ],
+    [
+     1950,
+     482
+    ],
+    [
+     1837,
+     482
+    ]
+   ],
+   "text": "258,537",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1838,
+     492
+    ],
+    [
+     1950,
+     492
+    ],
+    [
+     1950,
+     527
+    ],
+    [
+     1838,
+     527
+    ]
+   ],
+   "text": "254,557",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     533
+    ],
+    [
+     116,
+     533
+    ],
+    [
+     116,
+     573
+    ],
+    [
+     0,
+     573
+    ]
+   ],
+   "text": "250,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     640
+    ],
+    [
+     116,
+     640
+    ],
+    [
+     116,
+     680
+    ],
+    [
+     0,
+     680
+    ]
+   ],
+   "text": "240,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     747
+    ],
+    [
+     119,
+     747
+    ],
+    [
+     119,
+     787
+    ],
+    [
+     0,
+     787
+    ]
+   ],
+   "text": "230,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     56,
+     793
+    ],
+    [
+     202,
+     793
+    ],
+    [
+     202,
+     828
+    ],
+    [
+     56,
+     828
+    ]
+   ],
+   "text": "6/30/2023",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     474,
+     793
+    ],
+    [
+     618,
+     793
+    ],
+    [
+     618,
+     828
+    ],
+    [
+     474,
+     828
+    ]
+   ],
+   "text": "9/30/2023",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     894,
+     793
+    ],
+    [
+     1053,
+     793
+    ],
+    [
+     1053,
+     827
+    ],
+    [
+     894,
+     827
+    ]
+   ],
+   "text": "12/31/2023",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1327,
+     791
+    ],
+    [
+     1473,
+     791
+    ],
+    [
+     1473,
+     828
+    ],
+    [
+     1327,
+     828
+    ]
+   ],
+   "text": "3/31/2024",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1744,
+     793
+    ],
+    [
+     1891,
+     793
+    ],
+    [
+     1891,
+     828
+    ],
+    [
+     1744,
+     828
+    ]
+   ],
+   "text": "6/30/2024",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     375,
+     863
+    ],
+    [
+     1006,
+     863
+    ],
+    [
+     1006,
+     895
+    ],
+    [
+     375,
+     895
+    ]
+   ],
+   "text": "FPRVTMKT Felicitas Private Markets Fund",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1202,
+     863
+    ],
+    [
+     1668,
+     863
+    ],
+    [
+     1668,
+     895
+    ],
+    [
+     1202,
+     895
+    ]
+   ],
+   "text": "Benchmark: 50% Russell 2000 +",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1204,
+     906
+    ],
+    [
+     1645,
+     906
+    ],
+    [
+     1645,
+     940
+    ],
+    [
+     1204,
+     940
+    ]
+   ],
+   "text": "50% Bloomberg US Agg Bond",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     376,
+     957
+    ],
+    [
+     748,
+     957
+    ],
+    [
+     748,
+     987
+    ],
+    [
+     376,
+     987
+    ]
+   ],
+   "text": "Russell 2000 Total Return",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1201,
+     956
+    ],
+    [
+     1844,
+     956
+    ],
+    [
+     1844,
+     989
+    ],
+    [
+     1201,
+     989
+    ]
+   ],
+   "text": "Bloomberg US Aggregate Bond Total Return",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

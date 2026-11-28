@@ -1,0 +1,492 @@
+{
+ "chart_id": "benetech/d3953f6dc2b6",
+ "image": "train_data/benetech_raw/train/images/d3953f6dc2b6.jpg",
+ "width": 487,
+ "height": 256,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 11,
+ "updated": "2026-11-27T13:13:56.733Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     193,
+     5
+    ],
+    [
+     298,
+     5
+    ],
+    [
+     298,
+     22
+    ],
+    [
+     193,
+     22
+    ]
+   ],
+   "text": "Favorite Graphs",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     8,
+     29
+    ],
+    [
+     18,
+     29
+    ],
+    [
+     18,
+     40
+    ],
+    [
+     8,
+     40
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     47
+    ],
+    [
+     18,
+     47
+    ],
+    [
+     18,
+     57
+    ],
+    [
+     11,
+     57
+    ]
+   ],
+   "text": "9",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     65
+    ],
+    [
+     18,
+     65
+    ],
+    [
+     18,
+     76
+    ],
+    [
+     11,
+     76
+    ]
+   ],
+   "text": "8",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     83
+    ],
+    [
+     18,
+     83
+    ],
+    [
+     18,
+     93
+    ],
+    [
+     11,
+     93
+    ]
+   ],
+   "text": "7",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     101
+    ],
+    [
+     18,
+     101
+    ],
+    [
+     18,
+     111
+    ],
+    [
+     11,
+     111
+    ]
+   ],
+   "text": "6",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     119
+    ],
+    [
+     18,
+     119
+    ],
+    [
+     18,
+     129
+    ],
+    [
+     11,
+     129
+    ]
+   ],
+   "text": "5",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     138
+    ],
+    [
+     18,
+     138
+    ],
+    [
+     18,
+     147
+    ],
+    [
+     11,
+     147
+    ]
+   ],
+   "text": "4",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     155
+    ],
+    [
+     18,
+     155
+    ],
+    [
+     18,
+     165
+    ],
+    [
+     11,
+     165
+    ]
+   ],
+   "text": "3",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     173
+    ],
+    [
+     18,
+     173
+    ],
+    [
+     18,
+     183
+    ],
+    [
+     11,
+     183
+    ]
+   ],
+   "text": "2",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     191
+    ],
+    [
+     17,
+     191
+    ],
+    [
+     17,
+     200
+    ],
+    [
+     11,
+     200
+    ]
+   ],
+   "text": "1",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     209
+    ],
+    [
+     18,
+     209
+    ],
+    [
+     18,
+     218
+    ],
+    [
+     11,
+     218
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     29,
+     223
+    ],
+    [
+     75,
+     223
+    ],
+    [
+     75,
+     234
+    ],
+    [
+     29,
+     234
+    ]
+   ],
+   "text": "Bar Charts",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     85,
+     224
+    ],
+    [
+     133,
+     224
+    ],
+    [
+     133,
+     235
+    ],
+    [
+     85,
+     235
+    ]
+   ],
+   "text": "Pie Graphs",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     141,
+     224
+    ],
+    [
+     192,
+     224
+    ],
+    [
+     192,
+     233
+    ],
+    [
+     141,
+     233
+    ]
+   ],
+   "text": "Histograms",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     199,
+     224
+    ],
+    [
+     248,
+     224
+    ],
+    [
+     248,
+     235
+    ],
+    [
+     199,
+     235
+    ]
+   ],
+   "text": "Pictograms",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     259,
+     223
+    ],
+    [
+     305,
+     223
+    ],
+    [
+     305,
+     247
+    ],
+    [
+     259,
+     247
+    ]
+   ],
+   "text": "Comp. Pie Graphs",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     312,
+     223
+    ],
+    [
+     365,
+     223
+    ],
+    [
+     365,
+     235
+    ],
+    [
+     312,
+     235
+    ]
+   ],
+   "text": "Line Graphs",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     374,
+     223
+    ],
+    [
+     420,
+     223
+    ],
+    [
+     420,
+     248
+    ],
+    [
+     374,
+     248
+    ]
+   ],
+   "text": "Frequency Polygon",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     435,
+     223
+    ],
+    [
+     470,
+     223
+    ],
+    [
+     470,
+     248
+    ],
+    [
+     435,
+     248
+    ]
+   ],
+   "text": "Scatter Graphs",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

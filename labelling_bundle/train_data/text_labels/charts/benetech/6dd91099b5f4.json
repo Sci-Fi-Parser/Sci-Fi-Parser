@@ -1,0 +1,324 @@
+{
+ "chart_id": "benetech/6dd91099b5f4",
+ "image": "train_data/benetech_raw/train/images/6dd91099b5f4.jpg",
+ "width": 508,
+ "height": 279,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 18,
+ "updated": "2026-11-25T15:30:49.479Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     6,
+     5
+    ],
+    [
+     39,
+     5
+    ],
+    [
+     39,
+     17
+    ],
+    [
+     6,
+     17
+    ]
+   ],
+   "text": "100%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     18,
+     227
+    ],
+    [
+     39,
+     227
+    ],
+    [
+     39,
+     240
+    ],
+    [
+     18,
+     240
+    ]
+   ],
+   "text": "0%",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     63,
+     244
+    ],
+    [
+     128,
+     244
+    ],
+    [
+     128,
+     272
+    ],
+    [
+     63,
+     272
+    ]
+   ],
+   "text": "'08 graduates",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     154,
+     244
+    ],
+    [
+     220,
+     244
+    ],
+    [
+     220,
+     272
+    ],
+    [
+     154,
+     272
+    ]
+   ],
+   "text": "'09 graduates",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     246,
+     244
+    ],
+    [
+     312,
+     244
+    ],
+    [
+     312,
+     273
+    ],
+    [
+     246,
+     273
+    ]
+   ],
+   "text": "'10 graduates",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     338,
+     244
+    ],
+    [
+     403,
+     244
+    ],
+    [
+     403,
+     274
+    ],
+    [
+     338,
+     274
+    ]
+   ],
+   "text": "'11 graduates",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     430,
+     244
+    ],
+    [
+     495,
+     244
+    ],
+    [
+     495,
+     274
+    ],
+    [
+     430,
+     274
+    ]
+   ],
+   "text": "'12 graduates",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     355,
+     15.666666666666666
+    ],
+    [
+     385.3333333333333,
+     15.666666666666666
+    ],
+    [
+     385.3333333333333,
+     31
+    ],
+    [
+     355,
+     31
+    ]
+   ],
+   "text": "89%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     262,
+     85
+    ],
+    [
+     296,
+     85
+    ],
+    [
+     296,
+     104
+    ],
+    [
+     262,
+     104
+    ]
+   ],
+   "text": "57%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     445,
+     130
+    ],
+    [
+     478,
+     130
+    ],
+    [
+     478,
+     148
+    ],
+    [
+     445,
+     148
+    ]
+   ],
+   "text": "37%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     73,
+     157
+    ],
+    [
+     118,
+     157
+    ],
+    [
+     118,
+     171
+    ],
+    [
+     73,
+     171
+    ]
+   ],
+   "text": "19% of",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     170.66666666666666,
+     151.66666666666666
+    ],
+    [
+     202.33333333333334,
+     151.66666666666666
+    ],
+    [
+     202.33333333333334,
+     167.66666666666666
+    ],
+    [
+     170.66666666666666,
+     167.66666666666666
+    ]
+   ],
+   "text": "28%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     64,
+     172
+    ],
+    [
+     124,
+     172
+    ],
+    [
+     124,
+     186
+    ],
+    [
+     64,
+     186
+    ]
+   ],
+   "text": "students",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "chart_id": "funds/0001104659-24-103082_1.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001104659-24-103082_1.jpg",
+ "width": 476,
+ "height": 345,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 2,
+ "updated": "2026-11-27T13:07:03.415Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     271,
+     8
+    ],
+    [
+     420.6666666666667,
+     8
+    ],
+    [
+     420.6666666666667,
+     25
+    ],
+    [
+     271,
+     25
+    ]
+   ],
+   "text": "Fixed Income Arbitrage,",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     319,
+     24
+    ],
+    [
+     373,
+     24
+    ],
+    [
+     373,
+     41
+    ],
+    [
+     319,
+     41
+    ]
+   ],
+   "text": "34.26%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     345,
+     129
+    ],
+    [
+     468,
+     129
+    ],
+    [
+     468,
+     146
+    ],
+    [
+     345,
+     146
+    ]
+   ],
+   "text": "Credit - Convertible",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     349.6666666666667,
+     148.33333333333334
+    ],
+    [
+     463.3333333333333,
+     148.33333333333334
+    ],
+    [
+     463.3333333333333,
+     163.33333333333334
+    ],
+    [
+     349.6666666666667,
+     163.33333333333334
+    ]
+   ],
+   "text": "Arbitrage, 14.71%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     32,
+     307.3333333333333
+    ],
+    [
+     178,
+     307.3333333333333
+    ],
+    [
+     178,
+     324.3333333333333
+    ],
+    [
+     32,
+     324.3333333333333
+    ]
+   ],
+   "text": "Event Driven Arbitrage,",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     79,
+     323
+    ],
+    [
+     132,
+     323
+    ],
+    [
+     132,
+     341
+    ],
+    [
+     79,
+     341
+    ]
+   ],
+   "text": "51.03%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

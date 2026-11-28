@@ -1,0 +1,372 @@
+{
+ "chart_id": "benetech/65f91fd8c335",
+ "image": "train_data/benetech_raw/train/images/65f91fd8c335.jpg",
+ "width": 512,
+ "height": 512,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 2,
+ "updated": "2026-11-27T13:16:26.746Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     283,
+     477
+    ],
+    [
+     323,
+     477
+    ],
+    [
+     323,
+     494
+    ],
+    [
+     283,
+     494
+    ]
+   ],
+   "text": "Year",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     14,
+     141
+    ],
+    [
+     35,
+     141
+    ],
+    [
+     35,
+     306
+    ],
+    [
+     14,
+     306
+    ]
+   ],
+   "text": "Percentage of women",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     71,
+     21
+    ],
+    [
+     93,
+     21
+    ],
+    [
+     93,
+     37
+    ],
+    [
+     71,
+     37
+    ]
+   ],
+   "text": "50",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     72,
+     101
+    ],
+    [
+     93,
+     101
+    ],
+    [
+     93,
+     117
+    ],
+    [
+     72,
+     117
+    ]
+   ],
+   "text": "40",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     71,
+     179
+    ],
+    [
+     92,
+     179
+    ],
+    [
+     92,
+     196
+    ],
+    [
+     71,
+     196
+    ]
+   ],
+   "text": "30",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     72,
+     258
+    ],
+    [
+     93,
+     258
+    ],
+    [
+     93,
+     275
+    ],
+    [
+     72,
+     275
+    ]
+   ],
+   "text": "20",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     73,
+     337
+    ],
+    [
+     93,
+     337
+    ],
+    [
+     93,
+     354
+    ],
+    [
+     73,
+     354
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     81,
+     417
+    ],
+    [
+     93,
+     417
+    ],
+    [
+     93,
+     434
+    ],
+    [
+     81,
+     434
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     137,
+     433
+    ],
+    [
+     176,
+     433
+    ],
+    [
+     176,
+     450
+    ],
+    [
+     137,
+     450
+    ]
+   ],
+   "text": "1889",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     186,
+     433
+    ],
+    [
+     224,
+     433
+    ],
+    [
+     224,
+     449
+    ],
+    [
+     186,
+     449
+    ]
+   ],
+   "text": "1899",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     234,
+     433
+    ],
+    [
+     272,
+     433
+    ],
+    [
+     272,
+     450
+    ],
+    [
+     234,
+     450
+    ]
+   ],
+   "text": "1909",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     284,
+     433
+    ],
+    [
+     322,
+     433
+    ],
+    [
+     322,
+     449
+    ],
+    [
+     284,
+     449
+    ]
+   ],
+   "text": "1920",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     333,
+     433
+    ],
+    [
+     371,
+     433
+    ],
+    [
+     371,
+     450
+    ],
+    [
+     333,
+     450
+    ]
+   ],
+   "text": "1930",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     381,
+     433
+    ],
+    [
+     420,
+     433
+    ],
+    [
+     420,
+     449
+    ],
+    [
+     381,
+     449
+    ]
+   ],
+   "text": "1947",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     430,
+     433
+    ],
+    [
+     468,
+     433
+    ],
+    [
+     468,
+     449
+    ],
+    [
+     430,
+     449
+    ]
+   ],
+   "text": "1960",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

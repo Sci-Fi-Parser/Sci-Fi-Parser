@@ -1,0 +1,612 @@
+{
+ "chart_id": "funds/0000718935-11-000009_6.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0000718935-11-000009_6.jpg",
+ "width": 462,
+ "height": 371,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 8,
+ "updated": "2026-11-25T15:04:33.914Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     43,
+     44
+    ],
+    [
+     80,
+     44
+    ],
+    [
+     80,
+     58
+    ],
+    [
+     43,
+     58
+    ]
+   ],
+   "text": "18,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     104.66666666666667,
+     47.666666666666664
+    ],
+    [
+     287.6666666666667,
+     47.666666666666664
+    ],
+    [
+     287.6666666666667,
+     58.333333333333336
+    ],
+    [
+     104.66666666666667,
+     58.333333333333336
+    ]
+   ],
+   "text": "Dreyfus Intermediate Municipal Bond Fund, Inc.",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     104.33333333333333,
+     65.33333333333333
+    ],
+    [
+     284.6666666666667,
+     65.33333333333333
+    ],
+    [
+     284.6666666666667,
+     77
+    ],
+    [
+     104.33333333333333,
+     77
+    ]
+   ],
+   "text": "Barclays Capital 7-Year Municipal Bond Index\u2020",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     303,
+     70
+    ],
+    [
+     340,
+     70
+    ],
+    [
+     340,
+     76
+    ],
+    [
+     303,
+     76
+    ]
+   ],
+   "text": "B8",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     391,
+     84
+    ],
+    [
+     433,
+     84
+    ],
+    [
+     433,
+     98
+    ],
+    [
+     391,
+     98
+    ]
+   ],
+   "text": "$16,682",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     44,
+     102
+    ],
+    [
+     78,
+     102
+    ],
+    [
+     78,
+     116
+    ],
+    [
+     44,
+     116
+    ]
+   ],
+   "text": "16,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     392.3333333333333,
+     137.33333333333334
+    ],
+    [
+     430.3333333333333,
+     137.33333333333334
+    ],
+    [
+     430.3333333333333,
+     150.33333333333334
+    ],
+    [
+     392.3333333333333,
+     150.33333333333334
+    ]
+   ],
+   "text": "$14,752",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     25,
+     149
+    ],
+    [
+     39,
+     149
+    ],
+    [
+     39,
+     181
+    ],
+    [
+     25,
+     181
+    ]
+   ],
+   "text": "Dollars",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46,
+     160.33333333333334
+    ],
+    [
+     78.66666666666667,
+     160.33333333333334
+    ],
+    [
+     78.66666666666667,
+     172.33333333333334
+    ],
+    [
+     46,
+     172.33333333333334
+    ]
+   ],
+   "text": "14,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     44,
+     217
+    ],
+    [
+     78,
+     217
+    ],
+    [
+     78,
+     231
+    ],
+    [
+     44,
+     231
+    ]
+   ],
+   "text": "12,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     46.333333333333336,
+     277
+    ],
+    [
+     78.66666666666667,
+     277
+    ],
+    [
+     78.66666666666667,
+     288
+    ],
+    [
+     46.333333333333336,
+     288
+    ]
+   ],
+   "text": "10,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     73,
+     293
+    ],
+    [
+     92,
+     293
+    ],
+    [
+     92,
+     303
+    ],
+    [
+     73,
+     303
+    ]
+   ],
+   "text": "01",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     101,
+     295
+    ],
+    [
+     119,
+     295
+    ],
+    [
+     119,
+     302
+    ],
+    [
+     101,
+     302
+    ]
+   ],
+   "text": "02",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     133,
+     293
+    ],
+    [
+     153,
+     293
+    ],
+    [
+     153,
+     303
+    ],
+    [
+     133,
+     303
+    ]
+   ],
+   "text": "03",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     167,
+     294
+    ],
+    [
+     183,
+     294
+    ],
+    [
+     183,
+     303
+    ],
+    [
+     167,
+     303
+    ]
+   ],
+   "text": "04",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     197,
+     292.6666666666667
+    ],
+    [
+     218,
+     292.6666666666667
+    ],
+    [
+     218,
+     304
+    ],
+    [
+     197,
+     304
+    ]
+   ],
+   "text": "05",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     226,
+     293
+    ],
+    [
+     244,
+     293
+    ],
+    [
+     244,
+     303
+    ],
+    [
+     226,
+     303
+    ]
+   ],
+   "text": "06",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     253,
+     293
+    ],
+    [
+     273,
+     293
+    ],
+    [
+     273,
+     303
+    ],
+    [
+     253,
+     303
+    ]
+   ],
+   "text": "07",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     287,
+     293
+    ],
+    [
+     305,
+     293
+    ],
+    [
+     305,
+     304
+    ],
+    [
+     287,
+     304
+    ]
+   ],
+   "text": "08",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     321,
+     294
+    ],
+    [
+     336,
+     294
+    ],
+    [
+     336,
+     303
+    ],
+    [
+     321,
+     303
+    ]
+   ],
+   "text": "09",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     351,
+     293
+    ],
+    [
+     369,
+     293
+    ],
+    [
+     369,
+     303
+    ],
+    [
+     351,
+     303
+    ]
+   ],
+   "text": "10",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     381,
+     293
+    ],
+    [
+     397,
+     293
+    ],
+    [
+     397,
+     304
+    ],
+    [
+     381,
+     304
+    ]
+   ],
+   "text": "11",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     200,
+     312
+    ],
+    [
+     272,
+     312
+    ],
+    [
+     272,
+     323
+    ],
+    [
+     200,
+     323
+    ]
+   ],
+   "text": "Years Ended 5/31",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     336
+    ],
+    [
+     452,
+     336
+    ],
+    [
+     452,
+     349
+    ],
+    [
+     0,
+     349
+    ]
+   ],
+   "text": "Comparison of change in value of $10,O00 investment in Dreyfus Intermediate Municipal Bond",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     351
+    ],
+    [
+     301,
+     351
+    ],
+    [
+     301,
+     363
+    ],
+    [
+     0,
+     363
+    ]
+   ],
+   "text": "Fund, Inc. and the Barclays Capital 7-Year Municipal Bond Index",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

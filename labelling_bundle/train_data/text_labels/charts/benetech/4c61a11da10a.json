@@ -1,0 +1,660 @@
+{
+ "chart_id": "benetech/4c61a11da10a",
+ "image": "train_data/benetech_raw/train/images/4c61a11da10a.jpg",
+ "width": 503,
+ "height": 346,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 71,
+ "updated": "2026-11-25T15:15:45.564Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     13,
+     4
+    ],
+    [
+     461,
+     4
+    ],
+    [
+     461,
+     22
+    ],
+    [
+     13,
+     22
+    ]
+   ],
+   "text": "% of Health Spend across different countries across the world",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     13,
+     51
+    ],
+    [
+     55,
+     51
+    ],
+    [
+     55,
+     62
+    ],
+    [
+     13,
+     62
+    ]
+   ],
+   "text": "$12,000.00",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     13,
+     91
+    ],
+    [
+     53,
+     91
+    ],
+    [
+     53,
+     100
+    ],
+    [
+     13,
+     100
+    ]
+   ],
+   "text": "$10,000.00",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     17,
+     130
+    ],
+    [
+     55,
+     130
+    ],
+    [
+     55,
+     140
+    ],
+    [
+     17,
+     140
+    ]
+   ],
+   "text": "$8,000.00",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     19,
+     170
+    ],
+    [
+     55,
+     170
+    ],
+    [
+     55,
+     180
+    ],
+    [
+     19,
+     180
+    ]
+   ],
+   "text": "$6,000.00",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     17,
+     209
+    ],
+    [
+     55,
+     209
+    ],
+    [
+     55,
+     218
+    ],
+    [
+     17,
+     218
+    ]
+   ],
+   "text": "$4,000.00",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     17,
+     249
+    ],
+    [
+     55,
+     249
+    ],
+    [
+     55,
+     257
+    ],
+    [
+     17,
+     257
+    ]
+   ],
+   "text": "$2,000.00",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     33,
+     288
+    ],
+    [
+     55,
+     288
+    ],
+    [
+     55,
+     298
+    ],
+    [
+     33,
+     298
+    ]
+   ],
+   "text": "$0.00",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     42,
+     328
+    ],
+    [
+     72,
+     297
+    ],
+    [
+     78,
+     303
+    ],
+    [
+     48,
+     333
+    ]
+   ],
+   "text": "United States",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     70,
+     324
+    ],
+    [
+     96,
+     297
+    ],
+    [
+     102,
+     303
+    ],
+    [
+     76,
+     329
+    ]
+   ],
+   "text": "Switzerland",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     92,
+     325
+    ],
+    [
+     121,
+     297
+    ],
+    [
+     127,
+     304
+    ],
+    [
+     98,
+     331
+    ]
+   ],
+   "text": "Luxembourg",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     127,
+     315
+    ],
+    [
+     146,
+     298
+    ],
+    [
+     151,
+     304
+    ],
+    [
+     132,
+     321
+    ]
+   ],
+   "text": "Norway",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     148,
+     318
+    ],
+    [
+     170,
+     298
+    ],
+    [
+     176,
+     304
+    ],
+    [
+     153,
+     324
+    ]
+   ],
+   "text": "Germany",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     177,
+     314
+    ],
+    [
+     194,
+     298
+    ],
+    [
+     199,
+     304
+    ],
+    [
+     183,
+     320
+    ]
+   ],
+   "text": "Ireland",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     199,
+     316
+    ],
+    [
+     218,
+     297
+    ],
+    [
+     224,
+     303
+    ],
+    [
+     205,
+     322
+    ]
+   ],
+   "text": "Sweden",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     214,
+     325
+    ],
+    [
+     242,
+     297
+    ],
+    [
+     248,
+     303
+    ],
+    [
+     220,
+     331
+    ]
+   ],
+   "text": "Netherlands",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     250,
+     315
+    ],
+    [
+     267,
+     298
+    ],
+    [
+     272,
+     304
+    ],
+    [
+     256,
+     320
+    ]
+   ],
+   "text": "Austria",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     270,
+     319
+    ],
+    [
+     291,
+     297
+    ],
+    [
+     297,
+     303
+    ],
+    [
+     276,
+     324
+    ]
+   ],
+   "text": "Denmark",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     296,
+     315
+    ],
+    [
+     316,
+     298
+    ],
+    [
+     322,
+     305
+    ],
+    [
+     302,
+     322
+    ]
+   ],
+   "text": "Belgium",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     322,
+     315
+    ],
+    [
+     339,
+     297
+    ],
+    [
+     345,
+     304
+    ],
+    [
+     328,
+     321
+    ]
+   ],
+   "text": "Canada",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     343,
+     318
+    ],
+    [
+     365,
+     298
+    ],
+    [
+     370,
+     304
+    ],
+    [
+     349,
+     324
+    ]
+   ],
+   "text": "Australia",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     372,
+     313
+    ],
+    [
+     389,
+     298
+    ],
+    [
+     394,
+     304
+    ],
+    [
+     377,
+     319
+    ]
+   ],
+   "text": "France",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     399,
+     312
+    ],
+    [
+     413,
+     298
+    ],
+    [
+     419,
+     304
+    ],
+    [
+     405,
+     318
+    ]
+   ],
+   "text": "Japan",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     420,
+     315
+    ],
+    [
+     437,
+     297
+    ],
+    [
+     443,
+     303
+    ],
+    [
+     426,
+     320
+    ]
+   ],
+   "text": "Iceland",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     425,
+     332
+    ],
+    [
+     462,
+     298
+    ],
+    [
+     468,
+     305
+    ],
+    [
+     431,
+     339
+    ]
+   ],
+   "text": "United Kingdom",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     468,
+     314
+    ],
+    [
+     486,
+     298
+    ],
+    [
+     491,
+     304
+    ],
+    [
+     474,
+     320
+    ]
+   ],
+   "text": "Finland",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     56,
+     85
+    ],
+    [
+     93,
+     85
+    ],
+    [
+     93,
+     95
+    ],
+    [
+     56,
+     95
+    ]
+   ],
+   "text": "$9,892.00",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

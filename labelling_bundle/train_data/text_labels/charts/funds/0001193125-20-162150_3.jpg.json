@@ -1,0 +1,324 @@
+{
+ "chart_id": "funds/0001193125-20-162150_3.jpg",
+ "image": "train_data/mf_filings/dev2/images/0001193125-20-162150_3.jpg",
+ "width": 382,
+ "height": 153,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 3,
+ "updated": "2026-11-25T15:00:15.197Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     0,
+     3
+    ],
+    [
+     101,
+     3
+    ],
+    [
+     101,
+     15
+    ],
+    [
+     0,
+     15
+    ]
+   ],
+   "text": "STRATEGY BREAKDOWN",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12.333333333333334,
+     16.333333333333332
+    ],
+    [
+     40.333333333333336,
+     16.333333333333332
+    ],
+    [
+     40.333333333333336,
+     28.666666666666668
+    ],
+    [
+     12.333333333333334,
+     28.666666666666668
+    ]
+   ],
+   "text": "28.6%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     49,
+     15
+    ],
+    [
+     103,
+     15
+    ],
+    [
+     103,
+     29
+    ],
+    [
+     49,
+     29
+    ]
+   ],
+   "text": "Global Macro",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     11,
+     28
+    ],
+    [
+     41,
+     28
+    ],
+    [
+     41,
+     42
+    ],
+    [
+     11,
+     42
+    ]
+   ],
+   "text": "21.3%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     49,
+     29
+    ],
+    [
+     120,
+     29
+    ],
+    [
+     120,
+     42
+    ],
+    [
+     49,
+     42
+    ]
+   ],
+   "text": "Long/Short Equity",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12,
+     41
+    ],
+    [
+     42,
+     41
+    ],
+    [
+     42,
+     55
+    ],
+    [
+     12,
+     55
+    ]
+   ],
+   "text": "19.5%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     50,
+     43
+    ],
+    [
+     99,
+     43
+    ],
+    [
+     99,
+     54
+    ],
+    [
+     50,
+     54
+    ]
+   ],
+   "text": "Event Driven",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12.666666666666666,
+     54.333333333333336
+    ],
+    [
+     40.333333333333336,
+     54.333333333333336
+    ],
+    [
+     40.333333333333336,
+     67
+    ],
+    [
+     12.666666666666666,
+     67
+    ]
+   ],
+   "text": "16.8%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     49,
+     54
+    ],
+    [
+     106.33333333333333,
+     54
+    ],
+    [
+     106.33333333333333,
+     68
+    ],
+    [
+     49,
+     68
+    ]
+   ],
+   "text": "Multi-Strategy",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12,
+     67
+    ],
+    [
+     42,
+     67
+    ],
+    [
+     42,
+     80
+    ],
+    [
+     12,
+     80
+    ]
+   ],
+   "text": "10.1%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     49.666666666666664,
+     67
+    ],
+    [
+     117,
+     67
+    ],
+    [
+     117,
+     79.66666666666667
+    ],
+    [
+     49.666666666666664,
+     79.66666666666667
+    ]
+   ],
+   "text": "Credit/Distressed",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     16.666666666666668,
+     89.66666666666667
+    ],
+    [
+     41,
+     89.66666666666667
+    ],
+    [
+     41,
+     102.66666666666667
+    ],
+    [
+     16.666666666666668,
+     102.66666666666667
+    ]
+   ],
+   "text": "3.7%",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     48,
+     89
+    ],
+    [
+     141,
+     89
+    ],
+    [
+     141,
+     103
+    ],
+    [
+     48,
+     103
+    ]
+   ],
+   "text": "Short-Term Investments",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

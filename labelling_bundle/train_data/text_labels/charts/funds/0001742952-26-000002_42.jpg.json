@@ -1,0 +1,60 @@
+{
+ "chart_id": "funds/0001742952-26-000002_42.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001742952-26-000002_42.jpg",
+ "width": 1337,
+ "height": 991,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 4,
+ "updated": "2026-11-28T12:20:21.853Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     1,
+     0
+    ],
+    [
+     48,
+     0
+    ],
+    [
+     48,
+     60
+    ],
+    [
+     1,
+     60
+    ]
+   ],
+   "text": "M",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     95,
+     0
+    ],
+    [
+     284,
+     0
+    ],
+    [
+     284,
+     60
+    ],
+    [
+     95,
+     60
+    ]
+   ],
+   "text": "anulife",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

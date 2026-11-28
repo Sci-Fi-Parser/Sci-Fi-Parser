@@ -1,0 +1,444 @@
+{
+ "chart_id": "benetech/0729ca4ed74d",
+ "image": "train_data/benetech_raw/train/images/0729ca4ed74d.jpg",
+ "width": 498,
+ "height": 362,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 8,
+ "updated": "2026-11-25T14:52:12.409Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     164,
+     20
+    ],
+    [
+     371,
+     20
+    ],
+    [
+     371,
+     40
+    ],
+    [
+     164,
+     40
+    ]
+   ],
+   "text": "Cancer Incidence by Type",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     265,
+     85
+    ],
+    [
+     483,
+     85
+    ],
+    [
+     483,
+     104
+    ],
+    [
+     265,
+     104
+    ]
+   ],
+   "text": "N=1,274,928 cancer cases",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     159
+    ],
+    [
+     11,
+     159
+    ],
+    [
+     11,
+     214
+    ],
+    [
+     0,
+     214
+    ]
+   ],
+   "text": "Proportion",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     17,
+     88
+    ],
+    [
+     27,
+     88
+    ],
+    [
+     27,
+     108
+    ],
+    [
+     17,
+     108
+    ]
+   ],
+   "text": "0.15",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     17,
+     170
+    ],
+    [
+     27,
+     170
+    ],
+    [
+     27,
+     183
+    ],
+    [
+     17,
+     183
+    ]
+   ],
+   "text": "0.1",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     17,
+     244
+    ],
+    [
+     27,
+     244
+    ],
+    [
+     27,
+     263
+    ],
+    [
+     17,
+     263
+    ]
+   ],
+   "text": "0.05",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     17,
+     327
+    ],
+    [
+     27,
+     327
+    ],
+    [
+     27,
+     335
+    ],
+    [
+     17,
+     335
+    ]
+   ],
+   "text": "0",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     58,
+     344
+    ],
+    [
+     81,
+     344
+    ],
+    [
+     81,
+     352
+    ],
+    [
+     58,
+     352
+    ]
+   ],
+   "text": "Prostate",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     100,
+     344
+    ],
+    [
+     118,
+     344
+    ],
+    [
+     118,
+     352
+    ],
+    [
+     100,
+     352
+    ]
+   ],
+   "text": "Breast",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     142,
+     344
+    ],
+    [
+     157,
+     344
+    ],
+    [
+     157,
+     353
+    ],
+    [
+     142,
+     353
+    ]
+   ],
+   "text": "Lung",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     181,
+     344
+    ],
+    [
+     198,
+     344
+    ],
+    [
+     198,
+     352
+    ],
+    [
+     181,
+     352
+    ]
+   ],
+   "text": "Colon",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     216,
+     344
+    ],
+    [
+     243,
+     344
+    ],
+    [
+     243,
+     352
+    ],
+    [
+     216,
+     352
+    ]
+   ],
+   "text": "Melanoma",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     259,
+     344
+    ],
+    [
+     280,
+     344
+    ],
+    [
+     280,
+     352
+    ],
+    [
+     259,
+     352
+    ]
+   ],
+   "text": "Bladder",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     295,
+     344
+    ],
+    [
+     324,
+     344
+    ],
+    [
+     324,
+     352
+    ],
+    [
+     295,
+     352
+    ]
+   ],
+   "text": "Lymphoma",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     340,
+     344
+    ],
+    [
+     360,
+     344
+    ],
+    [
+     360,
+     352
+    ],
+    [
+     340,
+     352
+    ]
+   ],
+   "text": "Throid",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     381,
+     344
+    ],
+    [
+     399,
+     344
+    ],
+    [
+     399,
+     351
+    ],
+    [
+     381,
+     351
+    ]
+   ],
+   "text": "Kidney",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     417,
+     344
+    ],
+    [
+     443,
+     344
+    ],
+    [
+     443,
+     352
+    ],
+    [
+     417,
+     352
+    ]
+   ],
+   "text": "Leukemia",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     458,
+     344
+    ],
+    [
+     482,
+     344
+    ],
+    [
+     482,
+     352
+    ],
+    [
+     458,
+     352
+    ]
+   ],
+   "text": "Pancreas",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  }
+ ]
+}

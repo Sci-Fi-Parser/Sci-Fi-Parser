@@ -1,0 +1,660 @@
+{
+ "chart_id": "funds/0001213900-23-047754_2.jpg",
+ "image": "train_data/mf_filings/label_pool/images/0001213900-23-047754_2.jpg",
+ "width": 1587,
+ "height": 822,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 7,
+ "updated": "2026-11-27T13:13:33.670Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     473,
+     2
+    ],
+    [
+     1109,
+     2
+    ],
+    [
+     1109,
+     32
+    ],
+    [
+     473,
+     32
+    ]
+   ],
+   "text": "Performance of a $10,000,000 Investment",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     77
+    ],
+    [
+     181,
+     77
+    ],
+    [
+     181,
+     112
+    ],
+    [
+     0,
+     112
+    ]
+   ],
+   "text": "$15,000,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1412,
+     146
+    ],
+    [
+     1587,
+     146
+    ],
+    [
+     1587,
+     181
+    ],
+    [
+     1412,
+     181
+    ]
+   ],
+   "text": "$13,476,571",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1411,
+     235
+    ],
+    [
+     1587,
+     235
+    ],
+    [
+     1587,
+     270
+    ],
+    [
+     1411,
+     270
+    ]
+   ],
+   "text": "$11,436,543",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     0,
+     308
+    ],
+    [
+     180,
+     308
+    ],
+    [
+     180,
+     343
+    ],
+    [
+     0,
+     343
+    ]
+   ],
+   "text": "$10,000,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1412,
+     307
+    ],
+    [
+     1574,
+     307
+    ],
+    [
+     1574,
+     345
+    ],
+    [
+     1412,
+     345
+    ]
+   ],
+   "text": "$9,825,605",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     14,
+     537
+    ],
+    [
+     182,
+     537
+    ],
+    [
+     182,
+     575
+    ],
+    [
+     14,
+     575
+    ]
+   ],
+   "text": "$5,000,000",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     170,
+     728
+    ],
+    [
+     693,
+     728
+    ],
+    [
+     693,
+     767
+    ],
+    [
+     170,
+     767
+    ]
+   ],
+   "text": "Cliffwater Corporate Lending Fund",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1023,
+     726
+    ],
+    [
+     1510,
+     726
+    ],
+    [
+     1510,
+     766
+    ],
+    [
+     1023,
+     766
+    ]
+   ],
+   "text": "Bloomberg US Aggregate Index",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     170,
+     779
+    ],
+    [
+     870,
+     779
+    ],
+    [
+     870,
+     815
+    ],
+    [
+     170,
+     815
+    ]
+   ],
+   "text": "Morningstar LSTA US Leveraged Loans Index",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     183,
+     673
+    ],
+    [
+     183,
+     580
+    ],
+    [
+     218,
+     580
+    ],
+    [
+     218,
+     673
+    ]
+   ],
+   "text": "6/5/19",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     245,
+     690
+    ],
+    [
+     245,
+     580
+    ],
+    [
+     280,
+     580
+    ],
+    [
+     280,
+     690
+    ]
+   ],
+   "text": "6/30/19",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     319,
+     690
+    ],
+    [
+     319,
+     580
+    ],
+    [
+     354,
+     580
+    ],
+    [
+     354,
+     690
+    ]
+   ],
+   "text": "9/30/19",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     395,
+     703
+    ],
+    [
+     395,
+     580
+    ],
+    [
+     429,
+     580
+    ],
+    [
+     429,
+     703
+    ]
+   ],
+   "text": "12/31/19",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     469,
+     690
+    ],
+    [
+     469,
+     580
+    ],
+    [
+     504,
+     580
+    ],
+    [
+     504,
+     690
+    ]
+   ],
+   "text": "3/31/20",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     544,
+     690
+    ],
+    [
+     544,
+     580
+    ],
+    [
+     579,
+     580
+    ],
+    [
+     579,
+     690
+    ]
+   ],
+   "text": "6/30/20",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     619,
+     690
+    ],
+    [
+     619,
+     580
+    ],
+    [
+     654,
+     580
+    ],
+    [
+     654,
+     690
+    ]
+   ],
+   "text": "9/30/20",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     693,
+     704
+    ],
+    [
+     693,
+     580
+    ],
+    [
+     728,
+     580
+    ],
+    [
+     728,
+     704
+    ]
+   ],
+   "text": "12/31/20",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     768,
+     690
+    ],
+    [
+     768,
+     582
+    ],
+    [
+     803,
+     582
+    ],
+    [
+     803,
+     690
+    ]
+   ],
+   "text": "3/31/21",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     843,
+     690
+    ],
+    [
+     843,
+     582
+    ],
+    [
+     878,
+     582
+    ],
+    [
+     878,
+     690
+    ]
+   ],
+   "text": "6/30/21",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     918,
+     690
+    ],
+    [
+     918,
+     582
+    ],
+    [
+     953,
+     582
+    ],
+    [
+     953,
+     690
+    ]
+   ],
+   "text": "9/30/21",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     995,
+     703
+    ],
+    [
+     995,
+     583
+    ],
+    [
+     1027,
+     583
+    ],
+    [
+     1027,
+     703
+    ]
+   ],
+   "text": "12/31/21",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1068,
+     690
+    ],
+    [
+     1068,
+     580
+    ],
+    [
+     1103,
+     580
+    ],
+    [
+     1103,
+     690
+    ]
+   ],
+   "text": "3/31/22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1144,
+     690
+    ],
+    [
+     1144,
+     580
+    ],
+    [
+     1178,
+     580
+    ],
+    [
+     1178,
+     690
+    ]
+   ],
+   "text": "6/30/22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1218,
+     690
+    ],
+    [
+     1218,
+     579
+    ],
+    [
+     1253,
+     579
+    ],
+    [
+     1253,
+     690
+    ]
+   ],
+   "text": "9/30/22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1294,
+     703
+    ],
+    [
+     1294,
+     581
+    ],
+    [
+     1326,
+     581
+    ],
+    [
+     1326,
+     703
+    ]
+   ],
+   "text": "12/31/22",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     1368,
+     690
+    ],
+    [
+     1368,
+     580
+    ],
+    [
+     1404,
+     580
+    ],
+    [
+     1404,
+     690
+    ]
+   ],
+   "text": "3/31/23",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}

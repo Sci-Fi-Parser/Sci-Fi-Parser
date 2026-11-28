@@ -1,0 +1,348 @@
+{
+ "chart_id": "benetech/1b8b95dc28e3",
+ "image": "train_data/benetech_raw/train/images/1b8b95dc28e3.jpg",
+ "width": 512,
+ "height": 216,
+ "status": "done",
+ "guideline_version": 1,
+ "seconds_spent": 3,
+ "updated": "2026-11-25T15:04:21.082Z",
+ "boxes": [
+  {
+   "points": [
+    [
+     12,
+     27
+    ],
+    [
+     38,
+     27
+    ],
+    [
+     38,
+     39
+    ],
+    [
+     12,
+     39
+    ]
+   ],
+   "text": "0.35",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12,
+     46
+    ],
+    [
+     38,
+     46
+    ],
+    [
+     38,
+     58
+    ],
+    [
+     12,
+     58
+    ]
+   ],
+   "text": "0.30",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12,
+     65
+    ],
+    [
+     38,
+     65
+    ],
+    [
+     38,
+     77
+    ],
+    [
+     12,
+     77
+    ]
+   ],
+   "text": "0.25",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12,
+     85
+    ],
+    [
+     38,
+     85
+    ],
+    [
+     38,
+     97
+    ],
+    [
+     12,
+     97
+    ]
+   ],
+   "text": "0.20",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12,
+     104
+    ],
+    [
+     38,
+     104
+    ],
+    [
+     38,
+     116
+    ],
+    [
+     12,
+     116
+    ]
+   ],
+   "text": "0.15",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12,
+     123
+    ],
+    [
+     38,
+     123
+    ],
+    [
+     38,
+     135
+    ],
+    [
+     12,
+     135
+    ]
+   ],
+   "text": "0.10",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12,
+     143
+    ],
+    [
+     38,
+     143
+    ],
+    [
+     38,
+     155
+    ],
+    [
+     12,
+     155
+    ]
+   ],
+   "text": "0.05",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     12,
+     162
+    ],
+    [
+     38,
+     162
+    ],
+    [
+     38,
+     174
+    ],
+    [
+     12,
+     174
+    ]
+   ],
+   "text": "0.00",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     60,
+     172
+    ],
+    [
+     173,
+     172
+    ],
+    [
+     173,
+     187
+    ],
+    [
+     60,
+     187
+    ]
+   ],
+   "text": "Equity participation",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     197,
+     172
+    ],
+    [
+     333,
+     172
+    ],
+    [
+     333,
+     204
+    ],
+    [
+     197,
+     204
+    ]
+   ],
+   "text": "Equity and management participation",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     374,
+     172
+    ],
+    [
+     452,
+     172
+    ],
+    [
+     452,
+     188
+    ],
+    [
+     374,
+     188
+    ]
+   ],
+   "text": "Total average",
+   "ignore": false,
+   "origin": "benetech",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     96,
+     28
+    ],
+    [
+     131,
+     28
+    ],
+    [
+     131,
+     46
+    ],
+    [
+     96,
+     46
+    ]
+   ],
+   "text": "0.32",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     396,
+     54
+    ],
+    [
+     430,
+     54
+    ],
+    [
+     430,
+     73
+    ],
+    [
+     396,
+     73
+    ]
+   ],
+   "text": "0.24",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  },
+  {
+   "points": [
+    [
+     249,
+     71.33333333333333
+    ],
+    [
+     280.3333333333333,
+     71.33333333333333
+    ],
+    [
+     280.3333333333333,
+     89
+    ],
+    [
+     249,
+     89
+    ]
+   ],
+   "text": "0.20",
+   "ignore": false,
+   "origin": "ocr",
+   "edited": false
+  }
+ ]
+}
