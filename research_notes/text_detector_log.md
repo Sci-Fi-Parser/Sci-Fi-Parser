@@ -72,3 +72,60 @@ PP-OCRv6_medium_det. Full report: reports/detector/step2/pilot/summary.md.
 Env: kickstart worked — user-fixed GPU venv (paddlepaddle-gpu 3.2.0) + official
 pretrained checkpoint; two operational notes recorded there (no CUDA context in the
 fork parent, OCR workers jobs=1; trainer OOM at high host load).
+
+## 2026-11-28/29 — Step 3: hand-label learning curve, round-2 padding; project closed
+
+Labels: 320 queue charts hand-labelled (`426aaaf`, 319 done / 1 todo). Code: GIF reading
+in export/eval (`4aab39e`), real-engine `dt_polys` fix in bench-det and
+`build-det-dataset --pad-native` (`0dc8ccd`). Every model was trained with
+`tools/det_train/train_det.sh <export> <name> 100 '' 4` (official PP-OCRv6_medium_det
+recipe, GPU) and evaluated with the Step-0 S-B/S-F commands plus `--det-model-dir`.
+Per-run reports: `reports/detector/{n75,n150,n300,n300auto,n300pad}/summary.md`.
+
+| model | det-val hmean | S-B both_clean tol. | S-F lines full_ok | S-F lines verified | pies verified | bars rows_read |
+|---|---|---|---|---|---|---|
+| stock | — | 100.0% (371) | 71.4% | 32.7% | 91.2% | 13 |
+| n75 | 0.875 | 90.0% (334) | 57.1% | 18.2% | 91.2% | 14 |
+| n150 | 0.873 | 88.4% (328) | 59.5% | 23.6% | 91.2% | 13 |
+| n300 | 0.897 | 86.3% (320) | 59.5% | 23.6% | 91.2% | 15 |
+| n300auto | 0.914 | 87.3% (324) | 61.9% | 23.6% | 91.2% | 14 |
+| n300pad (+4 px) | 0.902* | 82.5% (306) | 59.5% | 25.5% | 91.2% | 14 |
+
+\* measured against padded val labels, so not comparable.
+
+Decisions under the spec:
+- After N = 75, S-B was 10 points below baseline. E3 could not be measured: the eval
+  queue was never labelled (59/60 charts). The section-7 STOP rule fired on its
+  measurable half. n150, n300 and n300auto were trained anyway as diagnosis while the GPU was idle.
+- Gain from N = 150 to N = 300 on S-B: −2.2 points. No case for more labelling.
+- Model selection (section 7): **no candidate qualifies**. Every model loses 5–16 points of S-B
+  and 2–8 charts on S-F lines `full_ok`. Step 4 (test-set gate G1–G7) is **not run**:
+  the spec runs the test sets only for a selected model. Production keeps stock
+  PP-OCRv6_medium_det. G7 holds on this branch (`uv run pytest -q`: 652 passed).
+
+Diagnosis (measured):
+- bench-det against the hand labels on the training queue
+  (`reports/detector/diag/`): n300 hmean 0.961 on Benetech and 0.953 on funds; stock 0.769 and 0.928.
+  Stock's merge rate is 11.5% vs 1.2% for n300 on Benetech. The fine-tune *does* learn the
+  guideline geometry: it fixes the merged labels and missed tiny ticks this project
+  targeted. The pipeline still loses. On n75's 37 regressed charts, 33 fail on
+  wrong_labels: tight boxes starve the recogniser's crops ("1993"→"21993").
+- Round 2 (n300pad, 4 native px per side): padding helps on widely spaced ticks
+  (vertical bars +1.7, S-F count_ok back to stock). It merges close neighbours (lines
+  −9.0, horizontal bars −8.0). Net, n300pad is worse than n300 on S-B.
+- Full dev including the 112 pool stems (all of them in the training export, so this is an upper
+  bound): stock 83.0%, n300 76.2%, n300pad 73.1% tolerant. On the pool stems alone,
+  n300 recovers +21/−3 charts. That gain comes from charts it was trained on, and it
+  does not offset −51 held out. (n300pad full dev was rerun on 2026-11-29 after an interrupted run.)
+
+Not measured: E3 (unlabelled), anything on the test sets, and a 2 px pad sweep (skipped:
+it interpolates between two negative points).
+
+Conclusion: the detector side is solved on the labels' own terms (hmean 0.77 → 0.96), but
+detector and recogniser have to change together. Untried directions that follow from the
+diagnosis, none of them requested:
+(a) keep the fine-tuned model and raise its DB `unclip_ratio` at inference. Dilation is then
+proportional to box size, which is what the n300pad reading says the recogniser wants.
+It needs no retraining, but the production Ocr wrapper does not expose the parameter yet.
+(b) fine-tune the recogniser on crops of the fine-tuned detector's geometry. Without
+one of these, more detector labels will not help.
