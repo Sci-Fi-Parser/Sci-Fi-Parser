@@ -178,7 +178,9 @@ def detect_polygons(engine: PaddleOCR, view: np.ndarray) -> list[Polygon]:
     coordinates (``dt_polys``).
     """
     results = list(engine.paddlex_pipeline.text_det_model([view]))
-    polys = results[0].get("dt_polys") or []
+    polys = results[0].get("dt_polys")
+    if polys is None:  # a numpy array is truthy-ambiguous; only None means "no boxes"
+        polys = []
     return [np.asarray(p, dtype=np.float64).reshape(-1, 2) for p in polys]
 
 

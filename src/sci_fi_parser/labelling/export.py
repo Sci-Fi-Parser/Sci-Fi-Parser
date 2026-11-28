@@ -281,6 +281,31 @@ def _polygon_points(polygon: dict[str, Any]) -> list[list[float]]:
     return [[float(polygon[f"x{i}"]), float(polygon[f"y{i}"])] for i in range(4)]
 
 
+def _pad_box(points: Sequence[Sequence[float]], pad: float) -> list[list[float]]:
+    """Expand an oriented 4-point box by ``pad`` pixels on every side, in its own axes.
+
+    The hand labels are tight to the ink; the stock detector emits DB-unclip-dilated
+    polygons, and the production recogniser is tuned to crops of that geometry.
+    ``--pad-native`` grows the exported truth towards the production geometry.
+    """
+    pts = np.asarray(points, dtype=np.float64)
+    if pad <= 0 or pts.shape[0] != 4:
+        return [[float(x), float(y)] for x, y in pts]
+    center = pts.mean(axis=0)
+    ex = pts[1] - pts[0]
+    ey = pts[3] - pts[0]
+    exn = ex / np.linalg.norm(ex)
+    eyn = ey / np.linalg.norm(ey)
+    padded: list[list[float]] = []
+    for point in pts:
+        delta = point - center
+        dx = float(np.dot(delta, exn)) + np.sign(float(np.dot(delta, exn))) * pad
+        dy = float(np.dot(delta, eyn)) + np.sign(float(np.dot(delta, eyn))) * pad
+        shifted = center + exn * dx + eyn * dy
+        padded.append([float(shifted[0]), float(shifted[1])])
+    return padded
+
+
 def _short_side(points: Sequence[Sequence[float]]) -> float:
     """Length of the shortest edge of a quad."""
     pts = np.asarray(points, dtype=np.float64)
@@ -412,6 +437,7 @@ def build_dataset(
     val_share: float = 0.1,
     extra_auto: Sequence[str] = (),
     seed: int = 0,
+    pad_native: float = 0.0,
     benetech_root: Path | str = DEFAULT_BENETECH_ROOT,
     auto_ocr_root: Path | str = DEFAULT_AUTO_OCR_ROOT,
     ocr_factory: Callable[[str], Any] | None = None,
@@ -429,6 +455,10 @@ def build_dataset(
     charts = load_done_charts(queue.get("charts", []), labels_root, queue_path, first=first)
     if "scatter" in extra_auto:
         charts = charts + scatter_auto_charts(benetech_root, auto_ocr_root, ocr_factory=ocr_factory)
+    if pad_native > 0:
+        for chart in charts:
+            for box in chart.boxes:
+                box.points = _pad_box(box.points, pad_native)
     val = _val_indices(charts, val_share, seed)
     run_dir = Path(export_root) / run_name
     views_dir = run_dir / "views"
@@ -478,6 +508,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--first", type=int, default=None, help="export only the first N done charts")
     parser.add_argument("--val-share", type=float, default=0.1, help="validation share, per chart")
     parser.add_argument(
+        "--pad-native",
+        type=float,
+        default=0.0,
+        help="grow every exported box by this many native pixels on each side "
+        "(towards the stock detector's unclip-dilated geometry)",
+    )
+    parser.add_argument(
         "--extra-auto",
         action="append",
         choices=["scatter"],
@@ -493,6 +530,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         first=args.first,
         val_share=args.val_share,
         extra_auto=args.extra_auto,
+        pad_native=args.pad_native,
         benetech_root=args.benetech_root,
         auto_ocr_root=args.auto_ocr_root,
     )

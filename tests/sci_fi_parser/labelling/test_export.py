@@ -449,6 +449,48 @@ def test_scatter_auto_charts_only_extracted_scatter_and_get_views(tmp_path):
             assert IGNORE_TRANSCRIPTION in {record["transcription"] for record in records}
 
 
+def test_pad_box_expands_every_side_in_the_boxs_own_axes():
+    from sci_fi_parser.labelling.export import _pad_box
+
+    points = [[5, 5], [20, 5], [20, 12], [5, 12]]
+    padded = _pad_box(points, 2.0)
+    assert padded == [[3, 3], [22, 3], [22, 14], [3, 14]]
+
+    # A rotated box (45 degrees) grows along its own axes; the centre is unchanged.
+    angle = np.deg2rad(45)
+    rot = np.array([[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]])
+    base = np.array([[0, -4], [8, 4], [0, 12], [-8, 4]], dtype=float)  # 16 x 8 rect
+    rotated = (rot @ base.T).T
+    centre = rotated.mean(axis=0)
+    out = np.asarray(_pad_box(rotated.tolist(), 2.0))
+    assert np.allclose(out.mean(axis=0), centre, atol=1e-9)
+    # Each corner moved outward by exactly 2*sqrt(2) along the diagonal.
+    moved = out - rotated
+    assert np.allclose(np.linalg.norm(moved, axis=1), 2 * np.sqrt(2), atol=1e-9)
+
+    assert _pad_box(points, 0.0) == [[5.0, 5.0], [20.0, 5.0], [20.0, 12.0], [5.0, 12.0]]
+
+
+def test_build_dataset_pad_native_scales_exported_points(tmp_path):
+    entry = _queue_chart(tmp_path, "funds", "p0", [_box([[10, 10], [30, 10], [30, 20], [10, 20]], "Jan")])
+    queue = _write_queue(tmp_path, [entry])
+    build_dataset(
+        queue_path=queue,
+        labels_root=tmp_path / "labels",
+        export_root=tmp_path / "export",
+        run_name="pad",
+        val_share=0.0,
+        pad_native=4.0,
+    )
+    lines = _read_lines(tmp_path / "export" / "pad" / "train.txt")
+    native = next(
+        record for image, records in lines if image.endswith("funds_p0_native.png")
+        for record in records if record["transcription"] == "Jan"
+    )
+    # The native view exports points unchanged apart from the 4 px pad per side.
+    assert native["points"] == [[6, 6], [34, 6], [34, 24], [6, 24]]
+
+
 def test_cli_main_writes_the_run_directory(tmp_path):
     entry = _queue_chart(tmp_path, "funds", "f0", [_small_box("x")])
     queue = _write_queue(tmp_path, [entry])

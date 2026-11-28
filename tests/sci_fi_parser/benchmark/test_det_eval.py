@@ -256,6 +256,38 @@ def test_detect_polygons_drives_text_det_model_directly():
     assert calls[0][1] == {}
 
 
+def test_detect_polygons_accepts_real_engine_shapes():
+    """The real engine yields dt_polys as one numpy array (or a None-like miss):
+    `or []` on the array raises ValueError, so only None may fall back to empty."""
+
+    class NdarrayModel:
+        def __call__(self, images, **kwargs):
+            yield {
+                "dt_polys": np.array([[[0, 0], [10, 0], [10, 10], [0, 10]]], dtype=np.float32),
+                "dt_scores": [0.9],
+            }
+
+    class EmptyModel:
+        def __call__(self, images, **kwargs):
+            yield {"dt_polys": np.empty((0, 4, 2), dtype=np.float32), "dt_scores": []}
+
+    class NoneModel:
+        def __call__(self, images, **kwargs):
+            yield {"dt_scores": []}
+
+    def engine(model):
+        class FakeEngine:
+            class paddlex_pipeline:  # noqa: N801 - mirrors the attribute layout
+                text_det_model = model()
+
+        return FakeEngine()
+
+    view = np.zeros((20, 20, 3), dtype=np.uint8)
+    assert detect_polygons(engine(NdarrayModel), view)[0].shape == (4, 2)
+    assert detect_polygons(engine(EmptyModel), view) == []
+    assert detect_polygons(engine(NoneModel), view) == []
+
+
 def test_build_engine_matches_ocr_settings(monkeypatch, tmp_path):
     captured: dict[str, object] = {}
 
