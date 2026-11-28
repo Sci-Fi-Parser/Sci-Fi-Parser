@@ -985,6 +985,12 @@ el.boxText.addEventListener("input", () => {
 
 el.overlay.addEventListener("click", hideOverlay);
 
+// ---------------------------------------------------------------- action buttons
+
+document.getElementById("btn-prev").addEventListener("click", () => { noteActivity(); goto(S.index - 1); });
+document.getElementById("btn-next").addEventListener("click", () => { noteActivity(); goto(S.index + 1); });
+document.getElementById("btn-done").addEventListener("click", () => { noteActivity(); goto(S.index + 1, "done"); });
+
 // ---------------------------------------------------------------- seconds tracking
 
 // seconds_spent counts only time while the tab is focused and the user acted within

@@ -55,6 +55,33 @@ html, body {
 #status-line.skipped { color: #fdd663; }
 #status-line.unsure { color: #f28b82; }
 
+#actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 2px;
+}
+#actions button {
+  flex: 1 1 auto;
+  background: #2a2f38;
+  color: #d7dae0;
+  border: 1px solid #3c4043;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font: 12px "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+}
+#actions button:hover { background: #333a45; }
+#actions button:active { background: #3c4450; }
+#actions button.primary {
+  flex-basis: 100%;
+  background: #2d4a2f;
+  border-color: #3f6b43;
+  color: #c6f0c9;
+  font-weight: 600;
+}
+#actions button.primary:hover { background: #38593b; }
+
 #text-field-label {
   display: block;
   margin: 10px 0 2px;
