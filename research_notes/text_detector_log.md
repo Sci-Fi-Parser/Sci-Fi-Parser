@@ -129,3 +129,76 @@ proportional to box size, which is what the n300pad reading says the recogniser 
 It needs no retraining, but the production Ocr wrapper does not expose the parameter yet.
 (b) fine-tune the recogniser on crops of the fine-tuned detector's geometry. Without
 one of these, more detector labels will not help.
+
+## 2026-11-29 — Round 3: inference dilation + recogniser fine-tune; no candidate qualifies
+
+Branch `text-recogniser` from `text-detector`. Code commit `4ab00f6` (plumbing, padded
+re-read, rec dataset + crop eval); spec `research_notes/text_detector_round3_spec.md`.
+Reports: `reports/detector/round3/summary.md` plus `A/`, `B_rec/`, `A_u2.0/`, `B1/`,
+`B2/`. Both untried directions from the round-2 log were run: (a) proportional dilation
+at inference, (b) recogniser fine-tune on the fine-tuned detector's crops.
+
+Commands (all `uv run`; S-B on the 371-chart dev subset, S-F on `train_data/mf_filings/dev`):
+
+- `bench-axes --split dev --exclude train_data/text_labels/pool_benetech_stems.json
+  [--det-model-dir train_data/models/chart_det_n300auto] [--det-unclip-ratio 2.0]
+  [--rec-model-dir train_data/models/chart_rec_u2.0] -o reports/detector/round3/<run>/sb --jobs 6 --threads 4`
+- `bench-funds --data train_data/mf_filings/dev --out reports/detector/round3/<run>/sf <same flags> --jobs 6`
+- `build-rec-dataset round3_u2.0 --det-unclip-ratio 2.0` → 11 068 fine-tuned-geometry +
+  8 748 stock-geometry crops from 319 queue charts, 17 864 train / 1 952 val lines.
+- `tools/det_train/train_rec.sh train_data/text_labels/rec_export/round3_u2.0 u2.0` —
+  PP-OCRv6_medium_rec, 40 epochs, lr 5e-5, best val acc 0.94518 (epoch 24) →
+  `train_data/models/chart_rec_u2.0`.
+
+| run | detector | unclip | rec | S-B tol / strict (371) | S-F count_ok | full_ok | pies | bars |
+|---|---|---|---|---|---|---|---|---|
+| stock | stock | 1.5 | stock | **100.0% / 94.3%** | 43/55 | 30/42 | 31/34 | 13/13 |
+| A0 n300auto | n300auto | 1.5 | stock | 87.3% / 83.8% | 42/55 | 26/42 | 30/34 | 14/14 |
+| A n300auto | n300auto | 2.0 | stock | 86.3% / 82.7% | 44/55 | 30/42 | 30/34 | 13/13 |
+| B1 | n300auto | 2.0 | tuned | 84.6% / 80.3% | 43/55 | 29/42 | 29/34 | 14/14 |
+| B2 | stock | 1.5 | tuned | 89.5% / 83.0% | 43/55 | 29/42 | 30/34 | 14/14 |
+
+Decisions under the spec:
+- **No candidate qualifies.** Section-7 rule: A and B2 pass the S-F constraints, B1 and
+  A0 fail them (pies −2, full_ok −4). B2 is the rule's pick at 89.5% S-B, which is still
+  39 charts below stock's 100.0% on this split. Step 4 (test sets, G1–G7) is not run.
+  Production keeps stock detection and stock recognition.
+- **The spec's A0 control was not a control.** The pipeline runs this model at unclip
+  **1.5**, read from `paddlex/configs/pipelines/OCR.yaml`, not the 2.0 in the export's
+  `inference.yml`. Verified by reproducing the stored round-2 run record-for-record on
+  all 87 shared charts. So the round-2 baseline was already at 1.5 and A's "2.0" was a
+  dilation.
+- Deviation from spec 4.1: labels longer than the recogniser's `max_text_length: 25` are
+  dropped and counted (2 069) rather than silently truncated at encode time. 563 of
+  6 826 truth labels (8.2%) exceed it; 388 of those are readable at inference but were
+  not trained, and 175 (>40 chars) are unreadable by this recogniser at any fine-tune.
+
+Diagnosis (measured):
+- Dilation saturates at 1.8–2.2 and the controls pay from 2.4 (97-chart probe, 47
+  regressed + 50 controls). On the full 371 the best ratio is a wash: 2.0 gives −1.0
+  point / −4 charts against 1.5. The 39 pure `wrong_labels` charts that cost S-B are not
+  a box-margin problem.
+- Padded re-read of every token (`benchmark/rec_reread.py`, own idea, off by default) is
+  a null result: 4 of 252 tokens change on 12 regressed charts, none alters truth
+  matching. The detector splits words (`"Upper Secondary"` → `"Upe"` + `"pry"`), so the
+  missing glyphs lie outside any sane pad, and the recogniser is confidently wrong on
+  the truncated crop, so confidence-based selection never picks the re-read.
+- The recogniser fine-tune is the informative negative. B2 changes only the recogniser
+  and stock reads 371/371 of these charts, so the swap costs **10.5 points on its own**.
+  Round 2's tight-box diagnosis is a real mechanism but not the whole loss: the tuned
+  recogniser is worse than stock even on stock boxes, and worse on the very val crops it
+  was trained on (97.13% vs 97.69% exact). Those crops are selected from detections that
+  already matched a hand label at IoU ≥ 0.5, i.e. the detections that already worked;
+  the S-B failures are unmatched fragments and merges with no truth text to train on.
+  The oracle-det tick-label check passed (94.25% vs 93.83%) while chart-level
+  oracle-det `both_clean` fell 74.74% → 73.08%, so the loss is in non-tick text.
+
+Not measured: E3 / G5 (eval queue still unlabelled, 59/60; `funds/0001193125-21-186773_3.jpg`
+is in both queues and would have to be excluded), the test sets, a recogniser with
+`max_text_length: 40`, and an lr/epoch sweep (not required: the 4.3 sanity check gained
+0.42 points, and it needed to lose more than one to trigger a retrain).
+
+State: `uv run pytest -q` → 682 passed, ruff clean. Code on `text-recogniser` at
+`4ab00f6`; models `chart_det_n300auto` and `chart_rec_u2.0` on disk, untracked, read by
+nothing in production. **Round 4 is not started** — spec 5 says stop when nothing
+qualifies.
