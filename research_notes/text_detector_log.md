@@ -198,7 +198,8 @@ is in both queues and would have to be excluded), the test sets, a recogniser wi
 `max_text_length: 40`, and an lr/epoch sweep (not required: the 4.3 sanity check gained
 0.42 points, and it needed to lose more than one to trigger a retrain).
 
-State: `uv run pytest -q` → 682 passed, ruff clean. Code on `text-recogniser` at
+State: `uv run pytest -q` → 682 passed. `ruff check .` reports 2 `E501` in test
+files, both present unchanged at `adf7de1` before this round's commits. Code on `text-recogniser` at
 `4ab00f6`; models `chart_det_n300auto` and `chart_rec_u2.0` on disk, untracked, read by
 nothing in production. **Round 4 is not started** — spec 5 says stop when nothing
 qualifies.
