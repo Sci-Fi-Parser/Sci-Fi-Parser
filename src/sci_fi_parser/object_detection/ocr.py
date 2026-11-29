@@ -63,7 +63,14 @@ class Ocr:
         input_data: Data to be predicted.
     """
 
-    def __init__(self, input_data=None, *, det_model_dir: str | Path | None = None):
+    def __init__(
+        self,
+        input_data=None,
+        *,
+        det_model_dir: str | Path | None = None,
+        det_unclip_ratio: float | None = None,
+        rec_model_dir: str | Path | None = None,
+    ):
         """Create an OCR helper and optionally set the input path.
 
         Attributes:
@@ -74,16 +81,31 @@ class Ocr:
             use instead of the stock one. The matching model name is read from the
             exported model's own config. When None, the engine is built exactly as
             before.
+            det_unclip_ratio (optional): DB post-processing unclip ratio for the text
+            detector. Raises the margin around each detected polygon in proportion to
+            its size. When None, the model's own default is used.
+            rec_model_dir (optional): Directory of an exported text recognition model to
+            use instead of the stock one. The matching model name is read from the
+            exported model's own config. When None, the engine is built exactly as
+            before.
         """
         if input_data:
             self.input_data = input_data
 
-        det_settings: dict[str, Any] = {}
+        model_settings: dict[str, Any] = {}
         if det_model_dir is not None:
             det_model_dir = Path(det_model_dir)
-            det_settings = {
+            model_settings = {
                 "text_detection_model_name": _exported_model_name(det_model_dir),
                 "text_detection_model_dir": str(det_model_dir),
+            }
+        if det_unclip_ratio is not None:
+            model_settings["text_det_unclip_ratio"] = float(det_unclip_ratio)
+        if rec_model_dir is not None:
+            rec_model_dir = Path(rec_model_dir)
+            model_settings |= {
+                "text_recognition_model_name": _exported_model_name(rec_model_dir),
+                "text_recognition_model_dir": str(rec_model_dir),
             }
         self.ocr = PaddleOCR(
             use_doc_orientation_classify=False,
@@ -93,7 +115,7 @@ class Ocr:
             # Disables text line orientation classification model
             lang="en",
             return_word_box=True,  # Word boxes for splitting merged numeric rows
-            **det_settings,
+            **model_settings,
         )
 
     def read_image(self, input_data) -> None:

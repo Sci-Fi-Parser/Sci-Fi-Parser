@@ -58,6 +58,8 @@ import cv2
 import numpy as np
 from PIL import Image
 
+from sci_fi_parser.benchmark import rec_reread
+from sci_fi_parser.benchmark.rec_reread import pipeline_cropper
 from sci_fi_parser.object_detection import ocr as ocr_module
 from sci_fi_parser.object_detection.axis_analysis import analyze_ocr_cv
 from sci_fi_parser.object_detection.detection_pipeline import series_verified
@@ -72,12 +74,29 @@ SHADE_MIN_COLUMNS = 40
 
 _engine: ocr_module.Ocr | None = None
 _det_model_dir: Path | None = None
+_det_unclip_ratio: float | None = None
+_rec_model_dir: Path | None = None
+_rec_reread = False
+_rec_model: Any = None
+_cropper: Any = None
 
 
-def _init_worker(det_model_dir: Path | None) -> None:
-    global _engine, _det_model_dir
+def _init_worker(
+    det_model_dir: Path | None,
+    det_unclip_ratio: float | None = None,
+    rec_model_dir: Path | None = None,
+    rec_reread: bool = False,
+) -> None:
+    global _engine, _det_model_dir, _det_unclip_ratio, _rec_model_dir, _rec_reread
     _det_model_dir = det_model_dir
-    _engine = ocr_module.Ocr(det_model_dir=det_model_dir)
+    _det_unclip_ratio = det_unclip_ratio
+    _rec_model_dir = rec_model_dir
+    _rec_reread = rec_reread
+    _engine = ocr_module.Ocr(
+        det_model_dir=det_model_dir,
+        det_unclip_ratio=det_unclip_ratio,
+        rec_model_dir=rec_model_dir,
+    )
 
 
 def load_image(path: Path) -> np.ndarray:
@@ -92,25 +111,69 @@ def load_image(path: Path) -> np.ndarray:
     return image
 
 
-def _ocr_cache_dir(data: Path) -> Path:
-    """``ocr/`` for the stock detector, ``ocr_<model_id>/`` for a custom one (never shared)."""
+def _cache_name(
+    det_model_dir: Path | None, det_unclip_ratio: float | None, rec_model_dir: Path | None
+) -> str:
+    """Cache directory name for one OCR configuration (``ocr`` for the stock engine)."""
 
-    if _det_model_dir is None:
-        return data / "ocr"
-    return data / f"ocr_{_det_model_dir.name}"
+    if det_model_dir is None and det_unclip_ratio is None and rec_model_dir is None:
+        return "ocr"
+    parts = [det_model_dir.name if det_model_dir is not None else "stock"]
+    if det_unclip_ratio is not None:
+        parts.append(f"u{det_unclip_ratio:g}")
+    if rec_model_dir is not None:
+        parts.append(rec_model_dir.name)
+    return f"ocr_{'_'.join(parts)}"
+
+
+def _ocr_cache_dir(data: Path) -> Path:
+    """``ocr/`` for the stock engine, else ``ocr_<configuration>/`` (never shared).
+
+    The key carries every setting that changes the OCR output — the detector directory,
+    its unclip ratio and the recogniser directory — so two configurations never read
+    each other's cache.
+    """
+
+    return data / _cache_name(_det_model_dir, _det_unclip_ratio, _rec_model_dir)
+
+
+def _recogniser() -> Any:
+    """The production recogniser, built on first use (the padded re-read's model)."""
+
+    global _engine, _rec_model
+    if _rec_model is None:
+        if _engine is None:
+            _engine = ocr_module.Ocr(
+                det_model_dir=_det_model_dir,
+                det_unclip_ratio=_det_unclip_ratio,
+                rec_model_dir=_rec_model_dir,
+            )
+        _rec_model = _engine.ocr.paddlex_pipeline.text_rec_model
+    return _rec_model
 
 
 def _ocr(data: Path, name: str, image: np.ndarray) -> OcrOutput:
-    global _engine
+    global _engine, _cropper
     cached = _ocr_cache_dir(data) / f"{name}.json"
     if cached.exists():
-        return OcrOutput.model_validate_json(cached.read_text(encoding="utf-8"))
-    if _engine is None:
-        _engine = ocr_module.Ocr(det_model_dir=_det_model_dir)
-    _engine.read_image(image)
-    output = _engine.run_ocr()
-    cached.parent.mkdir(exist_ok=True)
-    cached.write_text(output.model_dump_json(), encoding="utf-8")
+        output = OcrOutput.model_validate_json(cached.read_text(encoding="utf-8"))
+    else:
+        if _engine is None:
+            _engine = ocr_module.Ocr(
+                det_model_dir=_det_model_dir,
+                det_unclip_ratio=_det_unclip_ratio,
+                rec_model_dir=_rec_model_dir,
+            )
+        _engine.read_image(image)
+        output = _engine.run_ocr()
+        cached.parent.mkdir(exist_ok=True)
+        cached.write_text(output.model_dump_json(), encoding="utf-8")
+    if _rec_reread:
+        if _cropper is None:
+            _cropper = pipeline_cropper()
+        output, _ = rec_reread.reread_tokens(
+            output, image, rec_model=_recogniser(), cropper=_cropper
+        )
     return output
 
 
@@ -259,7 +322,15 @@ def format_summary(title: str, summary: dict) -> str:
     return "\n".join(lines)
 
 
-def run_benchmark(data: Path, out: Path, jobs: int, det_model_dir: Path | None = None) -> dict[str, Any]:
+def run_benchmark(
+    data: Path,
+    out: Path,
+    jobs: int,
+    det_model_dir: Path | None = None,
+    det_unclip_ratio: float | None = None,
+    rec_model_dir: Path | None = None,
+    rec_reread: bool = False,
+) -> dict[str, Any]:
     records = [json.loads(line) for line in (data / "meta.jsonl").read_text(encoding="utf-8").splitlines()]
     labels = {record["name"]: record["label"] for record in records}
     # the text the filing has just before and after the image, where the sample kept it
@@ -276,12 +347,19 @@ def run_benchmark(data: Path, out: Path, jobs: int, det_model_dir: Path | None =
     ]
     pies = [(data, name, around[name]) for name, label in labels.items() if label == "pie_chart"]
     bars = [(data, name) for name, label in labels.items() if label == "bar_chart"]
-    with ProcessPoolExecutor(jobs, initializer=_init_worker, initargs=(det_model_dir,)) as pool:
+    with ProcessPoolExecutor(
+        jobs,
+        initializer=_init_worker,
+        initargs=(det_model_dir, det_unclip_ratio, rec_model_dir, rec_reread),
+    ) as pool:
         line_rows = list(pool.map(_run_line, lines))
         pie_rows = list(pool.map(_run_pie, pies))
         bar_rows = list(pool.map(_run_bars, bars))
     results = {
         "det_model_dir": str(det_model_dir) if det_model_dir is not None else None,
+        "det_unclip_ratio": det_unclip_ratio,
+        "rec_model_dir": str(rec_model_dir) if rec_model_dir is not None else None,
+        "rec_reread": rec_reread,
         "lines": summarize_lines(line_rows),
         "lines_not_hard": summarize_lines([row for row in line_rows if not row["hard"]]),
         "pies": summarize_pies(pie_rows),
@@ -295,7 +373,8 @@ def run_benchmark(data: Path, out: Path, jobs: int, det_model_dir: Path | None =
         "bar_charts": bar_rows,
     }
     out.mkdir(parents=True, exist_ok=True)
-    suffix = f"_{det_model_dir.name}" if det_model_dir is not None else ""
+    cache_name = _cache_name(det_model_dir, det_unclip_ratio, rec_model_dir)
+    suffix = "" if cache_name == "ocr" else "_" + cache_name.removeprefix("ocr_")
     (out / f"results_{data.name}{suffix}.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
     return results
 
@@ -311,9 +390,33 @@ def main() -> None:
         default=None,
         help="exported text detection model to use instead of the stock one",
     )
+    parser.add_argument(
+        "--det-unclip-ratio",
+        type=float,
+        default=None,
+        help="DB post-processing unclip ratio (margin around each detected polygon)",
+    )
+    parser.add_argument(
+        "--rec-model-dir",
+        type=Path,
+        default=None,
+        help="exported text recognition model to use instead of the stock one",
+    )
+    parser.add_argument(
+        "--rec-reread",
+        action="store_true",
+        help="re-read every token from a neighbour-limited padded crop and keep the more "
+        "confident read (see benchmark/rec_reread.py)",
+    )
     arguments = parser.parse_args()
     results = run_benchmark(
-        arguments.data, arguments.out, arguments.jobs, det_model_dir=arguments.det_model_dir
+        arguments.data,
+        arguments.out,
+        arguments.jobs,
+        det_model_dir=arguments.det_model_dir,
+        det_unclip_ratio=arguments.det_unclip_ratio,
+        rec_model_dir=arguments.rec_model_dir,
+        rec_reread=arguments.rec_reread,
     )
     print(format_summary("line charts", results["lines"]))
     print(format_summary("line charts, not marked hard", results["lines_not_hard"]))

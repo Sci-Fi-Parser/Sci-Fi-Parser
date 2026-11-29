@@ -68,6 +68,8 @@ bench-funds = "sci_fi_parser.benchmark.funds:main"
 bench-det = "sci_fi_parser.benchmark.det_eval:main"
 label-text = "sci_fi_parser.labelling.server:main"
 build-det-dataset = "sci_fi_parser.labelling.export:main"
+build-rec-dataset = "sci_fi_parser.labelling.rec_dataset:main"
+eval-rec-crops = "sci_fi_parser.labelling.rec_eval:main"
 parse-folder = "sci_fi_parser.cli:cli_parse_folder"
 clear-cache = "sci_fi_parser.cli:cli_clear_cache"
 

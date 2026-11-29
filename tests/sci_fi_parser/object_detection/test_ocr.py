@@ -406,11 +406,34 @@ def test_constructor_with_det_model_dir_passes_name_from_exported_config(mock_pa
 
 
 @patch("sci_fi_parser.object_detection.ocr.PaddleOCR")
+def test_constructor_with_unclip_ratio_passes_it_to_paddle(mock_paddleocr):
+    Ocr(det_unclip_ratio=2.4)
+    kwargs = mock_paddleocr.call_args.kwargs
+    assert kwargs["text_det_unclip_ratio"] == 2.4
+    assert "text_detection_model_dir" not in kwargs
+
+
+@patch("sci_fi_parser.object_detection.ocr.PaddleOCR")
+def test_constructor_with_rec_model_dir_passes_name_from_exported_config(mock_paddleocr, tmp_path):
+    model_dir = tmp_path / "chart_rec_tuned"
+    model_dir.mkdir()
+    (model_dir / "inference.yml").write_text("Global:\n  model_name: PP-OCRv6_medium_rec\n", encoding="utf-8")
+
+    Ocr(rec_model_dir=model_dir)
+
+    kwargs = mock_paddleocr.call_args.kwargs
+    assert kwargs["text_recognition_model_name"] == "PP-OCRv6_medium_rec"
+    assert kwargs["text_recognition_model_dir"] == str(model_dir)
+
+
+@patch("sci_fi_parser.object_detection.ocr.PaddleOCR")
 def test_constructor_without_det_model_dir_is_unchanged(mock_paddleocr, tmp_path):
     Ocr()
     kwargs = mock_paddleocr.call_args.kwargs
     assert "text_detection_model_dir" not in kwargs
     assert "text_detection_model_name" not in kwargs
+    assert "text_det_unclip_ratio" not in kwargs
+    assert "text_recognition_model_dir" not in kwargs
 
 
 def test_rotate_image_round_trips_points():

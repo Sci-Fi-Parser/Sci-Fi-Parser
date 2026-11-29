@@ -145,12 +145,17 @@ def primary_view(image: np.ndarray) -> tuple[np.ndarray, float]:
     return image, 1.0
 
 
-def build_engine(det_model_dir: str | Path | None = None) -> PaddleOCR:
+def build_engine(
+    det_model_dir: str | Path | None = None,
+    det_unclip_ratio: float | None = None,
+    rec_model_dir: str | Path | None = None,
+) -> PaddleOCR:
     """Build the production PaddleOCR engine exactly as ``Ocr`` does.
 
     With ``det_model_dir`` set, the exported model's directory and its model name
     (read from the dir's own config, see ``ocr._exported_model_name``) are passed as
-    ``text_detection_model_dir`` / ``text_detection_model_name``.
+    ``text_detection_model_dir`` / ``text_detection_model_name``. ``det_unclip_ratio``
+    and ``rec_model_dir`` mirror the matching ``Ocr`` arguments.
     """
     det_settings: dict[str, Any] = {}
     if det_model_dir is not None:
@@ -158,6 +163,14 @@ def build_engine(det_model_dir: str | Path | None = None) -> PaddleOCR:
         det_settings = {
             "text_detection_model_name": _exported_model_name(det_model_dir),
             "text_detection_model_dir": str(det_model_dir),
+        }
+    if det_unclip_ratio is not None:
+        det_settings["text_det_unclip_ratio"] = float(det_unclip_ratio)
+    if rec_model_dir is not None:
+        rec_model_dir = Path(rec_model_dir)
+        det_settings |= {
+            "text_recognition_model_name": _exported_model_name(rec_model_dir),
+            "text_recognition_model_dir": str(rec_model_dir),
         }
     return PaddleOCR(
         use_doc_orientation_classify=False,
@@ -491,11 +504,23 @@ def main(argv: list[str] | None = None) -> None:
         default=None,
         help="exported text detection model to evaluate instead of the stock one",
     )
+    parser.add_argument(
+        "--det-unclip-ratio",
+        type=float,
+        default=None,
+        help="DB post-processing unclip ratio (margin around each detected polygon)",
+    )
+    parser.add_argument(
+        "--rec-model-dir",
+        type=Path,
+        default=None,
+        help="exported text recognition model (accepted for symmetry; detection-only)",
+    )
     parser.add_argument("--limit", type=int, default=None, help="evaluate only the first N queue charts")
     args = parser.parse_args(argv)
     if not args.queue.exists():
         parser.error(f"queue file not found: {args.queue}")
-    engine = build_engine(args.det_model_dir)
+    engine = build_engine(args.det_model_dir, args.det_unclip_ratio, args.rec_model_dir)
 
     def predict(view: np.ndarray) -> list[Polygon]:
         return detect_polygons(engine, view)

@@ -48,6 +48,8 @@ from typing import Any, Literal
 import cv2
 import numpy as np
 
+from sci_fi_parser.benchmark import rec_reread
+from sci_fi_parser.benchmark.rec_reread import pipeline_cropper
 from sci_fi_parser.object_detection import ocr as ocr_module
 from sci_fi_parser.object_detection.axis_analysis import analyze_ocr_cv
 from sci_fi_parser.object_detection.computer_vision.bars import detect_bars
@@ -238,19 +240,11 @@ _REAL_PADDLE = ocr_module.PaddleOCR
 _engine: ocr_module.Ocr | None = None
 # The recogniser of a real engine built with the production settings, and the crop
 # routine the installed paddleocr/paddlex pipeline uses for its own det quads; both are
-# only needed by the oracle-det mode and are created in the worker processes.
+# only needed by the oracle-det mode and by the padded re-read, and are created in the
+# worker processes.
 _rec_model: Any = None
 _cropper: Any = None
-
-
-def pipeline_cropper() -> Any:
-    """The crop routine the installed paddlex OCR pipeline applies to detection quads."""
-
-    from paddlex.inference.pipelines.components.common.crop_image_regions import (  # type: ignore[import-untyped]
-        CropByPolys,
-    )
-
-    return CropByPolys(det_box_type="quad")
+_rec_reread = False
 
 
 def _production_rec_model(threads: int, settings: dict) -> Any:
@@ -260,12 +254,24 @@ def _production_rec_model(threads: int, settings: dict) -> Any:
     return engine.paddlex_pipeline.text_rec_model
 
 
-def _init_worker(cache: Path, threads: int, det_model_dir: str | Path | None = None) -> None:
-    global _engine, _rec_model, _cropper
+def _init_worker(
+    cache: Path,
+    threads: int,
+    det_model_dir: str | Path | None = None,
+    det_unclip_ratio: float | None = None,
+    rec_model_dir: str | Path | None = None,
+    rec_reread: bool = False,
+) -> None:
+    global _engine, _rec_model, _cropper, _rec_reread
     ocr_module.PaddleOCR = lambda **settings: _CachedPaddle(cache, threads, **settings)
-    _engine = ocr_module.Ocr(det_model_dir=det_model_dir)
+    _engine = ocr_module.Ocr(
+        det_model_dir=det_model_dir,
+        det_unclip_ratio=det_unclip_ratio,
+        rec_model_dir=rec_model_dir,
+    )
     _rec_model = _production_rec_model(threads, dict(_engine.ocr.settings))
     _cropper = pipeline_cropper()
+    _rec_reread = rec_reread
 
 
 def _chart_polygons(chart: Chart) -> list[np.ndarray]:
@@ -680,6 +686,9 @@ def _run_chart(chart: Chart, mode: OcrMode) -> dict[str, Any]:
         assert _engine is not None
         _engine.read_image(image)
         ocr = _engine.run_ocr()
+        if _rec_reread:
+            assert _rec_model is not None and _cropper is not None
+            ocr, _ = rec_reread.reread_tokens(ocr, image, rec_model=_rec_model, cropper=_cropper)
     ocr_ms = None if mode == "oracle" else (time.perf_counter() - started) * 1000.0
     chart_type = CHART_TYPES[chart.chart_type]
     bars = detect_bars(image) if chart_type == "bar_chart" else []
@@ -890,6 +899,9 @@ def run_benchmark(
     jobs: int = 6,
     threads: int = 4,
     det_model_dir: str | Path | None = None,
+    det_unclip_ratio: float | None = None,
+    rec_model_dir: str | Path | None = None,
+    rec_reread: bool = False,
     exclude: set[str] | None = None,
 ) -> dict[str, Any]:
     """Score axis recognition and write per-chart ``results.json`` to ``out``."""
@@ -899,7 +911,9 @@ def run_benchmark(
         raise ValueError(f"no extracted Benetech charts under {data}")
     cache = out / "paddle_cache"
     with ProcessPoolExecutor(
-        jobs, initializer=_init_worker, initargs=(cache, threads, det_model_dir)
+        jobs,
+        initializer=_init_worker,
+        initargs=(cache, threads, det_model_dir, det_unclip_ratio, rec_model_dir, rec_reread),
     ) as pool:
         records = list(pool.map(_run_chart, charts, [mode] * len(charts), chunksize=4))
     groups: dict[str, list[dict]] = defaultdict(list)
@@ -911,6 +925,9 @@ def run_benchmark(
         "split": split,
         "mode": mode,
         "det_model_dir": str(det_model_dir) if det_model_dir is not None else None,
+        "det_unclip_ratio": det_unclip_ratio,
+        "rec_model_dir": str(rec_model_dir) if rec_model_dir is not None else None,
+        "rec_reread": rec_reread,
         "summary": summaries,
         "charts": records,
     }
@@ -1042,6 +1059,24 @@ def main() -> None:
         help="exported text detection model to use instead of the stock one",
     )
     parser.add_argument(
+        "--det-unclip-ratio",
+        type=float,
+        default=None,
+        help="DB post-processing unclip ratio (margin around each detected polygon)",
+    )
+    parser.add_argument(
+        "--rec-model-dir",
+        type=Path,
+        default=None,
+        help="exported text recognition model to use instead of the stock one",
+    )
+    parser.add_argument(
+        "--rec-reread",
+        action="store_true",
+        help="re-read every token from a neighbour-limited padded crop and keep the more "
+        "confident read (see benchmark/rec_reread.py)",
+    )
+    parser.add_argument(
         "--exclude",
         type=Path,
         default=None,
@@ -1056,6 +1091,9 @@ def main() -> None:
         jobs=args.jobs,
         threads=args.threads,
         det_model_dir=args.det_model_dir,
+        det_unclip_ratio=args.det_unclip_ratio,
+        rec_model_dir=args.rec_model_dir,
+        rec_reread=args.rec_reread,
         exclude=load_exclude_file(args.exclude) if args.exclude is not None else None,
     )
     print(format_table(payload["summary"]))

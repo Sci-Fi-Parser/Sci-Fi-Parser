@@ -308,6 +308,9 @@ def test_build_engine_matches_ocr_settings(monkeypatch, tmp_path):
     det_eval.build_engine(tmp_path)
     assert captured["text_detection_model_dir"] == str(tmp_path)
     assert captured["text_detection_model_name"] == "chart_det_n001"
+    det_eval.build_engine(tmp_path, 2.4, tmp_path)
+    assert captured["text_det_unclip_ratio"] == 2.4
+    assert captured["text_recognition_model_dir"] == str(tmp_path)
 
 
 def test_load_queue_rejects_bad_schema(tmp_path):
@@ -446,7 +449,7 @@ def test_main_end_to_end_with_fake_engine(tmp_path, monkeypatch, capsys):
         class paddlex_pipeline:  # noqa: N801
             text_det_model = FakeDetModel()
 
-    monkeypatch.setattr(det_eval, "build_engine", lambda det_model_dir=None: FakeEngine())
+    monkeypatch.setattr(det_eval, "build_engine", lambda *args, **kwargs: FakeEngine())
     out = tmp_path / "out"
     det_eval.main(["--queue", str(queue_dir / "queue_eval.json"), "--out", str(out)])
     captured = capsys.readouterr().out
@@ -509,7 +512,7 @@ def test_main_reads_gif_chart_images(tmp_path, monkeypatch, capsys):
         class paddlex_pipeline:  # noqa: N801
             text_det_model = FakeDetModel()
 
-    monkeypatch.setattr(det_eval, "build_engine", lambda det_model_dir=None: FakeEngine())
+    monkeypatch.setattr(det_eval, "build_engine", lambda *args, **kwargs: FakeEngine())
     out = tmp_path / "out"
     det_eval.main(["--queue", str(queue_dir / "queue_eval.json"), "--out", str(out)])
     report = json.loads((out / "det_eval.json").read_text(encoding="utf-8"))
