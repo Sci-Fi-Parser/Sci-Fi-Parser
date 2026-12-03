@@ -66,3 +66,50 @@ def test_values_above_upright_bars_are_read_with_the_labels_under_them():
 def test_upright_bars_that_do_not_fit_their_values_are_not_read():
     columns = [("Long/Short", 58.4), ("Sector", 32.1), ("Other", 9.5)]
     assert read_labelled_bars(*_upright(columns, heights={"Sector": 20, "Other": 150})) is None
+
+
+def _bar_then_value(rows, *, pixels_per_point=3.0, lengths=None, wrap=None):
+    """Bars from the left edge, each followed by one token "value% label" (fund weightings)."""
+
+    image = np.full((40 + 24 * len(rows), 420, 3), 255, np.uint8)
+    texts, boxes = [], []
+    for index, (label, value) in enumerate(rows):
+        top = 20 + 24 * index
+        length = int(round(lengths[index] if lengths else value * pixels_per_point))
+        image[top : top + 12, 2 : 2 + length] = (120, 80, 20)
+        texts.append(f"{value}% {label}")
+        boxes.append([length + 8.0, top - 1.0, length + 150.0, top + 13.0])
+        if wrap and label in wrap:
+            texts.append(wrap[label])
+            boxes.append([length + 8.0, top + 11.0, length + 110.0, top + 24.0])
+    return image, normalize_ocr_output(texts, [0.99] * len(texts), boxes)
+
+
+def test_bars_followed_by_their_value_and_label_are_read_and_verified():
+    rows = [("Equity", 58.1), ("Fixed Income", 22.8), ("Asset Allocation", 19.1)]
+    image, ocr = _bar_then_value(rows, wrap={"Fixed Income": "Securities"})
+
+    bars = read_labelled_bars(image, ocr)
+
+    assert bars is not None and bars.verified and not bars.vertical
+    assert [(bar.label, bar.value) for bar in bars.bars] == [
+        ("Equity", 58.1),
+        ("Fixed Income Securities", 22.8),
+        ("Asset Allocation", 19.1),
+    ]
+
+
+def test_bars_followed_by_values_they_do_not_fit_are_not_read():
+    rows = [("Equity", 58.1), ("Fixed Income", 22.8), ("Asset Allocation", 19.1)]
+    image, ocr = _bar_then_value(rows, lengths=[60.0, 150.0, 40.0])
+
+    assert read_labelled_bars(image, ocr) is None
+
+
+def test_two_bars_followed_by_values_need_lengths_proportional_to_them():
+    rows = [("Asset-Backed Securities", 87.0), ("Short-Term Investment", 13.0)]
+    good, good_ocr = _bar_then_value(rows)
+    bad, bad_ocr = _bar_then_value(rows, lengths=[150.0, 100.0])
+
+    assert read_labelled_bars(good, good_ocr) is not None
+    assert read_labelled_bars(bad, bad_ocr) is None

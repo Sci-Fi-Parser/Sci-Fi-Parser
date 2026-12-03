@@ -280,7 +280,7 @@ def test_to_dict_without_a_chart_risk_stays_json_safe():
 
 def test_extract_ocr_data_copies_the_stage_chart_risk(monkeypatch, tmp_path):
     image_path = tmp_path / "chart.png"
-    ocr_output = normalize_ocr_output(["Label"], [0.99], [[12, 0, 2, 0]])
+    ocr_output = normalize_ocr_output(["Label 1"], [0.99], [[12, 0, 2, 0]])
     stage = _bar_like_stage()
     stage.chart_risk = ChartRisk(probability=0.7, needs_review=True)
 
@@ -291,7 +291,9 @@ def test_extract_ocr_data_copies_the_stage_chart_risk(monkeypatch, tmp_path):
         def run_ocr(self):
             return ocr_output
 
-    monkeypatch.setattr(detection_pipeline.cv2, "imread", lambda path: np.zeros((100, 100, 3), dtype=np.uint8))
+    monkeypatch.setattr(
+        detection_pipeline.cv2, "imread", lambda path: np.zeros((100, 100, 3), dtype=np.uint8)
+    )
     monkeypatch.setattr(detection_pipeline, "detect_bars", lambda image: [])
     monkeypatch.setattr(
         detection_pipeline, "analyze_ocr_cv", lambda *args, **kwargs: stage.model_copy(deep=True)

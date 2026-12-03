@@ -139,6 +139,7 @@ def parse_folder(
     ocr: bool = True,
     vlm: bool = True,
     skip_confident_charts: bool = False,
+    vlm_fallback_only: bool = False,
 ) -> ParseResult:
     """Parse all PDFs inside a folder.
 
@@ -153,6 +154,9 @@ def parse_folder(
         vlm: Whether to run VLM extraction.
         skip_confident_charts: Skip the VLM for charts whose CV result says it is
             confident enough to need no LLM.
+        vlm_fallback_only: Call the VLM only for charts CV failed to read (nothing
+            read, or a line chart with at most four points per series); every other
+            chart keeps its CV result.
 
     Returns:
         A parse result containing the populated image and PDF sets.
@@ -206,6 +210,7 @@ def parse_folder(
                     vlm_instance,
                     review_vlm_instance,
                     skip_confident_charts,
+                    vlm_fallback_only,
                 )
 
             if output_dir is not None:

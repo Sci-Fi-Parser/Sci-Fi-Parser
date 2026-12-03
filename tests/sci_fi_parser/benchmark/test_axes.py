@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import cv2
 import numpy as np
@@ -22,6 +23,7 @@ from sci_fi_parser.benchmark.axes import (
     rec_sanity,
     rotated_text_samples,
 )
+from sci_fi_parser.object_detection.models import ValueBar, ValueBars
 
 
 def _text_entry(identifier: int, text: str, polygon: list[list[float]], role: str = "tick_label") -> dict:
@@ -261,3 +263,48 @@ def test_load_exclude_file_accepts_list_and_object(tmp_path: Path):
     obj.write_text(json.dumps({"stems": ["ccc"]}), encoding="utf-8")
     assert axes.load_exclude_file(plain) == {"aaa", "bbb"}
     assert axes.load_exclude_file(obj) == {"ccc"}
+
+
+def _bar_chart(points: list[dict]) -> Chart:
+    return Chart(
+        stem="bars",
+        chart_type="vertical_bar",
+        image_path=Path("bars.png"),
+        labels=[],
+        values=[],
+        value_axis="y",
+        text=[],
+        plot_box=None,
+        series=points,
+    )
+
+
+def _read(*bars: tuple[str, float]):
+    bar_list = [ValueBar(label=label, value=value, pixel_x=0.0, pixel_top=0.0) for label, value in bars]
+    return SimpleNamespace(value_bars=ValueBars(bars=bar_list))
+
+
+def test_bars_are_scored_by_label_against_the_range_from_zero():
+    chart = _bar_chart([{"x": "A", "y": 10.0}, {"x": "B", "y": 20.0}])
+
+    scores = axes._bar_scores(chart, _read(("A", 11.0), ("B", 20.0)))
+
+    assert scores["series_exact_x"] and scores["series_matched"] == 2
+    assert scores["series_max_error"] == pytest.approx(0.05)  # 1 of the 0..20 range
+
+
+def test_a_nan_truth_bar_is_matched_but_not_scored():
+    chart = _bar_chart([{"x": "A", "y": 10.0}, {"x": "B", "y": float("nan")}])
+
+    scores = axes._bar_scores(chart, _read(("A", 10.0), ("B", 3.0)))
+
+    assert scores["series_exact_x"]
+    assert scores["series_errors"] == [0.0]
+    assert scores["series_ok_5"]
+
+
+def test_line_charts_get_no_bar_scores():
+    chart = _bar_chart([{"x": "A", "y": 1.0}])
+    chart.chart_type = "line"
+
+    assert axes._bar_scores(chart, _read(("A", 1.0))) == {}

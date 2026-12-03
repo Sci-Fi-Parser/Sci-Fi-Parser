@@ -55,54 +55,94 @@ def _rebuild_tables(raw_path: Path, table_dir: Path) -> None:
             vlm_result = vlm.get("result", {}) or {}
             vlm_raw = vlm.get("raw", {}) or {}
 
-            chart_id = str(image_id)
-
-            charts.append(
-                {
-                    "chart_id": chart_id,
-                    "pdf_id": extraction.get("pdf_id"),
-                    "page_number": _safe_int(extraction.get("page_number")),
-                    "source_type": extraction.get("source_type"),
-                    "image_path": str(output.get("path")) if output.get("path") is not None else None,
-                    "chart_type": vlm_result.get("chart_type"),
-                    "model": vlm_raw.get("model"),
-                    "created_at": vlm_raw.get("created_at"),
-                    "total_duration": vlm_raw.get("total_duration"),
-                    "load_duration": vlm_raw.get("load_duration"),
-                    "eval_count": vlm_raw.get("eval_count"),
-                    "eval_duration": vlm_raw.get("eval_duration"),
-                }
-            )
-
-            for series_index, s in enumerate(vlm_result.get("series", []) or []):
-                series_id = str(uuid4())
-                series_rows.append(
+            # a page of several charts gives one chart row per panel ("<image>#<k>")
+            panels = vlm_result.get("panels") or []
+            readings = list(enumerate(panels)) if panels else [(None, vlm_result)]
+            for panel_index, reading in readings:
+                reading = reading or {}
+                chart_id = str(image_id) if panel_index is None else f"{image_id}#{panel_index}"
+                charts.append(
                     {
-                        "series_id": series_id,
                         "chart_id": chart_id,
-                        "series_index": series_index,
-                        "series_name": s.get("name"),
+                        "image_id": str(image_id),
+                        "panel_index": panel_index,
+                        "pdf_id": extraction.get("pdf_id"),
+                        "page_number": _safe_int(extraction.get("page_number")),
+                        "source_type": extraction.get("source_type"),
+                        "image_path": str(output.get("path")) if output.get("path") is not None else None,
+                        "chart_type": reading.get("chart_type"),
+                        **_evidence(vlm_raw, panel_index),
+                        "model": vlm_raw.get("model"),
+                        "created_at": vlm_raw.get("created_at"),
+                        "total_duration": vlm_raw.get("total_duration"),
+                        "load_duration": vlm_raw.get("load_duration"),
+                        "eval_count": vlm_raw.get("eval_count"),
+                        "eval_duration": vlm_raw.get("eval_duration"),
                     }
                 )
-                for point_index, p in enumerate(s.get("points", []) or []):
-                    x_raw = p.get("x")
-                    points.append(
-                        {
-                            "point_id": str(uuid4()),
-                            "chart_id": chart_id,
-                            "series_id": series_id,
-                            "point_index": point_index,
-                            "x_raw": str(x_raw) if x_raw is not None else None,
-                            "x_numeric": _safe_float(x_raw),
-                            "x_type": _infer_x_type(x_raw),
-                            "y": _safe_float(p.get("y")),
-                            "y_unit": p.get("y_unit"),
-                        }
-                    )
+                _add_series(reading, chart_id, series_rows, points)
 
     pd.DataFrame(charts).to_parquet(table_dir / "charts.parquet", index=False)
     pd.DataFrame(series_rows).to_parquet(table_dir / "series.parquet", index=False)
     pd.DataFrame(points).to_parquet(table_dir / "points.parquet", index=False)
+
+
+def _evidence(vlm_raw: dict, panel_index: int | None) -> dict:
+    """Where a chart's reading came from and how far it was checked.
+
+    ``source`` is "cv" or "vlm" (the fallback model read it); ``cv_reader`` the CV reader that
+    made the reading, or for a VLM reading what CV had made of the chart; ``verified`` whether
+    the values were checked against independent evidence on the chart (printed values matching
+    the drawing, or several series checking out together); a VLM reading is not. ``vlm_failed``
+    marks a CV reading kept because the fallback request failed.
+    """
+
+    def pick(key: str, panel_key: str):
+        values = vlm_raw.get(panel_key)
+        if panel_index is not None and isinstance(values, list) and panel_index < len(values):
+            return values[panel_index]
+        return vlm_raw.get(key)
+
+    source = pick("source", "panel_sources")
+    if source == "vlm":
+        reader = vlm_raw.get("cv_reader") if panel_index is None else pick("reader", "panel_readers")
+        return {"source": "vlm", "cv_reader": reader, "verified": False, "vlm_failed": False}
+    return {
+        "source": source,
+        "cv_reader": pick("reader", "panel_readers"),
+        "verified": bool(pick("verified", "panel_verified")),
+        "vlm_failed": "vlm_error" in vlm_raw,
+    }
+
+
+def _add_series(reading: dict, chart_id: str, series_rows: list, points: list) -> None:
+    """Append one chart reading's series and points rows."""
+
+    for series_index, s in enumerate(reading.get("series", []) or []):
+        series_id = str(uuid4())
+        series_rows.append(
+            {
+                "series_id": series_id,
+                "chart_id": chart_id,
+                "series_index": series_index,
+                "series_name": s.get("name"),
+            }
+        )
+        for point_index, p in enumerate(s.get("points", []) or []):
+            x_raw = p.get("x")
+            points.append(
+                {
+                    "point_id": str(uuid4()),
+                    "chart_id": chart_id,
+                    "series_id": series_id,
+                    "point_index": point_index,
+                    "x_raw": str(x_raw) if x_raw is not None else None,
+                    "x_numeric": _safe_float(x_raw),
+                    "x_type": _infer_x_type(x_raw),
+                    "y": _safe_float(p.get("y")),
+                    "y_unit": p.get("y_unit"),
+                }
+            )
 
 
 def _record_to_dict(record: Any) -> dict[str, Any]:

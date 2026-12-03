@@ -15,6 +15,7 @@ from .computer_vision.labelled_bars import read_labelled_bars
 from .computer_vision.line_series import trace_line_series
 from .computer_vision.pie import read_pie
 from .computer_vision.plot_region import detect_plot_region
+from .computer_vision.range_bars import read_range_bars
 from .computer_vision.risk import (
     CHART_MODEL_FILE,
     SERIES_MODEL_FILE,
@@ -27,6 +28,7 @@ from .computer_vision.roles import infer_axis_roles
 from .computer_vision.series_points import read_line_series
 from .computer_vision.stacked_bars import read_stacked_bars
 from .computer_vision.ticks import align_to_tick_marks, infer_missing_ticks
+from .computer_vision.value_bars import read_value_bars
 from .models import (
     AxisCandidate,
     CalibrationLabel,
@@ -333,6 +335,14 @@ def analyze_ocr_cv(
                 stage.unsupported_scope = [
                     scope for scope in stage.unsupported_scope if scope != "stacked bars"
                 ]
+    # upright bars are read off the axis unless they were read, and checked, as stacked bands
+    stacked_checked = stage.stacked_bars is not None and stage.stacked_bars.verified
+    if chart_type == "bar_chart" and value_axis == "y" and not stacked_checked:
+        bars_started = time.perf_counter()
+        stage.value_bars = read_value_bars(image, ocr, roles, calibration)
+        if stage.value_bars is None:  # bars off the baseline are not upright bars' to read
+            stage.range_bars = read_range_bars(image, ocr, roles, calibration)
+        stage.stage_runtime_ms["value_bars"] = (time.perf_counter() - bars_started) * 1000.0
     if series_trace is not None:
         # the series was traced, so the VLM no longer needs to cover it alone
         stage.unsupported_scope = [

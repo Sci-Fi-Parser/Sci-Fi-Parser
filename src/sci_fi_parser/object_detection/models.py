@@ -343,6 +343,53 @@ class LabelledBars(StageModel):
     verified: bool = False
 
 
+class ValueBar(StageModel):
+    """One upright bar read off the y axis."""
+
+    label: str  # the x label under it; empty for a dense bar between labels
+    position: float | None = None  # a dense bar's place between numeric labels (a year)
+    value: float  # its top through the calibrated scale
+    pixel_x: float  # centre column
+    pixel_top: float  # top edge, with the top row's partial ink as a fraction
+    drawn: bool = True  # False for a label with no bar above it, read as value 0
+    series: int = 0  # which series, for grouped or overlaid bars (index into series_names)
+
+
+class RangeBar(StageModel):
+    """One floating bar: the span from ``low`` to ``high``, and a marker drawn inside it."""
+
+    label: str
+    position: float | None = None  # the time it stands for, when the x labels are dates
+    low: float
+    high: float
+    mark: float | None = None
+    pixel_x: float
+
+
+class RangeBars(StageModel):
+    """Floating bars (ranges or a waterfall's steps) read off the y axis; names from the legend."""
+
+    bars: list[RangeBar] = Field(default_factory=list)
+    range_name: str = ""
+    mark_name: str = ""
+
+
+class ValueBars(StageModel):
+    """The bars of an upright bar chart that prints no values, read off its y axis.
+
+    ``dense`` when several evenly spaced bars share each x label (quarterly bars under
+    yearly labels); those bars carry ``position`` instead of a label of their own. Grouped
+    or overlaid charts read one series per bar colour, told apart by ``ValueBar.series``.
+    """
+
+    bars: list[ValueBar] = Field(default_factory=list)
+    dense: bool = False
+    baseline_pixel: float = 0.0
+    # One name per series (legend text matched by colour), "" where none was found; a single
+    # series chart has one entry.
+    series_names: list[str] = Field(default_factory=lambda: [""])
+
+
 class StackedSeries(StageModel):
     """One stacked band's series identity: its drawing colour and legend name."""
 
@@ -446,6 +493,10 @@ class OcrCvStageResult(StageModel):
     # The colour bands of a bar chart whose columns stack several series, when
     # they stack; attached only when the kind detector says ``stacked``.
     stacked_bars: StackedBars | None = None
+    # Upright bars read off the y axis, for a bar chart that is neither stacked nor
+    # labelled with its values.
+    value_bars: ValueBars | None = None
+    range_bars: RangeBars | None = None
     # Text found around the chart in its document, as the caller passed it in.
     hints: list[str] = Field(default_factory=list)
     stage_runtime_ms: dict[str, float] = Field(default_factory=dict)

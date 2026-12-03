@@ -35,6 +35,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import pickle
 import time
@@ -591,6 +592,55 @@ def _series_scores(chart: Chart, result) -> dict[str, Any]:
     }
 
 
+def _bar_scores(chart: Chart, result) -> dict[str, Any]:
+    """Score upright bars read off the y axis against the annotated data series, by x label.
+
+    The same ``series_*`` fields as a line chart, so the summary treats both alike. Errors
+    are shares of the truth's range taken from 0, since bars stand on the baseline; there is
+    no pixel offset to compensate, so the compensated and raw errors are the same.
+    """
+
+    if chart.chart_type != "vertical_bar" or not chart.series:
+        return {}
+    truth: dict[str, float] = {}
+    for point in chart.series:
+        truth.setdefault(_series_key(str(point["x"])), float(point["y"]))
+    # a few annotations carry a NaN value: that bar is matched by label but has no error
+    finite = [value for value in truth.values() if math.isfinite(value)]
+    if not finite:
+        return {}
+    span = max(finite) - min(min(finite), 0.0)
+    bars = result.value_bars.bars if result.value_bars else []
+    predicted: dict[str, Any] = {}
+    for bar in bars:
+        predicted.setdefault(_series_key(bar.label), bar)
+    ticks = {_series_key(tick.text): tick.point[0] for tick in chart.labels}
+    matched = [key for key in truth if key in predicted]
+    errors = [
+        abs(predicted[key].value - truth[key]) / span for key in matched if span and math.isfinite(truth[key])
+    ]
+    exact_x = len(matched) == len(chart.series) == len(bars)
+    return {
+        "series_truth": len(chart.series),
+        "series_pred": len(bars),
+        "series_matched": len(matched),
+        "series_tick_ok": sum(
+            key in ticks and abs(predicted[key].pixel_x - ticks[key]) <= TICK_X_TOLERANCE_PX
+            for key in matched
+        ),
+        "series_errors": errors,
+        "series_errors_raw": errors,
+        "series_bias_px": [],
+        "series_bias_px_raw": [],
+        "series_max_error": max(errors) if errors else None,
+        "series_max_error_raw": max(errors) if errors else None,
+        "series_exact_x": exact_x,
+        "series_ok_5": exact_x and bool(errors) and max(errors) <= 0.05,
+        "series_risk_features": None,
+        "series_needs_llm": True,
+    }
+
+
 def score_chart(chart: Chart, result) -> dict[str, Any]:
     """Compare one chart's selected axis tokens with its annotated ticks."""
 
@@ -668,6 +718,7 @@ def score_chart(chart: Chart, result) -> dict[str, Any]:
         **_plot_scores(chart, result),
         **_line_scores(chart, result),
         **_series_scores(chart, result),
+        **_bar_scores(chart, result),
     }
 
 

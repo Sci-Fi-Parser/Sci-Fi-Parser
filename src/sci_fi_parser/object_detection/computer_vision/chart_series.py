@@ -70,6 +70,7 @@ _DASH_WEIGHT = 2.0
 _MATCH_MAX_COST = 1.2
 _MATCH_MARGIN = 0.1  # the best assignment beats the next by this much per series
 _MAX_PERMUTED = 7
+_STACK_MATCH = 0.02  # of the axis span: a stacked layer's printed value is this close to its own
 
 
 @dataclass
@@ -505,6 +506,67 @@ def _name_series(
             series[index].end_label = entries[entry].value
 
 
+def _read_stacked(
+    image: np.ndarray,
+    ocr: OcrOutput,
+    roles: RoleInferenceResult,
+    region: PlotRegion,
+    calibration: YCalibrationResult,
+    series: list[LineSeries],
+    bases: dict[int, int],
+) -> None:
+    """Layers of a stacked area, in place: each layer's own amount, and its printed value.
+
+    A layer's top edge is the running total, so its own amount is that less the top of the
+    layer under it (``bases``: layer index to the index of the one it stands on). Printed
+    values beside the layers are the amounts, not the totals, so they are paired by value,
+    not by height; a printed grand total (the top layer's running total) pairs with none.
+    The scale is not corrected from them.
+    """
+
+    totals = [{point.x: point.value for point in one.points} for one in series]
+    curves = [list(one.polyline_values or []) for one in series]
+    for index, below in bases.items():
+        one = series[index]
+        one.points = [point for point in one.points if point.x in totals[below]]
+        for point in one.points:
+            point.value -= totals[below][point.x]
+        if curves[index] and curves[below]:
+            xs, ys = zip(*curves[below], strict=True)
+            one.polyline_values = [(x, y - float(np.interp(x, xs, ys))) for x, y in curves[index]]
+    span = calibration.visible_labeled_range
+    width = (span[1] - span[0]) * _STACK_MATCH if span else 0.0
+    last_column = max(one.polyline_pixels[-1][0] for one in series if one.polyline_pixels)
+    printed = _end_labels(ocr, roles, region, last_column)
+    grand = max(
+        (totals[index][one.points[-1].x] for index, one in enumerate(series) if one.points), default=None
+    )
+    pairs: dict[int, _EndLabel] = {}
+    choices = sorted(
+        (abs(one.points[-1].value - label.value), index, position)
+        for index, one in enumerate(series)
+        if one.points
+        for position, label in enumerate(printed)
+    )
+    used: set[int] = set()
+    for gap, index, position in choices:
+        if gap <= width and index not in pairs and position not in used:
+            pairs[index] = printed[position]
+            used.add(position)
+    grand_printed = sum(
+        1
+        for position, label in enumerate(printed)
+        if position not in used and grand is not None and abs(label.value - grand) <= width
+    )
+    for index, one in enumerate(series):
+        one.diagnostics["end_labels_unpaired"] = float(len(printed) - len(pairs) - grand_printed)
+        if index in pairs:
+            one.end_label = pairs[index].value
+            one.diagnostics["end_measured"] = one.points[-1].value
+            one.points[-1].value = pairs[index].value
+    _name_series(series, _legend_entries(image, ocr, roles), pairs, calibration)
+
+
 def read_chart_series(
     image: np.ndarray,
     ocr: OcrOutput,
@@ -528,6 +590,15 @@ def read_chart_series(
         )
         one.colour, one.thickness, one.duty = item.colour, item.thickness, item.duty
         series.append(one)
+    bases = {
+        index: below
+        for index, item in enumerate(traced)
+        for below, other in enumerate(traced)
+        if item.base is not None and other is item.base
+    }
+    if bases:
+        _read_stacked(image, ocr, roles, region, calibration, series, bases)
+        return series, calibration
     last_column = max(one.polyline_pixels[-1][0] for one in series)
     printed = _end_labels(ocr, roles, region, last_column)
     end_labels = _pair_end_labels(series, printed, calibration)

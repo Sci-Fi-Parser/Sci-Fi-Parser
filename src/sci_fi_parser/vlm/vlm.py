@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import io
 import json
 import os
 import re
@@ -10,6 +11,8 @@ import time
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
+
+from PIL import Image
 
 from sci_fi_parser.vlm.vlm_config import VLMProfile
 from sci_fi_parser.vlm.vlm_schema import ChartData
@@ -46,6 +49,13 @@ def _parse_chart_data(content: Any) -> ChartData:
     if start < 0:
         raise ValueError(f"no JSON object in reply: {text[:200]!r}")
     obj, _ = json.JSONDecoder().raw_decode(text, start)
+    # some models write points as [x, y] pairs rather than {"x": ..., "y": ...}
+    for series in obj.get("series") or [] if isinstance(obj, dict) else []:
+        points = series.get("points") if isinstance(series, dict) else None
+        if isinstance(points, list):
+            series["points"] = [
+                {"x": p[0], "y": p[1]} if isinstance(p, list | tuple) and len(p) == 2 else p for p in points
+            ]
     return ChartData.model_validate(obj)
 
 
@@ -160,8 +170,18 @@ class ChatCompletionsVLM:
         """
         image_url = None
         if self._profile.send_image:
-            mime = _MIME_BY_SUFFIX.get(image_path.suffix.lower(), "image/png")
-            data = base64.b64encode(image_path.read_bytes()).decode("ascii")
+            mime = _MIME_BY_SUFFIX.get(image_path.suffix.lower())
+            raw_bytes = image_path.read_bytes()
+            if mime is None:  # GIF and others: sent as PNG, which every vision API takes
+                mime = "image/png"
+                try:
+                    buffer = io.BytesIO()
+                    with Image.open(io.BytesIO(raw_bytes)) as im:
+                        im.convert("RGB").save(buffer, format="PNG")
+                    raw_bytes = buffer.getvalue()
+                except OSError:
+                    pass  # not an image Pillow reads: sent as it is
+            data = base64.b64encode(raw_bytes).decode("ascii")
             image_url = f"data:{mime};base64,{data}"
         prompt = self._profile.repair_prompt if repair else self._profile.prompt
         payload = self._payload(_prompt_with_suffix(prompt, prompt_suffix), image_url)

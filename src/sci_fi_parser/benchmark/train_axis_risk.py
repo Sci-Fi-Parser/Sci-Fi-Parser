@@ -34,7 +34,10 @@ def load(
     key, right = MODELS[model]
     charts = json.loads(path.read_text(encoding="utf-8"))["charts"]
     if model == "series":
-        charts = [chart for chart in charts if "series_truth" in chart]
+        # the series model judges line charts; bar charts carry series scores but no features
+        charts = [
+            chart for chart in charts if "series_truth" in chart and chart.get("chart_type", "line") == "line"
+        ]
     names = names or sorted(next(chart[key] for chart in charts if chart.get(key)))
     features = np.array(
         [[chart[key][name] if chart.get(key) else np.nan for name in names] for chart in charts], dtype=float

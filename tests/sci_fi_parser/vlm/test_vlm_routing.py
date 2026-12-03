@@ -1,6 +1,8 @@
 from pathlib import Path
 from unittest.mock import MagicMock
 
+import cv2
+import numpy as np
 import pytest
 
 from sci_fi_parser.schema import ImageSet
@@ -126,3 +128,141 @@ def test_absent_or_malformed_cv_result_extracts_as_before(cv_result, tmp_path):
     start_vlm(_cv_set(tmp_path, cv_result), vlm, skip_confident=True)
 
     vlm.extract.assert_called_once_with(Path(tmp_path / "chart.png"), "evidence")
+
+
+def _line_set(tmp_path, counts, chart_class="line_chart"):
+    chart = {
+        "chart_type": "line",
+        "log_scale": False,
+        "series": [
+            {"name": f"s{i}", "points": [{"x": str(j), "y": 1.0} for j in range(n)]}
+            for i, n in enumerate(counts)
+        ],
+    }
+    image_set = _cv_set(tmp_path, {"chart_data": chart, "needs_llm": True, "probability": 0.9})
+    image_set.get_classification_result.return_value = chart_class
+    return image_set, chart
+
+
+@pytest.mark.parametrize(
+    ("counts", "chart_class", "calls"),
+    [
+        ([], "line_chart", 1),
+        ([0, 0, 0], "line_chart", 1),
+        ([3, 4], "line_chart", 1),
+        ([3, 5], "line_chart", 0),
+        ([28, 28], "line_chart", 0),
+        ([2], "bar_chart", 0),
+        ([0], "bar_chart", 1),
+    ],
+)
+def test_fallback_asks_the_model_only_when_cv_failed(counts, chart_class, calls, tmp_path):
+    vlm = _client()
+    image_set, chart = _line_set(tmp_path, counts, chart_class)
+
+    start_vlm(image_set, vlm, fallback_only=True)
+
+    assert vlm.extract.call_count == calls
+    if calls:
+        vlm.extract.assert_called_once_with(Path(tmp_path / "chart.png"), "evidence")
+    else:
+        assert _stored(image_set) == (chart, {"source": "cv", "probability": 0.9})
+
+
+def test_fallback_asks_the_model_without_any_cv_result(tmp_path):
+    vlm = _client()
+
+    start_vlm(_cv_set(tmp_path, None), vlm, fallback_only=True)
+
+    vlm.extract.assert_called_once_with(Path(tmp_path / "chart.png"), "evidence")
+
+
+@pytest.mark.parametrize("fallback_only", [True, False])
+def test_a_failed_request_keeps_the_cv_result(fallback_only, tmp_path):
+    vlm = _client()
+    vlm.extract.side_effect = ValueError("no JSON object in reply")
+    image_set, chart = _line_set(tmp_path, [2])
+
+    start_vlm(image_set, vlm, fallback_only=fallback_only)
+
+    assert _stored(image_set) == (
+        chart,
+        {"source": "cv", "probability": 0.9, "vlm_error": "no JSON object in reply"},
+    )
+
+
+def test_a_failed_request_without_cv_stores_nothing(tmp_path):
+    vlm = _client()
+    vlm.extract.side_effect = ValueError("boom")
+    image_set = _cv_set(tmp_path, None)
+
+    start_vlm(image_set, vlm, fallback_only=True)
+
+    image_set.add_vlm_result.assert_not_called()
+
+
+def test_a_page_of_several_charts_keeps_its_panels_when_stored_from_cv(tmp_path):
+    vlm = _client()
+    panel = {**_CHART, "series": [{"name": "s", "points": [{"x": str(k), "y": 1.0} for k in range(6)]}]}
+    image_set = _cv_set(tmp_path, {"chart_data": panel, "panels": [panel, None], "needs_llm": True})
+    image_set.get_classification_result.return_value = "bar_chart"
+
+    start_vlm(image_set, vlm, fallback_only=True)
+
+    vlm.extract.assert_not_called()
+    stored, _ = _stored(image_set)
+    assert stored["panels"][0] == panel and stored["panels"][1] is None
+
+
+_BAR = {
+    "chart_type": "vertical_bar",
+    "log_scale": False,
+    "series": [{"name": "s", "points": [{"x": "A", "y": 2.0}]}],
+}
+
+
+def _page_set(tmp_path, panels):
+    """A 200 x 100 page of two side-by-side panels, with CV's reading of each."""
+
+    cv2.imwrite(str(tmp_path / "chart.png"), np.full((100, 200, 3), 255, np.uint8))
+    boxes = [[0, 0, 100, 100], [110, 10, 200, 90]]
+    first = next((panel for panel in panels if panel), None)
+    return _cv_set(tmp_path, {"chart_data": first, "panels": panels, "panel_boxes": boxes, "needs_llm": True})
+
+
+def test_only_the_failed_panel_of_a_page_is_sent_cropped_to_the_fallback(tmp_path):
+    vlm = _client()
+    sizes = []
+    vlm.extract.side_effect = lambda path: sizes.append(cv2.imread(str(path)).shape[:2]) or (_BAR, {})
+    image_set = _page_set(tmp_path, [_BAR, None])
+
+    start_vlm(image_set, vlm, fallback_only=True)
+
+    assert sizes == [(80, 90)]
+    stored, raw = _stored(image_set)
+    assert stored["panels"][0]["series"] == _BAR["series"]
+    assert stored["panels"][1]["series"] == _BAR["series"]
+    assert raw["vlm_panels"] == [1]
+
+
+def test_a_failed_panel_request_keeps_the_cv_panels(tmp_path):
+    vlm = _client()
+    vlm.extract.side_effect = RuntimeError("down")
+    image_set = _page_set(tmp_path, [_BAR, None])
+
+    start_vlm(image_set, vlm, fallback_only=True)
+
+    stored, raw = _stored(image_set)
+    assert stored["panels"][1] is None
+    assert "down" in raw["vlm_error"]
+
+
+def test_a_page_with_no_panel_read_has_each_panel_read(tmp_path):
+    vlm = _client()
+    vlm.extract.return_value = (_BAR, {})
+    image_set = _page_set(tmp_path, [None, None])
+
+    start_vlm(image_set, vlm, fallback_only=True)
+
+    assert vlm.extract.call_count == 2
+    assert [panel is not None for panel in _stored(image_set)[0]["panels"]] == [True, True]

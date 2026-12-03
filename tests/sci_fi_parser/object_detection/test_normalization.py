@@ -116,3 +116,11 @@ def test_normalize_output_accepts_none_and_rejects_mismatched_arrays():
 
     with pytest.raises(ValueError, match="mismatched labels, confidences, and boxes: 1, 0, 1"):
         normalize_ocr_output(["x"], [], [[0, 0, 1, 1]])
+
+
+def test_multiples_with_a_trailing_x_parse_as_numbers():
+    from sci_fi_parser.object_detection.normalization import parse_numeric_token
+
+    assert parse_numeric_token("6.70x").value == pytest.approx(6.7)
+    assert parse_numeric_token("3.5×").value == pytest.approx(3.5)
+    assert parse_numeric_token("x") is None

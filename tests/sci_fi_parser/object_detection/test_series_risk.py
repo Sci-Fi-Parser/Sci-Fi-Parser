@@ -156,7 +156,13 @@ def test_cv_result_has_no_chart_data_without_points():
 
     cv = detection_pipeline.cv_result(stage)
 
-    assert cv == {"chart_data": None, "needs_llm": True, "probability": None}
+    assert cv == {
+        "chart_data": None,
+        "needs_llm": True,
+        "probability": None,
+        "reader": "none",
+        "verified": False,
+    }
 
 
 def test_without_a_y_title_the_series_is_called_series():
@@ -227,7 +233,9 @@ def test_the_gate_decides_whether_the_vlm_step_sends_a_request(needs_llm, tmp_pa
         image_set.add_vlm_result.assert_called_once_with(
             "chart", ChartData.model_validate(raw["cv_result"]["chart_data"]).model_dump()
         )
-        image_set.add_vlm_result_raw.assert_called_once_with("chart", {"source": "cv", "probability": 0.07})
+        image_set.add_vlm_result_raw.assert_called_once_with(
+            "chart", {"source": "cv", "probability": 0.07, "reader": "line_series", "verified": False}
+        )
 
 
 def test_a_doubtful_title_read_gives_no_series_name():

@@ -10,14 +10,16 @@ the whole pipeline over an `ImageSet` in batches.
 import json
 import math
 from collections.abc import Mapping, Sequence
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import cast
 
 import cv2
 
+from sci_fi_parser.image_io import read_bgr
 from sci_fi_parser.object_detection.axis_analysis import analyze_ocr_cv
 from sci_fi_parser.object_detection.computer_vision.bars import detect_bars
+from sci_fi_parser.object_detection.computer_vision.panels import crop_ocr, split_panels
 from sci_fi_parser.object_detection.computer_vision.risk import series_doubts, series_view
 from sci_fi_parser.object_detection.computer_vision.table_gate import TableGateDecision, detect_table_page
 from sci_fi_parser.object_detection.models import (
@@ -37,6 +39,12 @@ SUPPORTED_CHARTS: tuple[ChartType, ...] = ("bar_chart", "line_chart", "pie_chart
 _TITLE_MIN_CONFIDENCE = 0.98
 # A printed end value and the measured one agree within this share of the axis span.
 _VERIFIED_SHARE = 0.015
+# Line and bar charts always print numbers (axis ticks or values); with none in the OCR
+# the image is almost surely a signature or logo the classifier mistook for a chart.
+# On 303 cached SEC-filing line and bar charts, 4 had no digit: 3 logos or banners and
+# one unlabelled sparkline. Pies are exempt: their labels can sit outside the image.
+_NEEDS_DIGITS: tuple[ChartType, ...] = ("bar_chart", "line_chart")
+_NON_CHART_LABELS = ("signature", "logo")
 # Hints go to the model up to this many characters in all.
 _HINT_CHARACTERS = 1500
 
@@ -68,6 +76,13 @@ class OcrExtractionResult:
     # image is most likely a table misfiled into a chart class. Always present for
     # supported chart classes; None for anything else.
     table_gate: TableGateDecision | None = None
+    # True when a line or bar chart's OCR holds no digit: no CV was run (stage_result
+    # is None) because the image is most likely a signature or logo.
+    non_chart: bool = False
+    # A page holding several charts: one (left, top, right, bottom) box and stage result per
+    # chart panel, each read in its own crop; stage_result is then None.
+    panel_boxes: list[tuple[int, int, int, int]] = field(default_factory=list)
+    panel_stages: list[OcrCvStageResult] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         """Return a JSON-safe stage payload for ImageSet storage."""
@@ -77,7 +92,11 @@ class OcrExtractionResult:
         payload["stage_result"] = self.stage_result.model_dump(mode="json") if self.stage_result else None
         payload["chart_risk"] = self.chart_risk.model_dump(mode="json") if self.chart_risk else None
         payload["table_gate"] = self.table_gate.to_dict() if self.table_gate else None
-        payload["cv_result"] = cv_result(self.stage_result) if self.stage_result else None
+        payload["panel_stages"] = [stage.model_dump(mode="json") for stage in self.panel_stages]
+        if self.panel_stages:
+            payload["cv_result"] = panels_cv_result(self.panel_stages, self.panel_boxes)
+        else:
+            payload["cv_result"] = cv_result(self.stage_result) if self.stage_result else None
         return payload
 
 
@@ -101,6 +120,8 @@ def extract_ocr_data(
     for image in paths:
         image_id, image_path, chart_type = image
         image_array = cv2.imread(str(image_path))
+        if image_array is None:  # GIF and other formats OpenCV cannot read
+            image_array = read_bgr(image_path)
         if image_array is None:
             raise ValueError(f"could not read image: {image_path}")
 
@@ -124,6 +145,46 @@ def extract_ocr_data(
                     stage_result=None,
                     chart_risk=None,
                     table_gate=table_gate,
+                )
+            )
+            continue
+
+        if chart_type in _NEEDS_DIGITS and not any(
+            any(ch.isdigit() for ch in token.original_text) for token in ocr_result.tokens
+        ):
+            results.append(
+                OcrExtractionResult(
+                    image_name=image_path.name,
+                    chart_type=chart_type,
+                    element_candidates=[],
+                    ocr_result=ocr_result,
+                    element_ocr_matches=[],
+                    non_chart=True,
+                )
+            )
+            continue
+
+        panels = split_panels(image_array, ocr_result) if chart_type in _NEEDS_DIGITS else []
+        if panels:
+            # a page of several charts: each panel is read on its own, in its own crop
+            stages = []
+            for left, top, right, bottom in panels:
+                crop = image_array[top:bottom, left:right]
+                panel_ocr = crop_ocr(ocr_result, (left, top, right, bottom))
+                elements = detect_bars(crop) if chart_type == "bar_chart" else []
+                stages.append(
+                    analyze_ocr_cv(crop, panel_ocr, chart_type, elements, (hints or {}).get(image_id, ()))
+                )
+            results.append(
+                OcrExtractionResult(
+                    image_name=image_path.name,
+                    chart_type=chart_type,
+                    element_candidates=[],
+                    ocr_result=ocr_result,
+                    element_ocr_matches=[],
+                    table_gate=table_gate,
+                    panel_boxes=panels,
+                    panel_stages=stages,
                 )
             )
             continue
@@ -309,13 +370,20 @@ def series_verified(stage: OcrCvStageResult) -> bool:
 def cv_result(stage: OcrCvStageResult) -> dict:
     """The CV stage's own answer for a line chart, and whether an LLM should still look at it.
 
+    Each answer also names its ``reader`` ("pie", "value_bars", "range_bars", "labelled_bars",
+    "multi_series" or "line_series") and says whether it is ``verified``: checked against
+    independent evidence on the chart (printed values matching the drawing, or several series
+    checking out together). Readings off the axis alone are not verified, however good.
+
     ``chart_data`` validates as ``ChartData`` and carries the measured values at full
     precision; it is ``None`` when no point was read. A chart with one series needs the
     series risk model to be let off the LLM; one with several needs to verify itself
     (``series_verified``), and has no probability. A pie's values are its printed shares,
     one series named "share", let off when the shares check against the drawing. A bar
     chart that prints a percentage beside every bar is read the same way, as one series
-    named "value", let off when the bars are as long as their values say.
+    named "value", let off when the bars are as long as their values say. Upright bars
+    read off the y axis (when the printed values do not verify) are one series named by the
+    y title; nothing checks them yet, so they still ask for an LLM.
     """
 
     if stage.pie is not None:
@@ -330,6 +398,70 @@ def cv_result(stage: OcrCvStageResult) -> dict:
             else None,
             "needs_llm": not stage.pie.verified,
             "probability": None,
+            "reader": "pie",
+            "verified": stage.pie.verified,
+        }
+    # a verified reading of the printed values wins, unless the axis reading found more bars (a
+    # few printed values paired with slanted labels can pass the check by chance)
+    labelled = stage.labelled_bars
+    if stage.value_bars is not None and not (
+        labelled
+        and labelled.verified
+        and len(labelled.bars) >= sum(bar.drawn for bar in stage.value_bars.bars)
+    ):
+        names = stage.value_bars.series_names
+        series = []
+        for index in sorted({bar.series for bar in stage.value_bars.bars}):
+            name = names[index] if index < len(names) and names[index] else None
+            series.append(
+                {
+                    "name": name or (_series_name(stage) if len(names) <= 1 else f"series {index + 1}"),
+                    "points": [
+                        {
+                            "x": bar.label if bar.label or bar.position is None else bar.position,
+                            "y": bar.value,
+                        }
+                        for bar in stage.value_bars.bars
+                        if bar.series == index
+                    ],
+                }
+            )
+        return {
+            "chart_data": {
+                "chart_type": "grouped_bar" if len(series) > 1 else "vertical_bar",
+                "log_scale": stage.calibration.scale == "log",
+                "series": series,
+            },
+            "needs_llm": True,
+            "probability": None,
+            "reader": "value_bars",
+            "verified": False,
+        }
+    if stage.range_bars is not None and not (labelled and labelled.verified):
+        ranges = stage.range_bars
+        name = ranges.range_name or "range"
+
+        def at(bar):
+            return bar.label if bar.label or bar.position is None else bar.position
+
+        series = [
+            {"name": f"{name} (low)", "points": [{"x": at(bar), "y": bar.low} for bar in ranges.bars]},
+            {"name": f"{name} (high)", "points": [{"x": at(bar), "y": bar.high} for bar in ranges.bars]},
+        ]
+        marked = [bar for bar in ranges.bars if bar.mark is not None]
+        if marked:
+            series.append(
+                {
+                    "name": ranges.mark_name or "marker",
+                    "points": [{"x": at(bar), "y": bar.mark} for bar in marked],
+                }
+            )
+        return {
+            "chart_data": {"chart_type": "vertical_bar", "log_scale": False, "series": series},
+            "needs_llm": True,
+            "probability": None,
+            "reader": "range_bars",
+            "verified": False,
         }
     if stage.labelled_bars is not None:
         points = [{"x": bar.label, "y": bar.value} for bar in stage.labelled_bars.bars]
@@ -341,6 +473,8 @@ def cv_result(stage: OcrCvStageResult) -> dict:
             },
             "needs_llm": not stage.labelled_bars.verified,
             "probability": None,
+            "reader": "labelled_bars",
+            "verified": stage.labelled_bars.verified,
         }
     if stage.series:
         return {
@@ -357,6 +491,8 @@ def cv_result(stage: OcrCvStageResult) -> dict:
             },
             "needs_llm": not series_verified(stage),
             "probability": None,
+            "reader": "multi_series",
+            "verified": series_verified(stage),
         }
     series = stage.line_series
     risk = series.risk if series else None
@@ -376,6 +512,32 @@ def cv_result(stage: OcrCvStageResult) -> dict:
         "chart_data": chart_data,
         "needs_llm": risk.needs_llm if risk else True,
         "probability": risk.probability if risk else None,
+        "reader": "line_series" if chart_data else "none",
+        "verified": False,
+    }
+
+
+def panels_cv_result(
+    stages: Sequence[OcrCvStageResult], boxes: Sequence[tuple[int, int, int, int]] = ()
+) -> dict:
+    """``cv_result`` for a page of several charts: ``panels`` holds each panel's chart data in
+    reading order; ``chart_data`` is the first panel that was read, for callers that take one
+    chart per image. An LLM is wanted if any panel wants one. ``panel_boxes`` holds each panel's
+    (left, top, right, bottom) in the image."""
+
+    results = [cv_result(stage) for stage in stages]
+    charts = [result["chart_data"] for result in results]
+    first = next((k for k, chart in enumerate(charts) if chart), None)
+    return {
+        "chart_data": charts[first] if first is not None else None,
+        "panels": charts,
+        "panel_boxes": [list(box) for box in boxes],
+        "needs_llm": any(result["needs_llm"] for result in results),
+        "probability": None,
+        "reader": results[first]["reader"] if first is not None else "none",
+        "verified": results[first]["verified"] if first is not None else False,
+        "panel_readers": [result["reader"] for result in results],
+        "panel_verified": [result["verified"] for result in results],
     }
 
 
@@ -627,7 +789,8 @@ def start_ocr(image_set: ImageSet, ocr: Ocr, hints: Mapping[str, Sequence[str]] 
 
     Side effects:
         Updates the provided `image_set` by adding OCR/CV results for
-        processed images.
+        processed images. A line or bar chart whose OCR holds no digit is
+        relabelled "signature" or "logo" and gets no CV.
     """
     chart_ids = image_set.filter_by_type(list(SUPPORTED_CHARTS))
     image_paths = [
@@ -640,5 +803,11 @@ def start_ocr(image_set: ImageSet, ocr: Ocr, hints: Mapping[str, Sequence[str]] 
     ]
     results = extract_ocr_data(image_paths, ocr, hints)
     for image_id, result in zip(chart_ids, results, strict=True):
+        if result.non_chart:
+            # Relabel so later stages skip it: whichever of signature or logo the
+            # classifier preferred.
+            scores = image_set.get_classification_raw(image_id) or {}
+            label = max(_NON_CHART_LABELS, key=lambda name: scores.get(name, 0.0))
+            image_set.add_classification_result(image_id, label)
         image_set.add_ocrcv_result(image_id, format_ocr_output(result))
         image_set.add_ocrcv_raw(image_id, result.to_dict())

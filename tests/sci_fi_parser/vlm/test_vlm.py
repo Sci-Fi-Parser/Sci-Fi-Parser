@@ -124,3 +124,44 @@ def test_extract_raises_on_http_error(monkeypatch, tmp_path):
 
     with pytest.raises(httpx.HTTPStatusError):
         ChatCompletionsVLM(VLMProfile()).extract(image_path)
+
+
+def test_a_gif_is_sent_as_png(tmp_path, monkeypatch):
+    import io
+
+    import numpy as np
+    from PIL import Image
+
+    image_path = tmp_path / "chart.gif"
+    Image.fromarray(np.zeros((5, 7, 3), np.uint8)).save(image_path)
+    chart = {"chart_type": "line", "log_scale": False, "series": []}
+    requests = []
+
+    def fake_post(url, **kwargs):
+        requests.append(kwargs)
+        return _FakeResponse({"choices": [{"message": {"content": json.dumps(chart)}}]})
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+
+    ChatCompletionsVLM(VLMProfile(base_url="http://vlm.local/", api_key="k")).extract(image_path)
+
+    url = requests[0]["json"]["messages"][0]["content"][1]["image_url"]["url"]
+    assert url.startswith("data:image/png;base64,")
+    with Image.open(io.BytesIO(base64.b64decode(url.removeprefix("data:image/png;base64,")))) as sent:
+        assert (sent.format, sent.size) == ("PNG", (7, 5))
+
+
+def test_points_given_as_pairs_are_accepted():
+    from sci_fi_parser.vlm.vlm import _parse_chart_data
+
+    reply = json.dumps(
+        {
+            "chart_type": "line",
+            "log_scale": False,
+            "series": [{"name": "s", "points": [["2020", 1.5], ["2021", 2]]}],
+        }
+    )
+
+    chart = _parse_chart_data(reply)
+
+    assert [(p.x, p.y) for p in chart.series[0].points] == [("2020", 1.5), ("2021", 2.0)]

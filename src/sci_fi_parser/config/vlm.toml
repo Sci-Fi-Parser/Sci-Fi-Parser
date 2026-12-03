@@ -63,3 +63,12 @@
 # base_url = "https://api.openai.com/v1"
 # api_key_env = "OPENAI_API_KEY"
 # structured_output = "json_object"
+
+# Models that worked well as the fallback reader (parse_folder(vlm_fallback_only=True))
+# when tested on 2026-12-01: 9 hard SEC-filing line charts that CV failed on, image only,
+# one run each, through an OpenAI-compatible aggregator. Models and prices change; re-test.
+#   gemma-4-31b-it    6/9 read, ~$0.0003 per chart, ~7 s   (cheapest usable)
+#   gpt-6-luna        7/9 read, ~$0.0009 per chart, ~16 s  (json_object mode)
+#   claude-haiku-5.5  6/9 read, ~$0.0009 per chart, ~10 s
+#   glm-5.3-flash     7/8 read, ~$0.0008 per chart, ~37 s
+# Unusable on the same test: gpt-5-nano, mistral-small-3.1-24b, qwen3.5-9b.

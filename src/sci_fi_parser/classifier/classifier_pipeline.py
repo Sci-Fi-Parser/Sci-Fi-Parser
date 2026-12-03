@@ -1,7 +1,7 @@
 from sci_fi_parser.classifier.image_classifier import ImageClassifier
 from sci_fi_parser.schema import ImageSet
 
-IMAGE_SUFFIXES = (".png", ".jpg")
+IMAGE_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif")
 
 
 def start_classification(image_set: ImageSet, classifier: ImageClassifier) -> None:

@@ -95,6 +95,34 @@ def test_parse_folder_passes_skip_confident_to_vlm(
 @patch("sci_fi_parser.api.start_extraction")
 @patch("sci_fi_parser.api.Path.iterdir")
 @patch("sci_fi_parser.api.Ocr")
+@patch("sci_fi_parser.api.DoclingClassifier")
+@patch("sci_fi_parser.api.in_cache")
+@patch("sci_fi_parser.api.add_to_cache")
+def test_parse_folder_passes_vlm_fallback_only_to_vlm(
+    mock_add_to_cache,
+    mock_in_cache,
+    mock_classifier_inst,
+    mock_ocr_inst,
+    mock_iterdir,
+    mock_extraction,
+    mock_classification,
+    mock_ocr,
+    mock_vlm,
+):
+    mock_iterdir.return_value = [Path("file1.pdf")]
+    mock_in_cache.return_value = False
+
+    parse_folder("dummy_folder", vlm_fallback_only=True)
+
+    assert mock_vlm.call_args.args[4] is True
+
+
+@patch("sci_fi_parser.api.start_vlm")
+@patch("sci_fi_parser.api.start_ocr")
+@patch("sci_fi_parser.api.start_classification")
+@patch("sci_fi_parser.api.start_extraction")
+@patch("sci_fi_parser.api.Path.iterdir")
+@patch("sci_fi_parser.api.Ocr")
 @patch("sci_fi_parser.api.in_cache")
 @patch("sci_fi_parser.api.add_to_cache")
 def test_parse_folder_respects_pipeline_flags(

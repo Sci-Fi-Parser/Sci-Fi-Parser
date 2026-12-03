@@ -43,6 +43,12 @@ def cli_parse_folder():
         help="Skip the VLM for charts the CV stage is confident about",
     )
 
+    parser.add_argument(
+        "--vlm-fallback-only",
+        action="store_true",
+        help="Call the VLM only for charts CV failed to read; keep CV results otherwise",
+    )
+
     args = parser.parse_args()
 
     input_path = Path(args.input)
@@ -53,6 +59,7 @@ def cli_parse_folder():
         "ocr": not args.no_ocr,
         "vlm": not args.no_vlm,
         "skip_confident_charts": args.skip_confident,
+        "vlm_fallback_only": args.vlm_fallback_only,
     }
 
     result = parse_folder(

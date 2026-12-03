@@ -38,7 +38,7 @@ def test_start_vlm_extracts_bar_and_line_charts(tmp_path):
 
     assert vlm.calls == [(bar_path, "ocr text"), (line_path, "line ocr")]
     assert image_set.get_vlm_result("bar-1") == {"chart_type": "vertical_bar"}
-    assert image_set.get_vlm_raw("bar-1") == {"choices": []}
+    assert image_set.get_vlm_raw("bar-1") == {"choices": [], "source": "vlm"}
     assert image_set.get_vlm_result("line-1") == {"chart_type": "vertical_bar"}
 
 

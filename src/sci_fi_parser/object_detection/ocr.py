@@ -12,6 +12,7 @@ import cv2
 import numpy as np
 from paddleocr import PaddleOCR  # type: ignore[import-untyped]
 
+from sci_fi_parser.image_io import read_bgr
 from sci_fi_parser.object_detection.models import OcrOutput
 from sci_fi_parser.object_detection.normalization import normalize_ocr_output, parse_numeric_token
 
@@ -130,9 +131,7 @@ class Ocr:
         and by 90 degrees if there is tall text, re-read diagonal and vertical tick labels,
         which the upright pass garbles; their level text replaces the upright tokens it covers.
         """
-        image = (
-            self.input_data if isinstance(self.input_data, np.ndarray) else cv2.imread(str(self.input_data))
-        )
+        image = self.input_data if isinstance(self.input_data, np.ndarray) else read_bgr(self.input_data)
         scale = 1.0 if image is None else min(_MAX_UPSCALE, _UPSCALED_LONG_SIDE / max(image.shape[:2]))
         enlarges = scale >= _MIN_UPSCALE
         # Gaps a few pixels wide are too coarse to tell word spaces from label boundaries.

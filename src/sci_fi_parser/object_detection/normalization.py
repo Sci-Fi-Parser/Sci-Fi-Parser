@@ -12,7 +12,8 @@ from .models import OcrBox, OcrOutput, OcrToken, ParsedNumber
 # A trailing dash is the axis tick mark read together with its label ("70 -").
 _NUMBER_RE = re.compile(
     r"^(?P<sign>[+-]?)[$€£¥]?(?P<number>(?:\d[\d.,]*|[.,]\d+)(?:[eE][+-]?\d+)?)"
-    r"(?P<suffix>[kKmMbB]?)(?P<percent>%?)-?$"
+    # a trailing "x" or "×" marks a multiple ("6.70x" leverage, "3.5x" coverage)
+    r"(?P<suffix>[kKmMbB]?)(?P<percent>%?)[xX×]?-?$"
 )
 _PAREN_RE = re.compile(r"^\((.+)\)$")
 _CORRECTIONS = str.maketrans({"O": "0", "o": "0", "I": "1", "l": "1", "|": "1"})

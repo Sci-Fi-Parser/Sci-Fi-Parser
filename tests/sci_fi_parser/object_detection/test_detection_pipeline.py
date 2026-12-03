@@ -48,7 +48,7 @@ def test_extract_ocr_data_uses_detected_bars_and_ocr_output(monkeypatch, tmp_pat
     image_path = tmp_path / "chart.png"
     image_array = np.zeros((100, 100, 3), dtype=np.uint8)
     bar = _bar(4, 0, 6, 20)
-    ocr_output = normalize_ocr_output(["Label"], [0.99], [[12, 0, 2, 0]])
+    ocr_output = normalize_ocr_output(["Label 1"], [0.99], [[12, 0, 2, 0]])
 
     calls: list[object] = []
 
@@ -80,7 +80,7 @@ def test_extract_ocr_data_uses_detected_bars_and_ocr_output(monkeypatch, tmp_pat
 def test_extract_ocr_data_skips_bar_detection_for_line_charts(monkeypatch, tmp_path):
     image_path = tmp_path / "line.png"
     image_array = np.zeros((100, 100, 3), dtype=np.uint8)
-    ocr_output = normalize_ocr_output([], [], [])
+    ocr_output = normalize_ocr_output(["10"], [0.99], [[12, 0, 2, 0]])
 
     class FakeOcr:
         def read_image(self, input_image):
@@ -103,6 +103,76 @@ def test_extract_ocr_data_skips_bar_detection_for_line_charts(monkeypatch, tmp_p
     assert result.stage_result is not None
     assert result.stage_result.chart_type == "line_chart"
     assert result.stage_result.initial_elements == []
+
+
+@pytest.mark.parametrize("chart_type", ["line_chart", "bar_chart"])
+def test_a_chart_without_any_digit_gets_no_cv(monkeypatch, tmp_path, chart_type):
+    image_array = np.zeros((60, 200, 3), dtype=np.uint8)
+    ocr_output = normalize_ocr_output(["PricewaterhouseCoopers LLP"], [0.95], [[12, 0, 2, 0]])
+
+    class FakeOcr:
+        def read_image(self, input_image):
+            pass
+
+        def run_ocr(self):
+            return ocr_output
+
+    monkeypatch.setattr(detection_pipeline.cv2, "imread", lambda path: image_array)
+    monkeypatch.setattr(
+        detection_pipeline,
+        "analyze_ocr_cv",
+        lambda *args: (_ for _ in ()).throw(AssertionError("CV ran on a non-chart")),
+    )
+    (result,) = detection_pipeline.extract_ocr_data([("sig", tmp_path / "sig.png", chart_type)], FakeOcr())
+
+    assert result.non_chart
+    assert result.stage_result is None
+    assert result.to_dict()["cv_result"] is None
+
+
+def test_a_pie_without_digits_still_gets_cv(monkeypatch, tmp_path):
+    image_array = np.zeros((100, 100, 3), dtype=np.uint8)
+
+    class FakeOcr:
+        def read_image(self, input_image):
+            pass
+
+        def run_ocr(self):
+            return normalize_ocr_output([], [], [])
+
+    monkeypatch.setattr(detection_pipeline.cv2, "imread", lambda path: image_array)
+    (result,) = detection_pipeline.extract_ocr_data([("pie", tmp_path / "pie.png", "pie_chart")], FakeOcr())
+
+    assert not result.non_chart
+    assert result.stage_result is not None
+
+
+@pytest.mark.parametrize(
+    ("scores", "label"),
+    [
+        ({"signature": 0.08, "logo": 0.01}, "signature"),
+        ({"signature": 0.01, "logo": 0.2}, "logo"),
+        ({}, "signature"),
+    ],
+)
+def test_start_ocr_relabels_a_non_chart(monkeypatch, tmp_path, scores, label):
+    image_set = ImageSet()
+    image_set.add("sig", _empty_image_record(tmp_path / "sig.png", "line_chart"))
+    image_set.add_classification_raw("sig", {"line_chart": 0.6, **scores})
+    result = detection_pipeline.OcrExtractionResult(
+        image_name="sig.png",
+        chart_type="line_chart",
+        element_candidates=[],
+        ocr_result=normalize_ocr_output([], [], []),
+        element_ocr_matches=[],
+        non_chart=True,
+    )
+    monkeypatch.setattr(detection_pipeline, "extract_ocr_data", lambda paths, ocr, hints: [result])
+
+    detection_pipeline.start_ocr(image_set, object())
+
+    assert image_set.get_classification_result("sig") == label
+    assert image_set.filter_by_type(list(detection_pipeline.SUPPORTED_CHARTS)) == []
 
 
 def test_start_ocr_writes_results_for_each_matching_image(monkeypatch, tmp_path):
@@ -484,7 +554,7 @@ def test_extract_ocr_data_routes_table_pages_away_from_chart_reading(monkeypatch
 def test_extract_ocr_data_keeps_chart_reading_when_the_gate_does_not_fire(monkeypatch, tmp_path):
     image_path = tmp_path / "chart.png"
     image_array = np.zeros((100, 100, 3), dtype=np.uint8)
-    ocr_output = normalize_ocr_output([], [], [])
+    ocr_output = normalize_ocr_output(["10"], [0.99], [[12, 0, 2, 0]])
 
     class FakeOcr:
         def read_image(self, input_image):
@@ -543,3 +613,40 @@ def test_gated_table_row_flows_through_start_ocr_with_empty_format(monkeypatch, 
     assert image_set.get_ocrcv_result("table") == ""
     raw = image_set.get_ocrcv_raw("table")
     assert raw["table_gate"]["is_table"] is True
+
+
+@pytest.mark.parametrize(("axis_bars", "expected"), [(10, "vertical_bar"), (2, "horizontal_bar")])
+def test_a_checked_printed_value_reading_wins_unless_the_axis_found_more_bars(axis_bars, expected):
+    from sci_fi_parser.object_detection.models import (
+        LabelledBar,
+        LabelledBars,
+        OcrCvStageResult,
+        RoleInferenceResult,
+        ValueBar,
+        ValueBars,
+        YCalibrationResult,
+    )
+
+    stage = OcrCvStageResult(
+        chart_type="bar_chart",
+        image_width=300,
+        image_height=200,
+        ocr=normalize_ocr_output([], [], []),
+        roles=RoleInferenceResult(assignments=[], confidence=1.0),
+        calibration=YCalibrationResult(succeeded=True, slope=-1.0, intercept=100.0),
+    )
+    stage.value_bars = ValueBars(
+        bars=[
+            ValueBar(label=str(k), position=None, value=1.0, pixel_x=10.0 * k, pixel_top=50.0)
+            for k in range(axis_bars)
+        ],
+        dense=False,
+        baseline_pixel=100.0,
+    )
+    stage.labelled_bars = LabelledBars(
+        bars=[LabelledBar(label="a", value=1.0, length=10.0), LabelledBar(label="b", value=2.0, length=20.0)],
+        agreement=1.0,
+        verified=True,
+    )
+
+    assert detection_pipeline.cv_result(stage)["chart_data"]["chart_type"] == expected

@@ -259,3 +259,45 @@ def test_save_pdf_set_creates_expected_directory_structure(output_dir, make_pdf_
 
     assert (output_dir / "raw" / "pdf_set.jsonl").exists()
     assert (output_dir / "tables" / "pdfs.parquet").exists()
+
+
+def test_a_page_of_several_charts_gives_one_chart_row_per_panel(output_dir, make_image_record):
+    record = make_image_record(chart_type="vertical_bar")
+    panel = {
+        "chart_type": "vertical_bar",
+        "series": [{"name": "value", "points": [{"x": "Bonds", "y": 4.7}]}],
+    }
+    record["vlm"]["result"]["panels"] = [panel, None, panel]
+    save_image_set({"img-1": record}, output_dir)
+
+    charts = pd.read_parquet(output_dir / "tables" / "charts.parquet")
+    points = pd.read_parquet(output_dir / "tables" / "points.parquet")
+
+    assert list(charts["chart_id"]) == ["img-1#0", "img-1#1", "img-1#2"]
+    assert list(charts["image_id"]) == ["img-1"] * 3
+    assert list(charts["panel_index"]) == [0, 1, 2]
+    assert list(points["chart_id"]) == ["img-1#0", "img-1#2"]
+
+
+def test_each_chart_row_says_where_its_reading_came_from(output_dir, make_image_record):
+    cv_record = make_image_record()
+    cv_record["vlm"]["raw"] = {"source": "cv", "reader": "labelled_bars", "verified": True}
+    vlm_record = make_image_record()
+    vlm_record["vlm"]["raw"] = {"source": "vlm", "model": "m", "cv_reader": "none"}
+    page = make_image_record(chart_type="vertical_bar")
+    page["vlm"]["result"]["panels"] = [{"chart_type": "vertical_bar", "series": []}] * 2
+    page["vlm"]["raw"] = {
+        "source": "cv",
+        "panel_sources": ["cv", "vlm"],
+        "panel_readers": ["value_bars", "none"],
+        "panel_verified": [False, False],
+        "vlm_error": "panel 1: timeout",
+    }
+    save_image_set({"a": cv_record, "b": vlm_record, "c": page}, output_dir)
+
+    charts = pd.read_parquet(output_dir / "tables" / "charts.parquet").set_index("chart_id")
+
+    assert charts.loc["a", ["source", "cv_reader", "verified"]].tolist() == ["cv", "labelled_bars", True]
+    assert charts.loc["b", ["source", "cv_reader", "verified"]].tolist() == ["vlm", "none", False]
+    assert charts.loc["c#0", ["source", "cv_reader", "vlm_failed"]].tolist() == ["cv", "value_bars", True]
+    assert charts.loc["c#1", ["source", "verified"]].tolist() == ["vlm", False]

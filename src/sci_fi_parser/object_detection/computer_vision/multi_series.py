@@ -39,9 +39,13 @@ dashed from dotted when matching a legend.
 
 Measured on line charts from SEC fund filings (``bench-funds``), and for false alarms on
 the real Benetech line charts, which all draw one series: there the tracer must find one.
+A series drawn as a filled area (``areas.py``) is found first: its pixels are left out of
+the ink, so its rim and the strokes over it are not traced, and its top edge comes back as a
+series of its own, unless a traced line runs along that edge (the fill's own outline).
+
 Known limits: lines of one colour and style that coincide over most of their length come
 out as one series; a dotted line among other black lines can pick up a neighbour's
-stretch; a series drawn as a filled area is not a line.
+stretch.
 """
 
 from __future__ import annotations
@@ -52,6 +56,7 @@ import cv2
 import numpy as np
 
 from ..models import LineTrace, OcrOutput, PlotRegion
+from .areas import FilledArea, find_areas
 
 # Ink differs from the plot's background colour by this much in some channel.
 _INK_MIN = 20.0
@@ -114,6 +119,25 @@ _FRAME_STROKE = 25
 _FRAME_ALIGN = 4
 _FRAME_COVER = 0.8
 _FRAME_PAD = 12
+# A traced line is a fill's outline when it runs within its thickness plus this many rows of
+# the fill's top over this share of the fill's columns; a thin one (the fill's rim) over the
+# smaller share. A line of its own may run along the fill for a while.
+_OUTLINE_ROWS = 2.0
+_OUTLINE_SHARE = 0.8
+_RIM_SHARE = 0.7
+# An outline this thick is the series' line; a thinner one is the fill's rim.
+_OUTLINE_STROKE = 2.0
+# A fill's rim: rows this close to it whose colour is within this distance (BGR) of a blend
+# of the fill and a colour nearby.
+_RIM_ROWS = 3
+_RIM_OFF = 20.0
+# The other colour is read this many rows away; the edge pixel is at most this share of the
+# way to it, and the two differ by at least this much.
+_RIM_REACH = 2
+_RIM_MIX = 0.85
+_RIM_CONTRAST = 40.0
+# Stroke thickness given to a fill's series, for matching a legend's filled swatch.
+_AREA_THICKNESS = 8.0
 
 
 @dataclass
@@ -124,6 +148,8 @@ class TracedSeries:
     colour: tuple[int, int, int]  # BGR
     thickness: float  # median stroke thickness, pixels
     duty: float  # share of the trace's span drawn in ink: about 1 solid, less dashed or dotted
+    # for a layer of a stacked area, the layer it is stacked on: its value is the difference
+    base: TracedSeries | None = None
 
 
 def _frames(ink: np.ndarray) -> list[tuple[int, int, int, int]]:
@@ -669,14 +695,26 @@ def trace_series(image: np.ndarray, region: PlotRegion, ocr: OcrOutput | None = 
         return []
     colour = image if image.ndim == 3 else cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
     crop = colour[top:bottom, left:right, :3]
-    background = np.median(crop.reshape(-1, 3), axis=0)
+    areas, area_background = find_areas(colour, (left, top, right, bottom), ocr)
+    # a fill can cover most of the box, so its median colour is not the background
+    background = area_background if areas else np.median(crop.reshape(-1, 3), axis=0)
     threshold = max(_INK_MIN, _INK_SHARE * float(background.mean()))
     pad_x, pad_y = min(_FRAME_PAD, left, width - right), min(_FRAME_PAD, top, height - bottom)
     around = colour[top - pad_y : bottom + pad_y, left - pad_x : right + pad_x, :3].astype(float)
     wide_difference = np.abs(around - background).max(axis=2)
     wide_ink = wide_difference > threshold
     ink = wide_ink[pad_y : wide_ink.shape[0] - pad_y, pad_x : wide_ink.shape[1] - pad_x]
+    filled = np.zeros(ink.shape, dtype=bool)
+    for area in areas:
+        # a fill and its blurred rim are no line's ink, but lines may run over them
+        filled |= area.pixels | (_rim(area.pixels) & _blend(crop, area.colour))
+    if areas:
+        # nor does a fill make its rows gridlines
+        wide_ink = wide_ink.copy()
+        wide_ink[pad_y : wide_ink.shape[0] - pad_y, pad_x : wide_ink.shape[1] - pad_x] &= ~filled
+        wide_difference = np.where(np.pad(filled, ((pad_y, pad_y), (pad_x, pad_x))), 0.0, wide_difference)
     neutral = _neutral_mask(wide_ink, wide_difference > threshold / 2.0, (pad_x, pad_y), ocr, left, top)
+    neutral |= filled
     data = ink & ~neutral
     min_gain = max(_MIN_GAIN_COLUMNS, _MIN_GAIN_SHARE * (right - left))
     traced: list[tuple[_Path, np.ndarray]] = []
@@ -733,6 +771,88 @@ def trace_series(image: np.ndarray, region: PlotRegion, ocr: OcrOutput | None = 
                 duty=float(path.gained.sum() / max(path.gained.sum() + path.blank.sum(), 1)),
             )
         )
+    layers: list[TracedSeries | None] = []  # each area's series, by the area's index
+    stacked = {index for index, area in enumerate(areas) if area.stands_on is not None}
+    stacked |= {area.stands_on for area in areas if area.stands_on is not None}
+    for number, area in enumerate(areas):
+        layers.append(None)
+        outline = [
+            index
+            for index, (path, _) in enumerate(traced)
+            if _outlines(
+                path, area, left, top, _OUTLINE_SHARE if path.thickness >= _OUTLINE_STROKE else _RIM_SHARE
+            )
+        ]
+        if number not in stacked and any(traced[index][0].thickness >= _OUTLINE_STROKE for index in outline):
+            continue  # the fill's own line names it
+        # a thin path along the fill's top is its darker rim, and so is a stacked layer's edge
+        series = [one for index, one in enumerate(series) if index not in outline]
+        traced = [one for index, one in enumerate(traced) if index not in outline]
+        layer = _area_series(area)
+        if area.stands_on is not None:
+            layer.base = layers[area.stands_on]
+        layers[-1] = layer
+        series.append(layer)
     return sorted(
         series, key=lambda item: -sum(kind == "piece" for kind in item.trace.kind_by_column.values())
+    )
+
+
+def _rim(pixels: np.ndarray) -> np.ndarray:
+    """The rows near each run of ``pixels``, above and below it."""
+
+    grown = cv2.dilate(pixels.astype(np.uint8), np.ones((2 * _RIM_ROWS + 1, 1), np.uint8)).astype(bool)
+    return grown & ~pixels
+
+
+def _blend(crop: np.ndarray, fill: tuple[int, int, int]) -> np.ndarray:
+    """Pixels whose colour mixes the fill's with that of a pixel a few rows above or below:
+    the blurred edge between the fill and the background or a line over it."""
+
+    pixels = crop.astype(float)
+    start = np.asarray(fill, dtype=float)
+    blended = np.zeros(crop.shape[:2], dtype=bool)
+    for shift in (-_RIM_REACH, _RIM_REACH):
+        other = np.roll(pixels, shift, axis=0)
+        along = other - start
+        length = (along**2).sum(axis=2)
+        share = ((pixels - start) * along).sum(axis=2) / np.maximum(length, 1.0)
+        off = np.linalg.norm(pixels - start - share[..., None] * along, axis=2)
+        blended |= (length >= _RIM_CONTRAST**2) & (share > 0.0) & (share < _RIM_MIX) & (off <= _RIM_OFF)
+    return blended
+
+
+def _outlines(path: _Path, area: FilledArea, left: int, top: int, share: float) -> bool:
+    """Whether ``path`` (box coordinates) runs along ``area``'s top edge (image coordinates)."""
+
+    near = 0
+    for column, edge in area.tops.items():
+        index = column - left - path.start
+        if 0 <= index < len(path.rows) and abs(path.rows[index] + top - edge) <= (
+            path.thickness + _OUTLINE_ROWS
+        ):
+            near += 1
+    return near >= share * area.cover
+
+
+def _area_series(area: FilledArea) -> TracedSeries:
+    """A fill's top edge as a series; columns it skips (text over the fill) are interpolated."""
+
+    known = sorted(area.tops)
+    columns = np.arange(known[0], known[-1] + 1)
+    rows = np.interp(columns, known, [area.tops[column] for column in known])
+    return TracedSeries(
+        trace=LineTrace(
+            y_by_column={str(int(column)): float(row) for column, row in zip(columns, rows, strict=True)},
+            kind_by_column={
+                str(int(column)): "piece" if int(column) in area.tops else "fill" for column in columns
+            },
+            x_start=int(columns[0]),
+            x_end=int(columns[-1]),
+            pieces=1,
+            confidence=len(known) / len(columns),
+        ),
+        colour=area.colour,
+        thickness=_AREA_THICKNESS,
+        duty=1.0,
     )
