@@ -111,3 +111,11 @@ def test_inverted_evidence_abstains_instead_of_returning_a_bad_box():
     # two tick rows that the roles read upside down cannot form a box with x evidence
     result = detect_plot_region(image, ocr, roles)
     assert result is None or result.box.left < result.box.right
+
+
+def test_a_title_banner_above_the_plot_is_not_its_top():
+    image, ocr, roles = _chart(frame=False)
+    image[260, 60:461] = 0  # bottom spine only; the top gridline at the 40 tick is the top
+    image[80, 60:461] = 120
+    image[50:62, 40:300] = 60  # a dark title banner, short of the labels, just above it
+    _assert_box(detect_plot_region(image, ocr, roles), (60, 80, 460, 260))

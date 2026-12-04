@@ -231,7 +231,7 @@ def test_the_gate_decides_whether_the_vlm_step_sends_a_request(needs_llm, tmp_pa
     else:
         client.extract.assert_not_called()
         image_set.add_vlm_result.assert_called_once_with(
-            "chart", ChartData.model_validate(raw["cv_result"]["chart_data"]).model_dump()
+            "chart", ChartData.model_validate(raw["cv_result"]["chart_data"]).model_dump(exclude_none=True)
         )
         image_set.add_vlm_result_raw.assert_called_once_with(
             "chart", {"source": "cv", "probability": 0.07, "reader": "line_series", "verified": False}

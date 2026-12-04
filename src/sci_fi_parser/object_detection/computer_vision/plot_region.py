@@ -269,6 +269,8 @@ def detect_plot_region(image: np.ndarray, ocr: OcrOutput, roles: RoleInferenceRe
     candidates = [
         band for band in horizontal if anchor_top - window <= (band[0] + band[1]) / 2 <= anchor_top + row_eps
     ]
+    # a title banner above the plot is ink too, but where a band spans the x labels, it is the top
+    candidates = [band for band in candidates if covers_labels(band, side="both")] or candidates
     if candidates:
         band = min(candidates, key=lambda item: (item[0] + item[1]) / 2)
         top = (band[0] + band[1]) / 2

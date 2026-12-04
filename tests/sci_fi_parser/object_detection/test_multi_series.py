@@ -137,3 +137,38 @@ def test_two_grey_lines_that_cross_each_keep_their_shade():
             abs(_height(item, 100) - (expected[0][1] + (expected[1][1] - expected[0][1]) * 30 / 130)) <= 3.0
         )
         assert abs(_height(item, 440) - (229 if not is_dark else 93)) <= 4.0
+
+
+def test_a_hidden_box_holds_no_series_ink():
+    image = _blank()
+    _line(image, [(60, 200), (460, 100)], _NAVY)
+    _line(image, [(60, 210), (460, 150)], _ORANGE)
+    _line(image, [(90, 80), (190, 80)], _BLACK, thickness=3)  # a legend's line sample in the plot
+    assert len(trace_series(image, _REGION)) == 3
+    traced = trace_series(image, _REGION, hidden=[(90, 80, 191, 83)])
+    assert len(traced) == 2
+    assert {_nearest(traced, colour).colour for colour in (_NAVY, _ORANGE)} == {one.colour for one in traced}
+
+
+def test_legend_colours_keep_two_close_colours_apart_where_they_cross():
+    orange, amber = (40, 120, 240), (60, 155, 215)  # closer than one ink cluster's reach
+    image = _blank()
+    _line(image, [(60, 200), (460, 100)], orange)
+    _line(image, [(60, 110), (460, 190)], amber)
+    traced = trace_series(image, _REGION, colours=[orange, amber])
+    assert len(traced) == 2
+    rising, falling = _nearest(traced, orange), _nearest(traced, amber)
+    assert rising is not falling
+    assert abs(_height(rising, 100) - 190) <= 2 and abs(_height(rising, 420) - 110) <= 2
+    assert abs(_height(falling, 100) - 118) <= 2 and abs(_height(falling, 420) - 182) <= 2
+
+
+def test_a_thin_stroke_owning_little_ink_beside_a_line_is_flagged_as_riding_it():
+    image = _blank()
+    _line(image, [(60, 200), (460, 100)], _NAVY, thickness=3)
+    _line(image, [(60, 230), (460, 220)], _ORANGE)
+    _line(image, [(300, 140), (380, 70)], _NAVY)  # an annotation arrow leaving the navy line
+    traced = trace_series(image, _REGION)
+    riders = [one for one in traced if one.rider]
+    assert len(riders) == 1 and len(traced) == 3  # the path search ran the arrow on along the line
+    assert {one.colour for one in traced if not one.rider} == {_NAVY, _ORANGE}

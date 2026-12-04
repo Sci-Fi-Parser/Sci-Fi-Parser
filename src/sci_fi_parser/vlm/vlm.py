@@ -78,7 +78,12 @@ def _inlined_chartdata_schema() -> dict[str, Any]:
             return [inline(item) for item in node]
         return node
 
-    return inline(schema)
+    schema = inline(schema)
+    # every field required, or models leave out the optional ones (seen with gpt-6-luna)
+    for prop in schema["properties"].values():
+        prop.pop("default", None)
+    schema["required"] = list(schema["properties"])
+    return schema
 
 
 class ChatCompletionsVLM:
@@ -194,4 +199,4 @@ class ChatCompletionsVLM:
                 "the reply reached the token limit before any JSON was written; "
                 "give the model a larger context or max_tokens, or turn its reasoning down"
             )
-        return (_parse_chart_data(content).model_dump(), raw_data)
+        return (_parse_chart_data(content).model_dump(exclude_none=True), raw_data)

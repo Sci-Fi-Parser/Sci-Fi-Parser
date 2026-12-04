@@ -72,9 +72,9 @@ def _evidence(image_set: ImageSet, image_id: str) -> dict:
 def _store_cv(image_set: ImageSet, image_id: str, cv: tuple, **raw) -> None:
     if cv[0] is None:
         return  # a page of panels none of which was read: nothing to store
-    result = cv[0].model_dump()
+    result = cv[0].model_dump(exclude_none=True)
     if cv[3]:
-        result["panels"] = [panel.model_dump() if panel else None for panel in cv[3]]
+        result["panels"] = [panel.model_dump(exclude_none=True) if panel else None for panel in cv[3]]
     image_set.add_vlm_result(image_id, result)
     image_set.add_vlm_result_raw(
         image_id, {"source": "cv", "probability": cv[2], **_evidence(image_set, image_id), **raw}

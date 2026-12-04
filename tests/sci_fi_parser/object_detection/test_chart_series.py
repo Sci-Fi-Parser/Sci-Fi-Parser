@@ -2,12 +2,20 @@ import cv2
 import numpy as np
 import pytest
 
-from sci_fi_parser.object_detection.computer_vision.chart_series import read_chart_series
+from sci_fi_parser.object_detection.computer_vision import chart_series
+from sci_fi_parser.object_detection.computer_vision.chart_series import (
+    _drop_strays,
+    _stands_alone,
+    read_chart_series,
+)
+from sci_fi_parser.object_detection.computer_vision.multi_series import trace_series
 from sci_fi_parser.object_detection.models import (
+    LineSeries,
     OcrBox,
     PlotRegion,
     RoleAssignment,
     RoleInferenceResult,
+    SeriesPoint,
     YCalibrationResult,
 )
 from sci_fi_parser.object_detection.normalization import normalize_ocr_output
@@ -186,3 +194,77 @@ def test_samples_that_do_not_tell_the_lines_apart_give_no_names():
     image[306:309, 280:312] = (90, 90, 90)
     series, _ = read_chart_series(image, ocr, roles, _CALIBRATION, YCalibrationResult(), _REGION)
     assert [one.name for one in series] == [None, None]
+
+
+def _series(values):
+    return LineSeries(
+        points=[
+            SeriesPoint(x=str(index), value=value, pixel_x=float(index), pixel_y=0.0, method="column")
+            for index, value in enumerate(values)
+        ]
+    )
+
+
+def test_a_flat_or_short_series_that_starts_off_the_common_start_is_dropped():
+    lines = [_series([10000, 11000, 12500, 14000]), _series([10000, 10800, 11900, 12600])]
+    gridline = _series([15000, 15010, 14995, 15000])
+    arrow = _series([17800, 17900])
+    kept = _drop_strays([*lines, gridline, arrow], _CALIBRATION)
+    assert kept == lines
+
+
+def test_a_real_line_with_a_misread_start_is_kept():
+    lines = [_series([10000, 11000, 12500, 14000]), _series([10000, 10800, 11900, 12600])]
+    misread = _series([16500, 11200, 12900, 15000])  # its start ran into a legend sample
+    assert _drop_strays([*lines, misread], _CALIBRATION) == [*lines, misread]
+
+
+def test_a_legend_sample_stands_alone_but_a_line_end_does_not():
+    image = np.full((60, 200, 3), 255, np.uint8)
+    image[20:23, 40:70] = 0  # a sample, with the plot's spine 3 px to its left
+    image[10:50, 36] = 0
+    image[40:43, 10:90] = 0  # a line whose last 20 px look like a sample beside a label
+    assert _stands_alone(image, (40, 20, 70, 23), -1)
+    assert not _stands_alone(image, (70, 40, 90, 43), -1)
+
+
+@pytest.mark.parametrize("printed", [0, 2])
+def test_a_rider_is_dropped_unless_a_printed_end_value_needs_its_line(monkeypatch, printed):
+    grey = (170, 170, 170)
+    texts = [("$18,000", [470, 73, 530, 87]), ("$17,000", [470, 86, 530, 100])][:printed]
+    image, ocr, roles = _chart([], texts)
+    for points, colour, thickness in [
+        ([(70, 160), (260, 131), (400, 101), (450, 90)], grey, 2),
+        (_FUND, (20, 20, 20), 4),
+    ]:
+        for start, end in zip(points, points[1:], strict=False):
+            cv2.line(image, start, end, colour, thickness)
+
+    def flagged(*args, **kwargs):  # the grey line, hidden under the black, flagged as a rider
+        traced = trace_series(*args, **kwargs)
+        for one in traced:
+            one.rider = one.colour == grey
+        return traced
+
+    monkeypatch.setattr(chart_series, "trace_series", flagged)
+    series, _ = read_chart_series(image, ocr, roles, _CALIBRATION, YCalibrationResult(), _REGION)
+    assert len(series) == (2 if printed else 0)  # a single line is left to the single-series reader
+
+
+def test_only_samples_centred_in_the_plot_are_hidden_from_tracing(monkeypatch):
+    # one legend inside the plot's top left, one beside the plot's right edge, its sample across it
+    legend = [("Growth Fund", [120, 68, 220, 82]), ("Bond Index", [482, 150, 560, 164])]
+    image, ocr, roles = _chart([(_FUND, _NAVY), (_INDEX, _ORANGE)], legend)
+    image[74:77, 72:112] = _NAVY
+    image[156:159, 452:478] = _ORANGE
+    seen = {}
+
+    def spy(*args, hidden=(), **kwargs):
+        seen["hidden"] = list(hidden)
+        return trace_series(*args, hidden=hidden, **kwargs)
+
+    monkeypatch.setattr(chart_series, "trace_series", spy)
+    read_chart_series(image, ocr, roles, _CALIBRATION, YCalibrationResult(), _REGION)
+    assert len(seen["hidden"]) == 1
+    left, top, right, bottom = seen["hidden"][0]
+    assert left < 80 and 70 <= top <= bottom <= 80

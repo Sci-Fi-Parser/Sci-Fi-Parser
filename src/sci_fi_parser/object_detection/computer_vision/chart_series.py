@@ -59,6 +59,14 @@ _SAMPLE_MAX_HEIGHT = 1.1
 _SAMPLE_THIN = 0.4  # of the text height: ink no taller than this is a line, not a letter
 _SAMPLE_JOIN = 0.7  # text heights bridged between the dashes of one sample
 _INK_MIN = 25.0
+_SEED_STROKE = 5.0  # pixels: legend samples no thicker are line strokes, whose colour seeds tracing
+_ALONE_GAP = 6  # pixels past a legend sample's far end that must be background
+# a series starting this far from the start most lines share (share of that start, or of the
+# axis span, whichever is more) and flat within the span share, or holding under the short
+# share of the most points any series has, is no data line (see _drop_strays)
+_STRAY_START_SHARE = 0.08
+_STRAY_SPAN_SHARE = 0.03
+_STRAY_SHORT_SHARE = 0.5
 _ENTRY_LINE_GAP = 0.5  # text heights between the lines of one entry
 _MIN_LETTERS = 3
 # Matching a series to an entry: colour first, then stroke and dash pattern.
@@ -81,6 +89,8 @@ class _Entry:
     thickness: float
     duty: float
     row: float
+    sample_box: tuple[int, int, int, int]  # the line sample's pixels (left, top, right, bottom)
+    sample_alone: bool  # the sample is a stroke of its own, not a plotted line's end
 
 
 def _number(text: str) -> float | None:
@@ -271,7 +281,10 @@ def _thin_prefix(image: np.ndarray, token: OcrToken) -> int:
 
 
 def _sample(image: np.ndarray, token: OcrToken, side: int, reach: float, max_gap: float, text: np.ndarray):
-    """The line sample beside a legend line: (colour, thickness, inked share, centre), or ``None``.
+    """The line sample beside a legend line, or ``None``.
+
+    Returns (colour, thickness, inked share, centre, box), box being the sample's pixels as
+    (left, top, right, bottom), right and bottom exclusive.
 
     ``side`` is -1 for left of the text and +1 for right of it; ``reach`` and ``max_gap``
     are in text heights. Ink inside any text box does not count.
@@ -324,7 +337,36 @@ def _sample(image: np.ndarray, token: OcrToken, side: int, reach: float, max_gap
     strength = contrast[:, start : end + 1][part]
     core = strength >= np.median(strength)
     colour = np.median(window[:, start : end + 1][part][core], axis=0)
-    return colour, thickness, float(inked.mean()), centre
+    box = (first + start, top + int(rows[0]), first + end + 1, top + int(rows[-1]) + 1)
+    return colour, thickness, float(inked.mean()), centre, box
+
+
+def _stands_alone(image: np.ndarray, box: tuple[int, int, int, int], side: int) -> bool:
+    """Whether a legend line sample is a stroke of its own, not the end of a plotted line.
+
+    Labels printed beside the lines' ends look like a legend: there the "sample" is the line
+    itself, which goes on beyond the box on the side away from the text, inking most columns
+    there. Past a sample lies background, or at most a frame or spine a column or two wide.
+    ``side`` is where the sample lies from its text (-1 left, +1 right).
+    """
+
+    left, top, right, bottom = box
+    rows = slice(max(top - 1, 0), min(bottom + 1, image.shape[0]))
+    if side < 0:
+        beyond = image[rows, max(left - _ALONE_GAP, 0) : max(left - 1, 0), :3]
+    else:
+        beyond = image[rows, min(right + 1, image.shape[1]) : min(right + _ALONE_GAP, image.shape[1]), :3]
+    if beyond.size == 0:
+        return True
+    around = image[
+        max(top - _ALONE_GAP, 0) : min(bottom + _ALONE_GAP, image.shape[0]),
+        max(left - _ALONE_GAP, 0) : min(right + _ALONE_GAP, image.shape[1]),
+        :3,
+    ].astype(float)
+    background = np.median(around.reshape(-1, 3), axis=0)
+    inked = (np.abs(beyond.astype(float) - background).max(axis=2) > _INK_MIN).any(axis=0)
+    # a frame or the plot's spine just past the sample is a column or two; a line goes on
+    return inked.mean() < 0.5
 
 
 def _legend_entries(image: np.ndarray, ocr: OcrOutput, roles: RoleInferenceResult) -> list[_Entry]:
@@ -372,7 +414,7 @@ def _legend_entries(image: np.ndarray, ocr: OcrOutput, roles: RoleInferenceResul
         return []
     entries = []
     heads = {token.token_id for token, _ in sampled}
-    for token, (colour, thickness, duty, _) in sampled:
+    for token, (colour, thickness, duty, _, box) in sampled:
         parts = [token]
         # lines that carry no sample continue the entry: under a line sampled on its left,
         # above a line sampled on its right, or beside either
@@ -410,6 +452,8 @@ def _legend_entries(image: np.ndarray, ocr: OcrOutput, roles: RoleInferenceResul
                 thickness=thickness,
                 duty=duty,
                 row=token.box.center_y,
+                sample_box=box,
+                sample_alone=_stands_alone(image, box, side),
             )
         )
     return entries
@@ -567,6 +611,44 @@ def _read_stacked(
     _name_series(series, _legend_entries(image, ocr, roles), pairs, calibration)
 
 
+def _drop_strays(series: list[LineSeries], calibration: YCalibrationResult) -> list[LineSeries]:
+    """Series that are a gridline, a legend sample or an annotation arrow, not data, removed.
+
+    The lines of a chart that compares investments all start at the amount invested (one
+    fund's class at its later inception too). A traced series that starts far from the
+    start most lines share, and is also flat or short, is not one of them; a real line whose
+    start was misread is neither, and stays. Charts with fewer than three series, or no
+    start shared by two, are left alone.
+    """
+
+    if len(series) < 3 or not calibration.visible_labeled_range:
+        return series
+    low, high = calibration.visible_labeled_range
+    span = high - low
+    if span <= 0:
+        return series
+    starts = [one.points[0].value for one in series if one.points]
+
+    def near(first: float, second: float) -> bool:
+        return abs(first - second) <= max(_STRAY_START_SHARE * abs(second), _STRAY_SPAN_SHARE * span)
+
+    groups = [[other for other in starts if near(other, start)] for start in starts]
+    shared = max(groups, key=len, default=[])
+    if len(shared) < 2:
+        return series
+    common = float(np.median(shared))
+    most = max(len(one.points) for one in series)
+    kept = []
+    for one in series:
+        values = [point.value for point in one.points]
+        stray = bool(values) and not near(values[0], common)
+        flat = bool(values) and max(values) - min(values) < _STRAY_SPAN_SHARE * span
+        short = len(values) < _STRAY_SHORT_SHARE * most
+        if not (stray and (flat or short)):
+            kept.append(one)
+    return kept
+
+
 def read_chart_series(
     image: np.ndarray,
     ocr: OcrOutput,
@@ -580,7 +662,22 @@ def read_chart_series(
     Returns no series for a chart with a single line, which the single-series reader keeps.
     """
 
-    traced = trace_series(image, region, ocr)
+    legend = _legend_entries(image, ocr, roles)
+    # a legend drawn inside the plot: its line samples are no series' ink (one centred past
+    # the plot's edge is a line's end, or a callout's pointer, beside an end label)
+    plot = region.box
+    hidden = [
+        entry.sample_box
+        for entry in legend
+        if entry.sample_alone
+        and plot.left <= (entry.sample_box[0] + entry.sample_box[2]) / 2 <= plot.right
+        and plot.top <= (entry.sample_box[1] + entry.sample_box[3]) / 2 <= plot.bottom
+    ]
+    # stroke samples give the lines' colours; a marker's or swatch's read colour may be its outline
+    colours = [
+        tuple(int(value) for value in entry.colour) for entry in legend if entry.thickness <= _SEED_STROKE
+    ]
+    traced = trace_series(image, region, ocr, hidden=hidden, colours=colours)
     if len(traced) < 2:
         return [], calibration
     series = []
@@ -601,13 +698,21 @@ def read_chart_series(
         return series, calibration
     last_column = max(one.polyline_pixels[-1][0] for one in series)
     printed = _end_labels(ocr, roles, region, last_column)
+    # an arrow or a callout's edge rides a line; a line hidden under another does too, but
+    # prints its own end value, so riders go only while the rest still pair every printed value
+    riders = [index for index, item in enumerate(traced) if item.rider]
+    if len(series) - len(riders) >= len(printed):
+        series = [one for index, one in enumerate(series) if index not in riders]
+    series = _drop_strays(series, calibration)
+    if len(series) < 2:
+        return [], calibration
     end_labels = _pair_end_labels(series, printed, calibration)
     for index, label in end_labels.items():
         series[index].end_label = label.value
     for one in series:
         # a printed end value with no line to go with is a line that was not found
         one.diagnostics["end_labels_unpaired"] = float(len(printed) - len(end_labels))
-    _name_series(series, _legend_entries(image, ocr, roles), end_labels, calibration)
+    _name_series(series, legend, end_labels, calibration)
     role = {assignment.token_id: assignment.role for assignment in roles.assignments}
     heights = [token.box.height for token in ocr.tokens if role.get(token.token_id) == "y_tick"]
     calibration = _apply_end_values(series, calibration, float(np.median(heights)) if heights else 0.0)

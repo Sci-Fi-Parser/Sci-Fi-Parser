@@ -137,14 +137,21 @@ def _alike(first: np.ndarray, second: np.ndarray) -> bool:
 
 def _top(segments: list[_Segment], base: _Segment, colour: np.ndarray, stops: list[np.ndarray]) -> int:
     """The fill's top above ``base``: up through lines and the fill's own colour, to the first
-    long segment of a ``stops`` colour (the background, another fill)."""
+    long segment of a ``stops`` colour (the background, another fill).
 
-    top = base.top
+    Past a short gap of a stop colour, only a long stretch of the fill's colour is fill: a
+    pale gridline's blurred edge can match a pale fill's colour.
+    """
+
+    top, crossed = base.top, False
     for segment in reversed([segment for segment in segments if segment.end <= base.top]):
         if _alike(segment.colour, colour):
-            top = segment.top
-        elif segment.long and any(_near(segment.colour, stop) for stop in stops):
-            break
+            if segment.long or not crossed:
+                top = segment.top
+        elif any(_near(segment.colour, stop) for stop in stops):
+            if segment.long:
+                break
+            crossed = True
     return top
 
 

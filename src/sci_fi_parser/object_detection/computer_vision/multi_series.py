@@ -50,6 +50,7 @@ stretch.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 import cv2
@@ -74,6 +75,7 @@ _TEXT_MAX_THICKNESS = 3.0
 # Colours closer than this (BGR distance) are one cluster.
 _COLOUR_MERGE = 60.0
 _COLOUR_BIN = 16
+_SEED_SAME = 20.0  # legend colours this close are one sample read twice
 # A cluster is a line's blurred edge when this share of it touches a stronger cluster.
 _FRINGE_TOUCH = 0.6
 _FRINGE_CONTRAST = 0.8
@@ -100,6 +102,8 @@ _MIN_OWN_RUN_SHARE = 0.03
 _MAX_OWN_BLUR = 4
 # A path within this many rows over this share of the plot width is a level line.
 _LEVEL_RANGE = 1.5
+# pixels around a hidden box (a legend's line sample) that are hidden with it: its blurred edge
+_HIDDEN_PAD = 2
 _LEVEL_SPAN = 0.6
 # Two paths are one line when they overlap and agree in height over this share of the
 # shorter one, and are almost never both on their own ink at different heights.
@@ -138,6 +142,11 @@ _RIM_MIX = 0.85
 _RIM_CONTRAST = 40.0
 # Stroke thickness given to a fill's series, for matching a legend's filled swatch.
 _AREA_THICKNESS = 8.0
+# A series whose own new ink is under this share of its columns, and which runs within this
+# many rows of another series over this share of its columns, rides that series (not data).
+_RIDER_OWN = 0.25
+_RIDER_ROWS = 2.0
+_RIDER_SHARED = 0.5
 
 
 @dataclass
@@ -150,6 +159,9 @@ class TracedSeries:
     duty: float  # share of the trace's span drawn in ink: about 1 solid, less dashed or dotted
     # for a layer of a stacked area, the layer it is stacked on: its value is the difference
     base: TracedSeries | None = None
+    # mostly another series' ink, owning little of its own: an annotation arrow or a callout's
+    # edge, or a real line hidden under another for most of its run (see _rides_another)
+    rider: bool = False
 
 
 def _frames(ink: np.ndarray) -> list[tuple[int, int, int, int]]:
@@ -267,10 +279,32 @@ def _neutral_mask(
     return neutral
 
 
-def _colour_clusters(
-    crop: np.ndarray, data: np.ndarray, background: np.ndarray, min_pixels: int
+def _frequent_colours(
+    means: np.ndarray, counts: np.ndarray, min_pixels: int, centres: list[np.ndarray]
 ) -> list[np.ndarray]:
-    """Masks of the data ink by colour: one per distinct colour, and one for all the grey ink."""
+    """``centres`` and then the commonest ink colours that are none of them, most common first."""
+
+    centres = list(centres)
+    for index in np.argsort(-counts):
+        if counts[index] < min_pixels / 4:
+            break
+        if all(np.linalg.norm(means[index] - centre) > _COLOUR_MERGE for centre in centres):
+            centres.append(means[index])
+    return centres
+
+
+def _colour_clusters(
+    crop: np.ndarray,
+    data: np.ndarray,
+    background: np.ndarray,
+    min_pixels: int,
+    seeds: Sequence[tuple[int, int, int]] = (),
+) -> list[np.ndarray]:
+    """Masks of the data ink by colour: one per distinct colour, and one for all the grey ink.
+
+    ``seeds`` are colours known to be series' (a legend's samples): each starts a cluster of
+    its own, even when little of its line shows or another seed's colour is near.
+    """
 
     pixels = crop[data].astype(float)
     if len(pixels) == 0:
@@ -282,11 +316,15 @@ def _colour_clusters(
     np.add.at(means, inverse, pixels)
     means /= counts[:, None]
     centres: list[np.ndarray] = []
-    for index in np.argsort(-counts):
-        if counts[index] < min_pixels / 4:
-            break
-        if all(np.linalg.norm(means[index] - centre) > _COLOUR_MERGE for centre in centres):
-            centres.append(means[index])
+    for seed in seeds:
+        seed_colour = np.array(seed, dtype=float)
+        if float(seed_colour.max() - seed_colour.min()) > _COLOURED and all(
+            np.linalg.norm(seed_colour - other) > _SEED_SAME for other in centres
+        ):
+            centres.append(seed_colour)
+    seeded = len(centres)
+    centres = _frequent_colours(means, counts, min_pixels, centres)
+
     if not centres:
         return []
     for _ in range(3):
@@ -300,7 +338,14 @@ def _colour_clusters(
     merged: list[int] = []
     for index, centre in enumerate(centres):
         same = next(
-            (other for other in merged if np.linalg.norm(centre - centres[other]) <= _COLOUR_MERGE), index
+            (
+                other
+                for other in merged
+                # two samples are two series, unless refinement pulled them onto one line
+                if np.linalg.norm(centre - centres[other])
+                <= (_SEED_SAME if index < seeded and other < seeded else _COLOUR_MERGE)
+            ),
+            index,
         )
         if same == index:
             merged.append(index)
@@ -680,8 +725,19 @@ def _swap_tails(first: _Path, second: _Path, column: int) -> tuple[_Path, _Path]
     return joined(first, cut_one, second, cut_two), joined(second, cut_two, first, cut_one)
 
 
-def trace_series(image: np.ndarray, region: PlotRegion, ocr: OcrOutput | None = None) -> list[TracedSeries]:
-    """Every series drawn inside ``region``'s plot box, most ink first; columns are image pixels."""
+def trace_series(
+    image: np.ndarray,
+    region: PlotRegion,
+    ocr: OcrOutput | None = None,
+    hidden: Sequence[tuple[int, int, int, int]] = (),
+    colours: Sequence[tuple[int, int, int]] = (),
+) -> list[TracedSeries]:
+    """Every series drawn inside ``region``'s plot box, most ink first; columns are image pixels.
+
+    ``hidden`` are image boxes (left, top, right, bottom) that hold no series' ink, such as the
+    line samples of a legend drawn inside the plot. ``colours`` are the series' colours where
+    known, such as from a legend's samples.
+    """
 
     height, width = image.shape[:2]
     box = region.box
@@ -716,12 +772,22 @@ def trace_series(image: np.ndarray, region: PlotRegion, ocr: OcrOutput | None = 
     neutral = _neutral_mask(wide_ink, wide_difference > threshold / 2.0, (pad_x, pad_y), ocr, left, top)
     neutral |= filled
     data = ink & ~neutral
+    samples = np.zeros(ink.shape, dtype=bool)
+    for box_left, box_top, box_right, box_bottom in hidden:
+        samples[
+            max(box_top - top - _HIDDEN_PAD, 0) : max(box_bottom - top + _HIDDEN_PAD, 0),
+            max(box_left - left - _HIDDEN_PAD, 0) : max(box_right - left + _HIDDEN_PAD, 0),
+        ] = True
     min_gain = max(_MIN_GAIN_COLUMNS, _MIN_GAIN_SHARE * (right - left))
     traced: list[tuple[_Path, np.ndarray]] = []
     classes: list[int] = []  # the colour class each traced series came from
     taken = np.zeros(data.shape, dtype=bool)
-    for colour_class, mask in enumerate(_colour_clusters(crop, data, background, int(min_gain))):
-        for path in _trace_colour(mask, ink & ~neutral & ~mask, neutral, taken, min_gain):
+    # legend samples still help find the line colours, but no path may run through them
+    for colour_class, mask in enumerate(_colour_clusters(crop, data, background, int(min_gain), colours)):
+        mask = mask & ~samples
+        for path in _trace_colour(
+            mask, ink & ~neutral & ~mask & ~samples, neutral | samples, taken, min_gain
+        ):
             same = next((index for index, (other, _) in enumerate(traced) if _same_line(other, path)), None)
             if same is None:
                 traced.append((path, mask))
@@ -793,9 +859,33 @@ def trace_series(image: np.ndarray, region: PlotRegion, ocr: OcrOutput | None = 
             layer.base = layers[area.stands_on]
         layers[-1] = layer
         series.append(layer)
+    areas_traced = {id(layer) for layer in layers if layer is not None}
+    for one in series:
+        one.rider = id(one) not in areas_traced and _rides_another(one, series)
     return sorted(
         series, key=lambda item: -sum(kind == "piece" for kind in item.trace.kind_by_column.values())
     )
+
+
+def _rides_another(one: TracedSeries, series: list[TracedSeries]) -> bool:
+    """Whether ``one`` is mostly another series' ink, owning little ink of its own and running
+    along another series for the rest."""
+
+    kinds = list(one.trace.kind_by_column.values())
+    if np.mean([kind == "piece" for kind in kinds]) >= _RIDER_OWN:
+        return False
+    heights = one.trace.y_by_column
+    for other in series:
+        if other is one:
+            continue
+        shared = [column for column in heights if column in other.trace.y_by_column]
+        if (
+            len(shared) >= _RIDER_SHARED * len(heights)
+            and np.median([abs(heights[column] - other.trace.y_by_column[column]) for column in shared])
+            <= _RIDER_ROWS
+        ):
+            return True
+    return False
 
 
 def _rim(pixels: np.ndarray) -> np.ndarray:

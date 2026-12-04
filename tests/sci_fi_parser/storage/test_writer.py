@@ -301,3 +301,15 @@ def test_each_chart_row_says_where_its_reading_came_from(output_dir, make_image_
     assert charts.loc["b", ["source", "cv_reader", "verified"]].tolist() == ["vlm", "none", False]
     assert charts.loc["c#0", ["source", "cv_reader", "vlm_failed"]].tolist() == ["cv", "value_bars", True]
     assert charts.loc["c#1", ["source", "verified"]].tolist() == ["vlm", False]
+
+
+def test_chart_rows_carry_the_models_information_judgment(output_dir, make_image_record):
+    judged = make_image_record(chart_type="pie")
+    judged["vlm"]["result"] |= {"information": "insufficient", "missing_information": "No slice labels."}
+    save_image_set({"judged": judged, "cv": make_image_record()}, output_dir)
+
+    charts = pd.read_parquet(output_dir / "tables" / "charts.parquet").set_index("chart_id")
+
+    assert charts.loc["judged", "information"] == "insufficient"
+    assert charts.loc["judged", "missing_information"] == "No slice labels."
+    assert pd.isna(charts.loc["cv", "information"])

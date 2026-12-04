@@ -64,6 +64,13 @@ _ROTATED_WIDTH_OVER_HEIGHT = 1.5
 _ROTATED_ANCHOR_HEIGHTS = 0.65
 # Stacked tokens of one label: x extents overlap by this share of the narrower one.
 _STACK_OVERLAP = 0.5
+# OCR boxes of a two-line label may overlap by this share of the upper line's height, as long
+# as the lower line's centre sits at least _STACK_DROP of that height lower
+_STACK_INTRUDE = 0.4
+_STACK_DROP = 0.6
+# two neighbouring date labels that OCR read as one token, e.g. "04/9912/99"
+_DATE = r"\d{1,2}[/.-]\d{2}(?:[/.-]\d{2}(?:\d{2})?)?"
+_RUN_TOGETHER = re.compile(rf"({_DATE})\s?({_DATE})")
 # Tick evidence.
 _TICK_BAND_BELOW = 2
 _TICK_BAND_MAX = 8
@@ -118,7 +125,8 @@ def _stacked(first: OcrToken, second: OcrToken) -> bool:
         first.text_height is None
         and second.text_height is None
         and overlap >= _STACK_OVERLAP * narrow
-        and 0 <= bottom.box.top - top.box.bottom < top.box.height
+        and -_STACK_INTRUDE * top.box.height <= bottom.box.top - top.box.bottom < top.box.height
+        and bottom.box.center_y - top.box.center_y >= _STACK_DROP * top.box.height
     )
 
 
@@ -145,12 +153,39 @@ def _labels(ocr: OcrOutput, roles: RoleInferenceResult) -> list[_Label]:
     groups: dict[str, list[OcrToken]] = {}
     for token in tokens:
         groups.setdefault(find(token.token_id), []).append(token)
+    widths = [
+        token.box.width / len(token.normalized_text)
+        for token in tokens
+        if token.normalized_text and not _RUN_TOGETHER.fullmatch(token.normalized_text)
+    ]
+    char_width = float(np.median(widths)) if widths else None
     labels = []
     for members in groups.values():
         ordered = sorted(members, key=lambda token: (token.box.center_y, token.box.left))
         text = " ".join(token.normalized_text for token in ordered)
-        labels.append(_Label(text=text, anchor=_anchor(members), tokens=members))
+        labels += _split_run_together(text, members, char_width) or [
+            _Label(text=text, anchor=_anchor(members), tokens=members)
+        ]
     return sorted(labels, key=lambda label: label.anchor)
+
+
+def _split_run_together(text: str, members: list[OcrToken], char_width: float | None) -> list[_Label]:
+    """Two date labels read as one token, each centred in from its own end of the box.
+
+    ``char_width`` is the chart's typical label character width; a gap between the labels
+    is then left out. Without it, each takes its share of the characters.
+    """
+
+    match = _RUN_TOGETHER.fullmatch(text)
+    if len(members) != 1 or match is None or members[0].text_height is not None:
+        return []
+    box = members[0].box
+    first, second = match.group(1), match.group(2)
+    width = min(char_width or box.width / len(text), box.width / len(first + second))
+    return [
+        _Label(text=first, anchor=box.left + width * len(first) / 2, tokens=members),
+        _Label(text=second, anchor=box.right - width * len(second) / 2, tokens=members),
+    ]
 
 
 def _strokes(profile: np.ndarray, threshold: float, left: int, right: int) -> list[float]:

@@ -7,7 +7,7 @@ import httpx
 import pytest
 
 from sci_fi_parser.vlm.vlm import ChatCompletionsVLM, _inlined_chartdata_schema, _prompt_with_suffix
-from sci_fi_parser.vlm.vlm_config import VLMProfile
+from sci_fi_parser.vlm.vlm_config import DEFAULT_PROMPT, DEFAULT_REPAIR_PROMPT, VLMProfile
 
 
 class _FakeResponse:
@@ -37,8 +37,57 @@ def test_inlined_chartdata_schema_has_no_refs():
 
     assert "$ref" not in serialized
     assert "$defs" not in serialized
-    assert set(schema["properties"]) == {"chart_type", "log_scale", "series"}
+    assert set(schema["properties"]) == {
+        "chart_type",
+        "log_scale",
+        "series",
+        "information",
+        "missing_information",
+    }
     assert '"points"' in serialized
+
+
+def test_schema_sent_to_the_model_requires_the_information_judgment_without_null():
+    schema = _inlined_chartdata_schema()
+
+    assert schema["required"] == ["chart_type", "log_scale", "series", "information", "missing_information"]
+    assert schema["properties"]["information"] == {
+        "enum": ["sufficient", "insufficient"],
+        "title": "Information",
+        "type": "string",
+    }
+    assert "null" not in json.dumps(schema)
+
+
+def test_extract_keeps_the_information_judgment_and_omits_it_when_absent(monkeypatch, tmp_path):
+    image_path = tmp_path / "chart.png"
+    image_path.write_bytes(b"png-bytes")
+    judged = {
+        "chart_type": "pie",
+        "log_scale": False,
+        "series": [],
+        "information": "insufficient",
+        "missing_information": "The slices have no labels or printed percentages.",
+    }
+    unjudged = {"chart_type": "pie", "log_scale": False, "series": []}
+    replies = iter([judged, unjudged])
+    monkeypatch.setattr(
+        httpx,
+        "post",
+        lambda url, **kwargs: _FakeResponse(
+            {"choices": [{"message": {"content": json.dumps(next(replies))}}]}
+        ),
+    )
+    vlm = ChatCompletionsVLM(VLMProfile())
+
+    assert vlm.extract(image_path)[0] == judged
+    assert vlm.extract(image_path)[0] == unjudged
+
+
+def test_both_default_prompts_explain_the_information_fields():
+    for prompt in (DEFAULT_PROMPT, DEFAULT_REPAIR_PROMPT):
+        assert '- information: "sufficient" or "insufficient"' in prompt
+        assert "- missing_information:" in prompt
 
 
 def test_model_override_takes_precedence_over_profile():

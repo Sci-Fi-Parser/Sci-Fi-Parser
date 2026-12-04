@@ -172,3 +172,18 @@ def test_an_area_outlined_by_its_own_line_is_one_series():
     assert len(traced) == 1
     for x in (100, 200, 450):
         assert abs(traced[0].trace.y_by_column[str(x)] - _height(top, x)) <= 2.5
+
+
+def test_a_gridline_just_above_a_pale_fill_is_not_its_top():
+    image = _blank()
+    top = [(61, 170), (200, 166), (330, 168), (460, 164)]
+    _fill(image, top, (232, 232, 232))
+    _line(image, top, (110, 110, 110), thickness=1)  # the fund's line along the fill's top
+    # a one-row gridline a few white rows above: its blurred segment reads as pale as the fill
+    image[159, 61:460] = (193, 193, 193)
+
+    areas, _ = find_areas(image, _BOUNDS)
+
+    assert len(areas) == 1
+    for x in (100, 200, 330, 450):
+        assert abs(areas[0].tops[x] - _height(top, x)) <= 2

@@ -89,6 +89,36 @@ def test_stacked_tokens_form_one_label():
     assert [point.x for point in series.points] == ["OCT 2019", "b", "c"]
 
 
+def _with_tokens(image, texts, boxes):
+    ocr = normalize_ocr_output(texts, [0.99] * len(texts), boxes)
+    roles = RoleInferenceResult(
+        assignments=[
+            RoleAssignment(token_id=token.token_id, role="x_label", confidence=1.0, reason="")
+            for token in ocr.tokens
+        ],
+        confidence=1.0,
+    )
+    trace = trace_line_series(image, _REGION, ocr)
+    return read_line_series(image, ocr, roles, _CALIBRATION, YCalibrationResult(), _REGION, trace)
+
+
+def test_stacked_tokens_whose_boxes_overlap_still_form_one_label():
+    image, _, _ = _chart([(100, 220), (200, 100), (300, 200)], [])
+    texts = ["Aug.", "1999", "Aug.", "2000", "Aug.", "2001"]
+    boxes = []
+    for x in (100, 200, 300):  # OCR boxes 15 px tall, the year's box starting 4 px into the month's
+        boxes += [[x - 11, 272, x + 11, 287], [x - 12, 283, x + 12, 298]]
+    series = _with_tokens(image, texts, boxes)
+    assert [point.x for point in series.points] == ["Aug. 1999", "Aug. 2000", "Aug. 2001"]
+
+
+def test_two_date_labels_read_as_one_token_are_split():
+    image, _, _ = _chart([(100, 220), (200, 100), (300, 200)], [])
+    series = _with_tokens(image, ["04/9912/99", "12/00"], [[85, 272, 215, 286], [285, 272, 315, 286]])
+    assert [point.x for point in series.points] == ["04/99", "12/99", "12/00"]
+    assert series.points[1].pixel_y == pytest.approx(100, abs=4)
+
+
 def test_polyline_x_follows_the_ticks_of_rotated_labels():
     from sci_fi_parser.object_detection.models import CalibrationLabel
 

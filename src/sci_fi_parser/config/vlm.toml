@@ -1,6 +1,12 @@
 # VLM / LLM endpoint profile. Every key is optional; missing keys keep the defaults
 # shown here. Any OpenAI-compatible chat completions service works.
 
+# Active: GPT-6 Luna through nano-gpt reads every chart sent to the model (2026-12-04).
+model = "openai/gpt-6-luna"
+base_url = "https://nano-gpt.com/api/v1"
+api_key_env = "NANOGPT_API_KEY"
+structured_output = "json_object"
+
 # Model to request.
 # model = "qwen2.5vl:7b"
 

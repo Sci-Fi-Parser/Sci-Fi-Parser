@@ -71,6 +71,9 @@ def _rebuild_tables(raw_path: Path, table_dir: Path) -> None:
                         "source_type": extraction.get("source_type"),
                         "image_path": str(output.get("path")) if output.get("path") is not None else None,
                         "chart_type": reading.get("chart_type"),
+                        # the model's judgment whether the image can be read; None for CV readings
+                        "information": reading.get("information"),
+                        "missing_information": reading.get("missing_information"),
                         **_evidence(vlm_raw, panel_index),
                         "model": vlm_raw.get("model"),
                         "created_at": vlm_raw.get("created_at"),

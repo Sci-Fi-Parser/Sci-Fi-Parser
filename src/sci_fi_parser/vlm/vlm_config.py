@@ -7,6 +7,15 @@ from dataclasses import dataclass, field, fields
 from pathlib import Path
 from typing import Any, Literal
 
+_INFORMATION_RULES = (
+    '\n- information: "sufficient" or "insufficient". "insufficient" means nobody could recover the '
+    "values from this image alone to within about 5% of the axis range, for example: no value "
+    "axis and no printed values; axis numbers missing, cut off or illegible; several lines that "
+    "cannot be told apart and no legend to name them; resolution too low to read. A chart that "
+    'is merely hard or tedious to read is "sufficient". Give your best reading in series either way.\n'
+    '- missing_information: when "insufficient", one sentence naming what is missing; else "".'
+)
+
 DEFAULT_PROMPT = (
     "Extract the data from this chart.\n"
     "Rules:\n"
@@ -29,7 +38,7 @@ DEFAULT_PROMPT = (
     "'2.3B' = 2300000000. Return plain numbers, no suffixes, no extra zeros.\n"
     "- Do not output series, categories, or values that do not appear on "
     'the chart. If the image is not a chart, set chart_type to "none" and series to an empty list.'
-)
+) + _INFORMATION_RULES
 
 DEFAULT_REPAIR_PROMPT = (
     "Below is the chart image and what OCR and computer vision measured from it. "
@@ -48,7 +57,7 @@ DEFAULT_REPAIR_PROMPT = (
     "- Plain numbers only (no suffixes like K or M). Do not add points that are not "
     "on the chart.\n"
     "Return the complete chart data."
-)
+) + _INFORMATION_RULES
 
 
 @dataclass(slots=True)
