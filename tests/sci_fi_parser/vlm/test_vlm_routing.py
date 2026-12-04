@@ -266,3 +266,42 @@ def test_a_page_with_no_panel_read_has_each_panel_read(tmp_path):
 
     assert vlm.extract.call_count == 2
     assert [panel is not None for panel in _stored(image_set)[0]["panels"]] == [True, True]
+
+
+@pytest.mark.parametrize(("verified", "calls"), [(True, 0), (False, 1), (None, 1)])
+def test_unverified_only_asks_the_model_for_every_unverified_reading(verified, calls, tmp_path):
+    vlm = _client()
+    image_set, chart = _line_set(tmp_path, [28, 28])
+    if verified is not None:
+        image_set.get_ocrcv_raw.return_value["cv_result"]["verified"] = verified
+
+    start_vlm(image_set, vlm, unverified_only=True)
+
+    assert vlm.extract.call_count == calls
+    if calls:
+        # read from scratch with the evidence, not asked to repair CV's reading
+        vlm.extract.assert_called_once_with(Path(tmp_path / "chart.png"), "evidence")
+    else:
+        assert _stored(image_set)[0] == chart
+
+
+def test_unverified_only_still_asks_when_cv_failed(tmp_path):
+    vlm = _client()
+    image_set, _ = _line_set(tmp_path, [3, 4])
+    image_set.get_ocrcv_raw.return_value["cv_result"]["verified"] = True
+
+    start_vlm(image_set, vlm, unverified_only=True)
+
+    assert vlm.extract.call_count == 1
+
+
+def test_unverified_only_sends_the_unverified_panels_of_a_page(tmp_path):
+    vlm = _client()
+    vlm.extract.return_value = (_BAR, {})
+    image_set = _page_set(tmp_path, [_BAR, _BAR])
+    image_set.get_ocrcv_raw.return_value["cv_result"]["panel_verified"] = [True, False]
+
+    start_vlm(image_set, vlm, unverified_only=True)
+
+    assert vlm.extract.call_count == 1
+    assert _stored(image_set)[1]["vlm_panels"] == [1]

@@ -81,21 +81,38 @@ def _store_cv(image_set: ImageSet, image_id: str, cv: tuple, **raw) -> None:
     )
 
 
+def _unverified(image_set: ImageSet, image_id: str) -> bool:
+    """True unless the CV stage checked its reading of the chart against evidence on it."""
+    cv = (image_set.get_ocrcv_raw(image_id) or {}).get("cv_result") or {}
+    return cv.get("verified") is not True
+
+
 def _read_failed_panels(
-    image_set: ImageSet, image_id: str, cv: tuple, chart_class: str, client: ChatCompletionsVLM
+    image_set: ImageSet,
+    image_id: str,
+    cv: tuple,
+    chart_class: str,
+    client: ChatCompletionsVLM,
+    unverified_only: bool = False,
 ) -> None:
-    """Fallback for a page of several charts: each panel CV failed on is cropped and read alone.
+    """Fallback for a page of several charts: each panel CV failed on is cropped and read alone;
+    with `unverified_only`, also each panel CV read but did not verify.
 
     The page's OCR text is not sent, as it covers the other panels too. A panel whose request
     fails keeps its CV reading (or stays unread).
     """
     panels, boxes = list(cv[3]), cv[4]
+    raw_cv = (image_set.get_ocrcv_raw(image_id) or {}).get("cv_result") or {}
+    verified = list(raw_cv.get("panel_verified") or [])
+    if len(verified) != len(panels):
+        verified = [False] * len(panels)
     image = read_bgr(image_set.get_image_path(image_id))
     asked, errors = [], []
     with tempfile.TemporaryDirectory() as folder:
         for index, (panel, (left, top, right, bottom)) in enumerate(zip(panels, boxes, strict=True)):
             if panel is not None and not _cv_failed(chart_class, panel):
-                continue
+                if not unverified_only or verified[index] is True:
+                    continue
             crop = Path(folder) / f"panel_{index}.png"
             cv2.imwrite(str(crop), image[top:bottom, left:right])
             try:
@@ -121,6 +138,7 @@ def start_vlm(
     review_vlm: ChatCompletionsVLM | None = None,
     skip_confident: bool = False,
     fallback_only: bool = False,
+    unverified_only: bool = False,
 ) -> None:
     """Runs VLM chart extraction over every supported image in an `ImageSet`.
 
@@ -144,6 +162,9 @@ def start_vlm(
             series. The model then reads the chart from scratch, with the OCR/CV
             evidence appended. Every other chart keeps its CV result as is. On a
             page of several charts each failed panel is cropped and read alone.
+        unverified_only: Like `fallback_only`, but the model also reads every chart (or
+            panel) whose CV reading was not verified against evidence on the chart; only
+            verified CV readings are kept without a request.
 
     Whenever a request fails and a CV result exists, the CV result is stored instead.
     """
@@ -155,20 +176,21 @@ def start_vlm(
         image_path = image_set.get_image_path(image_id)
         cv = _cv_result(image_set, image_id)
         chart_class = image_set.get_classification_result(image_id)
-        if fallback_only:
+        if fallback_only or unverified_only:
             if cv and cv[3] and cv[4]:
                 client = review_vlm if review_vlm and _needs_review(image_set, image_id) else vlm
-                _read_failed_panels(image_set, image_id, cv, chart_class, client)
+                _read_failed_panels(image_set, image_id, cv, chart_class, client, unverified_only)
                 continue
             if cv and not _cv_failed(chart_class, cv[0]):
-                _store_cv(image_set, image_id, cv)
-                continue
+                if not unverified_only or not _unverified(image_set, image_id):
+                    _store_cv(image_set, image_id, cv)
+                    continue
         elif cv and skip_confident and not cv[1]:
             _store_cv(image_set, image_id, cv)
             continue
         try:
             client = review_vlm if review_vlm and _needs_review(image_set, image_id) else vlm
-            if cv and not fallback_only:
+            if cv and not (fallback_only or unverified_only):
                 parsed_data, raw_data = client.extract(image_path, ocr_result, repair=True)
             else:
                 parsed_data, raw_data = client.extract(image_path, ocr_result)

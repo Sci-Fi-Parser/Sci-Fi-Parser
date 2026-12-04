@@ -19,6 +19,17 @@ def test_constructor_passes_expected_kwargs(mock_paddleocr):
 
 
 @patch("sci_fi_parser.object_detection.ocr.PaddleOCR")
+def test_constructor_passes_an_engine_through(mock_paddleocr):
+    config = {"providers": ["CPUExecutionProvider"]}
+
+    Ocr(engine="onnxruntime", engine_config=config)
+
+    kwargs = mock_paddleocr.call_args.kwargs
+    assert kwargs["engine"] == "onnxruntime"
+    assert kwargs["engine_config"] == config
+
+
+@patch("sci_fi_parser.object_detection.ocr.PaddleOCR")
 def test_run_ocr_splits_merged_numeric_line_into_words(mock_paddleocr_cls):
     fake_result = MagicMock()
     fake_result.get.side_effect = lambda k: {

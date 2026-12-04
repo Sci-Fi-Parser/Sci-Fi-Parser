@@ -71,6 +71,8 @@ class Ocr:
         det_model_dir: str | Path | None = None,
         det_unclip_ratio: float | None = None,
         rec_model_dir: str | Path | None = None,
+        engine: str | None = None,
+        engine_config: dict[str, Any] | None = None,
     ):
         """Create an OCR helper and optionally set the input path.
 
@@ -89,6 +91,12 @@ class Ocr:
             use instead of the stock one. The matching model name is read from the
             exported model's own config. When None, the engine is built exactly as
             before.
+            engine (optional): PaddleX inference engine, e.g. "onnxruntime" for models
+            converted with paddle2onnx (pass det_model_dir and rec_model_dir pointing
+            at folders holding inference.onnx and the model's inference.yml). When
+            None, Paddle Inference is used as before.
+            engine_config (optional): The engine's settings, e.g. {"providers":
+            ["CUDAExecutionProvider", "CPUExecutionProvider"]} for onnxruntime.
         """
         if input_data:
             self.input_data = input_data
@@ -108,6 +116,10 @@ class Ocr:
                 "text_recognition_model_name": _exported_model_name(rec_model_dir),
                 "text_recognition_model_dir": str(rec_model_dir),
             }
+        if engine is not None:
+            model_settings["engine"] = engine
+        if engine_config is not None:
+            model_settings["engine_config"] = engine_config
         self.ocr = PaddleOCR(
             use_doc_orientation_classify=False,
             # Disables document orientation classification model

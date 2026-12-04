@@ -59,6 +59,8 @@ Issues = "https://github.com/Sci-Fi-Parser/Sci-Fi-Parser/issues"
 
 [project.optional-dependencies]
 cv = ["opencv-python>=4.10"]
+# OCR on the GPU through ONNX Runtime: Ocr(engine="onnxruntime", ...) with paddle2onnx-converted models
+onnx-gpu = ["onnxruntime-gpu[cuda,cudnn]>=1.32"]
 
 [project.scripts]
 bench-pipeline = "sci_fi_parser.benchmark.bench_pipeline:main"
