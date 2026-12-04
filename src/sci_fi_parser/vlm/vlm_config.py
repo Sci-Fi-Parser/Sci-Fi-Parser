@@ -36,6 +36,14 @@ DEFAULT_PROMPT = (
     "If numeric labels are printed on the bars, prefer those.\n"
     "- Watch y-axis units: '200K' = 200000, '1.5M' = 1500000, "
     "'2.3B' = 2300000000. Return plain numbers, no suffixes, no extra zeros.\n"
+    "- Line charts: give every line a point at EVERY labelled x-axis tick, never only the "
+    "first and last. Always include the line's starting point at the left edge (in a "
+    "growth-of-$10,000 chart it is usually the initial amount, e.g. 10000, at the start "
+    "date, even when that point has no tick label) and its end point; when an end value "
+    "is printed, use it. Read each intermediate value where the line crosses that tick, "
+    "from the y-axis gridlines, including peaks and troughs. Follow each line by its colour "
+    "and dash style so values are never swapped between lines; where lines cross, check "
+    "which is on top on each side.\n"
     "- Do not output series, categories, or values that do not appear on "
     'the chart. If the image is not a chart, set chart_type to "none" and series to an empty list.'
 ) + _INFORMATION_RULES
